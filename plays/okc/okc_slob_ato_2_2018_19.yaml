@@ -1,0 +1,63 @@
+id: okc_slob_ato_2_2018_19
+name: SLOB - ATO 2
+family: SLOB
+team: OKC
+season: 2018-19
+source_page: 563
+description: 2 cuts off fake hand off from 5. 5 dribble hand off for 1.
+roles:
+  1:
+    primary_action: Handoff
+    description: Receives dribble handoff from 5 at the elbow
+  2:
+    primary_action: Cut
+    description: Inbounder; cuts off fake handoff from 5 toward the basket/corner
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Fakes handoff to 2, then dribble handoff to 1
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 5 fakes handoff to 2 cutting through; 5 dribbles up and hands off to
+    1
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 50.0
+  - role: 3
+    x: 80.0
+    y: 3.0
+  - role: 4
+    x: 78.0
+    y: 47.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 85.0
+    to_y: 30.0
+  - actor_role: 5
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 10.0

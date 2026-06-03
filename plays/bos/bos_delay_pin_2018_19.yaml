@@ -1,0 +1,112 @@
+id: bos_delay_pin_2018_19
+name: Delay - Pin
+family: ATO
+team: BOS
+season: 2018-19
+source_page: 19
+description: 'Delay action: 1 dribbles up while 3 sets a pin-down for 2; 5 pops to
+  the wing for a DHO with 1.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler; passes to 5, then receives DHO from 5 attacking the
+      lane
+  2:
+    primary_action: OffScreen
+    description: Cuts off 3's pin-down screen toward the basket/corner
+  3:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 2 from the elbow area
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: Handoff
+    description: Pops up to receive pass from 1, then delivers a DHO back to 1
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 5 popping out; 3 pin-downs for 2 cutting toward the basket
+  players:
+  - role: 1
+    x: 80.0
+    y: 28.0
+  - role: 2
+    x: 78.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 10.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 2
+  description: 2 finishes cut to weak side; 5 has the ball at the elbow ready for
+    DHO with 1
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 85.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 10.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 1 takes DHO from 5 attacking the basket; 5 rolls/dives
+  players:
+  - role: 1
+    x: 78.0
+    y: 33.0
+  - role: 2
+    x: 85.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 10.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 28.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 86.0
+    to_y: 25.0

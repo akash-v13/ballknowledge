@@ -1,0 +1,89 @@
+id: okc_3_down_option_2018_19
+name: 3 Down (Option)
+family: HC
+team: OKC
+season: 2018-19
+source_page: 587
+description: '1 passes to 5 who reverses to 2. 4 sets cross screen for 3. Option:
+  if Durant is 3 and x3 is on him, Durant uses a down screen from 5.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Initiates the action with a pass to 5, then spaces
+  2:
+    primary_action: Spotup
+    description: Receives the reversal pass on the wing
+  3:
+    primary_action: OffScreen
+    description: Cuts off 4's cross screen (or 5's down screen in option) to the basket/elbow
+  4:
+    primary_action: PRRollMan
+    description: Sets cross screen for 3 at the elbow
+  5:
+    primary_action: Handoff
+    description: Receives ball from 1 and reverses to 2; in option, sets a down screen
+      for 3 (Durant)
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 5 who reverses to 2. 4 sets cross screen for 3.
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 70.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 30.0
+- frame: 2
+  description: 'Option: if x3 is guarding 3 (Durant), Durant uses a down screen from
+    5.'
+  players:
+  - role: 1
+    x: 80.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 10.0
+  - role: 3
+    x: 70.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 83.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 25.0

@@ -1,0 +1,66 @@
+id: hou_bob_floppy_2018_19
+name: BOB - Floppy
+family: BOB
+team: HOU
+season: 2018-19
+source_page: 295
+description: 'Baseline OOB Floppy: 2 and 3 stack near the rim and read screens — 2
+  curls off 5''s screen to the strong-side wing/corner while 3 cuts off 4''s screen
+  across to the weak side; 1 inbounds to the open shooter.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder; passes to the shooter coming off the screens
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's screen to the strong-side perimeter for a catch-and-shoot
+  3:
+    primary_action: OffScreen
+    description: Cuts off 4's screen across the lane to the weak side
+  4:
+    primary_action: PRRollMan
+    description: Sets screen on the weak-side block for 3
+  5:
+    primary_action: PRRollMan
+    description: Sets screen on the strong-side elbow/block for 2
+shooters:
+- 2
+- 3
+frames:
+- frame: 1
+  description: 'Floppy action: 2 reads 5''s screen to the strong side, 3 reads 4''s
+    screen to the weak side; 1 inbounds to the open shooter'
+  players:
+  - role: 1
+    x: 94.0
+    y: 28.0
+  - role: 2
+    x: 88.0
+    y: 22.0
+  - role: 3
+    x: 88.0
+    y: 25.0
+  - role: 4
+    x: 86.0
+    y: 8.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 35.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 5.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

@@ -1,0 +1,57 @@
+id: lal_zipper_lob_elbow_exit_2022_23
+name: Zipper Lob Elbow Exit
+family: SLOB
+team: LAL
+season: 2022-23
+source_page: 65
+description: 'Final action of zipper series: 1 cuts through the lane and clears weak
+  side after the post feed; 5 has isolation opportunity against x5.'
+roles:
+  1:
+    primary_action: Cut
+    description: Cuts through the lane then clears out weak side after the post feed
+  2:
+    primary_action: Spotup
+    description: Perimeter spacer; slides up the perimeter
+  3:
+    primary_action: Spotup
+    description: Weak-side perimeter spacer; slides up
+  4:
+    primary_action: Spotup
+    description: High-post / elbow spacer
+  5:
+    primary_action: Postup
+    description: Posts up on the block; isolation opportunity vs x5
+shooters:
+- 5
+- 1
+- 4
+frames:
+- frame: 1
+  description: 1 cuts through the lane and clears to the weak side; 5 isolates on
+    the block
+  players:
+  - role: 1
+    x: 80.0
+    y: 28.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 3.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 88.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 10.0
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 2.0

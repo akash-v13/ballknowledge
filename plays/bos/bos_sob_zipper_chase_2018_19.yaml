@@ -1,0 +1,81 @@
+id: bos_sob_zipper_chase_2018_19
+name: SOB - Zipper - Chase
+family: SLOB
+team: BOS
+season: 2018-19
+source_page: 51
+description: 'Sideline OOB: 5 sets a zipper screen for 1 cutting up; 1 then chases
+  the ball after 2 inbounds and gets it back via dribble penetration to the rim.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts up off 5's zipper screen, then chases ball and attacks the rim
+  2:
+    primary_action: Spotup
+    description: Inbounder on the sideline; spaces to the wing
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner / wing spacer after frame 1
+  5:
+    primary_action: PRRollMan
+    description: Sets zipper screen for 1 at the elbow, then pops/relocates
+shooters:
+- 1
+- 3
+- 4
+frames:
+- frame: 1
+  description: 5 sets zipper screen for 1; 1 cuts up to receive inbound from 2
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 2.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 33.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 1 dribbles toward the basket; 5 relocates as 1 attacks the rim
+  players:
+  - role: 1
+    x: 80.0
+    y: 22.0
+  - role: 2
+    x: 78.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 86.0
+    to_y: 25.0

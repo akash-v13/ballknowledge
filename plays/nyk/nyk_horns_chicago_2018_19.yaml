@@ -1,0 +1,89 @@
+id: nyk_horns_chicago_2018_19
+name: Horns - Chicago
+family: HC
+team: NYK
+season: 2018-19
+source_page: 543
+description: 'Horns set: 1 passes to 5 at the elbow, then cuts off a pin-down screen
+  from 3 to receive a dribble handoff from 5.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator; passes to 5, cuts off 3's pin-down, receives DHO from
+      5
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 1 then spaces
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Catches at elbow, dribbles into handoff with 1
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 at the right elbow
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 20.0
+  - role: 4
+    x: 90.0
+    y: 5.0
+  - role: 5
+    x: 75.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 3 sets pin-down for 1 cutting up; 5 dribbles into a handoff with 1
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 20.0
+  - role: 4
+    x: 90.0
+    y: 5.0
+  - role: 5
+    x: 75.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 72.0
+    to_y: 28.0
+  - actor_role: 5
+    type: dribble_to
+    to_x: 72.0
+    to_y: 28.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 3
+    type: cut
+    to_x: 82.0
+    to_y: 18.0

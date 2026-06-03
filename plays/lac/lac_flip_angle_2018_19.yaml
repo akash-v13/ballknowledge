@@ -1,0 +1,67 @@
+id: lac_flip_angle_2018_19
+name: Flip Angle
+family: HC
+team: LAC
+season: 2018-19
+source_page: 402
+description: 1 passes to 2 and cuts to the corner; 2 dribbles off 5's angle ball screen
+  as 5 rolls to the rim.
+roles:
+  1:
+    primary_action: Spotup
+    description: Initiates with pass to 2, then cuts to weak-side corner
+  2:
+    primary_action: PRBallHandler
+    description: Receives flip from 1, attacks off 5's angle ball screen
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets angle ball screen for 2, then rolls to the rim
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 flips ball to 2; 5 sets angle screen for 2 who attacks middle; 5
+    rolls; 1 cuts to weak-side corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 72.0
+    y: 20.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 42.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

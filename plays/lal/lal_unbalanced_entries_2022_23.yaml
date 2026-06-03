@@ -1,0 +1,49 @@
+id: lal_unbalanced_entries_2022_23
+name: Unbalanced Entries
+family: HC
+team: LAL
+season: 2022-23
+source_page: 10
+description: The offense can be initiated from an unbalanced look, with an extra perimeter
+  player on the weak side. The dunker spot player can be on either end of the court.
+  The ball handler can dribble into a perimeter/post isolation, or initiate the offense.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top in unbalanced setup
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side slot/wing spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing
+  5:
+    primary_action: Spotup
+    description: Weak-side slot
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: Unbalanced 4-out alignment with extra weak-side perimeter player
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 10.0
+  - role: 3
+    x: 75.0
+    y: 30.0
+  - role: 4
+    x: 80.0
+    y: 42.0
+  - role: 5
+    x: 75.0
+    y: 42.0
+  actions: []

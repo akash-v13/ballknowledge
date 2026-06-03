@@ -1,0 +1,68 @@
+id: lac_early_seal_2018_19
+name: Early Seal
+family: HC
+team: LAC
+season: 2018-19
+source_page: 397
+description: 5 seals in the lane and posts up; 1 dribbles to the wing and feeds 5;
+  2 and 3 lift to the corners/wings as spacers.
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler at the top, dribbles to the wing and feeds the post
+  2:
+    primary_action: Spotup
+    description: Lifts from strong-side corner to the wing as a spacer
+  3:
+    primary_action: Spotup
+    description: Lifts from weak-side corner to the wing as a spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer in the paint/short-corner area
+  5:
+    primary_action: Postup
+    description: Seals defender early and posts up at the rim for the entry pass
+shooters:
+- 5
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles right; 5 seals to the rim and receives the entry pass; 2
+    and 3 lift from the corners
+  players:
+  - role: 1
+    x: 85.0
+    y: 22.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 35.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 15.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 48.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 2.0

@@ -1,0 +1,67 @@
+id: det_eog_get_it_in_2018_19
+name: EOG - Get It In
+family: EOG
+team: DET
+season: 2018-19
+source_page: 209
+description: 'End of game full-court inbound: 3 inbounds from the sideline, 5 screens
+  for 2 cutting to the ball, while 4 sprints the floor as a deep option.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Pops out to receive after screening action
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's screen toward the ball to receive the inbound
+  3:
+    primary_action: Handoff
+    description: Inbounder on the sideline near half court
+  4:
+    primary_action: Transition
+    description: Sprints up the floor to the front court as a deep option
+  5:
+    primary_action: PRRollMan
+    description: Sets a screen for 2 then slips toward the ball
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 3 inbounds from the sideline; 5 screens for 2 to come meet the ball;
+    4 sprints to the front court
+  players:
+  - role: 1
+    x: 70.0
+    y: 24.0
+  - role: 2
+    x: 70.0
+    y: 17.0
+  - role: 3
+    x: 68.0
+    y: 2.0
+  - role: 4
+    x: 70.0
+    y: 33.0
+  - role: 5
+    x: 72.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 58.0
+    to_y: 5.0
+  - actor_role: 5
+    type: cut
+    to_x: 68.0
+    to_y: 10.0
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2

@@ -1,0 +1,67 @@
+id: lal_elbow_curl_2018_19
+name: Elbow (Curl)
+family: HC
+team: LAL
+season: 2018-19
+source_page: 461
+description: 'Half court set: 1 dribbles to the wing, passes to 5 at the elbow; 2
+  curls off 5''s screen to the rim for a layup.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler; dribbles to wing and passes to 5 at the elbow
+  2:
+    primary_action: OffScreen
+    description: Curls off 5's elbow screen to the rim for a layup
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side block spacer
+  5:
+    primary_action: PRRollMan
+    description: Receives pass at elbow, screens for 2's curl cut, then looks for
+      cutter
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles up the wing and passes to 5 at the elbow; 2 curls off 5
+    to the rim
+  players:
+  - role: 1
+    x: 85.0
+    y: 42.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 3.0
+  - role: 4
+    x: 86.0
+    y: 17.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2

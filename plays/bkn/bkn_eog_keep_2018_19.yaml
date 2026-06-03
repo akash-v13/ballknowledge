@@ -1,0 +1,102 @@
+id: bkn_eog_keep_2018_19
+name: EOG - Keep
+family: EOG
+team: BKN
+season: 2018-19
+source_page: 76
+description: 'End of game inbound: 4 and 1 set screens for 5 and 2 to free 2 for the
+  inbound catch; 3 inbounds. After catch, 4 dribbles off 3''s ball screen.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts off down screen from 4 toward the basket
+  2:
+    primary_action: OffScreen
+    description: Pops off screen to receive inbound pass at the elbow/wing
+  3:
+    primary_action: PRBallHandler
+    description: Inbounder; after inbound becomes the ball handler attacking off ball
+      screen
+  4:
+    primary_action: PRRollMan
+    description: Sets screen for 2 to pop, then sets ball screen for 4
+  5:
+    primary_action: OffScreen
+    description: Cuts off down screen from 1 to the weak side
+shooters:
+- 2
+- 4
+- 3
+frames:
+- frame: 1
+  description: 3 inbounds; 4 screens for 2 popping to elbow; 1 screens for 5 cutting
+    weak side; 3 inbounds to 2
+  players:
+  - role: 1
+    x: 85.0
+    y: 25.0
+  - role: 2
+    x: 86.0
+    y: 28.0
+  - role: 3
+    x: 94.0
+    y: 42.0
+  - role: 4
+    x: 86.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 17.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 35.0
+  - actor_role: 1
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: After inbound, 3 sets ball screen for 4 who dribbles to the wing; 2
+    relocates to short corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 33.0
+  - role: 3
+    x: 78.0
+    y: 35.0
+  - role: 4
+    x: 75.0
+    y: 40.0
+  - role: 5
+    x: 80.0
+    y: 15.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 72.0
+    to_y: 38.0
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 33.0

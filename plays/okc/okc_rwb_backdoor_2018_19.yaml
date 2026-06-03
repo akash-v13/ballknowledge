@@ -1,0 +1,97 @@
+id: okc_rwb_backdoor_2018_19
+name: RWB Backdoor
+family: HC
+team: OKC
+season: 2018-19
+source_page: 652
+description: 1 passes to 5 and cuts off him; 2 clears. Then 4 sets pindown for 3,
+  comes off into a DHO with 2, and 1 cuts backdoor.
+roles:
+  1:
+    primary_action: Cut
+    description: Initiates with pass to 5, cuts off him, then later cuts backdoor
+      for layup
+  2:
+    primary_action: Handoff
+    description: Clears to opposite wing, then receives DHO from 5
+  3:
+    primary_action: OffScreen
+    description: Comes off 4's pindown screen to the wing
+  4:
+    primary_action: PRRollMan
+    description: Sets pindown screen for 3
+  5:
+    primary_action: Handoff
+    description: Receives pass from 1, then executes DHO with 2
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow and cuts off him; 2 clears to opposite wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 85.0
+    y: 2.0
+  - role: 4
+    x: 80.0
+    y: 15.0
+  - role: 5
+    x: 78.0
+    y: 33.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 35.0
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 48.0
+- frame: 2
+  description: 4 sets pindown for 3; 5 dribbles into DHO with 2; 1 cuts backdoor
+  players:
+  - role: 1
+    x: 78.0
+    y: 45.0
+  - role: 2
+    x: 78.0
+    y: 33.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 15.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 10.0
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 35.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 2
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 45.0

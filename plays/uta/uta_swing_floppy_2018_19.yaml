@@ -1,0 +1,100 @@
+id: uta_swing_floppy_2018_19
+name: Swing Floppy
+family: HC
+team: UTA
+season: 2018-19
+source_page: 903
+description: 'Swing action into a floppy set: 1 dribbles to swing the ball; 4 pops
+  out to receive; 3 and 2 read screens from 5 and 1 on either side of the lane.'
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Initiates with dribble swing then sets a floppy screen for 3
+  2:
+    primary_action: OffScreen
+    description: Comes off floppy screen on the strong side
+  3:
+    primary_action: OffScreen
+    description: Cuts off floppy screen from 1 on the weak side to the rim/wing
+  4:
+    primary_action: Handoff
+    description: Pops out to receive the ball from 1 and swings the action
+  5:
+    primary_action: PRRollMan
+    description: Sets floppy screen for 2 on the opposite side
+shooters:
+- 3
+- 2
+- 4
+frames:
+- frame: 1
+  description: 'Setup: 1 has the ball at the top, 4 in the lane, 3 on the block reads
+    two screens (5 on the strong side, 2 on the weak side)'
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 2.0
+  - role: 3
+    x: 86.0
+    y: 15.0
+  - role: 4
+    x: 82.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 2
+    type: cut
+    to_x: 86.0
+    to_y: 5.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 35.0
+- frame: 2
+  description: 'Swing: 4 receives and dribbles to the wing; 1 sets a floppy screen
+    for 3 cutting to the rim while 5 screens for 2 popping to the wing'
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 80.0
+    y: 10.0
+  - role: 3
+    x: 85.0
+    y: 28.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 1
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 40.0

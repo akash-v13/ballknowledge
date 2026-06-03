@@ -1,0 +1,94 @@
+id: uta_elbow_strong_duck_2018_19
+name: Elbow - Strong Duck
+family: HC
+team: UTA
+season: 2018-19
+source_page: 884
+description: 'Elbow set: 1 passes to 3 at the elbow; 5 cuts to the rim while 4 and
+  2 cross to the opposite wing/elbow. Then 1 cuts off a screen from 5 for a layup
+  as 3 feeds the cutter.'
+roles:
+  1:
+    primary_action: Cut
+    description: Initiator; passes to 3 at elbow then cuts off 5's screen to the rim
+  2:
+    primary_action: Spotup
+    description: Strong-side wing; lifts across to opposite elbow
+  3:
+    primary_action: Handoff
+    description: Receives entry pass at elbow; delivers feed to cutter
+  4:
+    primary_action: Spotup
+    description: Weak-side wing; lifts across the lane
+  5:
+    primary_action: PRRollMan
+    description: Sets back-screen for 1 cutting to the rim
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 3 at the elbow; 4 and 2 exchange across the lane; 5 cuts
+    up
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 30.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 82.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 25.0
+- frame: 2
+  description: 5 back-screens for 1, who cuts to the rim; 3 feeds 1 for the layup
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 22.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 91.0
+    to_y: 25.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1

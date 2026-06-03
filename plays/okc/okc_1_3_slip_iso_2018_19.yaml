@@ -1,0 +1,86 @@
+id: okc_1_3_slip_iso_2018_19
+name: 1-3 Slip ISO
+family: HC
+team: OKC
+season: 2018-19
+source_page: 582
+description: 5 sets a downscreen for 3 (Durant) to set a ballscreen for 1 (Westbrook).
+  3 slips to the wing, 1 passes to 3 for ISO.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Westbrook; dribbles up, uses 3's ballscreen, then passes to 3
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Isolation
+    description: Durant; comes off 5's downscreen to set ballscreen, slips to wing,
+      receives pass and ISOs
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets downscreen for 3, then pops to elbow
+shooters:
+- 3
+- 1
+frames:
+- frame: 1
+  description: 5 downscreens for 3; 3 comes up to set ballscreen for 1, then slips
+    to the wing; 1 dribbles and passes to 3
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 82.0
+    y: 28.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 20.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 ISOs from the wing; teammates clear
+  players:
+  - role: 1
+    x: 90.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 15.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 35.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 85.0
+    to_y: 15.0

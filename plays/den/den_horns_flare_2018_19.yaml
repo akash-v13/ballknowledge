@@ -1,0 +1,64 @@
+id: den_horns_flare_2018_19
+name: Horns - Flare
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 166
+description: 'Horns set: 1 dribbles right while 4 sets a flare screen for 3 cutting
+  to the weak-side wing; 2 cuts to the corner.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top; dribbles right looking to hit 3 off the flare
+  2:
+    primary_action: Spotup
+    description: Starts on weak-side wing, drops to corner
+  3:
+    primary_action: OffScreen
+    description: Cuts off 4's flare screen to the weak-side wing for catch-and-shoot
+  4:
+    primary_action: PRRollMan
+    description: Sets flare screen at the elbow for 3
+  5:
+    primary_action: Spotup
+    description: Other elbow Horns big; spaces
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: Horns alignment; 1 dribbles right, 4 flare-screens for 3, 2 drops to
+    corner
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 76.0
+    y: 10.0
+  - role: 4
+    x: 76.0
+    y: 28.0
+  - role: 5
+    x: 76.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 45.0

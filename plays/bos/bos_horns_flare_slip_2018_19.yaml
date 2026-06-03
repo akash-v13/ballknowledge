@@ -1,0 +1,63 @@
+id: bos_horns_flare_slip_2018_19
+name: Horns - Flare - Slip
+family: HC
+team: BOS
+season: 2018-19
+source_page: 68
+description: 'Horns set: 1 passes to 5 at the elbow; 3 sets a flare screen for 2 to
+  the wing, then slips to the rim.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top of key, passes to 5 at elbow
+  2:
+    primary_action: OffScreen
+    description: Flares off 3's screen to the wing for catch-and-shoot
+  3:
+    primary_action: PRRollMan
+    description: Sets flare screen for 2, then slips to the rim
+  4:
+    primary_action: Spotup
+    description: Strong-side elbow / spacer
+  5:
+    primary_action: Handoff
+    description: Pops to elbow to receive pass from 1
+shooters:
+- 2
+- 3
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 5 at elbow; 3 sets a flare screen for 2 then slips to the
+    basket
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 3.0
+  - role: 3
+    x: 82.0
+    y: 22.0
+  - role: 4
+    x: 78.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 8.0
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

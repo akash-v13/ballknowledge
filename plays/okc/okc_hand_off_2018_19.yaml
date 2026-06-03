@@ -1,0 +1,63 @@
+id: okc_hand_off_2018_19
+name: Hand Off
+family: SLOB
+team: OKC
+season: 2018-19
+source_page: 687
+description: 'SLOB: 1 inbounds to 5, then receives a dribble handoff back from 5 for
+  a quick attack. 2/3/4 space the floor.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Inbounder; receives DHO back from 5 and attacks
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  5:
+    primary_action: Handoff
+    description: Receives inbound, hands the ball back to 1 on a DHO
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 inbounds to 5; 5 dribbles toward 1 and hands off; 1 attacks; 2/3/4
+    space
+  players:
+  - role: 1
+    x: 94.0
+    y: 5.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 10.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 86.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 88.0
+    to_y: 10.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 15.0

@@ -1,0 +1,90 @@
+id: gsw_bob_1_out_2018_19
+name: BOB - 1 - Out
+family: BOB
+team: GSW
+season: 2018-19
+source_page: 271
+description: 'Baseline OOB: 1 inbounds; 5 sets a screen for 3 cutting to the rim while
+  4 pops to the corner; 2 spaces to the opposite corner. After inbound, 1 cuts off
+  5''s screen to the corner.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder; cuts off 5's screen to the corner after the inbound
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Cut
+    description: Cuts off 5's screen toward the rim
+  4:
+    primary_action: Spotup
+    description: Pops to the strong-side corner for inbound option
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 3, then screens for 1 after the inbound
+shooters:
+- 3
+- 4
+- 2
+frames:
+- frame: 1
+  description: 'Setup and initial action: 4 pops to corner; 5 screens for 3 who cuts
+    to the rim; 2 spaces opposite corner'
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 86.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 33.0
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+- frame: 2
+  description: 1 inbounds and cuts off 5's screen to the corner
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 88.0
+    y: 30.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 5.0

@@ -1,0 +1,98 @@
+id: phi_sob_chicago_2018_19
+name: SOB - Chicago
+family: SLOB
+team: PHI
+season: 2018-19
+source_page: 718
+description: 'Sideline OOB: 5 and 4 set staggered screens for 2 cutting to the rim;
+  3 sets a back screen for 2, then receives a flare/pin screen from 5 to pop out as
+  1 dribbles in for the inbound exchange.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Inbounder on the sideline; enters the ball and pops to receive
+  2:
+    primary_action: OffScreen
+    description: Cuts off staggered screens from 5 and 4 to the basket
+  3:
+    primary_action: Cut
+    description: Sets a back screen for 2, then comes off 5's screen to the wing
+  4:
+    primary_action: Spotup
+    description: Sets second screen for 2, then spaces to the weak-side wing
+  5:
+    primary_action: PRRollMan
+    description: Sets first screen for 2, then screens for 3
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 5 and 4 set staggered screens; 2 cuts to the rim; 3 cuts up off the
+    screens
+  players:
+  - role: 1
+    x: 75.0
+    y: 2.0
+  - role: 2
+    x: 80.0
+    y: 35.0
+  - role: 3
+    x: 80.0
+    y: 22.0
+  - role: 4
+    x: 82.0
+    y: 32.0
+  - role: 5
+    x: 82.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 5.0
+- frame: 2
+  description: 1 dribbles in; 5 sets a pin screen for 3 popping out; 4 spaces to weak-side
+    wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 2.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 85.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 15.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 45.0

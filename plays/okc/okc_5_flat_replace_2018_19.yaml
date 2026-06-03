@@ -1,0 +1,64 @@
+id: okc_5_flat_replace_2018_19
+name: 5 Flat (Replace)
+family: HC
+team: OKC
+season: 2018-19
+source_page: 595
+description: 5 sets a high ballscreen with shoulders flat to half court, forcing x1
+  to make a decision. 4 fills and replaces where 5 came from.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off 5's high ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Fills and replaces where 5 came from at the top
+  5:
+    primary_action: PRRollMan
+    description: Sets high flat ball screen for 1, then rolls to the rim
+shooters:
+- 1
+- 4
+- 5
+frames:
+- frame: 1
+  description: 5 sets high flat ball screen for 1; 4 fills/replaces to the top; 1
+    attacks off the screen
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 47.0
+  - role: 3
+    x: 85.0
+    y: 3.0
+  - role: 4
+    x: 78.0
+    y: 35.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 72.0
+    to_y: 28.0

@@ -1,0 +1,59 @@
+id: lal_elbow_dunker_2022_23
+name: Elbow & Dunker
+family: HC
+team: LAL
+season: 2022-23
+source_page: 53
+description: 'Zone offense vs 2-3: 1 at top, 2 and 3 on wings, 4 in high post moving
+  elbow-to-elbow, 5 in dunker spot moving short corner to short corner.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Top of the key; swings the ball, looks to shoot, drive, or feed interior
+  2:
+    primary_action: Spotup
+    description: Left wing; swings ball, shoots/drives/feeds interior
+  3:
+    primary_action: Spotup
+    description: Right wing; swings ball, shoots/drives/feeds interior
+  4:
+    primary_action: Cut
+    description: High post player; moves elbow to elbow looking for soft spot in the
+      zone
+  5:
+    primary_action: Cut
+    description: Dunker spot; moves from short corner to short corner
+shooters:
+- 2
+- 3
+- 1
+- 4
+- 5
+frames:
+- frame: 1
+  description: Setup vs 2-3 zone with elbow-to-elbow high post action and dunker movement
+  players:
+  - role: 1
+    x: 74.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 82.0
+    y: 22.0
+  - role: 5
+    x: 90.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: cut
+    to_x: 82.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 22.0

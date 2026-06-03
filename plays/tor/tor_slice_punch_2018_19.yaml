@@ -1,0 +1,94 @@
+id: tor_slice_punch_2018_19
+name: Slice Punch
+family: ATO
+team: TOR
+season: 2018-19
+source_page: 803
+description: 'ATO Slice Punch: 3 cuts off 2''s screen to the rim; then 5 sets a back-screen
+  for 3 (slice) while 1 dribbles up and 2 pops out for the swing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler on the wing, dribbles up the strong side
+  2:
+    primary_action: OffScreen
+    description: Sets a flare/down screen for 3, then pops to receive the pass
+  3:
+    primary_action: Cut
+    description: Slices off screens to the rim for the layup
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets the slice back-screen for 3 to cut to the rim
+shooters:
+- 3
+- 2
+- 1
+frames:
+- frame: 1
+  description: 'Frame 1: 1 has the ball on the wing; 2 sets a screen at the elbow
+    and 3 cuts off it across the lane to the rim; 5 relocates to set up the next screen.'
+  players:
+  - role: 1
+    x: 80.0
+    y: 45.0
+  - role: 2
+    x: 78.0
+    y: 18.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 86.0
+    y: 2.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 89.0
+    to_y: 25.0
+- frame: 2
+  description: 'Frame 2: 5 sets a back-screen for 3 cutting to the rim; 2 pops out
+    to the wing as 1 dribbles up the sideline.'
+  players:
+  - role: 1
+    x: 80.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 25.0
+  - role: 3
+    x: 82.0
+    y: 22.0
+  - role: 4
+    x: 86.0
+    y: 2.0
+  - role: 5
+    x: 83.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 28.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 42.0
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 35.0

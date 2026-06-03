@@ -1,0 +1,85 @@
+id: bos_pitch_knicks_2018_19
+name: Pitch - Knicks
+family: HC
+team: BOS
+season: 2018-19
+source_page: 49
+description: 1 pitches to 4 who dribbles and hands off to 2 on the wing. 2 catches
+  and quickly reverses to 3.
+roles:
+  1:
+    primary_action: Handoff
+    description: Pitches to 4, then spaces
+  2:
+    primary_action: Handoff
+    description: Receives DHO from 4 on the wing, reverses ball to 3
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer; receives reversal pass
+  4:
+    primary_action: Handoff
+    description: Receives pitch from 1, dribbles up and hands off to 2
+  5:
+    primary_action: PRRollMan
+    description: Strong-side post; rolls to rim after action
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 pitches to 4 who dribbles toward 2 on the wing and hands off; 2 catches.
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 72.0
+    y: 8.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 76.0
+    y: 30.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 73.0
+    to_y: 10.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 2
+- frame: 2
+  description: 2 catches the handoff and quickly reverses the ball to 3 in the weak-side
+    corner; 5 dives to the rim.
+  players:
+  - role: 1
+    x: 75.0
+    y: 15.0
+  - role: 2
+    x: 72.0
+    y: 12.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 74.0
+    y: 12.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

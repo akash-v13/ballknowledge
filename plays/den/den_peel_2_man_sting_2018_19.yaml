@@ -1,0 +1,101 @@
+id: den_peel_2_man_sting_2018_19
+name: Peel 2-Man Sting
+family: HC
+team: DEN
+season: 2018-19
+source_page: 198
+description: 'Half-court set: 1 dribbles up, 2 cuts off a staggered double screen
+  from 5 and 4 to the rim while 3 lifts; on the second action, 4 and 5 stagger-screen
+  for 3 who cuts to the wing for the pass.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at the top; dribbles into the action and delivers passes
+  2:
+    primary_action: OffScreen
+    description: 'Frame 1 cutter: comes off staggered double screen from 5 and 4,
+      cuts to the rim; in frame 2 receives pass on the wing'
+  3:
+    primary_action: OffScreen
+    description: 'Frame 2 cutter: comes off staggered double screen from 4 and 5 to
+      the wing'
+  4:
+    primary_action: PRRollMan
+    description: Sets stagger screen (lower) for 2 in frame 1; sets stagger screen
+      for 3 in frame 2
+  5:
+    primary_action: PRRollMan
+    description: Sets stagger screen (upper) for 2 in frame 1; sets stagger screen
+      for 3 in frame 2
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles up; 5 and 4 set a stagger double screen for 2 cutting from
+    the wing through the lane to the rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 18.0
+  - role: 2
+    x: 78.0
+    y: 8.0
+  - role: 3
+    x: 82.0
+    y: 35.0
+  - role: 4
+    x: 85.0
+    y: 33.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 22.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 30.0
+- frame: 2
+  description: 1 passes to 2 on the wing; 4 and 5 stagger-screen for 3 cutting to
+    the opposite wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 18.0
+  - role: 2
+    x: 75.0
+    y: 35.0
+  - role: 3
+    x: 82.0
+    y: 35.0
+  - role: 4
+    x: 82.0
+    y: 15.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 42.0

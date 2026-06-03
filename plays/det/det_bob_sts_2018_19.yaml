@@ -1,0 +1,96 @@
+id: det_bob_sts_2018_19
+name: BOB - STS
+family: BOB
+team: DET
+season: 2018-19
+source_page: 215
+description: 'Baseline OOB STS (Screen-the-Screener): 4 screens for 5 cutting to corner,
+  then 2 screens for 4 popping to the rim/elbow; 1 inbounds to 2 who looks for 4 or
+  hits 5 in the corner.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the baseline, inbounds to 2
+  2:
+    primary_action: PRRollMan
+    description: Sets back-screen for 4 (screen-the-screener) after receiving inbound
+      pass
+  3:
+    primary_action: Spotup
+    description: Weak-side spacer who lifts to receive after the action
+  4:
+    primary_action: OffScreen
+    description: Sets first screen for 5, then receives screen from 2 and cuts to
+      the rim
+  5:
+    primary_action: Cut
+    description: Cuts off 4's screen to the strong-side corner for shot
+shooters:
+- 5
+- 4
+- 2
+frames:
+- frame: 1
+  description: 1 inbounds to 2 on the wing; 4 sets a screen for 5 who cuts to the
+    strong-side corner
+  players:
+  - role: 1
+    x: 94.0
+    y: 28.0
+  - role: 2
+    x: 78.0
+    y: 3.0
+  - role: 3
+    x: 65.0
+    y: 25.0
+  - role: 4
+    x: 86.0
+    y: 20.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+- frame: 2
+  description: 2 screens for 4 (screen-the-screener) who cuts to the rim; 3 lifts;
+    2 has options to hit 4 cutting or 5 in the corner
+  players:
+  - role: 1
+    x: 94.0
+    y: 28.0
+  - role: 2
+    x: 85.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 40.0
+  - role: 4
+    x: 88.0
+    y: 25.0
+  - role: 5
+    x: 92.0
+    y: 45.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4

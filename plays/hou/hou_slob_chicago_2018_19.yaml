@@ -1,0 +1,91 @@
+id: hou_slob_chicago_2018_19
+name: SLOB - Chicago
+family: SLOB
+team: HOU
+season: 2018-19
+source_page: 354
+description: 'Sideline OOB: 5 sets a pin-down for 1 cutting to the ball-side corner;
+  2 inbounds to 5 who dribbles into a handoff with 1.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts off 5's pin-down screen toward the ball, then receives a DHO
+      from 5
+  2:
+    primary_action: Handoff
+    description: Inbounder on the sideline; passes to 5 then relocates
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: Handoff
+    description: Sets pin-down for 1, receives the inbound, then dribble handoff to
+      1
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 5 pin-down screens for 1 who cuts up; 2 inbounds to 5
+  players:
+  - role: 1
+    x: 86.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 0.0
+  - role: 3
+    x: 75.0
+    y: 48.0
+  - role: 4
+    x: 80.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 20.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 receives inbound, dribbles up and hands off to 1; 2 relocates along
+    the baseline
+  players:
+  - role: 1
+    x: 78.0
+    y: 20.0
+  - role: 2
+    x: 88.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 48.0
+  - role: 4
+    x: 80.0
+    y: 45.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 22.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 5.0

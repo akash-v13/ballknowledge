@@ -1,0 +1,113 @@
+id: den_euro_rip_2018_19
+name: Euro - Rip
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 162
+description: 'After Time Out: 1 dribbles into the action while 4 fills, 3 sets a rip
+  screen for 5 cutting up; 2 cuts to weak-side corner.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with the ball at the wing, dribbles toward the middle
+  2:
+    primary_action: Spotup
+    description: Cuts to the weak-side corner spacing
+  3:
+    primary_action: PRRollMan
+    description: Sets a rip/back screen for 5 to cut to the rim
+  4:
+    primary_action: Handoff
+    description: Pops out to receive ball from 1, then enters action
+  5:
+    primary_action: Cut
+    description: Cuts off 3's rip screen to the rim/elbow as primary scoring option
+shooters:
+- 5
+- 4
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles, passes to 4 popping out; 5 lifts and 3 prepares to screen;
+    2 cuts to weak-side corner
+  players:
+  - role: 1
+    x: 86.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 20.0
+  - role: 4
+    x: 78.0
+    y: 30.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 32.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+- frame: 2
+  description: 4 has the ball at the elbow; 3 cuts across to set screen; 2 spaces
+    in corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 10.0
+  - role: 3
+    x: 82.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 28.0
+- frame: 3
+  description: 3 sets rip screen for 5 cutting to rim; 4 passes to 5 for the finish
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 92.0
+    y: 10.0
+  - role: 3
+    x: 88.0
+    y: 27.0
+  - role: 4
+    x: 80.0
+    y: 15.0
+  - role: 5
+    x: 88.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5

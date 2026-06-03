@@ -1,0 +1,59 @@
+id: lal_dribble_at_corner_dho_2022_23
+name: 'Dribble at Corner: DHO'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 9
+description: '3 runs behind the driving ball handler to receive a handoff. Options:
+  shoot, drive, pocket pass to roller, baseline drive, flip into ball screen, or reset.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball handler dribbles at corner 3 to execute a DHO
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Handoff
+    description: Corner player runs behind the driving ball handler to receive the
+      handoff
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Big at the rim, available for ball screen flip action
+shooters:
+- 3
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles at 3 in the corner; 3 runs behind for the DHO
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 90.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 8.0
+  - actor_role: 3
+    type: handoff_to
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 1

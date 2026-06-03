@@ -1,0 +1,91 @@
+id: cle_horns_la_2018_19
+name: Horns LA
+family: HC
+team: CLE
+season: 2018-19
+source_page: 124
+description: 'Horns set: 5 sets a cross/down screen for 2 to cut to the wing for the
+  entry pass; 5 then steps out for a dribble handoff with 1 while 2 cuts to the basket.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, passes to 2, then receives DHO from 5
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's screen to the wing, receives pass, then cuts to the
+      basket
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Screens for 2 at the elbow, then steps out and executes DHO with
+      1
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 5 screens for 2 at the elbow; 2 cuts to the wing and receives pass
+    from 1
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 28.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 76.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 5 pops out and dribbles into a handoff with 1; 2 cuts to the basket
+  players:
+  - role: 1
+    x: 72.0
+    y: 30.0
+  - role: 2
+    x: 76.0
+    y: 40.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 74.0
+    y: 35.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 65.0
+    to_y: 25.0
+  - actor_role: 5
+    type: dribble_to
+    to_x: 72.0
+    to_y: 30.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1

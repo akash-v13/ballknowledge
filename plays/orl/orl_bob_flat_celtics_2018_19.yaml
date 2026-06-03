@@ -1,0 +1,88 @@
+id: orl_bob_flat_celtics_2018_19
+name: BOB - Flat Celtics
+family: BOB
+team: ORL
+season: 2018-19
+source_page: 726
+description: 'Baseline OOB Flat set: 2 cuts off 4''s screen toward the ball-side block,
+  then 5 screens for 2 to curl across; 1 hits 4 popping or 5 on the cross-screen action.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the baseline; passes to 4 popping or 5 cutting
+  2:
+    primary_action: OffScreen
+    description: Cuts off 4's screen across the lane, then uses 5's screen
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets first screen for 2, then pops out to receive the inbound pass
+  5:
+    primary_action: PRRollMan
+    description: Sets second cross-screen for 2 to curl to the rim
+shooters:
+- 2
+- 4
+- 5
+frames:
+- frame: 1
+  description: 4 screens for 2 cutting across the lane; 4 pops to receive the inbound
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 86.0
+    y: 18.0
+  - role: 3
+    x: 86.0
+    y: 45.0
+  - role: 4
+    x: 86.0
+    y: 25.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 28.0
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 20.0
+- frame: 2
+  description: 1 inbounds to 4; 5 screens for 2 to curl to the rim
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 84.0
+    y: 25.0
+  - role: 3
+    x: 86.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 18.0
+  - role: 5
+    x: 86.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

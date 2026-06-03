@@ -1,0 +1,88 @@
+id: lac_horns_twist_quick_2018_19
+name: Horns - Twist - Quick
+family: HC
+team: LAC
+season: 2018-19
+source_page: 416
+description: 'Horns set: 4 sets a ball screen for 1, 5 dives to the rim while 4 pops;
+  1 has options to hit 5 cutting, 3 popping, or attack.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off the high ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side elbow, lifts to wing for catch-and-shoot
+  4:
+    primary_action: PRRollMan
+    description: Sets high ball screen for 1, then pops
+  5:
+    primary_action: PRRollMan
+    description: Dives to the rim off the action
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 4 steps up to set ball screen for 1; 1 dribbles off the screen
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 28.0
+  - role: 5
+    x: 75.0
+    y: 18.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 62.0
+    to_y: 8.0
+- frame: 2
+  description: '1 reads options: pass to 5 diving, 3 popping to wing, or 4 spacing'
+  players:
+  - role: 1
+    x: 72.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 15.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

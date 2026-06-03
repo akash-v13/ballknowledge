@@ -1,0 +1,102 @@
+id: okc_one_through_logo_2018_19
+name: One Through Logo
+family: HC
+team: OKC
+season: 2018-19
+source_page: 640
+description: 1 dribble hand off to 2. 2 dribbles up and reverses to 3. 1 cuts off
+  cross screen from 4. 3 passes to 1. Then 3 dives, 5 sets ballscreen out of the post
+  for 1.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with DHO to 2, cuts off cross screen from 4, receives ball
+      back, attacks off 5's ballscreen
+  2:
+    primary_action: Handoff
+    description: Receives DHO from 1, dribbles up and reverses to 3
+  3:
+    primary_action: Spotup
+    description: Receives reversal from 2, passes to 1, then dives to the rim
+  4:
+    primary_action: PRRollMan
+    description: Sets cross screen for 1 in the lane
+  5:
+    primary_action: PRRollMan
+    description: Sets ballscreen out of the post for 1
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 hands off to 2; 2 dribbles up and reverses to 3; 1 cuts off 4's cross
+    screen; 3 passes to 1
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 10.0
+  - role: 4
+    x: 86.0
+    y: 22.0
+  - role: 5
+    x: 88.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: handoff_to
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 10.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 3 dives to the rim; 5 steps out of the post and sets a ballscreen for
+    1, who attacks toward the basket
+  players:
+  - role: 1
+    x: 80.0
+    y: 18.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 82.0
+    y: 12.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 86.0
+    to_y: 28.0

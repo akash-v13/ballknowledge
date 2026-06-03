@@ -1,0 +1,113 @@
+id: bos_stack_exit_one_down_2018_19
+name: Stack - Exit One Down
+family: HC
+team: BOS
+season: 2018-19
+source_page: 57
+description: 'Stack alignment: 5 sets a down screen for 3 to exit to the wing; 1 enters
+  to 3, then 5 ducks in for a post-up.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Point guard with the ball at the top; passes to 3 then to 1 cutting
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's down screen out to the wing for the catch
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: Postup
+    description: Sets a down screen for 3 in the stack, then ducks in to the post
+shooters:
+- 3
+- 5
+- 1
+frames:
+- frame: 1
+  description: 'Stack setup: 5 screens for 3 who exits to the wing; 1 has the ball
+    up top'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 25.0
+  - role: 4
+    x: 85.0
+    y: 5.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 10.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 has the ball on the wing, 5 ducks in across the lane, 1 cuts to the
+    basket
+  players:
+  - role: 1
+    x: 78.0
+    y: 30.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 10.0
+  - role: 4
+    x: 85.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 35.0
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 3
+  description: 3 passes to 1 cutting; 5 ducks in for the post-up
+  players:
+  - role: 1
+    x: 88.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 15.0
+  - role: 4
+    x: 85.0
+    y: 5.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 5
+    type: cut
+    to_x: 86.0
+    to_y: 28.0

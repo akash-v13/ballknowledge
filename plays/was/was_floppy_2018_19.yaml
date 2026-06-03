@@ -1,0 +1,70 @@
+id: was_floppy_2018_19
+name: Floppy
+family: HC
+team: WAS
+season: 2018-19
+source_page: 925
+description: 'Floppy action: 2 and 3 start near the basket and run off staggered screens
+  from 4 (left) and 5 (right) to the wings; 1 has the ball at the top with passing
+  options to either wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top of key, reads which shooter comes open off the
+      floppy screens
+  2:
+    primary_action: OffScreen
+    description: Starts near the basket, runs off 4's screen to the left wing for
+      a catch-and-shoot
+  3:
+    primary_action: OffScreen
+    description: Starts near the basket, runs off 5's screen to the right wing for
+      a catch-and-shoot
+  4:
+    primary_action: PRRollMan
+    description: Sets a screen on the left elbow/lane for 2
+  5:
+    primary_action: PRRollMan
+    description: Sets a screen on the right elbow/lane for 3
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 at top with ball; 2 and 3 cut off staggered screens from 4 and 5
+    to the wings
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 86.0
+    y: 22.0
+  - role: 3
+    x: 86.0
+    y: 28.0
+  - role: 4
+    x: 82.0
+    y: 12.0
+  - role: 5
+    x: 82.0
+    y: 38.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 7.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 43.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

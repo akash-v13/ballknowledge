@@ -1,0 +1,92 @@
+id: bkn_strong_2018_19
+name: Strong
+family: HC
+team: BKN
+season: 2018-19
+source_page: 100
+description: 'Half-court set: 5 sets a ball screen for 1 then re-screens for 4 cutting
+  to the wing; 3 cuts off a stagger from 5/1 to the rim.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at the wing, uses 5's screen
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off staggered screens from the weak-side corner to the rim
+  4:
+    primary_action: Spotup
+    description: Pops off 5's screen to the wing for catch-and-shoot
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 1, then screens for 4, then screens for 3
+shooters:
+- 4
+- 3
+- 1
+frames:
+- frame: 1
+  description: 5 screens for 1; 5 then screens for 4 popping to the wing; 1 passes
+    to 4
+  players:
+  - role: 1
+    x: 75.0
+    y: 8.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 5 screens for 3 who cuts from the corner to the rim; 4 looks for 3
+    on the cut
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 88.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 86.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3

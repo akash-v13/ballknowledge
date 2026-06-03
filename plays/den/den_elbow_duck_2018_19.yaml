@@ -1,0 +1,64 @@
+id: den_elbow_duck_2018_19
+name: Elbow Duck
+family: HC
+team: DEN
+season: 2018-19
+source_page: 193
+description: 1 dribbles up, passes to 4 at the elbow who has come up; 5 ducks in to
+  the rim for the post entry.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles up the wing and feeds the elbow
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Handoff
+    description: Comes up to the elbow to receive the pass and feed 5 ducking in
+  5:
+    primary_action: Postup
+    description: Ducks in from the elbow to the rim for a post-up seal
+shooters:
+- 5
+- 4
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles up the right wing; 4 flashes up to the elbow to receive
+    the pass; 5 ducks in to the rim looking for a post seal
+  players:
+  - role: 1
+    x: 88.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 48.0
+  - role: 3
+    x: 78.0
+    y: 2.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 88.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

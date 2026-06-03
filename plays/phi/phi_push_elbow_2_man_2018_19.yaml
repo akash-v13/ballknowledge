@@ -1,0 +1,125 @@
+id: phi_push_elbow_2_man_2018_19
+name: Push Elbow 2 Man
+family: HC
+team: PHI
+season: 2018-19
+source_page: 717
+description: 'Push transition into a 1-5 ball screen action: 1 attacks middle, 5 dives,
+  2 lifts and 4 swaps with 3 to space the strong-side corner.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Pushes ball, dribbles into elbow ball screen and attacks
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer, lifts up the wing
+  3:
+    primary_action: Spotup
+    description: Strong-side corner shooter, swaps to corner
+  4:
+    primary_action: Spotup
+    description: Starts on strong-side wing, swaps down to baseline/corner
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen at the elbow then rolls to the rim
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles into a ball screen from 5; 4 cuts down to swap with 3 who
+    lifts to corner
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 48.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 80.0
+    y: 8.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 5.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 2.0
+- frame: 2
+  description: 5 catches at the rim/short roll; 1 spaces back out
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 80.0
+    y: 48.0
+  - role: 3
+    x: 92.0
+    y: 2.0
+  - role: 4
+    x: 80.0
+    y: 5.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 35.0
+- frame: 3
+  description: 'Counter: 5 sets screen near 1 then pops/dribbles out; 2 cuts down
+    from wing to corner; 4 lifts from corner; 3 stays as strong-side spacer'
+  players:
+  - role: 1
+    x: 80.0
+    y: 18.0
+  - role: 2
+    x: 75.0
+    y: 48.0
+  - role: 3
+    x: 82.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 2.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 5
+    type: dribble_to
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 48.0

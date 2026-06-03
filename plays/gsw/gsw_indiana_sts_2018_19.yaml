@@ -1,0 +1,89 @@
+id: gsw_indiana_sts_2018_19
+name: Indiana STS
+family: HC
+team: GSW
+season: 2018-19
+source_page: 274
+description: 'Screen-the-screener half-court set: 2 down-screens for 3 then 4 screens
+  for 2 popping; 1 dribbles to wing and hits 2 for the shot.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top; dribbles to wing and delivers pass to 2
+  2:
+    primary_action: OffScreen
+    description: Sets down screen for 3, then comes off 4's screen-the-screener and
+      pops for the shot
+  3:
+    primary_action: Cut
+    description: Cuts off 2's down screen up to the wing
+  4:
+    primary_action: PRRollMan
+    description: Sets the screen-the-screener for 2
+  5:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 2 down-screens for 3 who cuts up to the wing; 4 screens for 2 popping
+    out; 1 dribbles toward the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 80.0
+    y: 22.0
+  - role: 3
+    x: 83.0
+    y: 15.0
+  - role: 4
+    x: 78.0
+    y: 35.0
+  - role: 5
+    x: 88.0
+    y: 45.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 70.0
+    to_y: 5.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 35.0
+- frame: 2
+  description: 1 passes to 2 popping off 4's screen for the jumper
+  players:
+  - role: 1
+    x: 78.0
+    y: 32.0
+  - role: 2
+    x: 76.0
+    y: 28.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 35.0
+  - role: 5
+    x: 88.0
+    y: 45.0
+  actions:
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

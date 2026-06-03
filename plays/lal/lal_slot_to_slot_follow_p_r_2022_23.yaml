@@ -1,0 +1,61 @@
+id: lal_slot_to_slot_follow_p_r_2022_23
+name: 'Slot to Slot: Follow P&R'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 7
+description: 1 follows pass to opposite slot running in front of the receiver to set
+  a ball screen. They can roll or pop after setting the screen. If x5 helps on a drive/tag,
+  5 looks to seal x3 in front or behind to make the kickout read easier.
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Passes then follows pass to set a ball screen on 2; can roll or pop
+  2:
+    primary_action: PRBallHandler
+    description: Receives pass and uses 1's ball screen to attack
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer; potential kickout target
+  4:
+    primary_action: Spotup
+    description: Corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Dunker; seals defender to open kickout/dump-off reads
+shooters:
+- 2
+- 1
+- 3
+frames:
+- frame: 1
+  description: 1 follows the pass to set a ball screen for 2; 5 seals in the dunker
+    spot
+  players:
+  - role: 1
+    x: 74.0
+    y: 28.0
+  - role: 2
+    x: 75.0
+    y: 35.0
+  - role: 3
+    x: 75.0
+    y: 3.0
+  - role: 4
+    x: 75.0
+    y: 47.0
+  - role: 5
+    x: 86.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 70.0
+    to_y: 30.0
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 25.0

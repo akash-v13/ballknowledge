@@ -1,0 +1,91 @@
+id: okc_durant_iso_flare_2018_19
+name: Durant ISO Flare
+family: ATO
+team: OKC
+season: 2018-19
+source_page: 558
+description: 2 & 5 set down screen for Durant (3) at the elbow; 1 passes to 3. After
+  time out, 4 sets flare screen for 1; 3 passes to 1.
+roles:
+  1:
+    primary_action: Spotup
+    description: Initiates with the ball at the top, passes to 3 at the elbow, then
+      comes off 4's flare screen to receive a pass for the shot
+  2:
+    primary_action: PRRollMan
+    description: Sets a down screen with 5 for Durant (3)
+  3:
+    primary_action: OffScreen
+    description: 'Durant: comes off the double down screen to the elbow, then makes
+      the entry pass to 1 off 4''s flare screen'
+  4:
+    primary_action: PRRollMan
+    description: Sets the flare screen for 1 on the second action
+  5:
+    primary_action: PRRollMan
+    description: Sets a down screen with 2 for Durant (3)
+shooters:
+- 1
+- 3
+frames:
+- frame: 1
+  description: 2 & 5 set down screen for Durant at the elbow; 1 passes to 3
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 25.0
+  - role: 3
+    x: 78.0
+    y: 18.0
+  - role: 4
+    x: 85.0
+    y: 35.0
+  - role: 5
+    x: 83.0
+    y: 22.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 4 sets flare screen for 1; 3 passes to 1
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 48.0
+  - role: 3
+    x: 75.0
+    y: 40.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 35.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1

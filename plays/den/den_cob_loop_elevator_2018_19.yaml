@@ -1,0 +1,126 @@
+id: den_cob_loop_elevator_2018_19
+name: COB - Loop Elevator
+family: HC
+team: DEN
+season: 2018-19
+source_page: 184
+description: 'Center opp box action: 3 loops around an elevator double screen by 4
+  and 5, receives from 2, then 1 cuts through the elevator screen to the opposite
+  corner.'
+roles:
+  1:
+    primary_action: Cut
+    description: Starts in the lane, cuts through the elevator screen by 4 and 5 to
+      the weak-side corner
+  2:
+    primary_action: Spotup
+    description: Wing entry passer who feeds 3 coming off the loop
+  3:
+    primary_action: OffScreen
+    description: Loops from the weak-side wing around the elevator screens to receive
+      at the top and attack
+  4:
+    primary_action: PRRollMan
+    description: Sets one half of the elevator double screen at the elbow
+  5:
+    primary_action: PRRollMan
+    description: Sets the other half of the elevator double screen at the elbow
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 3 loops from the weak-side wing through the lane around 4 and 5 who
+    form an elevator screen; 1 and 2 set up on the strong side
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 82.0
+    y: 28.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 24.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 40.0
+- frame: 2
+  description: 2 passes to 3 coming off the elevator; 3 catches and dribbles attacking
+    while 1 cuts to the opposite corner through the elevator
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 82.0
+    y: 40.0
+  - role: 3
+    x: 75.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 24.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 78.0
+    to_y: 20.0
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+- frame: 3
+  description: 'Continuation: 3 passes back to 2 cutting off 4 and 5''s elevator screen
+    to the weak-side wing'
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 86.0
+    y: 28.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 24.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2

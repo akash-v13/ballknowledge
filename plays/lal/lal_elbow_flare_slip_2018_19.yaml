@@ -1,0 +1,67 @@
+id: lal_elbow_flare_slip_2018_19
+name: Elbow Flare Slip
+family: ATO
+team: LAL
+season: 2018-19
+source_page: 447
+description: 'After Time Out: 3 passes to 1 at the elbow; 4 sets a flare screen for
+  2 but slips to the rim for the layup.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Comes to the elbow to receive pass from 3 and look for 4 slipping
+  2:
+    primary_action: Spotup
+    description: Uses flare screen from 4, spaces to the wing
+  3:
+    primary_action: Spotup
+    description: Initiator with the ball; passes to 1 at the elbow then relocates
+      to weak-side wing
+  4:
+    primary_action: Cut
+    description: Sets flare screen for 2 then slips to the rim for the layup
+  5:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+shooters:
+- 4
+- 2
+- 1
+frames:
+- frame: 1
+  description: 3 passes to 1 at the elbow; 4 sets a flare screen for 2 then slips
+    to the basket for the layup; 3 cuts to weak-side wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 68.0
+    y: 28.0
+  - role: 4
+    x: 80.0
+    y: 8.0
+  - role: 5
+    x: 80.0
+    y: 45.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 42.0

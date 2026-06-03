@@ -1,0 +1,88 @@
+id: tor_fist_to_punch_2018_19
+name: Fist To Punch
+family: HC
+team: TOR
+season: 2018-19
+source_page: 832
+description: 1 dribbles at 3 to initiate; 3 cuts to the rim off the dribble entry
+  while 2 lifts; 1 then makes a skip pass and 2 attacks 1v1 against a closeout.
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler; dribbles at 3 then skip-passes to 2 for an attack
+  2:
+    primary_action: Isolation
+    description: Lifts from corner to wing; receives skip pass and attacks 1v1
+  3:
+    primary_action: Cut
+    description: Cuts hard to the basket off 1's dribble entry
+  4:
+    primary_action: Spotup
+    description: Strong-side elbow / high spacer
+  5:
+    primary_action: Spotup
+    description: Weak-side block / corner spacer
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles toward 3 at the wing; 3 cuts backdoor to the rim; 2 lifts
+    from the corner; 1 skips to 2 who attacks the closeout
+  players:
+  - role: 1
+    x: 72.0
+    y: 28.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 10.0
+  - role: 4
+    x: 78.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 3.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 15.0
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 2 catches on the wing and attacks 1v1 against x1's closeout; 3 spaces,
+    4 and 5 stay weak side
+  players:
+  - role: 1
+    x: 75.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 78.0
+    y: 35.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 3.0
+  actions:
+  - actor_role: 2
+    type: dribble_to
+    to_x: 70.0
+    to_y: 35.0

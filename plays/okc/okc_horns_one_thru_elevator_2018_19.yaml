@@ -1,0 +1,150 @@
+id: okc_horns_one_thru_elevator_2018_19
+name: Horns One Thru Elevator
+family: HC
+team: OKC
+season: 2018-19
+source_page: 680
+description: 'Horns set: 1 passes to 5 and cuts off 4 into the post; 5 reverses to
+  4 to 2; 1 cuts through elevator doors set by 4 and 5, gets ball back from 2; 4 sets
+  ballscreen and pops (54 Dive).'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiator; passes, cuts through elevator, comes back to use ballscreen
+  2:
+    primary_action: Spotup
+    description: Left wing spacer; receives reversal and feeds 1 cutting through elevator
+  3:
+    primary_action: Spotup
+    description: Right wing spacer
+  4:
+    primary_action: PRRollMan
+    description: Right elbow; sets elevator door and ballscreen, pops
+  5:
+    primary_action: PRRollMan
+    description: Left elbow; sets elevator door, dives on 54 Dive
+shooters:
+- 1
+- 4
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow and cuts off 4 into the post
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 83.0
+    y: 30.0
+  - role: 5
+    x: 83.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 86.0
+    to_y: 22.0
+- frame: 2
+  description: 5 passes to 4 who reverses to 2
+  players:
+  - role: 1
+    x: 88.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 25.0
+  - role: 5
+    x: 83.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 2
+- frame: 3
+  description: 1 cuts through elevator doors set by 4 and 5; 2 passes to 1
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 83.0
+    y: 22.0
+  - role: 5
+    x: 83.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 4
+  description: 4 sets ballscreen and pops; 5 dives (54 Dive)
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 28.0
+  - role: 5
+    x: 83.0
+    y: 20.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0
+  - actor_role: 4
+    type: cut
+    to_x: 72.0
+    to_y: 35.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

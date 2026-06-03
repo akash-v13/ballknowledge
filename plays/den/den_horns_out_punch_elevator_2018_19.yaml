@@ -1,0 +1,127 @@
+id: den_horns_out_punch_elevator_2018_19
+name: Horns - Out - Punch - Elevator
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 169
+description: 'Horns ATO: 1 enters to 2 off elevator screens from 4 and 5; ball reverses
+  and 5 sets a back screen for 3 cutting to the rim, then 4 punches to the post.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Inbounder/point guard who initiates and passes to 2 off elevator
+      doors
+  2:
+    primary_action: OffScreen
+    description: Cuts through elevator screens set by 4 and 5 to receive at the top
+  3:
+    primary_action: Cut
+    description: Starts at opposite elbow, cuts to the rim off 5's back screen
+  4:
+    primary_action: PRRollMan
+    description: Sets one side of the elevator screen, then punches to the post
+  5:
+    primary_action: PRRollMan
+    description: Sets other side of elevator, then back-screens for 3
+shooters:
+- 2
+- 3
+- 4
+frames:
+- frame: 1
+  description: 'Frame 1: 2 cuts up through elevator screens set by 4 and 5; 1 holds
+    the ball at the top'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 10.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 82.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 'Frame 2: 2 has the ball at the top; 5 sets a back screen for 3 who
+    cuts to the rim; 1 fills weak-side wing'
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 82.0
+    y: 28.0
+  - role: 5
+    x: 82.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 18.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+- frame: 3
+  description: 'Frame 3: 2 reverses ball to 1 on the wing; 5 sets a flare/back screen
+    for 3 cutting to the corner; 4 punches to the post'
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 22.0
+  - role: 3
+    x: 80.0
+    y: 10.0
+  - role: 4
+    x: 86.0
+    y: 28.0
+  - role: 5
+    x: 85.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 28.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3

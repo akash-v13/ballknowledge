@@ -1,0 +1,58 @@
+id: hou_ram_the_pin_2018_19
+name: Ram The Pin
+family: HC
+team: HOU
+season: 2018-19
+source_page: 341
+description: 'Ram action: 2 sets a pin-down screen for 3 popping to the wing; 1 passes
+  to 3 to initiate.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at the top; passes to 3 on the wing
+  2:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 3 from the strong-side block
+  3:
+    primary_action: OffScreen
+    description: Pops off 2's pin-down screen to the wing to receive the pass
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: Spotup
+    description: Strong-side high spacer/elbow
+shooters:
+- 3
+- 1
+- 4
+frames:
+- frame: 1
+  description: 2 sets a pin-down screen for 3 who pops to the wing; 1 passes to 3
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 86.0
+    y: 22.0
+  - role: 3
+    x: 82.0
+    y: 12.0
+  - role: 4
+    x: 90.0
+    y: 47.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

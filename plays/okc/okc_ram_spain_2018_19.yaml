@@ -1,0 +1,99 @@
+id: okc_ram_spain_2018_19
+name: Ram - Spain
+family: HC
+team: OKC
+season: 2018-19
+source_page: 651
+description: 'Ram action: 5 sets a down screen for 3, then 5 ball screens for 1 with
+  3 setting a back screen on 5''s defender (Spain pick-and-roll).'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top, uses 5's ball screen and attacks the rim
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Receives down screen from 5, then sets back screen on 5's defender
+      and pops for three
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ram down screen for 3, then sets ball screen for 1 and rolls
+      to the rim
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 5 sets a down screen (ram) for 3 at the elbow before screening for
+    1
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 84.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 86.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 22.0
+- frame: 2
+  description: 5 ball-screens for 1; 3 sets back screen on 5's defender (Spain) and
+    pops; 5 rolls to the rim
+  players:
+  - role: 1
+    x: 76.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 22.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

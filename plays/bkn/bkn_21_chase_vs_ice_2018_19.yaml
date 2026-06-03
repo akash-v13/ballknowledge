@@ -1,0 +1,96 @@
+id: bkn_21_chase_vs_ice_2018_19
+name: 21 - Chase vs ICE
+family: HC
+team: BKN
+season: 2018-19
+source_page: 87
+description: 'Counter to ICE defense: 1 rejects the ball screen and chases over, with
+  5 slipping and 2 relocating to the corner for a skip pass.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler attacks side ball screen, chases/rejects when defense
+      ICEs
+  2:
+    primary_action: Spotup
+    description: Strong-side wing, relocates to corner for skip pass
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing/slot spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets side ball screen for 1, slips to the rim when defense ICEs
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 uses 5's side ball screen and rejects/chases toward the middle; 2
+    lifts on strong side
+  players:
+  - role: 1
+    x: 85.0
+    y: 42.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 70.0
+    y: 15.0
+  - role: 5
+    x: 78.0
+    y: 35.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 35.0
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 42.0
+- frame: 2
+  description: 1 dribbles into the lane vs ICE coverage; 5 slips to rim, 2 relocates
+    to corner; 1 hits 5 or skips to 4/3
+  players:
+  - role: 1
+    x: 80.0
+    y: 45.0
+  - role: 2
+    x: 88.0
+    y: 42.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 78.0
+    y: 15.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 28.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

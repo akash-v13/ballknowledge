@@ -1,0 +1,55 @@
+id: lal_slot_dribble_at_corner_entries_2022_23
+name: Slot Dribble at Corner Entries
+family: HC
+team: LAL
+season: 2022-23
+source_page: 8
+description: These entries begin with the ball handler dribbling towards the player
+  in the strong side corner. 5 clears to the weak side dunker spot.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles toward strong-side corner player to initiate entry
+  2:
+    primary_action: Spotup
+    description: Strong-side corner entry target
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Slot spacer
+  5:
+    primary_action: PRRollMan
+    description: Clears to weak-side dunker spot
+shooters:
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles at 2 in corner; 5 clears to weak-side dunker
+  players:
+  - role: 1
+    x: 80.0
+    y: 20.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 80.0
+    y: 3.0
+  - role: 4
+    x: 75.0
+    y: 47.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 40.0

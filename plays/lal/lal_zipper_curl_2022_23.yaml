@@ -1,0 +1,115 @@
+id: lal_zipper_curl_2022_23
+name: Zipper Curl
+family: SLOB
+team: LAL
+season: 2022-23
+source_page: 62
+description: 1 zipper cuts off 4 to top of key; 3 curls off a pindown from 5 and catches
+  on the curl; 3 looks to attack off the catch with 5 rolling in case of a hedge.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Zipper cuts to top of key, receives ball, attacks off curl catch
+  2:
+    primary_action: Spotup
+    description: Inbounder; fills opposite wing/corner
+  3:
+    primary_action: OffScreen
+    description: Curls off 5's pindown screen, catches and attacks
+  4:
+    primary_action: Spotup
+    description: Fills opposite wing/corner
+  5:
+    primary_action: PRRollMan
+    description: Sets pindown for 3, then rolls in case of hedge
+shooters:
+- 3
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 zipper cuts off 4 for the inbound pass at the top of the key
+  players:
+  - role: 1
+    x: 80.0
+    y: 22.0
+  - role: 2
+    x: 94.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 15.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 3 curls off pindown from 5 and catches on the curl; 4 and 2 fill opposite
+    wing and corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 15.0
+  - role: 4
+    x: 75.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 20.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 3
+  description: 3 attacks off the catch; 5 rolls in case of a hedge
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 82.0
+    y: 22.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 88.0
+    y: 20.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 86.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

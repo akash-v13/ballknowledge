@@ -1,0 +1,82 @@
+id: okc_sob_elbow_iso_2018_19
+name: SOB - Elbow - ISO
+family: HC
+team: OKC
+season: 2018-19
+source_page: 655
+description: 'SOB Elbow ISO: 3 inbounds from sideline, 5 flashes to receive, 3 cuts
+  to basket; second frame shows 1 isolating in the post.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Weak-side wing spacer, then receives ball and isolates in the post
+  2:
+    primary_action: Spotup
+    description: Strong-side elbow spacer
+  3:
+    primary_action: Cut
+    description: Inbounder; passes to 5 then cuts to the basket
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Flashes to receive inbound pass and delivers to cutter/iso player
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 inbounds to 5 flashing up; 3 cuts to basket
+  players:
+  - role: 1
+    x: 80.0
+    y: 10.0
+  - role: 2
+    x: 85.0
+    y: 30.0
+  - role: 3
+    x: 88.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 10.0
+- frame: 2
+  description: 1 has the ball in the post and isolates; others space
+  players:
+  - role: 1
+    x: 85.0
+    y: 20.0
+  - role: 2
+    x: 80.0
+    y: 30.0
+  - role: 3
+    x: 78.0
+    y: 35.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 70.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 88.0
+    to_y: 22.0

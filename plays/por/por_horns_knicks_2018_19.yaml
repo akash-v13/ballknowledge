@@ -1,0 +1,125 @@
+id: por_horns_knicks_2018_19
+name: Horns - Knicks
+family: HC
+team: POR
+season: 2018-19
+source_page: 768
+description: 'Horns set: 4 sets a flare/back screen for 2 to pop to the wing for the
+  pass; then 5 sets a pin-down for 4 popping to the wing while 3 cuts baseline.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Starts in the strong-side corner, lifts to wing
+  2:
+    primary_action: OffScreen
+    description: Comes off 4's screen to the wing to receive the pass, then drives
+  3:
+    primary_action: Spotup
+    description: Opposite corner shooter, baseline cut on second action
+  4:
+    primary_action: PRRollMan
+    description: Sets screen at the elbow for 2, then comes off 5's screen to pop
+      to wing
+  5:
+    primary_action: PRRollMan
+    description: Elbow screener; later sets pin-down for 4
+shooters:
+- 2
+- 4
+- 3
+frames:
+- frame: 1
+  description: 2 comes off 4's screen at the elbow, pops to the wing to receive a
+    pass
+  players:
+  - role: 1
+    x: 75.0
+    y: 2.0
+  - role: 2
+    x: 68.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 48.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+- frame: 2
+  description: 5 sets a pin-down for 4 who pops to the wing; 3 cuts baseline; 1 clears
+  players:
+  - role: 1
+    x: 85.0
+    y: 2.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 40.0
+  - role: 4
+    x: 78.0
+    y: 42.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 42.0
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 10.0
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 2.0
+- frame: 3
+  description: 3 passes to 1 at the wing; 1 dribbles into a ball screen from 5; 5
+    rolls
+  players:
+  - role: 1
+    x: 78.0
+    y: 10.0
+  - role: 2
+    x: 80.0
+    y: 2.0
+  - role: 3
+    x: 78.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 48.0
+  - role: 5
+    x: 78.0
+    y: 18.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 18.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 25.0

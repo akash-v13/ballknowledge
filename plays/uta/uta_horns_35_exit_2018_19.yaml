@@ -1,0 +1,94 @@
+id: uta_horns_35_exit_2018_19
+name: Horns - 35 Exit
+family: HC
+team: UTA
+season: 2018-19
+source_page: 886
+description: 'Horns set: 3 and 5 set a double screen at the elbows for 1; 3 cuts to
+  the rim while 5 pops to receive a DHO from 1, then attacks with 4 setting a back
+  screen for 2 to cut.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Point guard at top, uses double screen, gives ball up and receives
+      DHO from 5
+  2:
+    primary_action: OffScreen
+    description: Wing spotting up, uses back screen from 4 to cut to the basket
+  3:
+    primary_action: PRRollMan
+    description: Elbow screener, sets screen for 1 then dives/cuts to the rim
+  4:
+    primary_action: PRRollMan
+    description: Weak-side wing, sets back screen for 2
+  5:
+    primary_action: Handoff
+    description: Elbow screener, pops to receive ball and executes DHO with 1, then
+      attacks
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles up; 3 and 5 set elbow screens; 3 cuts to the rim, 5 pops
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 22.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 75.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: 1 hands off to 5 who attacks; 4 back-screens for 2 cutting to the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 90.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: handoff_to
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 85.0
+    to_y: 22.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

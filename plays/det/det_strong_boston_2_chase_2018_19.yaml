@@ -1,0 +1,94 @@
+id: det_strong_boston_2_chase_2018_19
+name: Strong - Boston - 2 Chase
+family: HC
+team: DET
+season: 2018-19
+source_page: 237
+description: 'Half court set: 4 and 5 set staggered screens for 2 curling to the rim;
+  then 1 dribbles, 5 ducks in, 3 lifts, and 4 sets a ball screen.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the top; dribbles into a side ball screen from 4
+  2:
+    primary_action: OffScreen
+    description: Curls off staggered screens from 4 and 5 to the rim
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer; lifts to the wing
+  4:
+    primary_action: PRRollMan
+    description: First screener for 2, then sets a ball screen for 1
+  5:
+    primary_action: PRRollMan
+    description: Second screener for 2, then ducks into the lane
+shooters:
+- 2
+- 1
+- 3
+frames:
+- frame: 1
+  description: 4 and 5 set staggered screens for 2 curling from the weak-side wing
+    to the basket
+  players:
+  - role: 1
+    x: 55.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 82.0
+    y: 30.0
+  - role: 5
+    x: 85.0
+    y: 27.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 2
+  description: 1 dribbles to the wing, 5 ducks into the paint, 3 lifts to the wing,
+    and 4 sets a ball screen for 1
+  players:
+  - role: 1
+    x: 75.0
+    y: 5.0
+  - role: 2
+    x: 88.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 78.0
+    y: 15.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 1

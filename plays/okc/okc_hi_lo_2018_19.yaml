@@ -1,0 +1,64 @@
+id: okc_hi_lo_2018_19
+name: HI - LO
+family: BOB
+team: OKC
+season: 2018-19
+source_page: 569
+description: 3 cuts to the sweet spot (FT line area), 5 ducks his man in. 1 passes
+  to 3 who hits 5 sealing his man.
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the baseline; passes to 3 at the FT line
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts to the sweet spot at the FT line, receives the inbound, hits
+      5 on the duck-in
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Postup
+    description: Ducks his man in, seals for the high-low feed from 3
+shooters:
+- 5
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 cuts to the FT-line sweet spot; 5 ducks in to seal; 1 inbounds to
+    3, who feeds 5 on the duck-in
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 82.0
+    y: 20.0
+  - role: 4
+    x: 90.0
+    y: 45.0
+  - role: 5
+    x: 86.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5

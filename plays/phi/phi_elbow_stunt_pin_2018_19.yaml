@@ -1,0 +1,110 @@
+id: phi_elbow_stunt_pin_2018_19
+name: Elbow - Stunt Pin
+family: HC
+team: PHI
+season: 2018-19
+source_page: 710
+description: 1 dribbles to the wing as 4 sets a flare/pin screen for 5 popping out,
+  then 2 cuts off a pin screen from 5 to the rim for the layup.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates by dribbling to the wing, makes the entry pass to 5 at
+      the elbow
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's pin-down screen to the basket for the scoring action
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets initial flare/pin for 5 then spaces to the wing
+  5:
+    primary_action: PRRollMan
+    description: Pops to the elbow to receive the ball, then sets a pin-down screen
+      for 2
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles right wing; 4 sets a flare screen for 5 who pops to the
+    elbow
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 35.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 22.0
+- frame: 2
+  description: 1 passes to 5 at the elbow; 4 spaces to the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 38.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 75.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 3
+  description: 5 sets a pin-down screen for 2; 2 cuts to the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 30.0
+  - role: 2
+    x: 85.0
+    y: 22.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 80.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

@@ -1,0 +1,63 @@
+id: lac_spread_2018_19
+name: Spread
+family: HC
+team: LAC
+season: 2018-19
+source_page: 437
+description: 1 dribbles off a ball screen from 5; 5 rolls to the rim while 2 cuts
+  down from the wing.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer; cuts down toward the corner
+  3:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 then rolls to the rim
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 5 sets ball screen for 1; 1 attacks; 5 rolls; 2 cuts down from wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 47.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 74.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 86.0
+    to_y: 28.0
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 47.0

@@ -1,0 +1,89 @@
+id: lac_horns_wing_duck_2018_19
+name: Horns Wing Duck
+family: HC
+team: LAC
+season: 2018-19
+source_page: 418
+description: 'Horns set: 1 passes to 5 at the elbow, 3 cuts off a 4 screen to the
+  rim while 5 hits 4 popping for a shot.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates from top, passes to 5 at the elbow, then cuts to the wing
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Cut
+    description: Cuts off 4's screen to the rim
+  4:
+    primary_action: PRRollMan
+    description: Sets screen for 3, then pops for a shot
+  5:
+    primary_action: Handoff
+    description: Receives entry pass at elbow, hits 4 popping
+shooters:
+- 4
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow; 3 cuts off 4's screen to the rim; 1 cuts
+    to the wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 45.0
+- frame: 2
+  description: 5 passes to 4 popping; 3 continues through to opposite wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 30.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

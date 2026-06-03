@@ -1,0 +1,101 @@
+id: hou_point_2_boston_shake_2018_19
+name: Point 2 - Boston Shake
+family: ATO
+team: HOU
+season: 2018-19
+source_page: 290
+description: 'ATO: 5 sets a screen for 4 cutting to the elbow to receive a pass from
+  1; 2 and 3 exchange on the baseline; 4 attacks off the dribble with passing options
+  to 5 rolling and 3 in the corner.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with the ball, passes to 4 at the elbow then relocates
+  2:
+    primary_action: Spotup
+    description: Exchanges along the baseline to the opposite corner
+  3:
+    primary_action: Spotup
+    description: Exchanges to opposite corner; spot-up shooter
+  4:
+    primary_action: Isolation
+    description: Cuts off 5's screen to the elbow, catches and attacks 1v1
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 4, then rolls to the rim
+shooters:
+- 4
+- 3
+- 5
+frames:
+- frame: 1
+  description: 5 screens for 4 cutting to the elbow; 2 and 3 exchange baseline; 1
+    passes to 4
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 83.0
+    y: 20.0
+  - role: 5
+    x: 88.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 47.0
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 3.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 4 attacks off the dribble; 5 rolls; kick options to corners
+  players:
+  - role: 1
+    x: 80.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 47.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3

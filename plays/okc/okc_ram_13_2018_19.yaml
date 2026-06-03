@@ -1,0 +1,68 @@
+id: okc_ram_13_2018_19
+name: Ram - 13
+family: HC
+team: OKC
+season: 2018-19
+source_page: 645
+description: 'Ram action: 3 sets a down screen for 5, then 5 sprints up to set a ball
+  screen for 1 who attacks to the wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top, uses 5's ball screen and attacks to the wing
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets the ram (down) screen for 5, then pops to the wing
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Receives ram screen from 3, sprints up to set ball screen for 1,
+      then rolls
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 3 sets a down (ram) screen for 5; 5 then comes up to ball screen for
+    1, who dribbles to the wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 86.0
+    y: 5.0
+  - role: 3
+    x: 82.0
+    y: 22.0
+  - role: 4
+    x: 86.0
+    y: 45.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 40.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 10.0

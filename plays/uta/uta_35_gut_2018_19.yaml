@@ -1,0 +1,88 @@
+id: uta_35_gut_2018_19
+name: 35 - Gut
+family: HC
+team: UTA
+season: 2018-19
+source_page: 905
+description: 'Horns set: 5 sets a ball screen for 1, 3 cuts off a screen from 5 to
+  the rim, then 5 rolls and gets the handoff/dribble to attack.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top of key, uses 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Cut
+    description: Starts at strong-side elbow, cuts off 5's screen to the rim
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then receives ball and attacks the rim
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles off 5's ball screen; 3 cuts from elbow off 5 to the basket;
+    5 screens for 1
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 28.0
+  - role: 4
+    x: 90.0
+    y: 45.0
+  - role: 5
+    x: 75.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+- frame: 2
+  description: 5 rolls/gets the ball and attacks the rim; 3 continues cut to basket;
+    1 spaces to wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 85.0
+    y: 25.0
+  - role: 4
+    x: 90.0
+    y: 45.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 25.0

@@ -1,0 +1,90 @@
+id: bos_stack_exit_flat_pin_2018_19
+name: Stack Exit - Flat Pin
+family: ATO
+team: BOS
+season: 2018-19
+source_page: 33
+description: 'ATO Stack Exit Flat Pin: 1 passes to 3 popping out, 5 sets a flat pin
+  screen for 4 cutting to the rim while 1 cuts to the elbow.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler at top; passes to 3 then cuts to the elbow
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: Spotup
+    description: Pops out from the stack to receive the pass on the wing
+  4:
+    primary_action: Cut
+    description: Cuts to the rim off 5's flat pin screen
+  5:
+    primary_action: PRRollMan
+    description: Sets flat pin screen for 4
+shooters:
+- 4
+- 3
+- 1
+frames:
+- frame: 1
+  description: Initial stack alignment; 1 has the ball at top, 3 and 5 stacked in
+    the lane, 2 and 4 in the corners
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 3.0
+  - role: 3
+    x: 82.0
+    y: 25.0
+  - role: 4
+    x: 90.0
+    y: 47.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 8.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 1 cuts to the elbow as 5 sets a flat pin screen freeing 4 to cut to
+    the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 8.0
+  - role: 4
+    x: 92.0
+    y: 25.0
+  - role: 5
+    x: 82.0
+    y: 40.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1

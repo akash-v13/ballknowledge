@@ -1,0 +1,64 @@
+id: hou_spread_pick_roll_2018_19
+name: Spread Pick & Roll
+family: HC
+team: HOU
+season: 2018-19
+source_page: 346
+description: 1 dribbles into a ball screen from 5 who rolls to the rim; 2 lifts from
+  the corner while 3 and 4 space the perimeter.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler attacking off the ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer who lifts up
+  3:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen at the elbow and rolls to the rim
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles up off 5's ball screen; 5 rolls to the basket; 2 lifts from
+    corner to wing
+  players:
+  - role: 1
+    x: 68.0
+    y: 22.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 8.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 45.0

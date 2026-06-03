@@ -1,0 +1,95 @@
+id: lac_horns_chicago_2018_19
+name: Horns - Chicago
+family: HC
+team: LAC
+season: 2018-19
+source_page: 409
+description: 'Horns Chicago: 1 passes to 5 at the elbow, gets a pin-down from 4, then
+  receives a dribble handoff from 5 attacking the rim.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator; passes to 5, comes off 4's pin-down, receives DHO from
+      5 and attacks
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 1 at the elbow
+  5:
+    primary_action: Handoff
+    description: Receives pass at elbow, dribbles into handoff with 1, then rolls/cuts
+      to rim
+shooters:
+- 1
+- 5
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow to start Horns Chicago action
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 75.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 4 sets pin-down for 1; 5 dribbles into a DHO with 1 who attacks the
+    rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 28.0
+  - actor_role: 5
+    type: dribble_to
+    to_x: 76.0
+    to_y: 26.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 20.0

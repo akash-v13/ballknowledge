@@ -1,0 +1,91 @@
+id: mil_cross_sting_triple_2018_19
+name: Cross - Sting - Triple
+family: ATO
+team: MIL
+season: 2018-19
+source_page: 491
+description: 'ATO set: 1 dribbles up; 2 cross-screens for 3 across the lane; then
+  3 comes off a double stagger from 4 and 5 to the wing for a triple.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Brings ball up and delivers pass to 3 coming off the stagger
+  2:
+    primary_action: PRRollMan
+    description: Sets cross-screen for 3 across the lane
+  3:
+    primary_action: OffScreen
+    description: Cuts off cross-screen, then off double stagger from 4 and 5 to the
+      wing for a 3
+  4:
+    primary_action: PRRollMan
+    description: First screener of the double stagger
+  5:
+    primary_action: PRRollMan
+    description: Second screener of the double stagger
+shooters:
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles up; 2 sets cross-screen for 3 across the lane
+  players:
+  - role: 1
+    x: 60.0
+    y: 10.0
+  - role: 2
+    x: 88.0
+    y: 22.0
+  - role: 3
+    x: 88.0
+    y: 28.0
+  - role: 4
+    x: 82.0
+    y: 30.0
+  - role: 5
+    x: 82.0
+    y: 34.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 12.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 17.0
+- frame: 2
+  description: 3 comes off double stagger from 4 and 5 to wing; 1 passes to 3
+  players:
+  - role: 1
+    x: 72.0
+    y: 12.0
+  - role: 2
+    x: 86.0
+    y: 25.0
+  - role: 3
+    x: 88.0
+    y: 17.0
+  - role: 4
+    x: 82.0
+    y: 30.0
+  - role: 5
+    x: 82.0
+    y: 34.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 42.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

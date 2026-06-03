@@ -1,0 +1,117 @@
+id: uta_gut_2018_19
+name: Gut
+family: BOB
+team: UTA
+season: 2018-19
+source_page: 869
+description: 'Baseline OOB: 5 screens for 3 cutting to the rim; 2 and 4 lift; 5 screens
+  again for 3 rolling, 1 inbounds to 5 then 3 dribbles out as 5 cuts to rim.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder; pops to weak-side after inbound
+  2:
+    primary_action: Spotup
+    description: Lifts from corner to wing
+  3:
+    primary_action: Cut
+    description: Cuts off 5's screen to the rim, then receives ball and dribbles out
+  4:
+    primary_action: Spotup
+    description: Lifts from corner to opposite wing
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 3, then receives inbound and screens again, rolling
+      to the rim
+shooters:
+- 3
+- 5
+- 2
+frames:
+- frame: 1
+  description: 5 screens for 3 cutting to the rim; 2 and 4 lift to the wings
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 42.0
+  - role: 3
+    x: 86.0
+    y: 25.0
+  - role: 4
+    x: 88.0
+    y: 8.0
+  - role: 5
+    x: 86.0
+    y: 17.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 91.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+- frame: 2
+  description: 1 inbounds to 5 popping out; 3 cuts to the rim off another screen
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 86.0
+    y: 28.0
+  - role: 4
+    x: 75.0
+    y: 8.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 3
+    type: cut
+    to_x: 91.0
+    to_y: 25.0
+- frame: 3
+  description: 3 receives handoff and dribbles out; 5 cuts to the rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 42.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 92.0
+    y: 25.0
+  - role: 4
+    x: 75.0
+    y: 8.0
+  - role: 5
+    x: 84.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 91.0
+    to_y: 25.0

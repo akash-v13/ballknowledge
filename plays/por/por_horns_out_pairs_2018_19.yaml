@@ -1,0 +1,122 @@
+id: por_horns_out_pairs_2018_19
+name: Horns - Out - Pairs
+family: HC
+team: POR
+season: 2018-19
+source_page: 769
+description: 'Horns set: 1 dribbles into a handoff with 4 while 5 screens for 2 cutting
+  to the wing; then both bigs set staggered/pin screens for 2 and 3 coming to the
+  wings.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, hits 4 in handoff, then passes to wings off screens
+  2:
+    primary_action: OffScreen
+    description: Starts in left corner, comes off 5's screen to the left wing
+  3:
+    primary_action: OffScreen
+    description: Starts in right corner, comes off 4's screen to the right wing
+  4:
+    primary_action: Handoff
+    description: Right elbow big, takes handoff from 1, then sets pin screen for 3
+  5:
+    primary_action: PRRollMan
+    description: Left elbow big, screens for 2 to pop to wing, then sets pin screen
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 5 screens for 2; 4 lifts to receive handoff from 1
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 33.0
+  - role: 5
+    x: 82.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+- frame: 2
+  description: 1 dribbles to right and hands off to 4; 5 lifts to elbow
+  players:
+  - role: 1
+    x: 75.0
+    y: 33.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 30.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 4
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 18.0
+- frame: 3
+  description: 5 and 4 set pin screens; 2 and 3 come off to the wings; 1 passes
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 35.0
+  - role: 5
+    x: 78.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 12.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 38.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

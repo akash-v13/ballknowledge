@@ -1,0 +1,92 @@
+id: uta_quad_get_replace_2018_19
+name: Quad - Get Replace
+family: HC
+team: UTA
+season: 2018-19
+source_page: 893
+description: 'Quad set: 4 and 5 sprint out from the stack to the wings; 2 cuts to
+  the rim; 5 comes back to receive a DHO from 1.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler at top; dribbles into a handoff with 5
+  2:
+    primary_action: Cut
+    description: Starts in the stack, cuts to the rim
+  3:
+    primary_action: Spotup
+    description: Starts in stack, sprints to weak-side corner
+  4:
+    primary_action: Spotup
+    description: Pops out of the stack to the wing
+  5:
+    primary_action: Handoff
+    description: Pops out of the stack, then comes back for a DHO with 1
+shooters:
+- 5
+- 4
+- 3
+frames:
+- frame: 1
+  description: From a stack at the FT line, 4 sprints to the left wing and 5 to the
+    right wing/corner; 2 stays in the paint area
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 82.0
+    y: 22.0
+  - role: 3
+    x: 82.0
+    y: 27.0
+  - role: 4
+    x: 82.0
+    y: 30.0
+  - role: 5
+    x: 82.0
+    y: 33.0
+  actions:
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 3.0
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 47.0
+  - actor_role: 2
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+- frame: 2
+  description: 2 cuts to the rim; 5 comes back from the wing for a dribble handoff
+    with 1; 4 spaces left corner, 3 spaces right corner
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 25.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 92.0
+    y: 3.0
+  - role: 5
+    x: 76.0
+    y: 30.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 28.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 5

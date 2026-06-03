@@ -1,0 +1,69 @@
+id: okc_elevator_2018_19
+name: Elevator
+family: ATO
+team: OKC
+season: 2018-19
+source_page: 559
+description: 3 fakes pindown for 2 and sprints through elevator doors set by 4 and
+  5. 1 passes to 3 for a shot.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top; passes to 3 coming off elevator doors
+  2:
+    primary_action: Cut
+    description: Decoy; fakes coming off pindown then cuts to strong-side block
+  3:
+    primary_action: OffScreen
+    description: Sprints through elevator doors set by 4 and 5 for a catch-and-shoot
+  4:
+    primary_action: PRRollMan
+    description: Sets one side of the elevator door screen at the elbow
+  5:
+    primary_action: PRRollMan
+    description: Sets the other side of the elevator door screen at the elbow
+shooters:
+- 3
+- 1
+frames:
+- frame: 1
+  description: 3 fakes pindown for 2 and sprints up through elevator doors set by
+    4 and 5; 1 passes to 3 for a shot
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 89.0
+    y: 18.0
+  - role: 3
+    x: 86.0
+    y: 20.0
+  - role: 4
+    x: 80.0
+    y: 21.0
+  - role: 5
+    x: 78.0
+    y: 21.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 76.0
+    to_y: 10.0
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 28.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

@@ -1,0 +1,96 @@
+id: bos_stack_exit_get_2018_19
+name: Stack - Exit - Get
+family: HC
+team: BOS
+season: 2018-19
+source_page: 56
+description: 'Stack alignment: 5 screens for 3 to exit to the wing for a pass from
+  1; then 3 dribbles into a handoff/ball screen with 5 attacking the rim while 4 lifts.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Point guard initiates with the ball at the top, passes to 3 on the
+      wing, then cuts through
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Handoff
+    description: Stacked at the rim, exits off 5's screen to the wing, receives pass
+      and dribbles into a handoff with 5
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer; lifts on the action
+  5:
+    primary_action: PRRollMan
+    description: Sets exit screen for 3, then engages in handoff/ball screen and rolls
+      to the rim
+shooters:
+- 3
+- 5
+- 2
+frames:
+- frame: 1
+  description: 5 sets exit screen for 3 to pop to the wing; 1 passes to 3
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 86.0
+    y: 25.0
+  - role: 4
+    x: 88.0
+    y: 3.0
+  - role: 5
+    x: 87.0
+    y: 24.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 dribbles into handoff/ball screen with 5; 5 rolls to rim; 1 cuts
+    through; 4 lifts
+  players:
+  - role: 1
+    x: 80.0
+    y: 20.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 80.0
+    y: 33.0
+  - role: 4
+    x: 85.0
+    y: 3.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 15.0

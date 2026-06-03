@@ -1,0 +1,116 @@
+id: phi_cross_2018_19
+name: Cross
+family: HC
+team: PHI
+season: 2018-19
+source_page: 705
+description: 'Half court set: 1 dribbles to the wing while 2 and 3 set staggered cross-screens
+  for 4 and 5 cutting across the lane; ball is then reversed to 1 attacking off a
+  screen from 2.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; dribbles to wing, then attacks off 2's screen
+  2:
+    primary_action: PRRollMan
+    description: Sets cross-screen for 4, then sets ball screen for 1
+  3:
+    primary_action: PRRollMan
+    description: Sets cross-screen for 5
+  4:
+    primary_action: OffScreen
+    description: Cuts across the lane off 2's screen to the weak-side wing
+  5:
+    primary_action: OffScreen
+    description: Cuts across the lane off 3's screen to the weak-side
+shooters:
+- 1
+- 4
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles to the wing; 2 and 3 set cross-screens for 4 and 5
+  players:
+  - role: 1
+    x: 70.0
+    y: 30.0
+  - role: 2
+    x: 85.0
+    y: 22.0
+  - role: 3
+    x: 85.0
+    y: 28.0
+  - role: 4
+    x: 85.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 5.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 5.0
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 45.0
+- frame: 2
+  description: 2 sets ball screen for 1 at the wing; 1 attacks toward the rim
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 30.0
+  - role: 3
+    x: 80.0
+    y: 48.0
+  - role: 4
+    x: 80.0
+    y: 45.0
+  - role: 5
+    x: 82.0
+    y: 8.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 88.0
+    to_y: 25.0
+- frame: 3
+  description: Ball reversed; 2 cuts to the basket as 5 spaces strong-side
+  players:
+  - role: 1
+    x: 85.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 48.0
+  - role: 4
+    x: 78.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 15.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 30.0

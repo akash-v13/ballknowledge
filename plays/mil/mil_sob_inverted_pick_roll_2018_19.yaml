@@ -1,0 +1,95 @@
+id: mil_sob_inverted_pick_roll_2018_19
+name: SOB - Inverted Pick & Roll
+family: SLOB
+team: MIL
+season: 2018-19
+source_page: 515
+description: 'Sideline OOB inverted pick & roll: 1 inbounds to 4 at the elbow, 3 sets
+  a screen for 1 who curls to corner, then 1 sets a ball screen for 4 who attacks
+  downhill.'
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Inbounder; sets inverted ball screen for 4 after entry
+  2:
+    primary_action: Spotup
+    description: Weak-side spacer, lifts to perimeter
+  3:
+    primary_action: PRRollMan
+    description: Sets a down screen for 1 then spaces
+  4:
+    primary_action: PRBallHandler
+    description: Receives inbound at elbow; attacks off 1's ball screen
+  5:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+shooters:
+- 4
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 inbounds to 4 at the elbow; 3 screens for 1; 2 lifts; 5 spaces weak
+    side
+  players:
+  - role: 1
+    x: 92.0
+    y: 45.0
+  - role: 2
+    x: 88.0
+    y: 28.0
+  - role: 3
+    x: 80.0
+    y: 30.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 8.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+- frame: 2
+  description: 1 sets inverted ball screen for 4; 4 dribbles middle; 3 spaces to wing;
+    5 weak side
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 42.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 85.0
+    y: 8.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 82.0
+    to_y: 22.0
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 45.0

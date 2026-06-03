@@ -1,0 +1,119 @@
+id: uta_shake_2018_19
+name: Shake
+family: HC
+team: UTA
+season: 2018-19
+source_page: 896
+description: 'Half court set: 1 dribbles to wing, 5 sets cross-screen for 4 cutting,
+  2 lifts; flows into pin-down for 3 with 5 DHO action.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, dribbles to wing then uses DHO with 5
+  2:
+    primary_action: Spotup
+    description: Starts strong-side wing, lifts/relocates to top
+  3:
+    primary_action: OffScreen
+    description: Comes off pin-down screen from 5 to wing for catch-and-shoot
+  4:
+    primary_action: Cut
+    description: Cuts off 5's screen across the lane to the rim
+  5:
+    primary_action: PRRollMan
+    description: Sets cross-screen for 4, then sets pin-down/DHO for 3
+shooters:
+- 3
+- 4
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles to wing, passes to 2; 5 sets cross-screen for 4 cutting
+    across lane
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 88.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 2 relocates to top, passes to 1 on wing; 5 lifts to set next action
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 70.0
+    y: 25.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 88.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 35.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 5 sets pin-down for 3 who cuts up; 1 dribbles toward 5 for DHO and
+    passes to 3
+  players:
+  - role: 1
+    x: 80.0
+    y: 20.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 88.0
+    y: 47.0
+  - role: 5
+    x: 82.0
+    y: 15.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 18.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 10.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

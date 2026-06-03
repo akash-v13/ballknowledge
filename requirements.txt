@@ -1,0 +1,31 @@
+# NBA Analytics Platform — Python dependencies
+# Install with: pip install -r requirements.txt
+
+# Data ingestion
+nba_api>=1.4.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Machine learning
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+
+# API (next subsystem)
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+
+# Testing
+pytest>=7.4.0
+httpx>=0.27.0  # required by fastapi.testclient
+
+# Utilities
+requests>=2.31.0
+PyYAML>=6.0  # play definitions stored as YAML
+
+# Multimodal extraction (optional — needed for ingestion/extract_plays.py)
+anthropic>=0.40.0
+pypdfium2>=4.30.0
+Pillow>=10.0.0  # pypdfium2.to_pil() needs it for the PNG conversion

@@ -1,0 +1,99 @@
+id: lal_snap_double_drag_shake_2022_23
+name: Snap Double Drag Shake
+family: HC
+team: LAL
+season: 2022-23
+source_page: 15
+description: 'Horns set: 4 sets an elbow cross screen for 2 for an entry pass at the
+  wing. 1 follows his pass with a ball screen for 2, followed by a slipped ball screen
+  from 5. 3 lifts as 5 rolls to the rim. 2 has options to score at rim, lob to 5,
+  or kick out to 3 or 4.'
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Passes to 2 at wing, then follows with a ball screen for 2
+  2:
+    primary_action: PRBallHandler
+    description: Receives entry pass at wing, attacks off ball screens with options
+      to score, lob, or kick out
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer; lifts as 5 rolls
+  4:
+    primary_action: PRRollMan
+    description: Sets elbow cross screen for 2, then spaces to weak-side wing/corner
+  5:
+    primary_action: PRRollMan
+    description: Sets a slipped/second ball screen for 2 and rolls to the rim
+shooters:
+- 2
+- 5
+- 3
+frames:
+- frame: 1
+  description: 4 sets elbow cross screen for 2; 1 passes to 2 at the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 22.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 82.0
+    to_y: 42.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 1 follows pass with a ball screen for 2; 5 follows with a slipped ball
+    screen and rolls; 3 lifts; 2 attacks with options
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 35.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 45.0

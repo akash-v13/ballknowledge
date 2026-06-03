@@ -1,0 +1,99 @@
+id: lac_double_drag_punch_vs_switch_2018_19
+name: Double Drag - Punch vs Switch
+family: HC
+team: LAC
+season: 2018-19
+source_page: 391
+description: Double drag ball screen with 5 then 4; vs switch, 4 punches/posts the
+  smaller switched defender (x1) and gets a feed from 1.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler attacks off double drag screens from 5 then 4
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer, lifts to wing
+  3:
+    primary_action: Spotup
+    description: Strong-side wing spacer, lifts to wing
+  4:
+    primary_action: Postup
+    description: Second drag screener; vs switch, seals smaller defender (x1) on the
+      block for a post-up
+  5:
+    primary_action: PRRollMan
+    description: First drag screener, rolls/clears to opposite block
+shooters:
+- 4
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles up; 5 sets first drag screen, 4 sets second drag screen;
+    2 and 3 lift to wings
+  players:
+  - role: 1
+    x: 65.0
+    y: 25.0
+  - role: 2
+    x: 70.0
+    y: 2.0
+  - role: 3
+    x: 70.0
+    y: 48.0
+  - role: 4
+    x: 74.0
+    y: 28.0
+  - role: 5
+    x: 74.0
+    y: 22.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 60.0
+    to_y: 2.0
+  - actor_role: 3
+    type: cut
+    to_x: 60.0
+    to_y: 48.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 33.0
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 22.0
+- frame: 2
+  description: 'Vs switch: 4 seals x1 on the block; 1 (now guarded by x4) feeds 4
+    for the punch post-up'
+  players:
+  - role: 1
+    x: 72.0
+    y: 45.0
+  - role: 2
+    x: 60.0
+    y: 2.0
+  - role: 3
+    x: 60.0
+    y: 48.0
+  - role: 4
+    x: 88.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4

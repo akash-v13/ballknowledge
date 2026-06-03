@@ -1,0 +1,111 @@
+id: lal_corner_dho_flip_veer_exit_2022_23
+name: Corner DHO Flip Veer Exit
+family: HC
+team: LAL
+season: 2022-23
+source_page: 36
+description: 'Horns set: 1 DHOs with corner player who passes to elbow; 3 flips ball
+  back to corner; 5 sets ball screen then veer pin-down for corner player while exit
+  screen frees a shooter to strong-side corner.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with dribble handoff to corner player, then cuts through
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer / exit-screen shooter
+  3:
+    primary_action: Handoff
+    description: Receives ball at elbow, flips back to corner player
+  4:
+    primary_action: OffScreen
+    description: Corner player who receives DHO, gets ball-screen and veer pin-down
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen then veer pin-down screen for corner player
+shooters:
+- 4
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 dribble-hands-off with corner player 4, who passes to 3 at elbow
+  players:
+  - role: 1
+    x: 80.0
+    y: 10.0
+  - role: 2
+    x: 94.0
+    y: 45.0
+  - role: 3
+    x: 83.0
+    y: 22.0
+  - role: 4
+    x: 94.0
+    y: 5.0
+  - role: 5
+    x: 83.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: handoff_to
+    target_role: 4
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 flips ball back to corner player 4
+  players:
+  - role: 1
+    x: 78.0
+    y: 5.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 83.0
+    y: 22.0
+  - role: 4
+    x: 88.0
+    y: 15.0
+  - role: 5
+    x: 83.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 4
+- frame: 3
+  description: 5 sets ball screen for 4, then veer pin-down; exit screen for 1 to
+    strong-side corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 5.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 85.0
+    y: 18.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 80.0
+    to_y: 30.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 45.0

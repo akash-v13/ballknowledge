@@ -1,0 +1,122 @@
+id: lal_2_down_sts_2018_19
+name: 2 Down - STS
+family: HC
+team: LAL
+season: 2018-19
+source_page: 453
+description: '3 passes to 5 who dribbles back to 3 and DHO. 4 sets a screen for 2;
+  2 then turns and sets a cross screen for 4 (Kevin Love) for a layup. Counter: 4
+  fakes off 2 and pops to the wing for a 3.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  2:
+    primary_action: OffScreen
+    description: Comes off 4's down screen, then turns and sets cross screen for 4
+  3:
+    primary_action: Handoff
+    description: Initiates with the ball, passes to 5 and receives DHO back
+  4:
+    primary_action: PRRollMan
+    description: Sets down screen for 2, then cuts off 2's cross screen for a layup
+      (or pops to wing on counter)
+  5:
+    primary_action: Handoff
+    description: Receives pass from 3 and dribbles back for DHO with 3
+shooters:
+- 4
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 passes to 5 who dribbles back for DHO; 4 sets down screen for 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 88.0
+    y: 40.0
+  - role: 3
+    x: 70.0
+    y: 15.0
+  - role: 4
+    x: 86.0
+    y: 28.0
+  - role: 5
+    x: 72.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 68.0
+    to_y: 15.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 30.0
+- frame: 2
+  description: 2 turns and sets cross screen for 4 cutting to the rim for a layup
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 86.0
+    y: 28.0
+  - role: 3
+    x: 72.0
+    y: 25.0
+  - role: 4
+    x: 86.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 15.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 4
+- frame: 3
+  description: 'Counter: 4 fakes the screen for 2 and pops to the wing for a 3'
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 88.0
+    y: 28.0
+  - role: 3
+    x: 70.0
+    y: 10.0
+  - role: 4
+    x: 75.0
+    y: 8.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 8.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 4

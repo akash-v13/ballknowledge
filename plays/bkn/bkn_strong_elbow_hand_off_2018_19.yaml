@@ -1,0 +1,111 @@
+id: bkn_strong_elbow_hand_off_2018_19
+name: Strong - Elbow Hand Off
+family: HC
+team: BKN
+season: 2018-19
+source_page: 103
+description: 'Half court set: 1 receives elbow handoff from 5 while 4 lifts; 3 cuts
+  through and 5 dribbles to score, with 3 lifting to fill.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Receives dribble handoff from 5 at the elbow
+  2:
+    primary_action: Spotup
+    description: Strong-side corner/wing spacer
+  3:
+    primary_action: Cut
+    description: Starts weak-side wing, cuts through and lifts to fill
+  4:
+    primary_action: Spotup
+    description: Lifts from corner to wing
+  5:
+    primary_action: Handoff
+    description: Sets elbow handoff for 1, then attacks the rim
+shooters:
+- 1
+- 5
+- 4
+frames:
+- frame: 1
+  description: 5 delivers dribble handoff to 1 at the elbow; 4 lifts to the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 15.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 40.0
+- frame: 2
+  description: 3 cuts to the elbow as a relocation option; 4 spaces to the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 15.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3
+- frame: 3
+  description: 3 passes to 5 at the elbow; 5 dribbles to the rim while 3 lifts
+  players:
+  - role: 1
+    x: 80.0
+    y: 5.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 70.0
+    y: 22.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 25.0

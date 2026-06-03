@@ -1,0 +1,147 @@
+id: den_thunder_2018_19
+name: Thunder
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 178
+description: 'ATO set: 1 enters to 4 at the elbow and cuts off 4; 4 looks for high-low
+  to 5 ducking in. Then 5 sets a flare/pin screen for 1 to pop and receive a skip
+  pass. 5 follows with a ball screen for 1.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Passes to 4, cuts off 4 to the rim, then comes off 5's pin/flare
+      to receive skip and uses 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer; receives skip pass in frame 2
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Postup
+    description: Receives entry pass at the elbow, looks high-low to 5
+  5:
+    primary_action: PRRollMan
+    description: Ducks in for high-low, then sets pin screen for 1, then ball screens
+      for 1
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 4 at the elbow and cuts off him to the rim; 4 looks high-low
+    to 5 ducking in; 2 spaces to weak-side wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 8.0
+  - role: 2
+    x: 76.0
+    y: 42.0
+  - role: 3
+    x: 90.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 sets a pin screen for 1 who pops to the wing; 4 (or 2) skips to 1
+  players:
+  - role: 1
+    x: 86.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 42.0
+  - role: 3
+    x: 90.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 18.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 5 ducks in to receive; 1 cuts back to the strong side
+  players:
+  - role: 1
+    x: 78.0
+    y: 15.0
+  - role: 2
+    x: 85.0
+    y: 42.0
+  - role: 3
+    x: 90.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 4
+  description: 5 ball-screens for 1 who attacks middle off the dribble
+  players:
+  - role: 1
+    x: 72.0
+    y: 18.0
+  - role: 2
+    x: 88.0
+    y: 42.0
+  - role: 3
+    x: 90.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 35.0
+  - role: 5
+    x: 76.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 82.0
+    to_y: 25.0

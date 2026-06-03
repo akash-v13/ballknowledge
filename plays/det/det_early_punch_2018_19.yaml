@@ -1,0 +1,63 @@
+id: det_early_punch_2018_19
+name: Early Punch
+family: HC
+team: DET
+season: 2018-19
+source_page: 222
+description: 'Early offense: 4 dribbles up the floor, 5 ducks into the post from the
+  elbow area, 4 passes to 2 on the wing who feeds 5 in the post.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  2:
+    primary_action: Spotup
+    description: Strong-side wing; receives swing pass and feeds the post
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Transition
+    description: Brings the ball up in early offense and swings to 2 on the wing
+  5:
+    primary_action: Postup
+    description: Ducks into the post from the FT-line area to receive an entry pass
+shooters:
+- 5
+- 2
+- 4
+frames:
+- frame: 1
+  description: 4 dribbles up the floor toward the wing, 5 ducks into the post, 4 passes
+    to 2 who feeds 5 inside
+  players:
+  - role: 1
+    x: 65.0
+    y: 5.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 80.0
+    y: 3.0
+  - role: 4
+    x: 55.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 72.0
+    to_y: 35.0
+  - actor_role: 5
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5

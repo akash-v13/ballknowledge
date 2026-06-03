@@ -1,0 +1,83 @@
+id: okc_21_get_a_switch_2018_19
+name: 21 (Get a Switch)
+family: HC
+team: OKC
+season: 2018-19
+source_page: 584
+description: In early offense, 2 sets a ballscreen for 1, looking for a switch. If
+  Westbrook at 1 has the advantage, he looks to ISO against him.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler (Westbrook); attacks off the ballscreen looking for
+      a switch to ISO
+  2:
+    primary_action: PRRollMan
+    description: Sets ballscreen for 1, then pops to create the switch
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side wing/corner spacer
+  5:
+    primary_action: Spotup
+    description: Lifts to clear weak side
+shooters:
+- 1
+- 2
+frames:
+- frame: 1
+  description: In early offense, 2 sets a ballscreen for 1, looking for a switch
+  players:
+  - role: 1
+    x: 70.0
+    y: 42.0
+  - role: 2
+    x: 72.0
+    y: 35.0
+  - role: 3
+    x: 75.0
+    y: 2.0
+  - role: 4
+    x: 80.0
+    y: 8.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0
+  - actor_role: 2
+    type: cut
+    to_x: 82.0
+    to_y: 12.0
+- frame: 2
+  description: If Westbrook at 1 has the advantage after the switch, he looks to ISO
+    against the smaller defender
+  players:
+  - role: 1
+    x: 75.0
+    y: 48.0
+  - role: 2
+    x: 85.0
+    y: 35.0
+  - role: 3
+    x: 75.0
+    y: 2.0
+  - role: 4
+    x: 80.0
+    y: 8.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 40.0

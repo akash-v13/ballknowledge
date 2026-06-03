@@ -1,0 +1,93 @@
+id: den_41_boston_2018_19
+name: 41 - Boston
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 140
+description: 'After timeout: 1 passes to 4 at the elbow then cuts off a baseline screen
+  from 5; 3 cuts off 5''s screen to the rim while 2 lifts.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Passes to 4, then cuts off 5's baseline screen to the weak-side wing
+  2:
+    primary_action: Spotup
+    description: Lifts from corner to wing as a spacer
+  3:
+    primary_action: Cut
+    description: Cuts off 5's screen toward the basket; primary scoring option in
+      frame 2
+  4:
+    primary_action: Handoff
+    description: Receives entry pass at the elbow, then delivers to 3 cutting
+  5:
+    primary_action: PRRollMan
+    description: Sets staggered/baseline screens for 1 and 3
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 4 at the elbow and cuts off 5's screen; 3 cuts across to
+    the rim; 2 lifts
+  players:
+  - role: 1
+    x: 68.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 85.0
+    y: 20.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 60.0
+    to_y: 5.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+- frame: 2
+  description: 4 passes to 3 cutting to the rim off 5's screen
+  players:
+  - role: 1
+    x: 70.0
+    y: 3.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 15.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3

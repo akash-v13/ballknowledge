@@ -1,0 +1,102 @@
+id: bos_sob_cross_seal_2018_19
+name: SOB - Cross Seal
+family: SLOB
+team: BOS
+season: 2018-19
+source_page: 30
+description: 'Sideline OOB ATO: 5 sets a down screen for 1 cutting to the ball; 3
+  inbounds to 1 or 4. Then 5 dribbles up while 1 and 2 cross/seal for cutters to the
+  rim and wing.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts off 5's down screen to receive the inbound, then cuts to the
+      rim
+  2:
+    primary_action: Cut
+    description: Strong-side wing/corner spacer; cuts to weak-side wing on second
+      action
+  3:
+    primary_action: Spotup
+    description: Inbounder on the sideline
+  4:
+    primary_action: Spotup
+    description: Strong-side wing; secondary inbound option, then attacks
+  5:
+    primary_action: PRRollMan
+    description: Sets down screen for 1, then handles ball up after the inbound
+shooters:
+- 1
+- 4
+- 2
+frames:
+- frame: 1
+  description: 3 inbounds from sideline; 5 sets down screen for 1 who cuts toward
+    the ball; 4 flashes for inbound option
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 50.0
+  - role: 4
+    x: 82.0
+    y: 15.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 86.0
+    to_y: 28.0
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 20.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 5 dribbles out top; 1 cuts baseline to weak-side, 2 curls to wing,
+    4 attacks
+  players:
+  - role: 1
+    x: 88.0
+    y: 15.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 3.0
+  - role: 4
+    x: 82.0
+    y: 35.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 70.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 40.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 4
+    type: cut
+    to_x: 82.0
+    to_y: 35.0

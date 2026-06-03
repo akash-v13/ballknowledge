@@ -1,0 +1,80 @@
+id: okc_kd_pin_2018_19
+name: KD Pin
+family: HC
+team: OKC
+season: 2018-19
+source_page: 635
+description: 5 sets pindown for 3 (Durant); if no shot, ISO for Durant.
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at top, passes to 3 coming off pin-down
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: OffScreen
+    description: Durant - cuts off 5's pin-down screen to the wing for shot or ISO
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer at the elbow/lane
+  5:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 3 (Durant)
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 5 sets pin-down for 3; 1 passes to 3 popping out
+  players:
+  - role: 1
+    x: 70.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 42.0
+  - role: 3
+    x: 85.0
+    y: 28.0
+  - role: 4
+    x: 82.0
+    y: 40.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 20.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: If no shot, clear out for Durant ISO
+  players:
+  - role: 1
+    x: 80.0
+    y: 15.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 42.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0

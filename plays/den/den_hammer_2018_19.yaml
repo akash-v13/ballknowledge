@@ -1,0 +1,96 @@
+id: den_hammer_2018_19
+name: Hammer
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 163
+description: 'ATO Hammer action: 1 dribbles and passes to 5 cutting; 4 sets a baseline
+  (hammer) screen for 3 to spot up in the weak-side corner for a skip-pass three.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with the dribble, hits 5 on the cut, then 5 swings to 3
+      in the corner
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer who lifts after the action
+  3:
+    primary_action: Spotup
+    description: Comes off 4's baseline hammer screen to the weak-side corner for
+      the catch-and-shoot three
+  4:
+    primary_action: PRRollMan
+    description: Sets the hammer (baseline) screen for 3 in the weak-side corner
+  5:
+    primary_action: Cut
+    description: Cuts to the middle to receive from 1, then skips the ball to 3 in
+      the corner
+shooters:
+- 3
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles right and passes to 5 cutting to the middle; 4 lifts to
+    set a baseline hammer screen for 3 in the weak-side corner
+  players:
+  - role: 1
+    x: 80.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 48.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 90.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 15.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 82.0
+    to_y: 22.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+- frame: 2
+  description: 5 catches and skips to 3 coming off 4's hammer screen in the weak-side
+    corner for the three
+  players:
+  - role: 1
+    x: 78.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 48.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 30.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 3

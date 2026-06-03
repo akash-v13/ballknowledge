@@ -1,0 +1,138 @@
+id: tor_ai_ucla_punch_2018_19
+name: AI - UCLA Punch
+family: HC
+team: TOR
+season: 2018-19
+source_page: 823
+description: 'AI (Angle Iso) UCLA Punch: 1 enters to 4, UCLA cut by 3 off 5''s screen,
+  then ball reversal to set up post entry to 4.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Point guard initiates, passes to 4 at elbow, UCLA cuts off 5, then
+      receives reversal
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer, receives ball reversal
+  3:
+    primary_action: Cut
+    description: UCLA cut from wing off 5's screen to the rim, then sets up on weak
+      side
+  4:
+    primary_action: Postup
+    description: Receives entry pass at the elbow, then posts up on the block after
+      3's UCLA cut
+  5:
+    primary_action: PRRollMan
+    description: Sets UCLA screen for 3 at the elbow, then screens for 4 on the cross-screen
+shooters:
+- 4
+- 3
+- 2
+frames:
+- frame: 1
+  description: 'Setup: 1 has ball at top; 4 and 5 at elbows; 3 on strong-side wing;
+    2 on weak-side wing. 1 passes to 4 at the elbow.'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 'UCLA action: 5 sets a screen for 3 who cuts to the rim; 1 lifts to
+    the wing.'
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+- frame: 3
+  description: 'Ball reversal: 1 to 2 to 4; 5 cross-screens for 4; 3 fills the weak-side
+    corner.'
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 8.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 15.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+- frame: 4
+  description: 'Final post-up: 4 posts on the block, 5 relocates to the elbow, 1 hands
+    off/gets DHO action with 5 at the top.'
+  players:
+  - role: 1
+    x: 75.0
+    y: 22.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 88.0
+    y: 18.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: handoff_to
+    target_role: 5

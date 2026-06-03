@@ -1,0 +1,90 @@
+id: nyk_pistol_pop_hand_off_2018_19
+name: Pistol - Pop - Hand Off
+family: HC
+team: NYK
+season: 2018-19
+source_page: 548
+description: 'Pistol action: 1 dribbles toward 3 for a handoff, then 3 attacks while
+  5 sets a pin-down/pop screen.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler dribbles up and hands off to 3
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Handoff
+    description: Receives handoff from 1, then uses 5's screen and attacks/passes
+      to 5 popping
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 3 then pops for a shot
+shooters:
+- 5
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles up to 3 at the wing and executes a dribble handoff; 3 takes
+    the ball
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 72.0
+    y: 35.0
+  - role: 4
+    x: 85.0
+    y: 2.0
+  - role: 5
+    x: 85.0
+    y: 40.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 33.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 42.0
+- frame: 2
+  description: 5 sets a screen and pops; 3 passes to 5 for the shot
+  players:
+  - role: 1
+    x: 72.0
+    y: 33.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 40.0
+  - role: 4
+    x: 85.0
+    y: 2.0
+  - role: 5
+    x: 78.0
+    y: 45.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 45.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5

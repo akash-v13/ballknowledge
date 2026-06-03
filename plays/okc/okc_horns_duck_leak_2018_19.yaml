@@ -1,0 +1,97 @@
+id: okc_horns_duck_leak_2018_19
+name: Horns - Duck - Leak
+family: HC
+team: OKC
+season: 2018-19
+source_page: 628
+description: 'Horns set: 5 sets a flare/back screen for 3 who leaks to the corner;
+  1 dribbles, 4 ducks in to the rim while 5 pops to receive a handoff/pass and 3 fills
+  weak side.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the top, initiates the action
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Starts at strong-side elbow, leaks/flares off 5's screen to the weak-side
+      corner/wing
+  4:
+    primary_action: Cut
+    description: Elbow big who ducks in to the basket
+  5:
+    primary_action: PRRollMan
+    description: Sets a flare screen for 3, then pops to receive the ball
+shooters:
+- 3
+- 5
+- 1
+frames:
+- frame: 1
+  description: 'Horns alignment: 4 and 5 at the elbows, 2 and 3 in the corners/wings,
+    1 at the top. 5 sets a flare screen for 3 who leaks across; 4 ducks in to the
+    rim and receives a pass from 1.'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 47.0
+  - role: 3
+    x: 76.0
+    y: 10.0
+  - role: 4
+    x: 76.0
+    y: 28.0
+  - role: 5
+    x: 76.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 'Continuation: 3 leaks to the weak-side corner, 4 receives in the paint
+    and hits 5 popping out; 2 lifts to the wing as 1 spaces.'
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 28.0
+  - role: 3
+    x: 90.0
+    y: 47.0
+  - role: 4
+    x: 85.0
+    y: 25.0
+  - role: 5
+    x: 78.0
+    y: 18.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 47.0
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 28.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5

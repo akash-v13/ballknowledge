@@ -1,0 +1,91 @@
+id: uta_elevator_2018_19
+name: Elevator
+family: BOB
+team: UTA
+season: 2018-19
+source_page: 867
+description: 'Baseline OOB elevator screen: 3 cuts off a double-screen from 4 and
+  5 (the elevator doors close behind) for a layup or pop to the perimeter.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder; passes to 3 cutting through the elevator screen
+  2:
+    primary_action: OffScreen
+    description: Initial cutter through the lane in frame 1; relocates after
+  3:
+    primary_action: OffScreen
+    description: Primary cutter through the elevator screen set by 4 and 5
+  4:
+    primary_action: PRRollMan
+    description: Left elevator-door screener at the elbow
+  5:
+    primary_action: PRRollMan
+    description: Right elevator-door screener at the elbow
+shooters:
+- 3
+- 2
+frames:
+- frame: 1
+  description: 'Setup: 1 inbounds; 2 cuts off 4''s screen toward the ball; 4, 3, 5
+    stacked across the lane'
+  players:
+  - role: 1
+    x: 94.0
+    y: 20.0
+  - role: 2
+    x: 86.0
+    y: 22.0
+  - role: 3
+    x: 86.0
+    y: 27.0
+  - role: 4
+    x: 86.0
+    y: 17.0
+  - role: 5
+    x: 86.0
+    y: 35.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 10.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 'Elevator action: 4 and 5 set a double-screen at the elbows; 3 sprints
+    up the lane between them and the doors close; 1 inbounds to 3 cutting to the rim'
+  players:
+  - role: 1
+    x: 94.0
+    y: 30.0
+  - role: 2
+    x: 86.0
+    y: 40.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

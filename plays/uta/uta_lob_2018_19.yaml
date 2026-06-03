@@ -1,0 +1,67 @@
+id: uta_lob_2018_19
+name: Lob
+family: BOB
+team: UTA
+season: 2018-19
+source_page: 871
+description: 'Baseline OOB lob: 2 screens for 5 cutting to the rim for a lob, while
+  3 cuts to the weak-side corner and 4 spaces to the strong-side corner.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the baseline; throws lob to 5
+  2:
+    primary_action: PRRollMan
+    description: Sets screen for 5 cutting to the rim, then cuts to weak-side corner
+  3:
+    primary_action: Spotup
+    description: Cuts from block to weak-side corner
+  4:
+    primary_action: Spotup
+    description: Spaces to strong-side corner
+  5:
+    primary_action: Cut
+    description: Cuts off 2's screen to the rim for a lob finish
+shooters:
+- 5
+- 3
+- 4
+frames:
+- frame: 1
+  description: 2 screens for 5 who cuts to rim for lob; 3 clears to weak-side corner;
+    4 spaces to strong-side corner; 1 throws lob
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 28.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 4
+    x: 88.0
+    y: 40.0
+  - role: 5
+    x: 86.0
+    y: 20.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

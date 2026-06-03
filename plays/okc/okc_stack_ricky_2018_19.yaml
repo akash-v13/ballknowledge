@@ -1,0 +1,90 @@
+id: okc_stack_ricky_2018_19
+name: Stack Ricky
+family: HC
+team: OKC
+season: 2018-19
+source_page: 663
+description: 3 sets high ballscreen for 1, then clears; 5 sets a rescreen for 3 popping
+  out.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler attacks off the high ballscreen from 3
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets high ballscreen for 1, then receives a rescreen from 5 popping
+      to the perimeter
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Stacked at the rim, then sets a rescreen for 3
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 sets high ballscreen for 1; 1 dribbles off; 3 then clears toward
+    the rim
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 3.0
+  - role: 3
+    x: 76.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 47.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 33.0
+- frame: 2
+  description: 5 sets rescreen for 3 popping out; 1 passes to 3
+  players:
+  - role: 1
+    x: 75.0
+    y: 15.0
+  - role: 2
+    x: 78.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 35.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  - role: 4
+    x: 78.0
+    y: 47.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

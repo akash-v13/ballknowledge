@@ -1,0 +1,81 @@
+id: sas_wedge_punch_2018_19
+name: Wedge - Punch
+family: HC
+team: SAS
+season: 2018-19
+source_page: 795
+description: 5 sets a wedge screen for 3 to flash to the rim/elbow; 1 dribbles and
+  feeds 3 for the post finish.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the wing; dribbles to feed 3
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Cut
+    description: Cuts off 5's wedge screen to the rim/elbow, then posts up
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets wedge screen for 3, then clears to the strong-side block
+shooters:
+- 3
+- 1
+frames:
+- frame: 1
+  description: 5 sets wedge screen for 3 cutting up to elbow/rim; 1 dribbles to wing
+    and passes to 3
+  players:
+  - role: 1
+    x: 85.0
+    y: 42.0
+  - role: 2
+    x: 75.0
+    y: 2.0
+  - role: 3
+    x: 88.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 10.0
+  - role: 5
+    x: 83.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 catches and posts up; 5 clears to strong-side block; spacers fill
+  players:
+  - role: 1
+    x: 78.0
+    y: 48.0
+  - role: 2
+    x: 75.0
+    y: 2.0
+  - role: 3
+    x: 78.0
+    y: 25.0
+  - role: 4
+    x: 75.0
+    y: 10.0
+  - role: 5
+    x: 88.0
+    y: 40.0
+  actions: []

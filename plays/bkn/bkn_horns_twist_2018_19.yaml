@@ -1,0 +1,92 @@
+id: bkn_horns_twist_2018_19
+name: Horns - Twist
+family: ATO
+team: BKN
+season: 2018-19
+source_page: 80
+description: 'Horns ATO: 5 sets a cross-screen for 3 to pop to the wing, then 5 ball-screens
+  for 1; 2 lifts to the wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top of key; uses 5's ball screen to attack
+  2:
+    primary_action: Spotup
+    description: Starts in weak-side corner, lifts to wing
+  3:
+    primary_action: OffScreen
+    description: Starts at high post/elbow, comes off 5's twist screen out to the
+      strong-side wing
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets cross/twist screen for 3, then sets ball screen for 1 and rolls
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 'Horns set: 1 has the ball at top of key, 4/5 at the elbows, 2/3 in
+    the corners. 5 screens for 3 who pops out to the wing.'
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 75.0
+    y: 10.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 12.0
+- frame: 2
+  description: 5 steps up to ball-screen for 1 who dribbles right; 2 lifts from the
+    corner up to the wing.
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 12.0
+  - role: 4
+    x: 75.0
+    y: 10.0
+  - role: 5
+    x: 74.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 20.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 25.0

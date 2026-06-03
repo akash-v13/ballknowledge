@@ -1,0 +1,132 @@
+id: uta_horns_boston_chicago_flare_2018_19
+name: Horns Boston Chicago Flare
+family: HC
+team: UTA
+season: 2018-19
+source_page: 888
+description: 'Horns set: 1 passes to 4 on the wing while 5 sets a flare screen for
+  1 cutting to the weak-side, then 5 sets a down screen for 3 (Boston action) and
+  a DHO with 4 leads into Chicago/Flare action.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, passes to 4, cuts off flare screen, then receives
+      DHO from 4
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer; receives down screen action
+  3:
+    primary_action: OffScreen
+    description: Starts at right elbow/wing, comes off down screen from 5 to weak-side
+      wing
+  4:
+    primary_action: Handoff
+    description: Right-side high post; receives pass from 1 then delivers DHO back
+      to 1
+  5:
+    primary_action: PRRollMan
+    description: Left elbow; sets flare screen for 1 then down screen for 3
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 'Setup: 1 at top with ball, 2 and 3 in corners, 4 and 5 at elbows.
+    1 passes to 4 popping out; 5 lifts toward action.'
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 47.0
+  - role: 3
+    x: 90.0
+    y: 3.0
+  - role: 4
+    x: 78.0
+    y: 35.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 45.0
+- frame: 2
+  description: 4 dribbles toward middle; 5 sets flare screen for 1 cutting to weak-side;
+    3 cuts off down screen to wing; ball swings to 3.
+  players:
+  - role: 1
+    x: 85.0
+    y: 47.0
+  - role: 2
+    x: 90.0
+    y: 47.0
+  - role: 3
+    x: 75.0
+    y: 10.0
+  - role: 4
+    x: 75.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 20.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 75.0
+    to_y: 28.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 47.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3
+- frame: 3
+  description: 'Flare/Chicago finish: 3 cuts up off 5''s screen to weak-side wing;
+    5 then sets ball screen / DHO with 4 for 1 receiving handoff.'
+  players:
+  - role: 1
+    x: 72.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 47.0
+  - role: 3
+    x: 72.0
+    y: 40.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 40.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 47.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 22.0

@@ -1,0 +1,67 @@
+id: lac_rub_pop_2018_19
+name: Rub - Pop
+family: HC
+team: LAC
+season: 2018-19
+source_page: 431
+description: 1 dribbles off 4's ball screen; 5 rubs across to set a screen and pops;
+  4 pops back for a pass.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top, uses 4's ball screen and dribbles to wing
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then pops to receive pass
+  5:
+    primary_action: PRRollMan
+    description: Rubs across the lane and pops to the elbow
+shooters:
+- 4
+- 1
+- 5
+frames:
+- frame: 1
+  description: 4 sets ball screen for 1; 1 dribbles toward wing; 5 rubs across to
+    elbow; 1 passes back to 4 popping
+  players:
+  - role: 1
+    x: 76.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 90.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 4
+    type: cut
+    to_x: 76.0
+    to_y: 28.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4

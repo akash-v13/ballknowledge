@@ -1,0 +1,92 @@
+id: tor_weak_punch_2018_19
+name: Weak - Punch
+family: HC
+team: TOR
+season: 2018-19
+source_page: 840
+description: 3 sets a cross screen for 2 to cut to the wing; 1 passes to 2 then 5
+  cuts up; play continues with 1 at the wing and 2 spotting up.
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator with the ball at the top of the key, passes to 5 then to
+      3 in the post
+  2:
+    primary_action: OffScreen
+    description: Cuts off 3's cross screen from the strong-side block to the weak-side
+      wing/corner
+  3:
+    primary_action: PRRollMan
+    description: Sets cross screen for 2, then posts up on the strong-side block
+  4:
+    primary_action: Spotup
+    description: Spots up on the strong-side wing
+  5:
+    primary_action: Handoff
+    description: Receives pass from 1, swings ball to 3 in the post; relocates to
+      weak-side
+shooters:
+- 3
+- 2
+- 1
+frames:
+- frame: 1
+  description: 3 sets cross screen for 2 cutting to weak-side wing; 1 passes to 5
+    who relays to 3 posting up
+  players:
+  - role: 1
+    x: 76.0
+    y: 28.0
+  - role: 2
+    x: 88.0
+    y: 42.0
+  - role: 3
+    x: 88.0
+    y: 22.0
+  - role: 4
+    x: 78.0
+    y: 12.0
+  - role: 5
+    x: 78.0
+    y: 35.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 42.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 1 cuts to the wing; 2 spots up in the corner; 3 posts up with 5 spacing
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 22.0
+  - role: 4
+    x: 78.0
+    y: 12.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 30.0
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 5.0

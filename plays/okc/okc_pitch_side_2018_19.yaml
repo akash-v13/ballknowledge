@@ -1,0 +1,89 @@
+id: okc_pitch_side_2018_19
+name: Pitch Side
+family: HC
+team: OKC
+season: 2018-19
+source_page: 643
+description: 1 dribbles at 4 for a pitch/handoff while 3 lifts; then 4 sets a pin-down
+  for 3 coming up to the wing.
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler pitches/hands off to 4 then relocates
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Lifts from corner, then comes off 4's pin-down to the wing
+  4:
+    primary_action: Handoff
+    description: Receives pitch from 1, then sets pin-down for 3
+  5:
+    primary_action: Spotup
+    description: Strong-side high post / spacer
+shooters:
+- 3
+- 1
+- 4
+frames:
+- frame: 1
+  description: 1 dribbles toward 4 for a pitch/handoff; 3 lifts from the corner
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 78.0
+    y: 48.0
+  - role: 3
+    x: 76.0
+    y: 8.0
+  - role: 4
+    x: 82.0
+    y: 35.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 33.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 4
+  - actor_role: 3
+    type: cut
+    to_x: 76.0
+    to_y: 8.0
+- frame: 2
+  description: 4 sets pin-down for 3 who cuts up to the wing; 1 clears
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 48.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 8.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 12.0
+  - actor_role: 1
+    type: cut
+    to_x: 72.0
+    to_y: 30.0

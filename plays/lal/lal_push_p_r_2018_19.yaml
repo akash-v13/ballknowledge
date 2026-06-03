@@ -1,0 +1,95 @@
+id: lal_push_p_r_2018_19
+name: Push P&R
+family: HC
+team: LAL
+season: 2018-19
+source_page: 469
+description: 'Push pick-and-roll: 1 dribbles up; 5 sets ball screen and rolls while
+  4 lifts from the dunker spot; 2 and 3 space the corners.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler attacks off 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Cut
+    description: Lifts from the paint/dunker to the wing area
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 and rolls to the rim
+shooters:
+- 1
+- 5
+- 4
+frames:
+- frame: 1
+  description: 1 dribbles up; 5 comes up to set ball screen; 4 cuts from paint area
+  players:
+  - role: 1
+    x: 86.0
+    y: 28.0
+  - role: 2
+    x: 75.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 28.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 22.0
+  - actor_role: 4
+    type: cut
+    to_x: 82.0
+    to_y: 30.0
+- frame: 2
+  description: 1 uses 5's ball screen and turns the corner; 4 lifts to the wing for
+    spacing
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 30.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 72.0
+    to_y: 35.0

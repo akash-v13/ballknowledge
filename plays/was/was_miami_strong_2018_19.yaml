@@ -1,0 +1,119 @@
+id: was_miami_strong_2018_19
+name: Miami Strong
+family: ATO
+team: WAS
+season: 2018-19
+source_page: 918
+description: 'ATO set: 5 sets a screen for 2 to curl to the ball, 1 passes to 2; 2
+  dribbles off another 5 screen while 3 cuts to the rim.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball at the top, passes to 2 then relocates
+  2:
+    primary_action: OffScreen
+    description: Curls off 5's screen to receive, then attacks off second screen
+  3:
+    primary_action: Cut
+    description: Cuts hard to the rim from the weak-side wing
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screens for 2; first to free 2 to catch, then a ball screen
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 5 screens for 2 who curls to the ball; 1 passes to 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 30.0
+  - role: 2
+    x: 82.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 5.0
+  - role: 4
+    x: 88.0
+    y: 48.0
+  - role: 5
+    x: 84.0
+    y: 35.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 2 dribbles off 5's ball screen toward the lane; 3 cuts to the rim;
+    1 relocates
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 88.0
+    y: 5.0
+  - role: 4
+    x: 88.0
+    y: 48.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 84.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 3
+  description: 'Variation: 3 comes off 5''s screen and curls to the rim; 2 lifts;
+    1 passes to 3'
+  players:
+  - role: 1
+    x: 86.0
+    y: 10.0
+  - role: 2
+    x: 82.0
+    y: 30.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 48.0
+  - role: 5
+    x: 84.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

@@ -1,0 +1,95 @@
+id: ind_elbow_get_2018_19
+name: Elbow Get
+family: HC
+team: IND
+season: 2018-19
+source_page: 359
+description: 1 passes to 3 at the wing and cuts; 4 sets a screen for 3 who curls to
+  the basket while 5 dives and 1 spaces.
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator; passes to 3 at the wing then relocates to the wing
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Receives pass at wing, uses 4's elbow screen to curl/drive to the
+      basket
+  4:
+    primary_action: PRRollMan
+    description: Sets elbow screen for 3 then pops to the elbow
+  5:
+    primary_action: Cut
+    description: Dives from the wing to the basket
+shooters:
+- 3
+- 4
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 3 at the wing; 4 prepares to screen at the elbow
+  players:
+  - role: 1
+    x: 88.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 40.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 92.0
+    y: 5.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: 3 dribbles off 4's screen toward the rim; 4 pops to the elbow; 5 dives
+    baseline; 1 spaces to the wing; 2 stays in corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 10.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 28.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 88.0
+    y: 8.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 8.0
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 10.0

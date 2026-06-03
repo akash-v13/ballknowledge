@@ -1,0 +1,59 @@
+id: lal_middle_flash_2022_23
+name: Middle Flash
+family: HC
+team: LAL
+season: 2022-23
+source_page: 55
+description: '4 Out 1 In: 1 swings to 5, who swings the ball to 4 filling the high
+  post. 4 looks to attack or spray out to shooters.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Initiates with the ball at the top, swings to 5 on the wing
+  2:
+    primary_action: Spotup
+    description: Strong-side wing shooter
+  3:
+    primary_action: Spotup
+    description: Weak-side wing shooter
+  4:
+    primary_action: Isolation
+    description: Flashes to the high post, attacks or sprays to shooters
+  5:
+    primary_action: Handoff
+    description: Receives swing pass on the wing, swings ball to 4 at high post
+shooters:
+- 4
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 swings to 5; 5 swings to 4 flashing to high post; 4 attacks or sprays
+    to shooters
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 75.0
+    y: 35.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 25.0

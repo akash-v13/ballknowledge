@@ -1,0 +1,121 @@
+id: lal_snap_flip_exit_shake_2022_23
+name: Snap Flip Exit Shake
+family: HC
+team: LAL
+season: 2022-23
+source_page: 18
+description: 'Horns set: 2 sets an elbow cross screen for 4 for an entry pass at the
+  wing; 1 cuts to the rim; 5 executes a dribble handoff with 2, then rolls as 3 lifts
+  to the wing; 4 sets an exit screen for 1 as the ball screen takes place.'
+roles:
+  1:
+    primary_action: Cut
+    description: Ball-handler at top of key, cuts to rim then uses 4's exit screen
+  2:
+    primary_action: Handoff
+    description: Receives DHO from 5 after using cross screen entry
+  3:
+    primary_action: Spotup
+    description: Lifts from corner to wing on weak side
+  4:
+    primary_action: OffScreen
+    description: Receives entry pass at wing, then sets exit screen for 1
+  5:
+    primary_action: PRRollMan
+    description: DHO with 2 then rolls to the rim
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 2 sets an elbow cross screen for 5 (and pops) — 2 sets an elbow cross
+    screen for 4 for an entry pass at the wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 22.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 1 cuts to the rim
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 10.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 3
+  description: 5 executes a dribble handoff with 2, rolls; 3 lifts to wing; 4 sets
+    exit screen for 1
+  players:
+  - role: 1
+    x: 85.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: handoff_to
+    target_role: 2
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 5.0

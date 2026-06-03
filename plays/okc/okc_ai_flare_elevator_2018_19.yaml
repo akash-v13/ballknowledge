@@ -1,0 +1,128 @@
+id: okc_ai_flare_elevator_2018_19
+name: AI Flare Elevator
+family: HC
+team: OKC
+season: 2018-19
+source_page: 601
+description: 3 Iverson cuts off 4 & 5 looking to sit in the post; 1 passes to 5. 4
+  sets flare for 1, 5 passes over the top. 3 comes through elevator doors for a shot;
+  1 passes to 3.
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at top; passes to 5, receives flare from 4, then passes
+      to 3 off elevator
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer; receives flare pass from 1 over the top
+  3:
+    primary_action: OffScreen
+    description: Iverson cuts across elbows off 4 & 5, then comes back through elevator
+      doors for a shot
+  4:
+    primary_action: PRRollMan
+    description: Sets Iverson screen at elbow; sets flare for 1; becomes elevator
+      door
+  5:
+    primary_action: PRRollMan
+    description: Sets Iverson screen at elbow; receives entry pass; becomes elevator
+      door
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 3 Iverson cuts off 4 & 5 across the elbows looking to post; 1 passes
+    to 5
+  players:
+  - role: 1
+    x: 76.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 15.0
+  - role: 4
+    x: 81.0
+    y: 22.0
+  - role: 5
+    x: 81.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 4 sets flare for 1; 5 passes over the top to 1
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 81.0
+    y: 28.0
+  - role: 4
+    x: 81.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 3 comes through elevator doors (4 & 5) for a shot; 1 passes to 3
+  players:
+  - role: 1
+    x: 75.0
+    y: 8.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 83.0
+    y: 22.0
+  - role: 5
+    x: 83.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

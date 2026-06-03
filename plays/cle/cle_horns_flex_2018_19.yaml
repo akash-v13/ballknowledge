@@ -1,0 +1,117 @@
+id: cle_horns_flex_2018_19
+name: Horns - Flex
+family: HC
+team: CLE
+season: 2018-19
+source_page: 126
+description: 'Horns Flex action: 1 enters to 5 at the elbow, 5 hits 4 cutting off
+  a flex screen; then 2 cuts off a down screen from 4 to the top while 3 flex-cuts
+  off 2''s screen to the rim.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator at the top; passes to 5 at the elbow then cuts through
+  2:
+    primary_action: OffScreen
+    description: Wing; flex-cuts and later comes off down screen to the top
+  3:
+    primary_action: Cut
+    description: Wing; flex cut off 2's screen to the rim
+  4:
+    primary_action: OffScreen
+    description: Elbow; receives flex pass, then sets a down screen for 2
+  5:
+    primary_action: PRRollMan
+    description: Elbow; receives entry pass, sets flex screen for 4, distributes
+shooters:
+- 4
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow; 5 sets/uses flex action and feeds 4 cutting
+    across the lane
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 33.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 1 cuts off 5's screen to the rim; 4 swings the ball to 1 area, 5 screens
+    for 1
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 2 sets flex screen for 3 cutting to the rim; 4 comes off down screen
+    from 2 to the top
+  players:
+  - role: 1
+    x: 80.0
+    y: 22.0
+  - role: 2
+    x: 85.0
+    y: 33.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 83.0
+    y: 35.0
+  - role: 5
+    x: 80.0
+    y: 5.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 30.0

@@ -1,0 +1,116 @@
+id: lal_snap_touch_gut_2022_23
+name: Snap Touch Gut
+family: HC
+team: LAL
+season: 2022-23
+source_page: 16
+description: 4 sets an elbow cross screen for 3, who curls to the rim; 4 pops out
+  to receive the ball. 4 immediately hands the ball back off to 1. 4 sets a down screen
+  for 3.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Top of key ball handler; receives DHO from 4
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Curls off 4's cross screen to rim, then comes off 4's down screen
+  4:
+    primary_action: Handoff
+    description: Sets cross screen for 3, pops to receive pass, hands off to 1, then
+      sets down screen for 3
+  5:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+shooters:
+- 3
+- 1
+- 4
+frames:
+- frame: 1
+  description: 4 sets elbow cross screen for 3 who curls to rim; 4 pops out to receive
+    ball from 1
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 4
+    x: 85.0
+    y: 28.0
+  - role: 5
+    x: 80.0
+    y: 5.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 4 immediately hands the ball back off to 1
+  players:
+  - role: 1
+    x: 76.0
+    y: 22.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 90.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 5.0
+  actions:
+  - actor_role: 4
+    type: handoff_to
+    target_role: 1
+- frame: 3
+  description: 4 sets a down screen for 3
+  players:
+  - role: 1
+    x: 76.0
+    y: 20.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 88.0
+    y: 25.0
+  - role: 4
+    x: 82.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 5.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

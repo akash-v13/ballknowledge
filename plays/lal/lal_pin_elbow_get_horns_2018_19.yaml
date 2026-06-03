@@ -1,0 +1,97 @@
+id: lal_pin_elbow_get_horns_2018_19
+name: Pin Elbow Get Horns
+family: HC
+team: LAL
+season: 2018-19
+source_page: 475
+description: 'Horns set: 3 pin-screens for 4 popping to the elbow; 1 passes to 4 and
+  cuts to the corner; 5 sets a get/handoff for 3 attacking the rim.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from the top, passes to 4 at elbow then cuts to strong-side
+      corner
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Handoff
+    description: Receives handoff/get from 5 and attacks the rim
+  4:
+    primary_action: Handoff
+    description: Pops off pin screen to elbow to receive pass; reverses ball
+  5:
+    primary_action: PRRollMan
+    description: Sets get/handoff for 3 driving to the basket
+shooters:
+- 3
+- 4
+- 1
+frames:
+- frame: 1
+  description: 3 pin-screens for 4 popping to the elbow; 1 passes to 4 and cuts to
+    the corner; 5 lifts to elbow
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+- frame: 2
+  description: 4 reverses; 5 sets a get/handoff for 3 attacking the basket
+  players:
+  - role: 1
+    x: 92.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 28.0
+  - role: 4
+    x: 75.0
+    y: 35.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 86.0
+    to_y: 25.0

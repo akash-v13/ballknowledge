@@ -1,0 +1,78 @@
+id: okc_dive_double_4_man_option_2018_19
+name: Dive Double (4-Man Option)
+family: BOB
+team: OKC
+season: 2018-19
+source_page: 567
+description: 3 dives to the rim off 1, then 1 comes off double screen curling to the
+  rim. 4 cuts off 5 for a shot. Can be run in late clock situations.
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Sets screen for 3 to dive, then curls off double screen (3 and 4)
+      to the rim
+  2:
+    primary_action: Spotup
+    description: Inbounder on the baseline; looks to hit cutters or 4 coming off 5
+  3:
+    primary_action: Cut
+    description: Dives to the rim off 1's screen
+  4:
+    primary_action: OffScreen
+    description: After 3 dives, screens for 1 with 3 (double screen), then cuts off
+      5 for a shot
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 4 popping out for a shot
+shooters:
+- 4
+- 1
+- 3
+frames:
+- frame: 1
+  description: 3 dives to rim off 1's screen; 1 then curls off double screen from
+    3 and 4; 4 cuts off 5's screen for a shot, with 2 inbounding
+  players:
+  - role: 1
+    x: 86.0
+    y: 27.0
+  - role: 2
+    x: 94.0
+    y: 22.0
+  - role: 3
+    x: 82.0
+    y: 28.0
+  - role: 4
+    x: 86.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 15.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 10.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4

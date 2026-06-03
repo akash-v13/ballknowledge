@@ -1,0 +1,90 @@
+id: uta_chicago_2018_19
+name: Chicago
+family: BOB
+team: UTA
+season: 2018-19
+source_page: 864
+description: 'Baseline OOB: 1 inbounds, then 3 cuts up to receive a handoff from 4
+  while 5 sets a ball screen for the drive.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder; pops out to the wing after the inbound
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer / inbound option
+  3:
+    primary_action: Handoff
+    description: Cuts up from the block to receive a dribble handoff from 4 and attack
+      off the ball screen
+  4:
+    primary_action: Handoff
+    description: Receives the inbound, dribbles toward 3 and hands it off
+  5:
+    primary_action: PRRollMan
+    description: Sets the ball screen for 3 after the handoff
+shooters:
+- 3
+- 4
+- 2
+frames:
+- frame: 1
+  description: 1 inbounds to 4; 4 fakes handoff to 2 in the corner, 2 stays. 3 and
+    5 spot near the lane.
+  players:
+  - role: 1
+    x: 94.0
+    y: 18.0
+  - role: 2
+    x: 80.0
+    y: 12.0
+  - role: 3
+    x: 82.0
+    y: 27.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 33.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 1 inbounds to 2 in the corner; 4 dribbles toward 3 for a handoff, 5
+    sets a ball screen on the handoff.
+  players:
+  - role: 1
+    x: 94.0
+    y: 15.0
+  - role: 2
+    x: 85.0
+    y: 8.0
+  - role: 3
+    x: 78.0
+    y: 28.0
+  - role: 4
+    x: 82.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 33.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: dribble_to
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 85.0
+    to_y: 25.0

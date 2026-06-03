@@ -1,0 +1,107 @@
+id: nop_delay_flare_to_punch_2018_19
+name: Delay - Flare To Punch
+family: HC
+team: NOP
+season: 2018-19
+source_page: 522
+description: 'Delay action: 4 sets a flare screen for 2, 1 passes to 5 at the elbow,
+  then 5 hits 2 coming off the flare; ends in a punch post-up for 4.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator at the wing, passes to 5 at the elbow
+  2:
+    primary_action: OffScreen
+    description: Comes off 4's flare screen to the wing for a catch-and-shoot
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets flare screen for 2, then ducks in to post up (punch)
+  5:
+    primary_action: Handoff
+    description: Receives pass at the elbow, swings to 2 off the flare
+shooters:
+- 2
+- 4
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow; 4 sets a flare screen for 2 cutting to
+    the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 42.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 82.0
+    y: 20.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 10.0
+- frame: 2
+  description: 5 reverses to 2 coming off the flare; 4 ducks in to post up
+  players:
+  - role: 1
+    x: 75.0
+    y: 42.0
+  - role: 2
+    x: 78.0
+    y: 12.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 22.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: cut
+    to_x: 85.0
+    to_y: 22.0
+- frame: 3
+  description: 'Punch: 2 feeds 4 on the block for a post-up'
+  players:
+  - role: 1
+    x: 75.0
+    y: 42.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 86.0
+    y: 18.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4

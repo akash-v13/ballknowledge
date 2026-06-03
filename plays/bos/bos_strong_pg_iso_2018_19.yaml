@@ -1,0 +1,62 @@
+id: bos_strong_pg_iso_2018_19
+name: Strong - PG ISO
+family: HC
+team: BOS
+season: 2018-19
+source_page: 59
+description: 'Half court set: 3 and 5 set staggered screens for 2 to clear to the
+  strong-side wing while 1 attacks 1-on-1 from the top.'
+roles:
+  1:
+    primary_action: Isolation
+    description: Ball-handler attacks 1v1 from the top of the key
+  2:
+    primary_action: OffScreen
+    description: Cuts off staggered screens from 3 and 5 to clear to strong-side wing
+  3:
+    primary_action: PRRollMan
+    description: Sets first stagger screen for 2
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets second stagger screen for 2
+shooters:
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles to the wing for an isolation; 3 and 5 set staggered screens
+    for 2 to clear from the weak-side corner to the strong-side wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 82.0
+    y: 38.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0

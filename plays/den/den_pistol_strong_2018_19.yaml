@@ -1,0 +1,89 @@
+id: den_pistol_strong_2018_19
+name: Pistol Strong
+family: HC
+team: DEN
+season: 2018-19
+source_page: 199
+description: 'Pistol Strong half court set: 1 passes to 4 at the elbow and cuts through;
+  5 screens for 2 who curls to the rim while 4 looks to feed cutters.'
+roles:
+  1:
+    primary_action: Cut
+    description: Ball handler passes to 4 and cuts through to the weak-side wing
+  2:
+    primary_action: OffScreen
+    description: Comes off 5's screen curling to the basket
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Handoff
+    description: Receives entry pass at the elbow, then looks to feed cutters
+  5:
+    primary_action: PRRollMan
+    description: Sets a screen for 2 then dives/seals to the rim
+shooters:
+- 2
+- 5
+- 3
+frames:
+- frame: 1
+  description: 1 passes to 4 at the elbow and cuts through to the weak-side; 5 lifts/screens
+    for 2 curling to the basket
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 30.0
+  - role: 3
+    x: 90.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 27.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 1
+    type: cut
+    to_x: 60.0
+    to_y: 45.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: '4 reads the action: can hit 2 cutting to the rim or 5 rolling/sealing
+    inside'
+  players:
+  - role: 1
+    x: 60.0
+    y: 45.0
+  - role: 2
+    x: 90.0
+    y: 25.0
+  - role: 3
+    x: 90.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5

@@ -1,0 +1,95 @@
+id: bos_elbow_duck_in_2018_19
+name: Elbow - Duck In
+family: ATO
+team: BOS
+season: 2018-19
+source_page: 20
+description: 'ATO Elbow set: 1 dribbles up and passes to 5 flashing to the elbow;
+  5 then dribbles into the lane as 4 ducks in for a post seal while 3 cuts through.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Brings the ball up and enters to 5 at the elbow
+  2:
+    primary_action: Spotup
+    description: Strong-side corner/wing spacer
+  3:
+    primary_action: Cut
+    description: Starts on weak-side wing; cuts through to opposite side
+  4:
+    primary_action: Postup
+    description: Ducks in from the weak-side block to seal for a post catch
+  5:
+    primary_action: Handoff
+    description: Flashes to the elbow, receives the entry pass, then dribbles into
+      the lane to feed 4 on the duck-in
+shooters:
+- 4
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles up and passes to 5 flashing to the elbow; 3 on weak wing,
+    4 on weak block, 2 strong corner
+  players:
+  - role: 1
+    x: 65.0
+    y: 22.0
+  - role: 2
+    x: 85.0
+    y: 48.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 86.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 22.0
+- frame: 2
+  description: 5 dribbles into the lane while 4 ducks in to seal; 3 cuts through baseline
+  players:
+  - role: 1
+    x: 80.0
+    y: 5.0
+  - role: 2
+    x: 85.0
+    y: 48.0
+  - role: 3
+    x: 78.0
+    y: 2.0
+  - role: 4
+    x: 84.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 84.0
+    to_y: 25.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 10.0

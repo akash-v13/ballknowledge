@@ -1,0 +1,90 @@
+id: uta_horns_flip_2018_19
+name: Horns Flip
+family: HC
+team: UTA
+season: 2018-19
+source_page: 906
+description: 'Horns set: 1 passes to 3 popping out of the elbow, 2 cuts off a back
+  screen from 5 to the rim, then 3 attacks off 5''s ball screen.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, passes to 3, then attacks off 5's ball screen
+  2:
+    primary_action: Cut
+    description: Cuts off 5's back screen from the wing to the basket
+  3:
+    primary_action: Handoff
+    description: Pops from elbow to receive pass, then uses 5's ball screen
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Back screens for 2, then sets ball screen for 3 and rolls
+shooters:
+- 3
+- 2
+- 1
+frames:
+- frame: 1
+  description: 1 at top with the ball; 3 at strong-side elbow pops out and receives
+    pass from 1
+  players:
+  - role: 1
+    x: 70.0
+    y: 28.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 22.0
+  - role: 4
+    x: 90.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 20.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 5 back screens for 2 cutting to the rim, then 5 sets a ball screen
+    for 3
+  players:
+  - role: 1
+    x: 72.0
+    y: 20.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 72.0
+    y: 28.0
+  - role: 4
+    x: 90.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 78.0
+    to_y: 35.0

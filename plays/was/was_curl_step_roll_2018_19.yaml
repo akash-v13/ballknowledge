@@ -1,0 +1,64 @@
+id: was_curl_step_roll_2018_19
+name: Curl Step Roll
+family: ATO
+team: WAS
+season: 2018-19
+source_page: 914
+description: 'ATO: 1 dribbles toward 5''s ball screen; 3 curls off a screen from 5
+  to the elbow while 5 rolls/pops to the weak-side wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; dribbles into 5's ball screen at the elbow
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Curls off 5's screen up to the elbow / FT-line area
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 3, then steps out / rolls to the weak-side wing
+shooters:
+- 3
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles toward the elbow; 5 screens for 3 who curls up; 5 then pops/rolls
+    to weak-side wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 15.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 85.0
+    y: 28.0
+  - role: 4
+    x: 90.0
+    y: 48.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 22.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 24.0
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 5.0

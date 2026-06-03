@@ -1,0 +1,117 @@
+id: orl_double_back_2018_19
+name: Double Back
+family: HC
+team: ORL
+season: 2018-19
+source_page: 732
+description: 'Half court set: 1 passes to 4, then cuts off a double staggered back
+  screen from 5 and 3 to the rim; 4 dribbles into a handoff with 1.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Ball handler passes to 4, then cuts off double back screens from
+      5 and 3 to the rim, then receives DHO from 4
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets the second back screen for 1 at the wing/elbow
+  4:
+    primary_action: Handoff
+    description: Receives pass from 1, then dribbles into a handoff with 1
+  5:
+    primary_action: PRRollMan
+    description: Sets the first back screen for 1 near the lane
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 4; 3 sets a back screen for 5 cutting to the rim (initial
+    action setup)
+  players:
+  - role: 1
+    x: 85.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 42.0
+  - role: 4
+    x: 85.0
+    y: 18.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 4 dribbles toward the wing; 5 sets a back screen for 1 cutting to the
+    rim
+  players:
+  - role: 1
+    x: 85.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 85.0
+    y: 35.0
+  - role: 4
+    x: 85.0
+    y: 18.0
+  - role: 5
+    x: 82.0
+    y: 40.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 83.0
+    to_y: 42.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 3
+  description: 1 cuts off the double stagger from 4 and 5; receives pass from 3 at
+    the rim
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 88.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 2.0
+  - role: 4
+    x: 86.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 32.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 22.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1

@@ -1,0 +1,97 @@
+id: lal_horns_flash_elbow_get_2018_19
+name: Horns Flash (Elbow Get)
+family: HC
+team: LAL
+season: 2018-19
+source_page: 465
+description: 'Horns set: 3 and 4 flash to the corners while 2 flashes to the elbow
+  to receive the pass from 1; then 5 sets a ball screen for 1 with 4 spaced in the
+  corner.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Point guard initiates from the top, passes to 2 at the elbow, then
+      attacks off 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Flashes from elbow to receive entry pass, then spaces to corner
+  3:
+    primary_action: Spotup
+    description: Starts at elbow, flashes to weak-side corner
+  4:
+    primary_action: Spotup
+    description: Starts at elbow, flashes to strong-side corner
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 at the top after the entry
+shooters:
+- 1
+- 2
+- 4
+frames:
+- frame: 1
+  description: 3 and 4 flash to the corners; 2 flashes down to the elbow; 1 passes
+    to 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 76.0
+    y: 22.0
+  - role: 3
+    x: 80.0
+    y: 28.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 2
+    type: cut
+    to_x: 76.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 30.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 5 sets a ball screen for 1 at the top; 4 spaces in the strong-side
+    corner; 3 in weak-side corner
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 76.0
+    y: 22.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 10.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 28.0

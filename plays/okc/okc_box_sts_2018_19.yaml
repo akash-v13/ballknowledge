@@ -1,0 +1,131 @@
+id: okc_box_sts_2018_19
+name: Box STS
+family: HC
+team: OKC
+season: 2018-19
+source_page: 612
+description: 'Box set Screen-the-Screener: 1 passes to 5 at the elbow, 4 flares 1,
+  3 screens for 2; then 5 passes to 4 to 1, 3 screens for 5; finally 4 screens down
+  for 3 and 1 passes to 3.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Point guard initiates with pass to elbow, flares off 4's screen,
+      then receives ball back and passes to 3 off down screen
+  2:
+    primary_action: OffScreen
+    description: Starts on weak-side elbow, comes off 3's screen
+  3:
+    primary_action: PRRollMan
+    description: Screens for 2, then screens for 5 (screen-the-screener), then comes
+      off 4's down screen as primary shooter
+  4:
+    primary_action: PRRollMan
+    description: Sets flare screen for 1, then receives ball, then sets down screen
+      for 3
+  5:
+    primary_action: PRRollMan
+    description: Receives entry pass at elbow, then receives 3's screen and passes
+      to 4
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow; 4 flares 1; 3 screens for 2
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 18.0
+  - role: 4
+    x: 84.0
+    y: 35.0
+  - role: 5
+    x: 84.0
+    y: 15.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 45.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 5.0
+- frame: 2
+  description: 5 passes to 4 who passes to 1; 3 screens for 5
+  players:
+  - role: 1
+    x: 78.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 86.0
+    y: 22.0
+  - role: 4
+    x: 84.0
+    y: 30.0
+  - role: 5
+    x: 84.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 42.0
+- frame: 3
+  description: 4 screens down for 3; 1 passes to 3
+  players:
+  - role: 1
+    x: 78.0
+    y: 10.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 82.0
+    y: 25.0
+  - role: 4
+    x: 86.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 42.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 18.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

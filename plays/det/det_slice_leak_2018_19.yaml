@@ -1,0 +1,122 @@
+id: det_slice_leak_2018_19
+name: Slice Leak
+family: HC
+team: DET
+season: 2018-19
+source_page: 234
+description: 3 slices to the rim off 2's screen; 1 dribbles to the wing and passes
+  to 4; 4 then passes to 5 popping out as 3 sets a back screen.
+roles:
+  1:
+    primary_action: Spotup
+    description: Initiates with the ball, dribbles to the wing and feeds 4
+  2:
+    primary_action: PRRollMan
+    description: Sets cross/down screen for 3's slice cut, then spaces
+  3:
+    primary_action: Cut
+    description: Slices off 2's screen to the rim, then back-screens for 5
+  4:
+    primary_action: Handoff
+    description: Pops to receive pass from 1, then hits 5 leaking out
+  5:
+    primary_action: OffScreen
+    description: Leaks out off 3's back screen for a layup/jumper
+shooters:
+- 5
+- 3
+- 4
+frames:
+- frame: 1
+  description: 3 slices off 2's screen to the rim while 1 dribbles right and passes
+    to 4
+  players:
+  - role: 1
+    x: 75.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 12.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 88.0
+    y: 15.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 18.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 4 has the ball at the elbow; 3 sets a back screen for 5 leaking out
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 35.0
+  - role: 3
+    x: 86.0
+    y: 22.0
+  - role: 4
+    x: 84.0
+    y: 25.0
+  - role: 5
+    x: 86.0
+    y: 18.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 8.0
+  - actor_role: 2
+    type: dribble_to
+    to_x: 82.0
+    to_y: 38.0
+- frame: 3
+  description: 4 passes to 5 popping out; 2 dribbles up as 5 catches at the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 35.0
+  - role: 3
+    x: 84.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 75.0
+    y: 8.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0

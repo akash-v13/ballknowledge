@@ -1,0 +1,87 @@
+id: dal_elbow_duck_2018_19
+name: Elbow Duck
+family: HC
+team: DAL
+season: 2018-19
+source_page: 132
+description: 'Half court set: 2 sets a down screen for 5 popping to the elbow for
+  the entry pass; then 5 looks to feed 3 ducking in across the lane as 2 cuts off
+  5.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Point guard initiates and enters the ball to 5 at the elbow
+  2:
+    primary_action: PRRollMan
+    description: Sets a down screen for 5, then cuts off 5 to the basket
+  3:
+    primary_action: Postup
+    description: Ducks in across the lane to seal for a post entry from 5
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Pops off 2's down screen to the elbow to receive the entry, then
+      looks to feed 3 ducking in
+shooters:
+- 3
+- 5
+- 2
+frames:
+- frame: 1
+  description: 2 sets a down screen for 5 who pops to the elbow; 1 enters to 5
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 22.0
+  - role: 3
+    x: 80.0
+    y: 33.0
+  - role: 4
+    x: 92.0
+    y: 3.0
+  - role: 5
+    x: 83.0
+    y: 22.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 3 ducks in across the lane; 2 cuts off 5; 5 looks to feed 3 in the
+    post
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 86.0
+    y: 25.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 4
+    x: 92.0
+    y: 3.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 22.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 3

@@ -1,0 +1,81 @@
+id: hou_2_on_the_ball_2018_19
+name: 2 on The Ball
+family: HC
+team: HOU
+season: 2018-19
+source_page: 299
+description: 'Two defenders on the ball action: 1 dribbles using 5''s ball screen
+  and attacks the rim while 5 rolls; spread floor with 2, 3 in corners and 4 on the
+  wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler uses 5's ball screen and attacks the rim with two on
+      the ball
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then rolls to the rim
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 5 sets a ball screen for 1 at the wing; 1 dribbles off and attacks
+    the basket
+  players:
+  - role: 1
+    x: 80.0
+    y: 38.0
+  - role: 2
+    x: 92.0
+    y: 47.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 33.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 88.0
+    to_y: 25.0
+- frame: 2
+  description: 1 attacks downhill into the paint; 5 rolls to the rim
+  players:
+  - role: 1
+    x: 85.0
+    y: 40.0
+  - role: 2
+    x: 92.0
+    y: 47.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

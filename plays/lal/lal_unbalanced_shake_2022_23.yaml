@@ -1,0 +1,65 @@
+id: lal_unbalanced_shake_2022_23
+name: 'Unbalanced: Shake'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 11
+description: 1 initiates the offense on the overloaded side and receives a ball screen
+  from 4. The strong side corner lifts to the wing as the screener rolls. 5 at the
+  opposite dunker may space himself out to the corner.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates on the overloaded side, uses ball screen from 4
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner lifts to the wing as 4 rolls
+  4:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 and rolls
+  5:
+    primary_action: Spotup
+    description: Opposite dunker, may space out to the corner
+shooters:
+- 1
+- 3
+- 4
+frames:
+- frame: 1
+  description: 4 ball screens for 1 on the overloaded side; 3 lifts to wing; 5 spaces
+    to corner
+  players:
+  - role: 1
+    x: 80.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 30.0
+  - role: 4
+    x: 75.0
+    y: 35.0
+  - role: 5
+    x: 85.0
+    y: 18.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 35.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 5.0

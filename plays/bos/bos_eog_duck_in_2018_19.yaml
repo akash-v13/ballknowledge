@@ -1,0 +1,94 @@
+id: bos_eog_duck_in_2018_19
+name: EOG - Duck In
+family: EOG
+team: BOS
+season: 2018-19
+source_page: 40
+description: 'End of game duck-in action: 4 down-screens for 1 ducking into the paint;
+  5 skips to 1 or kicks to 2 in the corner.'
+roles:
+  1:
+    primary_action: Cut
+    description: Ducks into the paint off 4's down screen, looks for entry from 5
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer / kickout option
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets down screen for 1 then pops to the elbow
+  5:
+    primary_action: Handoff
+    description: Initiator on the wing; skips into 1 in the post or kicks to 2
+shooters:
+- 1
+- 2
+- 4
+frames:
+- frame: 1
+  description: 5 has the ball on the wing; 4 sets a down screen for 1 who ducks into
+    the paint
+  players:
+  - role: 1
+    x: 85.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 75.0
+    y: 8.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 28.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 5 cuts in; 1 has dropped to the FT-line area and feeds 4 ducking in
+    toward the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 8.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 15.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

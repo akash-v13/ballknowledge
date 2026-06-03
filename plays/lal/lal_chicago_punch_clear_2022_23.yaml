@@ -1,0 +1,95 @@
+id: lal_chicago_punch_clear_2022_23
+name: Chicago Punch Clear
+family: HC
+team: LAL
+season: 2022-23
+source_page: 35
+description: 5 down screens away from their pass for the corner player, who then receives
+  a handoff/flip/dribble pitch from the ball handler. The ball handler passes to the
+  wing, who feeds the post then clears to the opposite wing.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler; receives DHO from 5, passes to wing
+  2:
+    primary_action: Handoff
+    description: Receives down screen from 5, gets DHO/flip from ball handler, attacks
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer who lifts
+  4:
+    primary_action: Spotup
+    description: Opposite wing/corner spacer
+  5:
+    primary_action: Handoff
+    description: Sets down screen away then comes up to handoff/flip with ball handler;
+      posts up
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 down screens for 2 in the corner, then receives ball from 1 and DHOs/flips
+    to 2
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 88.0
+    y: 35.0
+  - role: 3
+    x: 80.0
+    y: 10.0
+  - role: 4
+    x: 85.0
+    y: 25.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 30.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 30.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 2
+- frame: 2
+  description: Ball handler passes to wing, who feeds 5 in the post, then clears to
+    opposite wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 10.0
+  - role: 3
+    x: 85.0
+    y: 25.0
+  - role: 4
+    x: 75.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

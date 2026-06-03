@@ -1,0 +1,65 @@
+id: okc_stack_spain_2018_19
+name: Stack Spain
+family: HC
+team: OKC
+season: 2018-19
+source_page: 664
+description: Stack ballscreen with 3 setting backscreen for 5.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler comes off stacked ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then sets backscreen for 5 rolling to rim
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Stack screener; rolls to rim off 3's backscreen
+shooters:
+- 5
+- 1
+- 2
+frames:
+- frame: 1
+  description: Stack ball screen for 1; 3 sets backscreen for 5 rolling to the rim;
+    1 turns the corner and looks for 5 or 2 lifting
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 4
+    x: 90.0
+    y: 45.0
+  - role: 5
+    x: 83.0
+    y: 24.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 18.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

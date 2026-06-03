@@ -1,0 +1,60 @@
+id: tor_wide_pin_inverted_flare_2018_19
+name: Wide Pin - Inverted Flare
+family: HC
+team: TOR
+season: 2018-19
+source_page: 844
+description: 5 sets a flare screen for 2 popping to the wing; 1 delivers the skip
+  pass.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at the top, makes the skip pass to 2 off the flare
+  2:
+    primary_action: Spotup
+    description: Comes off 5's flare screen from the strong-side block to the wing
+      for a catch-and-shoot
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets the inverted flare screen for 2 inside the lane
+shooters:
+- 2
+- 1
+- 3
+frames:
+- frame: 1
+  description: 5 sets an inverted flare screen for 2 popping to the wing; 1 skips
+    the pass to 2
+  players:
+  - role: 1
+    x: 72.0
+    y: 18.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 3.0
+  - role: 4
+    x: 88.0
+    y: 3.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 42.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

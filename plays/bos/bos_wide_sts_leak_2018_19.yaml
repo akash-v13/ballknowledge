@@ -1,0 +1,63 @@
+id: bos_wide_sts_leak_2018_19
+name: Wide STS Leak
+family: HC
+team: BOS
+season: 2018-19
+source_page: 61
+description: 'Half court set: 5 sets a screen for 1 cutting to the corner; 3 leaks
+  up off a screen to the wing while 2 reverses the ball.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts off 5's screen down to the strong-side corner
+  2:
+    primary_action: Spotup
+    description: Initial ball-handler; passes to 3 for the reversal
+  3:
+    primary_action: OffScreen
+    description: Leaks up off a screen to the wing as primary scoring option
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets a screen-the-screener for 1, then becomes part of the STS action
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 5 screens for 1 cutting to the corner; 3 cuts up off a screen to the
+    wing; 2 passes to 3
+  players:
+  - role: 1
+    x: 80.0
+    y: 24.0
+  - role: 2
+    x: 75.0
+    y: 12.0
+  - role: 3
+    x: 78.0
+    y: 8.0
+  - role: 4
+    x: 88.0
+    y: 47.0
+  - role: 5
+    x: 86.0
+    y: 24.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 40.0
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 5.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3

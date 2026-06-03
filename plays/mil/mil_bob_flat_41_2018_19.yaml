@@ -1,0 +1,93 @@
+id: mil_bob_flat_41_2018_19
+name: BOB - Flat - 41
+family: BOB
+team: MIL
+season: 2018-19
+source_page: 494
+description: 'Baseline OOB Flat: 1 inbounds to 2 cutting off 3''s screen; 3 then receives
+  a flare from 4 and 2 attacks via dribble.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the baseline; passes to 2 cutting out, then steps in
+  2:
+    primary_action: OffScreen
+    description: Cuts off 3's screen to receive the inbound, then dribbles toward
+      the wing
+  3:
+    primary_action: PRRollMan
+    description: Sets screen for 2 to get open for the inbound, then cuts to the rim
+      using 4's screen
+  4:
+    primary_action: PRRollMan
+    description: Sets a screen/flare for 3 cutting to the basket
+  5:
+    primary_action: Spotup
+    description: Strong-side spacer on the block
+shooters:
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 inbounds to 2 who cuts off 3's screen to the strong-side area
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 22.0
+  - role: 3
+    x: 82.0
+    y: 25.0
+  - role: 4
+    x: 86.0
+    y: 5.0
+  - role: 5
+    x: 86.0
+    y: 45.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 86.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 2 dribbles out; 4 screens for 3 cutting to the rim; 1 replaces
+  players:
+  - role: 1
+    x: 92.0
+    y: 15.0
+  - role: 2
+    x: 80.0
+    y: 28.0
+  - role: 3
+    x: 84.0
+    y: 22.0
+  - role: 4
+    x: 86.0
+    y: 5.0
+  - role: 5
+    x: 86.0
+    y: 45.0
+  actions:
+  - actor_role: 2
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 30.0
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 10.0

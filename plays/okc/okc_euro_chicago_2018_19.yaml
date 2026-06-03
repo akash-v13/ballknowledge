@@ -1,0 +1,119 @@
+id: okc_euro_chicago_2018_19
+name: Euro Chicago
+family: HC
+team: OKC
+season: 2018-19
+source_page: 620
+description: 'Euro/Chicago action: 5 sets a pin-down for 4, 4 cuts up and receives
+  pass from 1; then 4 hands off to 5 cutting through, while 3 lifts off a screen from
+  2.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Initiator with the ball on the wing; passes to 4 then spaces
+  2:
+    primary_action: PRRollMan
+    description: Sets a flare/back screen for 3 lifting to the wing
+  3:
+    primary_action: OffScreen
+    description: Starts in the corner, lifts off 2's screen to the wing
+  4:
+    primary_action: Handoff
+    description: Cuts off 5's pin-down to the elbow, receives pass, then hands off
+      to 5
+  5:
+    primary_action: Handoff
+    description: Sets pin-down for 4, then receives dribble handoff and attacks the
+      rim
+shooters:
+- 5
+- 4
+- 3
+frames:
+- frame: 1
+  description: 5 sets a pin-down for 4 in the lane; 4 cuts up off the screen toward
+    the elbow; 1 has the ball on the wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 45.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 70.0
+    y: 2.0
+  - role: 4
+    x: 85.0
+    y: 28.0
+  - role: 5
+    x: 83.0
+    y: 24.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+- frame: 2
+  description: 1 passes to 4 popping to the top; 5 cuts toward the ball
+  players:
+  - role: 1
+    x: 80.0
+    y: 45.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 70.0
+    y: 2.0
+  - role: 4
+    x: 78.0
+    y: 28.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: cut
+    to_x: 83.0
+    to_y: 25.0
+- frame: 3
+  description: 4 dribble-handoffs to 5 attacking the rim; 2 sets a flare/back screen
+    for 3 who lifts to the wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 42.0
+  - role: 2
+    x: 80.0
+    y: 15.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 4
+    type: handoff_to
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 8.0

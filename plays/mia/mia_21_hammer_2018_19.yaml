@@ -1,0 +1,99 @@
+id: mia_21_hammer_2018_19
+name: 21 - Hammer
+family: HC
+team: MIA
+season: 2018-19
+source_page: 483
+description: 1 passes to 2 coming off a screen on the wing, then 1 cuts through; 5
+  sets a hammer screen for 2 cutting to the weak-side corner as 4 sets a back screen
+  for 3 popping to the top.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with the ball, passes to 2 on the wing, then cuts through
+      to the weak-side
+  2:
+    primary_action: OffScreen
+    description: Receives pass on wing, drives baseline and uses 5's hammer screen
+      to find shot in weak-side corner
+  3:
+    primary_action: Spotup
+    description: Pops up off 4's back screen to the top of the key
+  4:
+    primary_action: PRRollMan
+    description: Sets a back screen for 3 to pop to the top
+  5:
+    primary_action: PRRollMan
+    description: Sets the hammer (cross) screen for 2 in the weak-side corner area
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 2 cutting up to the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 85.0
+    y: 42.0
+  - role: 3
+    x: 88.0
+    y: 22.0
+  - role: 4
+    x: 88.0
+    y: 33.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 1 dribbles on wing; 4 back-screens for 3 popping to the top; 5 sets
+    hammer screen for 2 cutting to weak-side corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 86.0
+    y: 30.0
+  - role: 3
+    x: 75.0
+    y: 25.0
+  - role: 4
+    x: 85.0
+    y: 30.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 45.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 10.0

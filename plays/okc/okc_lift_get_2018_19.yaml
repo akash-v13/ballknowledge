@@ -1,0 +1,90 @@
+id: okc_lift_get_2018_19
+name: Lift Get
+family: BOB
+team: OKC
+season: 2018-19
+source_page: 571
+description: 'BOB Lift Get: 2 inbounds and passes to 3 stepping into the lane; 1 lifts
+  to weak-side wing and 4 lifts to strong-side wing. 3 then drives baseline for the
+  score with 5 setting a flare/pin screen.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Lifts from corner to weak-side wing
+  2:
+    primary_action: Spotup
+    description: Inbounder on the baseline
+  3:
+    primary_action: Isolation
+    description: Receives inbound at the elbow then attacks baseline
+  4:
+    primary_action: Spotup
+    description: Lifts from corner to strong-side wing
+  5:
+    primary_action: PRRollMan
+    description: Sets pin/flare screen on 3's defender
+shooters:
+- 3
+- 1
+- 4
+frames:
+- frame: 1
+  description: 2 inbounds to 3 at the elbow; 1 and 4 lift to the wings
+  players:
+  - role: 1
+    x: 92.0
+    y: 5.0
+  - role: 2
+    x: 94.0
+    y: 28.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 18.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 5.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+- frame: 2
+  description: 3 attacks baseline off 5's screen; 2 spaces to corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 5.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 88.0
+    y: 30.0
+  - role: 4
+    x: 75.0
+    y: 40.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 92.0
+    to_y: 25.0

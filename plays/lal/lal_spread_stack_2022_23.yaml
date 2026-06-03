@@ -1,0 +1,67 @@
+id: lal_spread_stack_2022_23
+name: Spread Stack
+family: HC
+team: LAL
+season: 2022-23
+source_page: 48
+description: 5 sprints up to set a ball screen for the ball handler; 3 runs from the
+  wing through the lane to set a back screen on x5 for 5 to roll to the rim.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler using 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Runs from wing through lane to set a back screen on x5 for 5
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sprints up to set ball screen, then rolls to the rim off 3's back
+      screen on x5
+shooters:
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 sprints up to ball screen for 1; 3 runs from wing through lane to
+    back screen x5; 5 rolls to rim
+  players:
+  - role: 1
+    x: 85.0
+    y: 15.0
+  - role: 2
+    x: 88.0
+    y: 35.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 75.0
+    y: 8.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

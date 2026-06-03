@@ -1,0 +1,68 @@
+id: lac_drag_empty_2018_19
+name: Drag - Empty
+family: HC
+team: LAC
+season: 2018-19
+source_page: 394
+description: Drag ball screen with empty side; 5 sets the drag screen for 1, who attacks
+  middle while 2 and 3 lift to the wings and 4 spaces.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler comes off 5's drag screen and attacks downhill
+  2:
+    primary_action: Spotup
+    description: Lifts from the corner up the sideline to the wing
+  3:
+    primary_action: Spotup
+    description: Lifts from the weak-side baseline up to the wing
+  4:
+    primary_action: Spotup
+    description: Spaces the strong-side wing/slot
+  5:
+    primary_action: PRRollMan
+    description: Sets drag ball screen for 1, then rolls to the rim
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 5 sets a drag screen for 1, who dribbles into the lane; 2 and 3 lift
+    to the wings; 5 rolls to the rim
+  players:
+  - role: 1
+    x: 70.0
+    y: 35.0
+  - role: 2
+    x: 88.0
+    y: 48.0
+  - role: 3
+    x: 88.0
+    y: 2.0
+  - role: 4
+    x: 78.0
+    y: 15.0
+  - role: 5
+    x: 72.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 2.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 48.0

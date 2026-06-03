@@ -1,0 +1,100 @@
+id: uta_celtics_baseline_out_of_bounds_2018_19
+name: Celtics Baseline out of Bounds
+family: BOB
+team: UTA
+season: 2018-19
+source_page: 863
+description: 'BOB set: 3 inbounds, 4 screens for 2 cutting to corner while 1 loops
+  to opposite wing; second action: 1 screens for 5 to dive, 3 inbounds to 4 who dribbles
+  into action.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Loops off screens to weak-side wing
+  2:
+    primary_action: Cut
+    description: Cuts off 4's screen to strong-side corner
+  3:
+    primary_action: Spotup
+    description: Inbounder; pops out after the inbound
+  4:
+    primary_action: PRRollMan
+    description: Sets screen for 2, then receives inbound and dribbles into action
+  5:
+    primary_action: Cut
+    description: Receives screen from 1 and cuts to the rim
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 3 inbounds; 4 screens for 2 to corner; 1 cuts across to opposite wing
+  players:
+  - role: 1
+    x: 86.0
+    y: 22.0
+  - role: 2
+    x: 86.0
+    y: 30.0
+  - role: 3
+    x: 94.0
+    y: 25.0
+  - role: 4
+    x: 84.0
+    y: 25.0
+  - role: 5
+    x: 70.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 40.0
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 2.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 3 inbounds to 4 on wing; 1 screens for 5 cutting to the rim
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 2.0
+  - role: 3
+    x: 94.0
+    y: 25.0
+  - role: 4
+    x: 85.0
+    y: 45.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 48.0
+  - actor_role: 4
+    type: dribble_to
+    to_x: 82.0
+    to_y: 45.0
+  - actor_role: 1
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5

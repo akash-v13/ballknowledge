@@ -1,0 +1,69 @@
+id: lal_loop_exit_pin_2022_23
+name: Loop Exit Pin
+family: HC
+team: LAL
+season: 2022-23
+source_page: 43
+description: 1 dribbles at 2, who loops behind him into a down screen for the corner
+  shooter. Simultaneously, 3 sets an exit screen for the dunker spot player to go
+  to the corner. 1 looks to drive (with the defense occupied) or hit one of the off-screen
+  shooters.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles at 2, then looks to drive or hit an off-screen shooter
+  2:
+    primary_action: OffScreen
+    description: Loops behind 1 into a down screen for the corner shooter
+  3:
+    primary_action: PRRollMan
+    description: Sets an exit screen for 4 (dunker) to go to the corner
+  4:
+    primary_action: Cut
+    description: Dunker spot player; uses 3's exit screen to go to the corner
+  5:
+    primary_action: Spotup
+    description: Corner shooter who comes off 2's down screen
+shooters:
+- 1
+- 5
+- 4
+frames:
+- frame: 1
+  description: 1 dribbles at 2; 2 loops into a down screen for 5; 3 sets an exit screen
+    for 4 to the corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 30.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 88.0
+    y: 40.0
+  - role: 5
+    x: 92.0
+    y: 5.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 2
+    type: cut
+    to_x: 85.0
+    to_y: 10.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 3
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 45.0

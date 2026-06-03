@@ -1,0 +1,94 @@
+id: lal_cross_punch_sts_2022_23
+name: Cross Punch STS
+family: HC
+team: LAL
+season: 2022-23
+source_page: 36
+description: '4-Out 1-In: 3 sets a cross screen for 5 to receive a low post entry;
+  then 1 cuts off post and clears weak side, 3 runs off a down screen from 2, 4 lifts
+  to wing.'
+roles:
+  1:
+    primary_action: Cut
+    description: Passes to post then cuts off post player to rim and clears weak side
+  2:
+    primary_action: PRRollMan
+    description: Sets down screen for 3 after post entry
+  3:
+    primary_action: OffScreen
+    description: Sets cross screen for 5, then runs off down screen from 2
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer who lifts to the wing
+  5:
+    primary_action: Postup
+    description: Receives cross screen and posts up on the block
+shooters:
+- 5
+- 3
+- 1
+frames:
+- frame: 1
+  description: 3 sets a cross screen for 5; 1 enters ball to 5 in the low post
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 18.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 1 cuts off post to rim and clears weak side; 2 down-screens for 3;
+    4 lifts to wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 40.0
+  - role: 3
+    x: 85.0
+    y: 15.0
+  - role: 4
+    x: 80.0
+    y: 45.0
+  - role: 5
+    x: 88.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 8.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 10.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

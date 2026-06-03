@@ -1,0 +1,62 @@
+id: lal_elbow_flip_2022_23
+name: Elbow Flip
+family: HC
+team: LAL
+season: 2022-23
+source_page: 53
+description: 'Vs 2-3 zone: slot passes to wing, who feeds the high post; strong-side
+  slot then cuts past the high post to the rim looking for a flip.'
+roles:
+  1:
+    primary_action: Cut
+    description: Slot; passes to wing, then cuts past high post to rim for flip
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Handoff
+    description: Strong-side wing; receives pass from slot and feeds the high post
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer
+  5:
+    primary_action: Handoff
+    description: High post; receives feed and flips to cutting 1 at the rim
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 1 passes to 3 on the wing, who feeds 5 at the high post; 1 cuts past
+    5 to the rim for a flip
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 42.0
+  - role: 4
+    x: 80.0
+    y: 8.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1

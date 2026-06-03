@@ -1,0 +1,59 @@
+id: bkn_delay_flare_slip_2018_19
+name: Delay - Flare Slip
+family: HC
+team: BKN
+season: 2018-19
+source_page: 97
+description: 'Delay action: 5 sets a flare screen for 2 on the wing then slips; 1
+  passes to 2 coming off the flare.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at the slot; passes to 2 off the flare or hits 5 slipping
+  2:
+    primary_action: OffScreen
+    description: Wing shooter using 5's flare screen to pop for a catch-and-shoot
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side wing/corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets a flare screen for 2 then slips toward the rim
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 has the ball at the slot; 5 sets a flare screen for 2 then slips;
+    1 passes to 2
+  players:
+  - role: 1
+    x: 72.0
+    y: 18.0
+  - role: 2
+    x: 78.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 74.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: cut
+    to_x: 82.0
+    to_y: 20.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

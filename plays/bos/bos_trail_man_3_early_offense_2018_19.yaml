@@ -1,0 +1,100 @@
+id: bos_trail_man_3_early_offense_2018_19
+name: Trail Man 3 - Early Offense
+family: HC
+team: BOS
+season: 2018-19
+source_page: 39
+description: 'Early offense: 1 dribbles up the floor as 3 trails; 2 and 4 sprint to
+  the corners; 5 rim runs. 1 hits trailing 3 and 5 sets a ball screen for 3 attacking
+  the defense in transition.'
+roles:
+  1:
+    primary_action: Transition
+    description: Pushes the ball up the floor, then passes back to trailing 3
+  2:
+    primary_action: Spotup
+    description: Sprints wide to the strong-side corner for spacing
+  3:
+    primary_action: PRBallHandler
+    description: Trails the play, receives pass at the top and attacks off 5's ball
+      screen
+  4:
+    primary_action: Spotup
+    description: Sprints wide to the weak-side corner for spacing
+  5:
+    primary_action: PRRollMan
+    description: Rim runs, then steps up to set a ball screen for 3
+shooters:
+- 3
+- 2
+- 4
+frames:
+- frame: 1
+  description: 1 pushes in transition; 2 and 4 sprint corners; 5 rim runs; 3 trails.
+    1 passes back to trailing 3.
+  players:
+  - role: 1
+    x: 65.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 55.0
+    y: 22.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 27.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 receives at the top; 5 sets a ball screen and 3 attacks off it for
+    a pull-up or pass.
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 76.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 80.0
+    to_y: 30.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5

@@ -1,0 +1,67 @@
+id: ind_floppy_diamond_2018_19
+name: Floppy Diamond
+family: HC
+team: IND
+season: 2018-19
+source_page: 362
+description: 'Floppy action: 2 starts under the basket and reads screens from 5 (left)
+  and 4 (right); 3 also flares out. 1 passes to 2 coming off the screen.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at the top, passes to 2 coming off the screen
+  2:
+    primary_action: OffScreen
+    description: Starts under the basket, reads floppy screens from 5 and 4, curls
+      to the left wing
+  3:
+    primary_action: OffScreen
+    description: Pops out from the paint to the right wing
+  4:
+    primary_action: PRRollMan
+    description: Sets a screen on the right side of the lane for 3
+  5:
+    primary_action: PRRollMan
+    description: Sets a screen on the left side of the lane for 2
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 2 cuts off 5's screen to the left wing; 3 flares to the right wing
+    off 4; 1 passes to 2
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 25.0
+  - role: 3
+    x: 85.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 33.0
+  - role: 5
+    x: 80.0
+    y: 17.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 7.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 43.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

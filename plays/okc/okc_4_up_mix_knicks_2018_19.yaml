@@ -1,0 +1,102 @@
+id: okc_4_up_mix_knicks_2018_19
+name: 4 Up Mix Knicks
+family: HC
+team: OKC
+season: 2018-19
+source_page: 589
+description: 4 sets a high ballscreen and pops to the middle, then DHOs with 3. 3
+  reverses to 1, 2 clears opposite, 5 steps up into a side ballscreen and 1 attacks.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initial ball-handler; uses 4's high ballscreen, then attacks off
+      5's side ballscreen after the reversal
+  2:
+    primary_action: Spotup
+    description: Weak-side wing; clears opposite on the reversal
+  3:
+    primary_action: Handoff
+    description: Receives DHO from 4, then quickly reverses ball back to 1
+  4:
+    primary_action: PRRollMan
+    description: Sets high ballscreen for 1, pops to middle, executes DHO with 3
+  5:
+    primary_action: PRRollMan
+    description: Steps up into side ballscreen for 1 after the reversal
+shooters:
+- 1
+- 3
+- 4
+frames:
+- frame: 1
+  description: 4 sets high ballscreen for 1 and pops to the middle; 4 then DHOs with
+    3
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 42.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 88.0
+    y: 17.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 18.0
+  - actor_role: 4
+    type: cut
+    to_x: 76.0
+    to_y: 28.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 3
+- frame: 2
+  description: 3 reverses to 1; 2 clears opposite; 5 steps up to side ballscreen and
+    1 attacks
+  players:
+  - role: 1
+    x: 78.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 75.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 70.0
+    to_y: 5.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 25.0

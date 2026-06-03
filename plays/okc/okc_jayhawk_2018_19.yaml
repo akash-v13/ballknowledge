@@ -1,0 +1,84 @@
+id: okc_jayhawk_2018_19
+name: Jayhawk
+family: HC
+team: OKC
+season: 2018-19
+source_page: 634
+description: 5 screens down for 3, 1 passes to 3; 5 seals his man and 3 passes over
+  the top for a shot.
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at top, passes to 3 coming off down screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's down screen up to the wing/elbow, then feeds 5 in the
+      post
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Postup
+    description: Sets down screen for 3, then seals his man for a post-up finish
+shooters:
+- 5
+- 3
+frames:
+- frame: 1
+  description: 5 screens down for 3; 1 passes to 3 popping out
+  players:
+  - role: 1
+    x: 72.0
+    y: 18.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 90.0
+    y: 25.0
+  - role: 4
+    x: 90.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 5 seals his man inside; 3 passes over the top to 5 for the shot
+  players:
+  - role: 1
+    x: 75.0
+    y: 15.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 35.0
+  - role: 4
+    x: 90.0
+    y: 45.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5

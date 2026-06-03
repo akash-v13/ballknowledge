@@ -1,0 +1,185 @@
+# Play-pattern primitives observed in NBA playbooks.
+#
+# This file is the structured form of the "Common play patterns" glossary
+# rendered into the multimodal extractor's system prompt. Each primitive maps
+# a play-name token (e.g. "Chicago", "Stagger") to the canonical action
+# structure that defines it and the Synergy primary_actions each role should
+# receive.
+#
+# Consumers (current + planned):
+#   - ingestion/extract_plays.py — rendered into SYSTEM_PROMPT at module load.
+#   - (future) post-extraction validators that flag plays whose actions don't
+#     match the named primitive (e.g. "Chicago" play with no handoff_to).
+#   - (future) play clustering / similarity for the recommender.
+#   - (future) UI tooltips on the whiteboard.
+#
+# When the prompt needs to grow or shrink, edit the YAML — the prompt picks
+# up the change at the next module load.
+
+primitives:
+
+  - name: Pin Down
+    aliases: [Down]
+    description: |
+      A big or higher player screens DOWN toward the baseline for a perimeter
+      player who pops UP off the screen to a wing/slot for a catch-and-shoot
+      or a drive. Screener starts higher (slot/elbow), cutter starts lower
+      (block / short corner / corner).
+    primary_actions:
+      cutter: OffScreen
+      screener: PRRollMan
+    actions:
+      - "{screener, screen_for, cutter}"
+      - "{cutter, cut, to wing/slot}"
+
+  - name: Stagger
+    aliases: [Stagger Away, Double Stagger]
+    description: |
+      TWO consecutive off-ball screens set for the SAME cutter — the cutter
+      zigzags through both. Often a corner shooter coming up to the slot or
+      wing.
+    primary_actions:
+      cutter: OffScreen
+      both_screeners: PRRollMan
+    actions:
+      - "{screener_1, screen_for, cutter}"
+      - "{screener_2, screen_for, cutter}"
+      - "{cutter, cut, to wing/slot}"
+
+  - name: Zipper
+    aliases: []
+    description: |
+      Vertical "up" screen along the lane line: a perimeter player who has
+      dropped near the block (or strong-side block) cuts STRAIGHT UP off a
+      screen from a player at the elbow / lane line, finishing at the slot
+      or top of key. In SLOB/BOB variants the screener then pops to the
+      corner to receive the inbound.
+    primary_actions:
+      cutter: OffScreen
+      screener: PRRollMan
+    actions:
+      - "{elbow_screener, screen_for, low_cutter}"
+      - "{low_cutter, cut, to slot/top}"
+
+  - name: Chicago
+    aliases: []
+    description: |
+      Pin-down + immediate dribble handoff. The shooter runs off a down
+      screen, then a DHO/flip is delivered from the ball handler at the wing
+      or slot. Often the screener is also the handoff-receiver target.
+    primary_actions: {}
+    actions:
+      - "{screener, screen_for, shooter}"
+      - "{shooter, cut, to wing}"
+      - "{ball_handler, dribble_to, near shooter}"
+      - "{ball_handler, handoff_to, shooter}"
+
+  - name: DHO
+    aliases: [Dribble Handoff, Flip, Pitch]
+    description: |
+      Ball-handler dribbles TOWARD a stationary teammate and hands the ball
+      off, using their own body as a screen on the new ball-handler's
+      defender. Both participants get primary_action = Handoff.
+    primary_actions:
+      dribbler: Handoff
+      receiver: Handoff
+    actions:
+      - "{dribbler, dribble_to, near receiver}"
+      - "{dribbler, handoff_to, receiver}"
+
+  - name: Ghost
+    aliases: [Slip]
+    description: |
+      A FAKE ball screen — the screener approaches the ball but never makes
+      contact and pops/slips immediately to open space (open wing, short
+      corner, or back to the slot). Pop-for-a-shot variant: screener pops
+      for a shot.
+    primary_actions:
+      screener: PRRollMan
+    actions:
+      - "{screener, screen_for, ball_handler}"
+      - "{screener, cut, to open wing}"
+
+  - name: UCLA
+    aliases: [High Cut]
+    description: |
+      Wing player cuts straight to the rim off a screen from the big at the
+      ELBOW / high post. Classic UCLA cut.
+    primary_actions:
+      big: PRRollMan
+      wing: Cut
+    actions:
+      - "{elbow_big, screen_for, wing}"
+      - "{wing, cut, toward baseline/rim}"
+
+  - name: Ram
+    aliases: [Screen the Screener]
+    description: |
+      A small screen is set FOR the big who is then about to set a ball
+      screen — gets the big into the screen clean. Order: pin/down screen
+      for the big, THEN big sets ball screen for ball-handler.
+    primary_actions: {}
+    actions:
+      - "{first_screener, screen_for, big}"
+      - "{big, screen_for, ball_handler}"
+      - "{ball_handler, dribble_to, ...}"
+
+  - name: Punch
+    aliases: [Post]
+    description: |
+      Big posts up on the block; a perimeter player feeds the ball into the
+      post. Big's primary_action = Postup. Other perimeter players space the
+      strong/weak side.
+    primary_actions:
+      big: Postup
+    actions:
+      - "{wing, pass_to_role, big}"
+
+  - name: Drag
+    aliases: [Double Drag]
+    description: |
+      One or two trailing ball screens in semi-transition; ball-handler
+      attacks off them up the floor. In Double Drag the FIRST screener
+      typically slips or dives, the SECOND screener pops to the 3-point line.
+    primary_actions: {}
+    actions:
+      - "{screener_1, screen_for, ball_handler}"
+      - "{screener_2, screen_for, ball_handler}"
+      - "{ball_handler, dribble_to, ...}"
+      - "{screener_1, cut, to rim}"
+      - "{screener_2, cut, to 3-point line}"
+
+  - name: Flare
+    aliases: []
+    description: |
+      Off-ball screen set behind the cutter (AWAY from the ball) — the cutter
+      POPS away from the ball for a catch-and-shoot. Cutter moves to the
+      OPPOSITE wing/slot from where the ball is.
+    primary_actions: {}
+    actions:
+      - "{screener, screen_for, cutter}"
+      - "{cutter, cut, to weak-side wing}"
+
+  - name: Floppy
+    aliases: []
+    description: |
+      A perimeter player starts under the basket and reads two screens on
+      either side of the lane, choosing which side to come off. Two
+      screeners, one cutter.
+    primary_actions: {}
+    actions:
+      - "{screener_left, screen_for, cutter}"
+      - "{screener_right, screen_for, cutter}"
+      - "{cutter, cut, to chosen wing}"
+
+  - name: Cross Screen
+    aliases: []
+    description: |
+      A horizontal screen across the lane — typically big-for-big or
+      wing-for-big to free a cutter going from one block area to the
+      opposite block / elbow. This is the canonical action behind many BOB
+      plays (e.g. "BOB - 3 Weak" is a cross-screen for the cutter).
+    primary_actions: {}
+    actions:
+      - "{screener, screen_for, cutter}"
+      - "{cutter, cut, across the lane}"

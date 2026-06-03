@@ -1,0 +1,66 @@
+id: lac_side_get_2018_19
+name: Side Get
+family: HC
+team: LAC
+season: 2018-19
+source_page: 432
+description: 1 attacks off a side ball screen from 5; 5 rolls to the rim while 2 lifts
+  from the weak-side corner for a skip pass option.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler on the wing, uses 5's ball screen and attacks middle
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer; lifts toward the rim as a skip option
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 and rolls hard to the rim
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 5 sets a side ball screen for 1; 1 attacks middle and looks for 5 rolling
+    or 2 cutting to the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 45.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 42.0
+  - role: 4
+    x: 80.0
+    y: 15.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

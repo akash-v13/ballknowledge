@@ -1,0 +1,116 @@
+id: uta_double_into_pnr_2018_19
+name: Double into PNR
+family: BOB
+team: UTA
+season: 2018-19
+source_page: 866
+description: 'BOB: 3 inbounds to 4 in the lane after a double screen from 4 and 5;
+  overplayed option has 3 cut baseline after passing to 1 who comes off a ball screen
+  from 5.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Receives inbound on overplay; uses 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Cut
+    description: Inbounder; passes in then cuts baseline on overplay
+  4:
+    primary_action: PRRollMan
+    description: Sets double screen with 5, then pops/receives at the rim
+  5:
+    primary_action: PRRollMan
+    description: Sets double screen with 4, then sets ball screen for 1
+shooters:
+- 4
+- 1
+- 3
+frames:
+- frame: 1
+  description: 'Frame 1: 3 inbounds; 4 and 5 set a double screen and 4 cuts/pops to
+    receive at the rim'
+  players:
+  - role: 1
+    x: 75.0
+    y: 10.0
+  - role: 2
+    x: 88.0
+    y: 48.0
+  - role: 3
+    x: 94.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 'Overplayed option: 3 passes to 1 who pops to corner, 4 and 5 reset'
+  players:
+  - role: 1
+    x: 85.0
+    y: 5.0
+  - role: 2
+    x: 88.0
+    y: 48.0
+  - role: 3
+    x: 94.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 'Into PNR: 3 cuts baseline to the rim, 1 dribbles off 5''s ball screen
+    and looks for 4'
+  players:
+  - role: 1
+    x: 85.0
+    y: 40.0
+  - role: 2
+    x: 88.0
+    y: 48.0
+  - role: 3
+    x: 90.0
+    y: 35.0
+  - role: 4
+    x: 82.0
+    y: 15.0
+  - role: 5
+    x: 80.0
+    y: 35.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4

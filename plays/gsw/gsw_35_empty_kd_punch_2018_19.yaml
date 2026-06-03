@@ -1,0 +1,112 @@
+id: gsw_35_empty_kd_punch_2018_19
+name: 35 Empty (KD Punch)
+family: HC
+team: GSW
+season: 2018-19
+source_page: 267
+description: 1 dribbles off 5's pin-down screen for 3; 3 cuts to the rim. If not open,
+  1 swings to 5 popping then to 3 in the corner for a post-up.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; dribbles off 5's screen looking for 3 cutting, then
+      swings the ball
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Postup
+    description: KD - cuts off 5's pin-down to the rim, then posts up in the strong-side
+      area after the ball reversal
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer, empty side
+  5:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 3, then pops to receive the swing pass
+shooters:
+- 3
+- 1
+- 5
+frames:
+- frame: 1
+  description: 'Setup: 1 has the ball at the wing, 5 sets a pin-down screen for 3
+    who cuts to the rim; 1 dribbles toward the screen action'
+  players:
+  - role: 1
+    x: 85.0
+    y: 35.0
+  - role: 2
+    x: 92.0
+    y: 48.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 4
+    x: 75.0
+    y: 48.0
+  - role: 5
+    x: 82.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 30.0
+- frame: 2
+  description: 1 swings the ball to 5 popping out, who passes to 3 in the strong-side
+    corner/post
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 92.0
+    y: 48.0
+  - role: 3
+    x: 92.0
+    y: 10.0
+  - role: 4
+    x: 75.0
+    y: 48.0
+  - role: 5
+    x: 78.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 3
+- frame: 3
+  description: 3 (KD) posts up at the strong-side block; 1 spaces to the FT line area,
+    4, 2, and 5 space the perimeter
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 48.0
+  - role: 3
+    x: 88.0
+    y: 15.0
+  - role: 4
+    x: 75.0
+    y: 48.0
+  - role: 5
+    x: 80.0
+    y: 5.0
+  actions: []

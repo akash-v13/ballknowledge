@@ -1,0 +1,89 @@
+id: den_hook_thunder_2018_19
+name: Hook - Thunder
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 165
+description: 'ATO: 1 passes to 4 popping out; 4 sets a screen for 2, then 5 screens
+  for 2 cutting to the rim (staggered/screen-the-screener action).'
+roles:
+  1:
+    primary_action: Spotup
+    description: Point guard initiates from top of key, passes to 4
+  2:
+    primary_action: OffScreen
+    description: Cuts off staggered screens from 4 and 5 toward the basket
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: PRRollMan
+    description: Pops out to receive pass from 1, then sets screen for 2
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 2 cutting to the rim
+shooters:
+- 2
+- 5
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 4 popping to the wing; 4 then sets a screen for 2 who is
+    on the strong-side block
+  players:
+  - role: 1
+    x: 68.0
+    y: 25.0
+  - role: 2
+    x: 82.0
+    y: 42.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 82.0
+    y: 35.0
+  - role: 5
+    x: 88.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 85.0
+    to_y: 35.0
+- frame: 2
+  description: 5 screens for 2 cutting to the rim; 4 receives pass on the wing and
+    looks to feed 2
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 86.0
+    y: 28.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 88.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 2

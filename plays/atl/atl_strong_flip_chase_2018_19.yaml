@@ -1,0 +1,98 @@
+id: atl_strong_flip_chase_2018_19
+name: Strong - Flip Chase
+family: HC
+team: ATL
+season: 2018-19
+source_page: 15
+description: 'Half-court set: 1 passes to 3 coming off staggered screens from 5 and
+  4, then receives a DHO from 4 while 3 cuts through.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball, passes to 3, then receives DHO from 4 and
+      attacks
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Comes off staggered screens from 5 and 4 to receive pass at the wing,
+      then cuts through to weak side
+  4:
+    primary_action: Handoff
+    description: Sets second screen for 3, then dribbles into a handoff with 1
+  5:
+    primary_action: PRRollMan
+    description: Sets first screen for 3, then pops to the corner
+shooters:
+- 1
+- 3
+- 4
+frames:
+- frame: 1
+  description: 3 comes off staggered screens from 5 and 4; 1 passes to 3 at the wing
+  players:
+  - role: 1
+    x: 72.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 47.0
+  - role: 3
+    x: 90.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 12.0
+  - role: 5
+    x: 82.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 18.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 4 dribbles into a handoff with 1; 3 cuts to the rim; 5 pops to the
+    corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 80.0
+    y: 47.0
+  - role: 3
+    x: 75.0
+    y: 18.0
+  - role: 4
+    x: 78.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 15.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 76.0
+    to_y: 22.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 1
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 30.0
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 5.0

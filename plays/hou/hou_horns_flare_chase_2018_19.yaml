@@ -1,0 +1,88 @@
+id: hou_horns_flare_chase_2018_19
+name: Horns - Flare - Chase
+family: HC
+team: HOU
+season: 2018-19
+source_page: 352
+description: 'Horns set: 1 dribbles right off 4''s flare for 2 in the corner; 5 dives
+  to the rim and 1 chases with a pass while looking to attack.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Point guard initiates from the top, dribbles right using 4's chase
+      action
+  2:
+    primary_action: Spotup
+    description: Left corner shooter, lifts off 5's flare screen
+  3:
+    primary_action: Spotup
+    description: Right corner shooter, spaces weak side
+  4:
+    primary_action: PRRollMan
+    description: Sets flare/chase screen for ball handler at the elbow, then chases
+  5:
+    primary_action: PRRollMan
+    description: Sets flare screen for 2 then dives to the rim
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 'Horns setup: 4 and 5 at elbows, 2 and 3 in corners, 1 up top. 5 sets
+    flare for 2 cutting to wing; 1 dribbles right off 4.'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 28.0
+  - role: 5
+    x: 75.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 8.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 35.0
+- frame: 2
+  description: 5 dives to the rim off the screen action; 1 continues dribble to the
+    wing and looks to feed 5 at the rim; 3 relocates.
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 8.0
+  - role: 3
+    x: 85.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 15.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

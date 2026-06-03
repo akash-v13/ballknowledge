@@ -1,0 +1,58 @@
+id: det_14_pop_2018_19
+name: 14 Pop
+family: HC
+team: DET
+season: 2018-19
+source_page: 210
+description: 1-4 ball screen with 4 popping; 1 attacks off the screen toward the wing.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the top, uses 4's ball screen and drives left wing
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer (left)
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer (right)
+  4:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then pops
+  5:
+    primary_action: Spotup
+    description: Weak-side dunker / spacer near the rim
+shooters:
+- 1
+- 4
+- 2
+frames:
+- frame: 1
+  description: 4 sets ball screen for 1; 1 dribbles off to the left wing while 4 pops
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 76.0
+    y: 22.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 12.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 35.0

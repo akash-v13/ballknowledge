@@ -1,0 +1,129 @@
+id: lal_ghost_flip_exit_2022_23
+name: Ghost Flip Exit
+family: HC
+team: LAL
+season: 2022-23
+source_page: 43
+description: 2 ghosts a ball screen for the ball handler and receives the ball at
+  the top of the key; 3 cuts to the rim. Then 1 executes a DHO with the corner player.
+  Finally 4 dribbles at the opposite slot, who cuts to the rim, while 3 runs off an
+  exit screen to the strong side corner.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler; receives ghost screen, gives ball up, then becomes
+      DHO receiver
+  2:
+    primary_action: PRRollMan
+    description: Ghosts a ball screen for 1, pops to the top of the key, then DHOs
+      with 1
+  3:
+    primary_action: Cut
+    description: Cuts to the rim, then runs off 5's exit screen to the strong-side
+      corner
+  4:
+    primary_action: Handoff
+    description: Dribbles at the opposite slot (1) for a handoff/keep action
+  5:
+    primary_action: PRRollMan
+    description: Sets exit screen for 3 to the strong-side corner
+shooters:
+- 2
+- 1
+- 3
+frames:
+- frame: 1
+  description: 2 ghosts a ball screen for 1 and receives the ball at the top of the
+    key; 3 cuts to the rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 22.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 85.0
+    y: 28.0
+  - role: 4
+    x: 80.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 5.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+- frame: 2
+  description: 1 executes a dribble handoff with the corner player
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 78.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 5.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 12.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 2
+- frame: 3
+  description: 4 dribbles at the opposite slot (1), who cuts to the rim; 3 runs off
+    5's exit screen to the strong-side corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 78.0
+    y: 25.0
+  - role: 4
+    x: 75.0
+    y: 35.0
+  - role: 5
+    x: 80.0
+    y: 5.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 5.0

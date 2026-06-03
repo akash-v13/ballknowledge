@@ -1,0 +1,61 @@
+id: hou_point_2018_19
+name: Point
+family: HC
+team: HOU
+season: 2018-19
+source_page: 327
+description: 5 sets a pin-down screen for 2 who curls to the elbow/wing to receive
+  a pass from 1.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Point guard with the ball at the top, passes to 2 coming off the
+      screen
+  2:
+    primary_action: OffScreen
+    description: Curls off 5's pin-down screen from the corner toward the elbow to
+      catch and shoot/attack
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets a pin-down screen for 2, then can roll/pop
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 sets a pin-down for 2 in the corner; 2 curls up to the elbow and
+    1 passes to 2
+  players:
+  - role: 1
+    x: 70.0
+    y: 20.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 8.0
+  - role: 4
+    x: 92.0
+    y: 3.0
+  - role: 5
+    x: 85.0
+    y: 33.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 33.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

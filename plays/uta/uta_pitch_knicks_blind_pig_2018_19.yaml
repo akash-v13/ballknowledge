@@ -1,0 +1,88 @@
+id: uta_pitch_knicks_blind_pig_2018_19
+name: Pitch Knicks - Blind Pig
+family: HC
+team: UTA
+season: 2018-19
+source_page: 892
+description: 'Half-court set: 1 dribbles off a ball screen from 4, then 5 flashes
+  to the elbow as a blind pig pivot, receiving a pass from 3 and looking for a cut
+  from 1.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler; uses 4's ball screen, then cuts to the basket off 5's
+      blind-pig touch
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side wing/corner; passes into 5 at the elbow
+  4:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then spaces
+  5:
+    primary_action: Handoff
+    description: Flashes from the block to the elbow as the blind-pig pivot, receives
+      pass and looks for cutter
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 4 sets a ball screen for 1 at the top; 3 lifts on the wing
+  players:
+  - role: 1
+    x: 72.0
+    y: 28.0
+  - role: 2
+    x: 80.0
+    y: 48.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 33.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 10.0
+- frame: 2
+  description: 5 flashes to the elbow (blind pig); 3 passes to 5; 1 cuts to the rim
+  players:
+  - role: 1
+    x: 80.0
+    y: 10.0
+  - role: 2
+    x: 80.0
+    y: 48.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 35.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

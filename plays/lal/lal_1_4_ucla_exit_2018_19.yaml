@@ -1,0 +1,117 @@
+id: lal_1_4_ucla_exit_2018_19
+name: 1-4 UCLA Exit
+family: HC
+team: LAL
+season: 2018-19
+source_page: 452
+description: '1-4 high alignment: 1 passes to 2 on the wing then makes a UCLA cut
+  off 4''s screen to the rim; 4 then dribbles at 2 for a handoff while 3 lifts to
+  the wing.'
+roles:
+  1:
+    primary_action: Cut
+    description: UCLA cuts off 4's elbow screen to the basket
+  2:
+    primary_action: Handoff
+    description: Receives entry pass, then gives it up to 4 in dribble handoff sequence
+  3:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer, lifts to receive pass
+  4:
+    primary_action: Handoff
+    description: Sets UCLA screen for 1, then dribbles at 2 for handoff/swing
+  5:
+    primary_action: Spotup
+    description: Strong-side elbow spacer
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: '1-4 high set: 1 has the ball at the top, 3 and 2 on the wings, 5 and
+    4 at the elbows. 1 passes to 2 and cuts off 4''s screen to the rim.'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 78.0
+    y: 8.0
+  - role: 4
+    x: 78.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: 1 clears through to weak side. 2 passes to 4 who dribbles toward the
+    wing for a handoff; 3 lifts and receives a swing pass.
+  players:
+  - role: 1
+    x: 90.0
+    y: 8.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 8.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3
+- frame: 3
+  description: 1 exits to the weak-side corner via a screen from 5; final spacing
+    has 3 on the wing with the ball, 2 in the corner, 4 on the wing, 1 lifted.
+  players:
+  - role: 1
+    x: 75.0
+    y: 5.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 15.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 75.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 5.0

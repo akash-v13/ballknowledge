@@ -1,0 +1,60 @@
+id: lal_unbalanced_ghost_2022_23
+name: 'Unbalanced: Ghost'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 10
+description: 3 sets a ghost screen for the ball handler, popping towards the open
+  wing. 1 looks to drive or pass to 3, who can shoot, attack, or the offense can flow
+  into more options.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Drives off ghost screen, looks to attack or pass to 3
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets ghost screen for 1 and pops to open wing
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: Spotup
+    description: Weak-side slot spacer
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 ghost screens for 1 and pops to open wing; 1 attacks
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 10.0
+  - role: 3
+    x: 73.0
+    y: 30.0
+  - role: 4
+    x: 80.0
+    y: 42.0
+  - role: 5
+    x: 75.0
+    y: 42.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0

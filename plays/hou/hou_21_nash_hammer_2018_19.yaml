@@ -1,0 +1,65 @@
+id: hou_21_nash_hammer_2018_19
+name: 21 - Nash - Hammer
+family: HC
+team: HOU
+season: 2018-19
+source_page: 304
+description: 1 dribbles to the wing, 5 sets a flare/hammer screen for 4 cutting to
+  the weak-side corner; skip pass from 1 to 4 (with 2 spotting up on the weak-side
+  wing).
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; dribbles to the wing and delivers the skip pass
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: OffScreen
+    description: Cuts off 5's hammer screen to the weak-side corner for a catch-and-shoot
+      3
+  5:
+    primary_action: PRRollMan
+    description: Sets the hammer (flare) screen for 4
+shooters:
+- 4
+- 2
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles toward the left wing; 5 sets a hammer screen for 4 who cuts
+    to the weak-side corner; 1 skips the ball to 4
+  players:
+  - role: 1
+    x: 80.0
+    y: 15.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 86.0
+    y: 38.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 12.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4

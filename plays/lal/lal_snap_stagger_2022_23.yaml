@@ -1,0 +1,130 @@
+id: lal_snap_stagger_2022_23
+name: Snap Stagger
+family: HC
+team: LAL
+season: 2022-23
+source_page: 14
+description: 'Horns set: 4 sets an elbow cross screen for 2 for an entry pass at the
+  wing; 1 and 5 set a staggered down screen for 4 to sprint to the left slot for a
+  catch & shoot; 5 rolls hard to the rim. If no shot, flow into a 4/5 spread ball
+  screen with 5 rolling.'
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Sets the second screen of the stagger for 4, then relocates
+  2:
+    primary_action: Spotup
+    description: Receives entry pass at the wing; passes to 4 coming off the stagger
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: OffScreen
+    description: Receives elbow cross from 4, sprints off staggered down screen to
+      left slot for catch & shoot, then runs ball screen with 5
+  5:
+    primary_action: PRRollMan
+    description: Sets first screen of the stagger for 4, rolls hard to the rim; later
+      sets ball screen and rolls
+shooters:
+- 4
+- 5
+- 2
+frames:
+- frame: 1
+  description: 4 sets elbow cross screen for 2; 1 enters to 2 at the wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 82.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 5.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 1 and 5 set a staggered down screen for 4 to sprint to the left slot;
+    5 rolls to the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 80.0
+    y: 10.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 70.0
+    y: 40.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 1
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 72.0
+    to_y: 20.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 3
+  description: If no shot, flow into 4/5 spread ball screen; 5 rolls middle for a
+    short or long roll
+  players:
+  - role: 1
+    x: 75.0
+    y: 47.0
+  - role: 2
+    x: 82.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 72.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 25.0

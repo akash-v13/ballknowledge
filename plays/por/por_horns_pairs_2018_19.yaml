@@ -1,0 +1,131 @@
+id: por_horns_pairs_2018_19
+name: Horns - Pairs
+family: HC
+team: POR
+season: 2018-19
+source_page: 770
+description: 'Horns set: 5 sets ball screen for 1, 4 ducks in for the pass; subsequent
+  action has 2 and 3 setting down screens for 4 and 5 to flash to the elbows.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top, uses 5's ball screen, then passes to 4 ducking
+      in or to 4/5 at the elbows
+  2:
+    primary_action: OffScreen
+    description: Starts in strong-side corner, uses 4's down screen to pop up to the
+      elbow
+  3:
+    primary_action: OffScreen
+    description: Starts in weak-side corner, uses 3's? no - uses down screen to flash
+      to elbow
+  4:
+    primary_action: PRRollMan
+    description: Starts at left elbow; in frame 1 ducks into the lane, later sets
+      down screen for 2
+  5:
+    primary_action: PRRollMan
+    description: Starts at right elbow; sets ball screen for 1 and pops/rolls
+shooters:
+- 1
+- 4
+- 5
+frames:
+- frame: 1
+  description: Horns alignment; 5 sets ball screen for 1, 4 ducks toward the lane
+    to receive a pass
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: cut
+    to_x: 82.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 5 flashes to the elbow off a screen, 4 pops out to the wing; 1 has
+    options to hit either
+  players:
+  - role: 1
+    x: 72.0
+    y: 18.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 78.0
+    y: 35.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 22.0
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 35.0
+- frame: 3
+  description: 2 and 3 set down screens for 4 and 5 to flash up to the elbows; 1 hits
+    5 at the elbow
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 5.0
+  - role: 4
+    x: 82.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 18.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 76.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 76.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

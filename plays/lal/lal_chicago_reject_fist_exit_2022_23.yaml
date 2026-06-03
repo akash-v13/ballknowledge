@@ -1,0 +1,100 @@
+id: lal_chicago_reject_fist_exit_2022_23
+name: Chicago Reject Fist Exit
+family: HC
+team: LAL
+season: 2022-23
+source_page: 30
+description: 1 passes to 4 and moves to set a down screen for 2, which is rejected
+  for a back cut. If 2 is not open, 4 passes back to 1, who drives baseline or comes
+  off ball screen from 4 as 2 runs off exit screen from 5 weak side.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Passes to 4, sets down screen for 2; later receives ball back, drives
+      baseline or uses ball screen from 4
+  2:
+    primary_action: Cut
+    description: Rejects the down screen with a back cut to the rim; later runs off
+      exit screen from 5
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Handoff
+    description: Receives pass from 1, can hit 2 on backdoor; later screens for 1
+      on ball screen
+  5:
+    primary_action: PRRollMan
+    description: Sets exit screen on weak side for 2
+shooters:
+- 1
+- 2
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 4 and goes to set down screen for 2; 2 rejects the screen
+    with a back cut. If not open, 4 passes back to 1.
+  players:
+  - role: 1
+    x: 75.0
+    y: 22.0
+  - role: 2
+    x: 72.0
+    y: 8.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 40.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 1
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 22.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 1 drives baseline or uses ball screen from 4; 2 runs off exit screen
+    from 5 to the wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 8.0
+  - role: 2
+    x: 88.0
+    y: 33.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 18.0
+  - role: 5
+    x: 75.0
+    y: 40.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 90.0
+    to_y: 10.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 42.0

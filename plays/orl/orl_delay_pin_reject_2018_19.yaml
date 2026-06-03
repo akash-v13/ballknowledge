@@ -1,0 +1,60 @@
+id: orl_delay_pin_reject_2018_19
+name: Delay - Pin Reject
+family: HC
+team: ORL
+season: 2018-19
+source_page: 730
+description: 'Delay action: 1 passes to 5 stepping up; 2 rejects the pin-down and
+  back-cuts to the rim for the layup.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler at top, passes to 5 stepping up
+  2:
+    primary_action: Cut
+    description: Rejects the pin-down screen and back-cuts to the basket
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Steps up from the elbow to receive the pass and feed 2 cutting to
+      the rim
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 5 stepping up; 2 rejects the pin-down and cuts backdoor
+    to the rim, receiving from 5
+  players:
+  - role: 1
+    x: 76.0
+    y: 35.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2

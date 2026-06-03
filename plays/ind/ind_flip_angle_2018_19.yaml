@@ -1,0 +1,72 @@
+id: ind_flip_angle_2018_19
+name: Flip Angle
+family: HC
+team: IND
+season: 2018-19
+source_page: 361
+description: 2 dribbles at 1 for a flip handoff; 5 sets a back/angle screen for 2
+  cutting to the rim, then dives.
+roles:
+  1:
+    primary_action: Handoff
+    description: Receives flip handoff from 2 on the wing
+  2:
+    primary_action: Handoff
+    description: Dribbles at 1 and flips the ball to him, then cuts off 5's angle
+      screen to the rim
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer at the elbow extended
+  5:
+    primary_action: PRRollMan
+    description: Sets angle/back screen for 2 then rolls to the rim
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 2 dribbles at 1 for a flip handoff; 5 sets angle screen for 2 cutting
+    to rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 18.0
+  - role: 2
+    x: 75.0
+    y: 25.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: dribble_to
+    to_x: 73.0
+    to_y: 20.0
+  - actor_role: 2
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 30.0

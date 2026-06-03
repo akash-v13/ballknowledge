@@ -1,0 +1,66 @@
+id: okc_horns_flare_2018_19
+name: Horns Flare
+family: HC
+team: OKC
+season: 2018-19
+source_page: 677
+description: 3 (Durant) sets ballscreen and then cuts off flare screen.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top of key, uses 3's ballscreen
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer, target of pass after flare
+  3:
+    primary_action: OffScreen
+    description: Durant; sets ballscreen for 1, then cuts off 5's flare screen to
+      the wing
+  4:
+    primary_action: Spotup
+    description: Strong-side elbow/wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets flare screen for 3 after the ballscreen action
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 3 sets ballscreen for 1, then cuts off 5's flare screen; 1 dribbles
+    and passes to 3
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 18.0
+  - role: 4
+    x: 88.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 82.0
+    to_y: 42.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

@@ -1,0 +1,90 @@
+id: bkn_fist_up_2_knicks_2018_19
+name: Fist Up 2 - Knicks
+family: ATO
+team: BKN
+season: 2018-19
+source_page: 78
+description: 'After Time Out: 1 dribbles to wing while 5 sets a back screen for 2
+  (UCLA-style cut), then 5 sets a ball screen for 1 attacking the middle.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; dribbles up and uses 5's ball screen
+  2:
+    primary_action: OffScreen
+    description: Wing player; cuts off 5's back screen toward the basket
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side / opposite wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets back screen for 2, then sets ball screen for 1 and rolls
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles toward the wing; 5 sets a back screen for 2 cutting to the
+    rim; 4 spaces opposite
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 2
+  description: 5 comes up to set a ball screen for 1; 1 dribbles off it toward the
+    middle; 2 has cleared to weak-side corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 3.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1

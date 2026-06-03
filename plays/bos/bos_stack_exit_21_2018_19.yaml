@@ -1,0 +1,96 @@
+id: bos_stack_exit_21_2018_19
+name: Stack - Exit - 21
+family: HC
+team: BOS
+season: 2018-19
+source_page: 54
+description: 'Half court set: 1 dribbles off a stack screen from 3/5 at the elbow;
+  3 sets the screen and pops while 5 rolls to the rim; 2 lifts from the corner.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off the stack ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer who lifts to the wing
+  3:
+    primary_action: PRRollMan
+    description: Top of stack screener who pops after screening
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Bottom of stack screener who rolls to the rim
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles right off a stack screen set by 3 (with 5 behind); 2 prepares
+    to lift from the corner
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 25.0
+  - role: 4
+    x: 90.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 5.0
+- frame: 2
+  description: 1 turns the corner toward the rim; 5 rolls to the basket; 3 pops out;
+    2 lifts to the wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 78.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 25.0
+  - role: 4
+    x: 90.0
+    y: 47.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 86.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 22.0
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 10.0

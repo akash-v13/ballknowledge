@@ -1,0 +1,94 @@
+id: lal_snap_elbow_flip_2022_23
+name: Snap Elbow Flip
+family: HC
+team: LAL
+season: 2022-23
+source_page: 17
+description: 4 sets an elbow cross screen for 2, then the elbow player receives an
+  entry pass. 5 flips the ball back to 2, who can attack or receive a ball screen
+  from 5.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates the action with entry pass; clears through
+  2:
+    primary_action: PRBallHandler
+    description: Cuts off cross screen, receives flip from 5 and attacks off ball
+      screen
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets elbow cross screen for 2, then clears to corner
+  5:
+    primary_action: Handoff
+    description: Receives entry, flips ball to 2 and sets ball screen
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 4 sets elbow cross screen for 2; 1 enters to 5 at the elbow
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 22.0
+  - role: 3
+    x: 88.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 15.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 flips the ball back to 2, who can attack or receive a ball screen
+    from 5; 4 clears to the corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 33.0
+  - role: 3
+    x: 88.0
+    y: 45.0
+  - role: 4
+    x: 90.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 72.0
+    to_y: 30.0

@@ -1,0 +1,131 @@
+id: ind_elbow_sts_2018_19
+name: Elbow STS
+family: HC
+team: IND
+season: 2018-19
+source_page: 360
+description: 'Elbow Screen-the-Screener: 2 cuts to the rim while 1 dribbles over and
+  passes to 3; then 2 screens for 5 who curls to the elbow.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball, dribbles to wing and passes to 3
+  2:
+    primary_action: OffScreen
+    description: Cuts to the rim, then comes back to screen for 5 (screen-the-screener)
+  3:
+    primary_action: Spotup
+    description: Wing receiver / shooter on weak-side wing
+  4:
+    primary_action: PRRollMan
+    description: Sets screen at the elbow for 2's cut, then receives screen from 2
+  5:
+    primary_action: OffScreen
+    description: Curls off 2's screen to the elbow to receive the pass
+shooters:
+- 5
+- 3
+- 2
+frames:
+- frame: 1
+  description: 2 cuts off 4's elbow screen to the rim; 1 dribbles toward the wing
+    and passes to 3 in the corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 75.0
+    y: 3.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 83.0
+    y: 15.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 20.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 4 cuts to the basket; 2 screens for 5 who pops to the elbow; 3 passes
+    to 5
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 15.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 22.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+- frame: 3
+  description: 'After screen-the-screener: 4 screens for 3 who cuts to rim; 2 passes
+    to 5 at elbow and pops to wing'
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 3.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 20.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

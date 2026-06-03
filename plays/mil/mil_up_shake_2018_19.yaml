@@ -1,0 +1,91 @@
+id: mil_up_shake_2018_19
+name: Up - Shake
+family: ATO
+team: MIL
+season: 2018-19
+source_page: 493
+description: 'ATO: 3 sets a screen for 2 cutting up; 5 ball-screens for 1 who attacks;
+  3 pops out for spacing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; uses 5's ball screen to attack the middle
+  2:
+    primary_action: OffScreen
+    description: Cuts off 3's screen up to the elbow/top
+  3:
+    primary_action: PRRollMan
+    description: Sets screen for 2, then pops to the wing
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer on the wing
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then rolls
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 'Setup: 3 screens for 2 who cuts to the rim/elbow; 1 has the ball up
+    top with 4 on the wing'
+  players:
+  - role: 1
+    x: 75.0
+    y: 22.0
+  - role: 2
+    x: 86.0
+    y: 28.0
+  - role: 3
+    x: 86.0
+    y: 22.0
+  - role: 4
+    x: 75.0
+    y: 8.0
+  - role: 5
+    x: 86.0
+    y: 38.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 25.0
+- frame: 2
+  description: 5 sets ball screen for 1 who dribbles middle; 3 pops to the wing; 2
+    cuts up
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 30.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 75.0
+    y: 12.0
+  - role: 5
+    x: 82.0
+    y: 32.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 28.0
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 45.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 25.0

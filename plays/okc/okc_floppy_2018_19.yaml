@@ -1,0 +1,65 @@
+id: okc_floppy_2018_19
+name: Floppy
+family: HC
+team: OKC
+season: 2018-19
+source_page: 622
+description: Floppy action, both players look for quick shots off screens.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top of key, reads which side the cutters come off
+  2:
+    primary_action: OffScreen
+    description: Starts under basket, comes off 4's screen to the left wing/corner
+  3:
+    primary_action: OffScreen
+    description: Starts under basket, comes off 5's screen to the right wing/corner
+  4:
+    primary_action: PRRollMan
+    description: Sets floppy screen on the left side of the lane
+  5:
+    primary_action: PRRollMan
+    description: Sets floppy screen on the right side of the lane
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 'Floppy action: 2 and 3 start under the basket and come off staggered/side
+    screens from 4 and 5 for quick shots'
+  players:
+  - role: 1
+    x: 65.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 22.0
+  - role: 3
+    x: 88.0
+    y: 25.0
+  - role: 4
+    x: 86.0
+    y: 15.0
+  - role: 5
+    x: 86.0
+    y: 35.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 5.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

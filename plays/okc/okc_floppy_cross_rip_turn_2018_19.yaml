@@ -1,0 +1,125 @@
+id: okc_floppy_cross_rip_turn_2018_19
+name: Floppy Cross Rip Turn
+family: HC
+team: OKC
+season: 2018-19
+source_page: 625
+description: Floppy action with both players cutting to the wing; 4 sets cross screen
+  for 5; then 4 sets backscreen for 1 and turns to set down screen for 3.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with ball at top; uses 4's backscreen and gets shot off
+      down screen action
+  2:
+    primary_action: OffScreen
+    description: Floppy cutter to the wing
+  3:
+    primary_action: OffScreen
+    description: Cuts off 4's down screen for a shot
+  4:
+    primary_action: PRRollMan
+    description: Sets cross screen for 5, then backscreen for 1, then down screen
+      for 3
+  5:
+    primary_action: OffScreen
+    description: Receives cross screen from 4, cuts to wing
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 'Floppy action: 2 and 4 set screens; both players (2 and 5) cut to
+    the wings'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 22.0
+  - role: 3
+    x: 88.0
+    y: 28.0
+  - role: 4
+    x: 86.0
+    y: 15.0
+  - role: 5
+    x: 86.0
+    y: 35.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 5.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 4 sets cross screen for 5
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 10.0
+  - role: 3
+    x: 80.0
+    y: 42.0
+  - role: 4
+    x: 88.0
+    y: 25.0
+  - role: 5
+    x: 88.0
+    y: 33.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 86.0
+    to_y: 15.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2
+- frame: 3
+  description: 4 sets backscreen for 1, then turns and sets down screen for 3 to get
+    a shot
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 82.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 35.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 15.0

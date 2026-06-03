@@ -1,0 +1,67 @@
+id: dal_wing_dive_punch_2018_19
+name: Wing Dive Punch
+family: HC
+team: DAL
+season: 2018-19
+source_page: 138
+description: 1 dribbles toward 2 on the wing, 5 sets a flare/pin screen for 2 popping
+  out, while 4 dives to the rim for a post-up.
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler dribbles right toward 2; passes to 2 on the wing
+  2:
+    primary_action: Spotup
+    description: Wing receives pass after using 5's screen; entry passer to 4
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Cut
+    description: Dives from the weak-side block across the lane to post up for the
+      entry
+  5:
+    primary_action: PRRollMan
+    description: Sets pin/flare screen for 2 on the wing
+shooters:
+- 4
+- 2
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles right; 5 screens for 2; 4 dives across the lane to the rim;
+    2 receives pass and feeds 4 for post-up
+  players:
+  - role: 1
+    x: 72.0
+    y: 30.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 90.0
+    y: 48.0
+  - role: 4
+    x: 84.0
+    y: 35.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 38.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4

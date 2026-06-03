@@ -1,0 +1,51 @@
+id: lac_arrive_alone_2018_19
+name: Arrive Alone
+family: HC
+team: LAC
+season: 2018-19
+source_page: 379
+description: 5 sprints from the elbow toward 1 at the top of the key for a ball screen
+  as x5's defender drops; corners and wings spaced.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the top of the key, attacks off 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sprints from the elbow up to set a ball screen for 1, then rolls
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 5 sprints from the elbow up toward 1 to set a ball screen as x5 drops
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 3.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1

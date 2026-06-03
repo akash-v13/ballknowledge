@@ -1,0 +1,94 @@
+id: lac_21_chase_punch_vs_switch_2018_19
+name: 21 - Chase - Punch vs Switch
+family: HC
+team: LAC
+season: 2018-19
+source_page: 375
+description: 'Half court set: 1 dribbles at 2 for a chase action; vs switch, 2 cuts
+  to the rim while 5 screens for 2''s defender. On the counter, 1 passes to 2 popping
+  out and 5 and 4 cut to the rim.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler dribbles at 2 for chase action, then passes to 2 on
+      the switch counter
+  2:
+    primary_action: Cut
+    description: Receives chase, cuts hard to the rim off 5's screen vs switch; pops
+      back out to receive pass
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Cut
+    description: Cuts to the rim on the counter action
+  5:
+    primary_action: PRRollMan
+    description: Sets screen on 2's defender (the switching defender x1), then cuts
+      to the rim
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles at 2 for chase; 2 cuts to rim off 5's screen on the switching
+    defender x1
+  players:
+  - role: 1
+    x: 85.0
+    y: 15.0
+  - role: 2
+    x: 78.0
+    y: 10.0
+  - role: 3
+    x: 80.0
+    y: 48.0
+  - role: 4
+    x: 75.0
+    y: 35.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 12.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 2
+  description: 1 passes to 2 popping out; 5 and 4 cut to the rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 18.0
+  - role: 2
+    x: 72.0
+    y: 10.0
+  - role: 3
+    x: 80.0
+    y: 48.0
+  - role: 4
+    x: 75.0
+    y: 40.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 86.0
+    to_y: 28.0

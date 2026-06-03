@@ -1,0 +1,93 @@
+id: hou_thru_flare_2018_19
+name: Thru - Flare
+family: HC
+team: HOU
+season: 2018-19
+source_page: 348
+description: 1 passes to 4 and cuts through; 5 sets a flare screen for 3, then 1 receives
+  DHO from 5 and attacks while 2 lifts.
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball, passes to 4, cuts through, then receives
+      DHO from 5 and attacks
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer, lifts to wing
+  3:
+    primary_action: OffScreen
+    description: Comes off 5's flare screen to the weak-side wing for catch-and-shoot
+  4:
+    primary_action: Spotup
+    description: Receives entry pass from 1, then relocates to weak-side corner/wing
+  5:
+    primary_action: Handoff
+    description: Sets flare screen for 3, then delivers DHO to 1
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 4 at the wing and cuts through to weak side; 5 sets flare
+    screen for 3
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 48.0
+  - role: 3
+    x: 75.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 5.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+- frame: 2
+  description: 5 dribbles into DHO with 1; 4 passes to 3 on flare; 2 lifts
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 88.0
+    y: 33.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 40.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 45.0

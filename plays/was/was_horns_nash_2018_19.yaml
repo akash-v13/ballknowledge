@@ -1,0 +1,86 @@
+id: was_horns_nash_2018_19
+name: Horns Nash
+family: HC
+team: WAS
+season: 2018-19
+source_page: 931
+description: 'Horns set: 1 passes to 2 off a stagger from 5 and 1, then 1 uses a DHO/ball
+  screen from 5 to attack the rim while 2 cuts to the basket.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, passes to 2, then uses handoff/ball screen from
+      5 and attacks the rim
+  2:
+    primary_action: OffScreen
+    description: Pops to wing off stagger, then cuts to basket
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screen at elbow, then handoff/ball screen for 1
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 2 coming off stagger screens from 5 and 1 at the elbows
+  players:
+  - role: 1
+    x: 72.0
+    y: 28.0
+  - role: 2
+    x: 78.0
+    y: 18.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 78.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+- frame: 2
+  description: 2 cuts to the basket; 1 uses a DHO/ball screen from 5 and drives to
+    the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 18.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 78.0
+    y: 30.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 86.0
+    to_y: 25.0

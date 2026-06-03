@@ -1,0 +1,100 @@
+id: lal_t_curls_inbound_2022_23
+name: T Curls Inbound
+family: SLOB
+team: LAL
+season: 2022-23
+source_page: 67
+description: First, 1 cuts around 2 to the strong side corner. Then, 2 cuts around
+  3 to the rim, then clears to the opposite corner. Just after 2 curls around 3, 5
+  curls around 3 as well to the rim. Inbounder looks to pass to any open cutter. Then
+  3 pops out towards half court to receive the inbounds pass. Used to get ball inbounded
+  to run out clock at end of game when winning.
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts around 2 to the strong-side corner
+  2:
+    primary_action: OffScreen
+    description: Screen for 1, then curls around 3 to the rim and clears to opposite
+      corner
+  3:
+    primary_action: Spotup
+    description: Stack screener; pops out toward half court to receive inbound pass
+  4:
+    primary_action: Spotup
+    description: Inbounder; looks for open cutter or passes to 3 popping out
+  5:
+    primary_action: OffScreen
+    description: Curls around 3 to the rim just after 2
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 cuts around 2 to strong corner; 2 curls around 3 to rim then opposite
+    corner; 5 curls around 3 to rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 15.0
+  - role: 2
+    x: 80.0
+    y: 22.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 94.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 35.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: 3 pops out toward half court to receive the inbound pass
+  players:
+  - role: 1
+    x: 80.0
+    y: 5.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 70.0
+    y: 25.0
+  - role: 4
+    x: 94.0
+    y: 5.0
+  - role: 5
+    x: 75.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 65.0
+    to_y: 25.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3

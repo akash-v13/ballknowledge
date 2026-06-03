@@ -1,0 +1,101 @@
+id: lal_snap_stack_up_2022_23
+name: Snap Stack Up
+family: HC
+team: LAL
+season: 2022-23
+source_page: 15
+description: 'Horns set: 4 sets an elbow cross screen for 3 for an entry pass at the
+  wing; after the pass, 1 cuts to the rim. Then 4 sets a ball screen for 3 and rolls;
+  1 sets a back screen on x4 to clear a lob for 4. 3 looks to drive, hit the lob,
+  hit a shooter on a kickout, or pass back to 1.'
+roles:
+  1:
+    primary_action: Cut
+    description: Passes to 3 at wing, then cuts to the rim and sets a back screen
+      on x4 to clear a lob for 4
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: PRBallHandler
+    description: Receives entry at wing, attacks off 4's ball screen with drive/lob/kick
+      options
+  4:
+    primary_action: PRRollMan
+    description: Sets elbow cross screen for 3, then ball screens for 3 and rolls
+      (lob target)
+  5:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+shooters:
+- 3
+- 4
+- 2
+frames:
+- frame: 1
+  description: 4 sets elbow cross screen for 3; 1 passes to 3 and cuts to the rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 28.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 92.0
+    y: 5.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 82.0
+    to_y: 42.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: 4 sets a ball screen for 3 and rolls; 1 sets a back screen on x4 for
+    4 to clear for a lob
+  players:
+  - role: 1
+    x: 82.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 35.0
+  - role: 4
+    x: 82.0
+    y: 30.0
+  - role: 5
+    x: 92.0
+    y: 5.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 1
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 25.0

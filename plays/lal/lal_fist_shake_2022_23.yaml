@@ -1,0 +1,64 @@
+id: lal_fist_shake_2022_23
+name: Fist Shake
+family: HC
+team: LAL
+season: 2022-23
+source_page: 42
+description: 4 sets a ball screen for the ball handler, then rolls as the weak-side
+  corner player lifts to the wing.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler attacking off 4's ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner player who lifts to the wing
+  3:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 and rolls to the rim
+  5:
+    primary_action: Spotup
+    description: Weak-side high spacer
+shooters:
+- 1
+- 4
+- 2
+frames:
+- frame: 1
+  description: 4 ball-screens for 1; 4 rolls to the rim; 2 lifts from corner to the
+    wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 35.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 4
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 8.0

@@ -1,0 +1,97 @@
+id: orl_nash_shake_2018_19
+name: Nash Shake
+family: HC
+team: ORL
+season: 2018-19
+source_page: 738
+description: 1 dribbles up; 5 sets a screen for 4 who curls to the rim while 2 lifts
+  to the wing; 3 down to corner. Then 5 ball-screens for 1 with 4 popping.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with the dribble; uses 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Lifts from corner to wing
+  3:
+    primary_action: Spotup
+    description: Drops from wing to corner
+  4:
+    primary_action: OffScreen
+    description: Cuts off 5's screen toward the rim/elbow, then pops
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 4, then sets ball screen for 1
+shooters:
+- 1
+- 4
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles up top; 5 screens for 4 cutting to the rim; 2 lifts to wing
+  players:
+  - role: 1
+    x: 92.0
+    y: 30.0
+  - role: 2
+    x: 78.0
+    y: 2.0
+  - role: 3
+    x: 78.0
+    y: 48.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 84.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+- frame: 2
+  description: 5 sets ball screen for 1; 4 pops; 3 drops to corner; 2 spaces wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 28.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 78.0
+    y: 48.0
+  - role: 4
+    x: 85.0
+    y: 15.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 20.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 48.0

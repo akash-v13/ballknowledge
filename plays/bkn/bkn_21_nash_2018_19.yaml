@@ -1,0 +1,65 @@
+id: bkn_21_nash_2018_19
+name: 21 - Nash
+family: HC
+team: BKN
+season: 2018-19
+source_page: 90
+description: 1 passes to 2 and gets a side ball screen from 5; 4 sets a back screen
+  for 3 cutting to the rim while 2 attacks off the dribble.
+roles:
+  1:
+    primary_action: Spotup
+    description: Initiator; passes to 2 then spaces
+  2:
+    primary_action: PRBallHandler
+    description: Receives pass and attacks off 5's ball screen toward the basket
+  3:
+    primary_action: Cut
+    description: Cuts off 4's back screen to the rim from the weak-side wing
+  4:
+    primary_action: PRRollMan
+    description: Sets back screen for 3 at the weak-side elbow
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 2 on the wing
+shooters:
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 passes to 2 on the wing; 5 sets ball screen for 2; 4 back-screens
+    for 3 cutting to the rim
+  players:
+  - role: 1
+    x: 80.0
+    y: 28.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 78.0
+    y: 2.0
+  - role: 4
+    x: 82.0
+    y: 10.0
+  - role: 5
+    x: 80.0
+    y: 33.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 22.0

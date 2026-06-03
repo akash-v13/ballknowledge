@@ -1,0 +1,60 @@
+id: hou_delay_inverted_pick_roll_2018_19
+name: Delay - Inverted Pick & Roll
+family: HC
+team: HOU
+season: 2018-19
+source_page: 309
+description: 'Inverted PnR: 5 passes to 1, then 5 sets a ball screen for 1 who attacks
+  to the rim.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Receives pass from 5 and attacks off the inverted ball screen to
+      the rim
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Passes to 1, then sets the inverted ball screen (big-on-guard inverted
+      PnR)
+shooters:
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 passes back to 1, then sets a ball screen; 1 dribbles off the screen
+    and attacks the rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 33.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 10.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 92.0
+    to_y: 25.0

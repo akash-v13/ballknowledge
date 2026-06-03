@@ -1,0 +1,86 @@
+id: tor_13_pop_2018_19
+name: 13 - Pop
+family: HC
+team: TOR
+season: 2018-19
+source_page: 810
+description: 'Half court set: 1 dribbles toward the top, 3 sets a ball screen and
+  pops to the wing for a catch-and-shoot.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; uses 3's ball screen at the top
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets a ball screen for 1 and pops to the wing
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Spotup
+    description: Spaces near the rim/short corner
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 3 sets a ball screen for 1 at the top of the key
+  players:
+  - role: 1
+    x: 70.0
+    y: 30.0
+  - role: 2
+    x: 92.0
+    y: 48.0
+  - role: 3
+    x: 76.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 2.0
+  - role: 5
+    x: 88.0
+    y: 32.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 18.0
+- frame: 2
+  description: 3 pops to the wing after the screen; 1 has dribbled into the action
+  players:
+  - role: 1
+    x: 75.0
+    y: 30.0
+  - role: 2
+    x: 92.0
+    y: 48.0
+  - role: 3
+    x: 75.0
+    y: 15.0
+  - role: 4
+    x: 92.0
+    y: 2.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 28.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 12.0

@@ -1,0 +1,64 @@
+id: tor_end_of_game_get_it_in_2018_19
+name: End of Game - Get It In
+family: EOG
+team: TOR
+season: 2018-19
+source_page: 808
+description: 'Sideline inbound near halfcourt: 4 cuts up to receive the inbound from
+  3 while 1 cuts hard to the rim for the long pass.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Stacked at FT line; clears to halfcourt as a release
+  2:
+    primary_action: Spotup
+    description: Stacked at FT line; weak-side release option
+  3:
+    primary_action: Spotup
+    description: Inbounder near halfcourt sideline
+  4:
+    primary_action: OffScreen
+    description: Cuts up from the FT-line stack to receive the inbound pass
+  5:
+    primary_action: Cut
+    description: Stacked at FT line; primary cut to the rim for the score
+shooters:
+- 5
+- 4
+- 1
+frames:
+- frame: 1
+  description: 3 inbounds from sideline near halfcourt; 4 pops up to catch, 5 cuts
+    hard to the rim, 1 releases to halfcourt
+  players:
+  - role: 1
+    x: 75.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 32.0
+  - role: 3
+    x: 50.0
+    y: 2.0
+  - role: 4
+    x: 75.0
+    y: 25.0
+  - role: 5
+    x: 75.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 68.0
+    to_y: 12.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 50.0
+    to_y: 25.0

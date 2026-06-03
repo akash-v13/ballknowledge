@@ -1,0 +1,92 @@
+id: lal_dunker_down_flip_follow_pin_2022_23
+name: Dunker Down Flip Follow Pin
+family: HC
+team: LAL
+season: 2022-23
+source_page: 39
+description: 5 sets a down screen for the dunker (4), who gets the ball swung to them;
+  the passer (2) then follows their pass with a ball screen and roll/pop, while the
+  down screener (5) comes off an exit screen to the corner.
+roles:
+  1:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  2:
+    primary_action: PRBallHandler
+    description: Receives ball from 2 off the down screen, then uses 2's follow ball
+      screen
+  3:
+    primary_action: Spotup
+    description: Weak-side wing; sets exit screen for 5 to the corner
+  4:
+    primary_action: OffScreen
+    description: Dunker comes off 5's down screen, then attacks off 2's follow ball
+      screen
+  5:
+    primary_action: PRRollMan
+    description: Sets initial down screen, then exits off 3's screen to the corner
+shooters:
+- 4
+- 2
+- 5
+frames:
+- frame: 1
+  description: 5 sets a down screen for 4; ball is swung to 4
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 30.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 25.0
+  - role: 5
+    x: 86.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 22.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 2 follows pass with a ball screen for 4 and rolls/pops; 5 comes off
+    exit screen to the corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 92.0
+    y: 45.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 70.0
+    to_y: 18.0
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 45.0

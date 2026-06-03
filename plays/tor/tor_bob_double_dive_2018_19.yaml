@@ -1,0 +1,71 @@
+id: tor_bob_double_dive_2018_19
+name: BOB Double Dive
+family: BOB
+team: TOR
+season: 2018-19
+source_page: 806
+description: 'Baseline OOB: 4 and 5 set staggered/double screens; 2 cuts off them
+  to receive the inbound pass while 4 and 5 dive to the basket.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the baseline; passes to 2 coming off the double screen
+  2:
+    primary_action: OffScreen
+    description: Cuts off the double screen from 4 and 5 to the elbow/FT-line area
+      to receive the inbound
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets first screen for 2, then dives to the rim
+  5:
+    primary_action: PRRollMan
+    description: Sets second screen for 2, then dives to the rim
+shooters:
+- 2
+- 5
+- 4
+frames:
+- frame: 1
+  description: 4 and 5 set a double screen for 2 who cuts to the FT line; 1 inbounds
+    to 2; 4 and 5 dive to the rim
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 86.0
+    y: 18.0
+  - role: 3
+    x: 86.0
+    y: 3.0
+  - role: 4
+    x: 86.0
+    y: 24.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 28.0

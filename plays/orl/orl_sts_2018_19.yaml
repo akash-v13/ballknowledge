@@ -1,0 +1,67 @@
+id: orl_sts_2018_19
+name: STS
+family: HC
+team: ORL
+season: 2018-19
+source_page: 746
+description: 'Half court set: 5 sets a screen the screener action - 5 screens for
+  4 cutting to the basket, then 5 pops out to receive the pass from 1.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the wing, passes to 5 popping out
+  2:
+    primary_action: OffScreen
+    description: Cuts up off screen from 5 to the elbow/lane
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Cut
+    description: Cuts from the wing to the basket off 5's screen
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 4, then pops out to the wing to receive the pass
+shooters:
+- 5
+- 2
+- 4
+frames:
+- frame: 1
+  description: 5 screens for 4 cutting to the rim, then pops out to the wing for a
+    pass from 1; 2 cuts up to the elbow
+  players:
+  - role: 1
+    x: 78.0
+    y: 32.0
+  - role: 2
+    x: 86.0
+    y: 24.0
+  - role: 3
+    x: 80.0
+    y: 48.0
+  - role: 4
+    x: 85.0
+    y: 12.0
+  - role: 5
+    x: 86.0
+    y: 26.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 22.0
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 24.0
+  - actor_role: 5
+    type: cut
+    to_x: 82.0
+    to_y: 30.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

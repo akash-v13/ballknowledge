@@ -1,0 +1,119 @@
+id: det_step_ato_2018_19
+name: Step ATO
+family: ATO
+team: DET
+season: 2018-19
+source_page: 236
+description: 'Step ATO: 1 dribbles off a ball screen from 5 at the wing, attacking
+  middle while 4 lifts and 2 spaces; 5 then sets a back screen for 4 cutting to the
+  rim as 3 lifts.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler attacking off 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer; lifts on second action
+  4:
+    primary_action: Cut
+    description: Lifts to elbow then cuts off 5's back screen to the rim
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then back-screens for 4
+shooters:
+- 1
+- 4
+- 2
+frames:
+- frame: 1
+  description: 'Setup: 1 has ball on the wing, 5 comes up to set a ball screen; 2
+    in opposite corner, 4 in strong-side short corner, 3 in weak-side corner'
+  players:
+  - role: 1
+    x: 88.0
+    y: 45.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 85.0
+    y: 33.0
+  - role: 5
+    x: 78.0
+    y: 40.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 35.0
+- frame: 2
+  description: 1 has dribbled off the screen toward middle; 4 lifts; 2 spaces; 5 receives
+    pass
+  players:
+  - role: 1
+    x: 1111.0
+    y: 1111.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 78.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 40.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+- frame: 3
+  description: 5 dribbles to the elbow area; 2 sets a flare/back screen for 5 or 5
+    attacks; 5 sets a back screen for 4 cutting to the basket; 3 lifts from corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 18.0
+  - role: 3
+    x: 75.0
+    y: 3.0
+  - role: 4
+    x: 85.0
+    y: 25.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 82.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 3.0

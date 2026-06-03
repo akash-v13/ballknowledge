@@ -1,0 +1,109 @@
+id: sas_cross_5_2018_19
+name: Cross 5
+family: HC
+team: SAS
+season: 2018-19
+source_page: 787
+description: 'Half court set: 5 sets a cross-screen for 2 to flash to the elbow/middle;
+  1 enters to 2 who looks for 3 cutting to the rim.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Point guard initiates from the top, makes the entry pass
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's cross-screen to the middle to receive the entry pass
+  3:
+    primary_action: Cut
+    description: Cuts to the basket from the weak-side wing for a layup
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets a cross-screen at the basket area for 2
+shooters:
+- 3
+- 2
+- 1
+frames:
+- frame: 1
+  description: 5 sets a cross-screen for 2; 2 flashes to the middle to receive the
+    pass from 1
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 33.0
+  - role: 3
+    x: 80.0
+    y: 15.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 88.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 3 cuts to the basket; 2 looks to deliver the pass to 3 at the rim
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 22.0
+  - role: 3
+    x: 82.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 42.0
+  - role: 5
+    x: 88.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+- frame: 3
+  description: 'Initial alignment: 5 at strong-side block, 2 on strong-side wing,
+    4 on weak-side wing, 3 in weak-side corner area, 1 up top'
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 42.0
+  - role: 3
+    x: 75.0
+    y: 12.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 86.0
+    y: 20.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 48.0

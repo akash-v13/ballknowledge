@@ -1,0 +1,52 @@
+id: lal_corner_wing_2022_23
+name: Corner -> Wing
+family: HC
+team: LAL
+season: 2022-23
+source_page: 10
+description: 'On a pass from the corner to the wing, options are: 1) The opposite
+  slot sets a ball screen. 2) The receiver passes to the corner/slot or drives at
+  the corner/slot to initiate another flow option.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Passes from corner to wing
+  2:
+    primary_action: Spotup
+    description: Strong-side slot spacer
+  3:
+    primary_action: Spotup
+    description: Wing receiver
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: Postup
+    description: Inside player at the rim
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 passes from corner to 3 on the wing
+  players:
+  - role: 1
+    x: 90.0
+    y: 5.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 80.0
+    y: 10.0
+  - role: 4
+    x: 80.0
+    y: 42.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

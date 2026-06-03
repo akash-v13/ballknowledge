@@ -1,0 +1,62 @@
+id: okc_veer_2018_19
+name: Veer
+family: HC
+team: OKC
+season: 2018-19
+source_page: 666
+description: 5 fakes ballscreen and sets pindown screen for 3.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top of key, passes to 3 coming off pindown
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's pindown screen to receive pass
+  4:
+    primary_action: Spotup
+    description: High post / elbow spacer
+  5:
+    primary_action: PRRollMan
+    description: Fakes ballscreen for 1, then sets pindown screen for 3
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 5 fakes ballscreen for 1 and sets pindown screen for 3, who curls to
+    the strong-side area for the pass
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 15.0
+  - role: 4
+    x: 86.0
+    y: 28.0
+  - role: 5
+    x: 84.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 20.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 47.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

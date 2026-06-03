@@ -1,0 +1,108 @@
+id: lal_zipper_touch_veer_2022_23
+name: Zipper Touch Veer
+family: SLOB
+team: LAL
+season: 2022-23
+source_page: 67
+description: 1 zipper cuts off of 4 for the inbound pass at the top of the key. The
+  inbounder then runs behind the cutter to receive the ball back. 4 clears to the
+  corner. 5 sets a ball screen for 2, then immediately sprints into a down screen
+  for 1. 2 looks to drive laterally and engage the ball screener's defender in their
+  drop/hedge, then pass to the shooter coming off the down screen.
+roles:
+  1:
+    primary_action: OffScreen
+    description: Zipper cuts off 4 to the top of the key for the inbound, then comes
+      off 5's down screen as the shooter
+  2:
+    primary_action: PRBallHandler
+    description: Inbounder; passes in, runs behind cutter to receive ball back, attacks
+      off 5's ball screen
+  3:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets initial zipper screen for 1, then clears to the corner
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 2, then sprints into a down screen for 1
+shooters:
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 zipper cuts off 4 to top of key; 2 inbounds and follows for handback;
+    4 clears to corner
+  players:
+  - role: 1
+    x: 80.0
+    y: 22.0
+  - role: 2
+    x: 94.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 85.0
+    y: 35.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+- frame: 2
+  description: 5 ball screens for 2 then sprints into down screen for 1; 2 drives
+    laterally and looks for 1 coming off
+  players:
+  - role: 1
+    x: 75.0
+    y: 10.0
+  - role: 2
+    x: 76.0
+    y: 25.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 75.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 72.0
+    to_y: 30.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 72.0
+    to_y: 15.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1

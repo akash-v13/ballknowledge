@@ -1,0 +1,112 @@
+id: lal_pin_touch_step_veer_2022_23
+name: Pin Touch Step Veer
+family: HC
+team: LAL
+season: 2022-23
+source_page: 44
+description: Off-ball slot pin downs for the corner; ball is flipped back to original
+  handler; down screener sets ball screen then flares for slot. 2 looks to drive,
+  hit shooter, or hit screener rolling.
+roles:
+  1:
+    primary_action: Spotup
+    description: Opposite slot/wing spacer
+  2:
+    primary_action: PRBallHandler
+    description: Corner player who receives pin down, then attacks off ball screen
+  3:
+    primary_action: OffScreen
+    description: Original ball handler in slot; sets pin down for 2, receives flip
+      back, then flares off ball screen
+  4:
+    primary_action: Spotup
+    description: Opposite wing/baseline spacer
+  5:
+    primary_action: PRRollMan
+    description: Down screener who then sets ball screen and rolls
+shooters:
+- 2
+- 3
+- 5
+frames:
+- frame: 1
+  description: 3 sets a pin down for 2 in the corner; 5 passes to 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 8.0
+  - role: 4
+    x: 75.0
+    y: 35.0
+  - role: 5
+    x: 80.0
+    y: 20.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 10.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 2 flips the ball back to 3, the original ball handler
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 12.0
+  - role: 3
+    x: 75.0
+    y: 22.0
+  - role: 4
+    x: 75.0
+    y: 35.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+- frame: 3
+  description: 5 sets ball screen for 3, then flares; 2 stays in corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 85.0
+    y: 10.0
+  - role: 3
+    x: 72.0
+    y: 22.0
+  - role: 4
+    x: 75.0
+    y: 35.0
+  - role: 5
+    x: 74.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 70.0
+    to_y: 18.0
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

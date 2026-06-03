@@ -1,0 +1,59 @@
+id: okc_1_3_pnr_2018_19
+name: 1-3 PNR
+family: HC
+team: OKC
+season: 2018-19
+source_page: 581
+description: Pick & Roll set run with Russell Westbrook and Kevin Durant. 3 sets a
+  ball screen for 1 and pops while 5 lifts to the weak side.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Westbrook; attacks off 3's ball screen at the top
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Durant; sets the ball screen for 1 and pops
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Spotup
+    description: Lifts from the basket area to the weak-side wing
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 sets ball screen for 1; 1 dribbles off; 5 lifts weak side
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 22.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 86.0
+    y: 35.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 42.0

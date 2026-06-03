@@ -1,0 +1,67 @@
+id: bos_strong_quick_curl_2018_19
+name: Strong - Quick Curl
+family: HC
+team: BOS
+season: 2018-19
+source_page: 60
+description: 'Half court set: 4 sets a screen for 5 who curls to the elbow to receive
+  a pass from 1, while 2 cuts baseline to the weak side.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the wing; passes to 5 curling off screen
+  2:
+    primary_action: Cut
+    description: Strong-side wing; cuts baseline to weak side
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets a screen for 5 in the lane
+  5:
+    primary_action: OffScreen
+    description: Curls off 4's screen to the elbow, catches and attacks
+shooters:
+- 5
+- 1
+- 3
+frames:
+- frame: 1
+  description: 4 screens for 5 who curls to the elbow; 1 passes to 5; 2 cuts baseline
+    to weak side; 5 attacks off the dribble
+  players:
+  - role: 1
+    x: 70.0
+    y: 32.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 83.0
+    y: 18.0
+  - role: 5
+    x: 87.0
+    y: 22.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 82.0
+    to_y: 28.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 47.0

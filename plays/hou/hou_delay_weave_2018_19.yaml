@@ -1,0 +1,120 @@
+id: hou_delay_weave_2018_19
+name: Delay - Weave
+family: HC
+team: HOU
+season: 2018-19
+source_page: 313
+description: 'Delay weave action: 1 passes to 5 at the elbow and cuts off, then 5
+  hands off to 4 who hands off to 2 with 3 spacing.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball, passes to 5 then cuts through
+  2:
+    primary_action: Handoff
+    description: Receives the final dribble handoff from 4 on the wing
+  3:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer; lifts to wing
+  4:
+    primary_action: Handoff
+    description: Receives DHO from 5 then hands off to 2
+  5:
+    primary_action: Handoff
+    description: Delay big at the elbow; receives pass from 1 and hands off to 4
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 5 at elbow and cuts; 3 lifts from corner to wing
+  players:
+  - role: 1
+    x: 90.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 72.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 15.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 48.0
+- frame: 2
+  description: 5 dribble-handoffs to 4 who dribbles across; 4 hands off to 2 on the
+    wing; 3 cuts back down
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 75.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: handoff_to
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 2
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 45.0
+- frame: 3
+  description: 2 attacks off the handoff; 5 dribbles middle; 1 spaces opposite wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 12.0
+  - role: 3
+    x: 85.0
+    y: 45.0
+  - role: 4
+    x: 94.0
+    y: 48.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 18.0
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 25.0

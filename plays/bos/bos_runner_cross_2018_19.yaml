@@ -1,0 +1,94 @@
+id: bos_runner_cross_2018_19
+name: Runner - Cross
+family: ATO
+team: BOS
+season: 2018-19
+source_page: 29
+description: 'After Time Out: 2 uses staggered screens from 5 and 4 to runner cut
+  to the rim; 1 dribbles off 2''s screen and passes to 3 on the wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler, dribbles off 2's screen and passes to 3
+  2:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 at the elbow, then runner cuts off 5 and 4's
+      staggered screens to the rim
+  3:
+    primary_action: Spotup
+    description: Receives pass on the wing for shot/attack
+  4:
+    primary_action: PRRollMan
+    description: Second screener in stagger near the elbow for 2's runner cut
+  5:
+    primary_action: PRRollMan
+    description: First screener in stagger near the strong-side block for 2's runner
+      cut
+shooters:
+- 3
+- 2
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles off 2's ball screen; 2 then runner cuts off staggered screens
+    from 5 and 4; 1 passes to 3 on the wing
+  players:
+  - role: 1
+    x: 85.0
+    y: 28.0
+  - role: 2
+    x: 78.0
+    y: 22.0
+  - role: 3
+    x: 80.0
+    y: 8.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 2 has cut to the rim off 5 and 4's staggered screens; 3 has the ball
+    on the wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 10.0
+  - role: 2
+    x: 90.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 15.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 82.0
+    y: 35.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2

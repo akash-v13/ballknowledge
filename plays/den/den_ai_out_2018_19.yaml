@@ -1,0 +1,86 @@
+id: den_ai_out_2018_19
+name: AI - Out
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 142
+description: 'After Time Out: 2 comes off staggered screens from 5 and 4 across the
+  lane to the weak-side wing; 1 swings the pass to 5 popping to the wing.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at the top; passes to the shooter coming off the staggers
+  2:
+    primary_action: OffScreen
+    description: Cuts from strong-side block off staggered screens (5 then 4) across
+      the lane to the weak-side wing
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer / outlet
+  4:
+    primary_action: PRRollMan
+    description: Second screener in the stagger near the strong-side elbow
+  5:
+    primary_action: PRRollMan
+    description: First screener in the stagger; pops to the wing to receive pass from
+      1
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 2 cuts off staggered screens from 5 and 4 across to the weak-side wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 42.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 88.0
+    y: 20.0
+  - role: 5
+    x: 88.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 85.0
+    to_y: 8.0
+- frame: 2
+  description: 5 pops to the wing; 1 passes to 5
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 8.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 86.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 40.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

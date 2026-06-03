@@ -1,0 +1,63 @@
+id: tor_fist_indiana_2018_19
+name: Fist Indiana
+family: ATO
+team: TOR
+season: 2018-19
+source_page: 800
+description: 'ATO: 3 dribbles up while 5 sets a ball screen and 1 sets a back screen
+  for 4 to cut to the corner.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Sets back screen for 4, then available as shooter
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  3:
+    primary_action: PRBallHandler
+    description: Dribbles off 5's ball screen to attack
+  4:
+    primary_action: Cut
+    description: Cuts off 1's back screen to the weak-side corner
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 3, then rolls
+shooters:
+- 3
+- 4
+- 2
+frames:
+- frame: 1
+  description: 3 dribbles up using 5's ball screen; 1 back-screens for 4 cutting to
+    the corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 8.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 70.0
+    y: 30.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 76.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 76.0
+    to_y: 28.0
+  - actor_role: 1
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 2.0

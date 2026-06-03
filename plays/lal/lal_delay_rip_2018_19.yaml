@@ -1,0 +1,91 @@
+id: lal_delay_rip_2018_19
+name: Delay - Rip
+family: HC
+team: LAL
+season: 2018-19
+source_page: 459
+description: 'Delay action: 1 cuts off a back screen from 3 (Rip cut) to the rim for
+  a lob; 5 then sets a ball screen for 1 in the second action.'
+roles:
+  1:
+    primary_action: Cut
+    description: Rips off 3's back screen to the rim, then receives ball screen from
+      5
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets back screen (Rip) for 1 cutting to the rim
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Has ball at top, hits 1 on the rip cut, then sets ball screen for
+      1
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 5 has ball at top of key; 3 sets back screen for 1 who rips to the
+    rim; 5 looks to hit 1 with a pass
+  players:
+  - role: 1
+    x: 75.0
+    y: 22.0
+  - role: 2
+    x: 92.0
+    y: 48.0
+  - role: 3
+    x: 86.0
+    y: 12.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 5 follows pass and sets ball screen for 1; 3 clears to weak-side corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 48.0
+  - role: 3
+    x: 75.0
+    y: 35.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 28.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 35.0

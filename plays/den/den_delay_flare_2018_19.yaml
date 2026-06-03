@@ -1,0 +1,56 @@
+id: den_delay_flare_2018_19
+name: Delay - Flare
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 153
+description: 'ATO Delay action: 1 passes to 5 popping out, 2 cuts up off a flare/back
+  action toward the wing for a shot.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator with the ball at the wing; passes to 5 at the top
+  2:
+    primary_action: OffScreen
+    description: Cuts from the strong-side block up to the wing off the flare action
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer at the elbow/wing
+  5:
+    primary_action: PRRollMan
+    description: Pops to the top of the key to receive the pass and swing/feed 2
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 has the ball on the strong-side wing; 2 cuts up from the block to
+    the wing; 1 passes to 5 popping to the top of the key.
+  players:
+  - role: 1
+    x: 75.0
+    y: 10.0
+  - role: 2
+    x: 85.0
+    y: 18.0
+  - role: 3
+    x: 75.0
+    y: 40.0
+  - role: 4
+    x: 78.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 12.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

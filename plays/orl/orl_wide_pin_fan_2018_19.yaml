@@ -1,0 +1,59 @@
+id: orl_wide_pin_fan_2018_19
+name: Wide Pin - Fan
+family: HC
+team: ORL
+season: 2018-19
+source_page: 748
+description: 5 sets a wide pin-down screen for 2 who pops out to the wing to receive
+  a pass from 1.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top, passes to 2 coming off the pin-down
+  2:
+    primary_action: OffScreen
+    description: Starts on weak-side block, comes off 5's wide pin-down screen out
+      to the wing
+  3:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner / wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets wide pin-down screen for 2
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 5 sets wide pin-down for 2; 2 pops to wing; 1 passes to 2
+  players:
+  - role: 1
+    x: 70.0
+    y: 30.0
+  - role: 2
+    x: 88.0
+    y: 5.0
+  - role: 3
+    x: 82.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 82.0
+    to_y: 8.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

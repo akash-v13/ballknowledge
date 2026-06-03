@@ -1,0 +1,96 @@
+id: was_flip_ram_2018_19
+name: Flip Ram
+family: ATO
+team: WAS
+season: 2018-19
+source_page: 917
+description: 'ATO Flip Ram: 2 sets a ram screen for 5, who then sets a ball screen
+  for 1; 3 lifts and receives a flip handoff from 1.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; passes to 3, gets ball back via DHO/flip, attacks off
+      5's ball screen
+  2:
+    primary_action: PRRollMan
+    description: Sets ram screen for 5 then dives/posts
+  3:
+    primary_action: Handoff
+    description: Lifts from corner to receive flip from 1, then hands back / runs
+      action
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer
+  5:
+    primary_action: PRRollMan
+    description: Receives ram screen from 2, then sets ball screen for 1 and rolls
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles, flips ball to 3 lifting from corner; 2 sets ram screen
+    for 5
+  players:
+  - role: 1
+    x: 70.0
+    y: 15.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 72.0
+    y: 8.0
+  - role: 4
+    x: 88.0
+    y: 33.0
+  - role: 5
+    x: 88.0
+    y: 17.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 12.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+- frame: 2
+  description: 5 comes off ram screen to set ball screen for 1; 2 slips to rim; 3
+    clears to corner
+  players:
+  - role: 1
+    x: 72.0
+    y: 20.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 40.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 45.0

@@ -1,0 +1,93 @@
+id: was_oklahoma_empty_2018_19
+name: Oklahoma Empty
+family: HC
+team: WAS
+season: 2018-19
+source_page: 927
+description: 'Empty-side ball screen action: 1 dribbles off 5''s screen while 3 sets
+  a flare/back screen for 5; on the second action 3 cuts off 5''s screen toward the
+  rim and receives a pass from 1.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; dribbles off 5's ball screen, then hits 3 cutting
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Sets initial screen for 5, then cuts off 5's screen toward the rim
+      for the finish
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer (empty corner)
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then screens for 3 cutting to the rim
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles off 5's ball screen at the elbow; 3 sets a screen for 5
+  players:
+  - role: 1
+    x: 80.0
+    y: 8.0
+  - role: 2
+    x: 75.0
+    y: 47.0
+  - role: 3
+    x: 80.0
+    y: 22.0
+  - role: 4
+    x: 75.0
+    y: 3.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+- frame: 2
+  description: 5 screens for 3 who cuts to the rim and receives the pass from 1
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 47.0
+  - role: 3
+    x: 80.0
+    y: 20.0
+  - role: 4
+    x: 75.0
+    y: 3.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

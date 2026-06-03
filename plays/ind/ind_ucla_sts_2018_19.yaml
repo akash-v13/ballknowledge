@@ -1,0 +1,89 @@
+id: ind_ucla_sts_2018_19
+name: UCLA STS
+family: HC
+team: IND
+season: 2018-19
+source_page: 370
+description: 'UCLA Screen-the-Screener: 1 passes to 2 and makes a UCLA cut off 4''s
+  screen; then 3 screens for 4 who pops to the wing.'
+roles:
+  1:
+    primary_action: Cut
+    description: Initiates with the ball, passes to 2 and UCLA cuts off 4's screen
+      to the basket
+  2:
+    primary_action: Spotup
+    description: Receives the entry pass on the wing and swings the ball to 4
+  3:
+    primary_action: PRRollMan
+    description: Screens the screener (4) at the elbow
+  4:
+    primary_action: OffScreen
+    description: Sets UCLA screen for 1, then comes off 3's screen and pops to the
+      wing for a shot
+  5:
+    primary_action: Spotup
+    description: Strong-side block spacer
+shooters:
+- 4
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 2 on the wing and UCLA cuts off 4's screen at the elbow
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 76.0
+    y: 42.0
+  - role: 3
+    x: 86.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+- frame: 2
+  description: 3 screens for 4 who pops to the wing; 2 passes to 4 for the shot
+  players:
+  - role: 1
+    x: 92.0
+    y: 25.0
+  - role: 2
+    x: 76.0
+    y: 42.0
+  - role: 3
+    x: 80.0
+    y: 22.0
+  - role: 4
+    x: 76.0
+    y: 40.0
+  - role: 5
+    x: 86.0
+    y: 18.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 76.0
+    to_y: 40.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4

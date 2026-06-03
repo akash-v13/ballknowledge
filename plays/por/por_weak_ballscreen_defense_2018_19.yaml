@@ -1,0 +1,56 @@
+id: por_weak_ballscreen_defense_2018_19
+name: Weak Ballscreen Defense
+family: HC
+team: POR
+season: 2018-19
+source_page: 767
+description: 'Defensive coverage diagram: weak-side ballscreen defense showing how
+  defenders position against a high ball screen.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top of key using ball screen from 5
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 at top of key
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 'Defensive setup vs ball screen: x1 on ball, x5 shows on screen, x4
+    in helpside tag, x2 and x3 stunt from weak side'
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 47.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 76.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 74.0
+    to_y: 20.0

@@ -1,0 +1,111 @@
+id: sac_horns_punch_2018_19
+name: Horns Punch
+family: HC
+team: SAC
+season: 2018-19
+source_page: 780
+description: 'Horns set: 1 dribbles off 5''s ball screen while 2 cuts off 5 to the
+  rim; ball reverses through 5 to 4 for a punch / post entry as 3 fills behind.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler; uses 5's ball screen and reverses to 5
+  2:
+    primary_action: Cut
+    description: Cuts from elbow off 5 toward the rim/strong-side
+  3:
+    primary_action: Spotup
+    description: Starts at opposite elbow; lifts/relocates to weak-side wing
+  4:
+    primary_action: Postup
+    description: Big who flashes/posts up to receive the punch entry
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then acts as relay passer to 4
+shooters:
+- 4
+- 1
+- 2
+frames:
+- frame: 1
+  description: 'Horns alignment: 2 and 3 at the elbows, 4 and 5 in the high post area,
+    1 with the ball at the top. 5 steps up to screen for 1; 2 cuts hard from the elbow
+    to the rim.'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 22.0
+  - role: 3
+    x: 75.0
+    y: 28.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 20.0
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: 1 passes back to 5 who has popped; 5 swings to 4 flashing to the strong-side
+    block for a post-up. 3 lifts to the weak-side wing.
+  players:
+  - role: 1
+    x: 78.0
+    y: 15.0
+  - role: 2
+    x: 85.0
+    y: 35.0
+  - role: 3
+    x: 72.0
+    y: 45.0
+  - role: 4
+    x: 86.0
+    y: 33.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 45.0
+- frame: 3
+  description: 'Final spacing: 4 posts up, 5 at the top, 3 on the weak-side wing,
+    1 strong-side corner, 2 weak-side corner.'
+  players:
+  - role: 1
+    x: 90.0
+    y: 10.0
+  - role: 2
+    x: 90.0
+    y: 40.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 33.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions: []

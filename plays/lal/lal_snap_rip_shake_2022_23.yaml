@@ -1,0 +1,134 @@
+id: lal_snap_rip_shake_2022_23
+name: Snap Rip Shake
+family: HC
+team: LAL
+season: 2022-23
+source_page: 13
+description: 'Horns set: 2 sets an elbow cross screen for an entry pass at the wing.
+  5 then sets a rip back screen for 1 cutting to the rim (potential lob). 5 then sets
+  a ball screen for 2 and rolls to the rim, while 3 lifts from the corner to strong-side
+  wing and 1 clears to opposite corner.'
+roles:
+  1:
+    primary_action: Cut
+    description: Initiates, passes to 2, then cuts off rip back screen toward rim,
+      clears to opposite corner
+  2:
+    primary_action: PRBallHandler
+    description: Comes off elbow cross screen to receive entry, then attacks off 5's
+      ball screen
+  3:
+    primary_action: Spotup
+    description: Lifts from corner to strong-side wing
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer, lifts to opposite wing
+  5:
+    primary_action: PRRollMan
+    description: Sets rip back screen for 1, then ball screen for 2 and rolls to rim
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 2 sets elbow cross screen; 1 passes to 2 at wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 22.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 5 sets rip back screen for 1; 1 cuts to the rim looking for feed/lob
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 5 sets ball screen for 2 and rolls; 3 lifts to strong-side wing; 1
+    clears to opposite corner; 4 lifts to opposite wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 85.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 35.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 72.0
+    to_y: 35.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 45.0
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 5.0

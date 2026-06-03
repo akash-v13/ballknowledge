@@ -1,0 +1,67 @@
+id: uta_backdoor_after_time_out_2018_19
+name: Backdoor After Time Out
+family: ATO
+team: UTA
+season: 2018-19
+source_page: 849
+description: 'ATO Backdoor variant: 1 dribbles toward 5''s ball screen while 2 cuts
+  backdoor from the wing for a layup; 3 spaces and 4 lifts.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles into 5's screen and looks for the backdoor cutter
+  2:
+    primary_action: Cut
+    description: Backdoor cut from the wing to the rim for a layup
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Lifts/relocates from the corner
+  5:
+    primary_action: PRRollMan
+    description: Sets a ball screen for 1 at the top
+shooters:
+- 2
+- 1
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles toward 5's ball screen; 2 cuts backdoor from the wing to
+    the rim and receives the pass
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 78.0
+    y: 8.0
+  - role: 3
+    x: 80.0
+    y: 42.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 32.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: cut
+    to_x: 85.0
+    to_y: 45.0

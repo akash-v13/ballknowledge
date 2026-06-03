@@ -1,0 +1,94 @@
+id: lal_zipper_exit_pin_2022_23
+name: Zipper Exit Pin
+family: SLOB
+team: LAL
+season: 2022-23
+source_page: 63
+description: 'SLOB: 1 runs off zipper screen from 4 to catch inbounds at the slot;
+  then 4 sprints off exit screen from 5 to corner while 2 sets pin down for 3. Used
+  when you need a 3.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Zipper cuts off 4's screen to slot to receive inbound, then looks
+      for 4 off exit, pin down, or iso 3
+  2:
+    primary_action: Spotup
+    description: Inbounder; then sets pin down screen for 3
+  3:
+    primary_action: OffScreen
+    description: Comes off pin down screen from 2 as secondary read
+  4:
+    primary_action: OffScreen
+    description: Sets zipper screen for 1, then sprints off exit screen from 5 to
+      corner
+  5:
+    primary_action: PRRollMan
+    description: Sets exit screen for 4
+shooters:
+- 3
+- 4
+- 1
+frames:
+- frame: 1
+  description: 1 runs off zipper screen from 4 to slot for inbound pass from 2
+  players:
+  - role: 1
+    x: 86.0
+    y: 27.0
+  - role: 2
+    x: 92.0
+    y: 40.0
+  - role: 3
+    x: 86.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 27.0
+  - role: 5
+    x: 86.0
+    y: 5.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 4 sprints off exit screen from 5 to corner; 2 sets pin down for 3
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 86.0
+    y: 45.0
+  - role: 4
+    x: 86.0
+    y: 25.0
+  - role: 5
+    x: 86.0
+    y: 10.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 45.0

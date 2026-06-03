@@ -1,0 +1,120 @@
+id: lal_stagger_away_2022_23
+name: Stagger Away
+family: HC
+team: LAL
+season: 2022-23
+source_page: 32
+description: A staggered pin down screen is set for the corner shooter. The shooter
+  might catch at the slot, or curl the screen to the rim. If passed to the shooter
+  without immediate drive/shot, the 2nd screener flips into a ball screen or pops
+  to receive the ball and execute a dribble handoff with the corner player.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the slot; passes to shooter and may receive DHO
+  2:
+    primary_action: OffScreen
+    description: Corner shooter who comes off the staggered pin down to the slot or
+      curls to the rim
+  3:
+    primary_action: PRRollMan
+    description: First screener in the stagger
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Second screener; flips into ball screen or pops for DHO
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: Staggered pin down screen set by 5 and 3 for 2 coming from the corner
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 35.0
+  - role: 4
+    x: 90.0
+    y: 5.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 30.0
+- frame: 2
+  description: Ball is passed to shooter 2; 5 flips into a ball screen for 2
+  players:
+  - role: 1
+    x: 72.0
+    y: 20.0
+  - role: 2
+    x: 75.0
+    y: 30.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 90.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 70.0
+    to_y: 25.0
+- frame: 3
+  description: 2nd screener 5 pops to receive the ball and executes a DHO with corner
+    player 3
+  players:
+  - role: 1
+    x: 72.0
+    y: 20.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 88.0
+    y: 42.0
+  - role: 4
+    x: 90.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 35.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 85.0
+    to_y: 40.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3

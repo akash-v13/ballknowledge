@@ -1,0 +1,87 @@
+id: mil_zipper_punch_thunder_2018_19
+name: Zipper - Punch Thunder
+family: HC
+team: MIL
+season: 2018-19
+source_page: 513
+description: 'Zipper action: 5 sets a zipper screen for 2 to cut up to the wing while
+  1 dribbles up; then 4 dives to the rim as 2 flattens to the corner.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler; dribbles up the right wing
+  2:
+    primary_action: OffScreen
+    description: Cuts up off 5's zipper screen to the wing, then relocates to the
+      strong-side corner
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: PRRollMan
+    description: Starts at strong-side elbow, dives to the rim on the second action
+  5:
+    primary_action: PRRollMan
+    description: Sets zipper screen for 2, then pops to the wing
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 1 dribbles up the right side; 5 sets zipper screen for 2 cutting up
+    to the wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 35.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 10.0
+- frame: 2
+  description: 4 cuts to the rim; 5 pops to the wing; 1 passes to 5; 2 spaces to corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 12.0
+  actions:
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

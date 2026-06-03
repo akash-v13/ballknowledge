@@ -1,0 +1,86 @@
+id: hou_delay_top_chicago_2018_19
+name: Delay - Top Chicago
+family: ATO
+team: HOU
+season: 2018-19
+source_page: 285
+description: 'Chicago action: 1 passes to 5 at the elbow, then cuts off a pin-down
+  screen from 2; 5 dribbles into a handoff with 1 (Chicago = pin down + DHO).'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator; passes to 5, comes off 2's pin-down, receives DHO from
+      5 and attacks
+  2:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 1 on the wing
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Receives pass at elbow, dribbles into DHO with 1
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow area
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 92.0
+    y: 3.0
+  - role: 5
+    x: 78.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 2 sets pin-down for 1 who cuts to the basket; 5 dribbles into DHO with
+    1
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 92.0
+    y: 3.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 5
+    type: dribble_to
+    to_x: 82.0
+    to_y: 22.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1

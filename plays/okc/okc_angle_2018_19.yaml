@@ -1,0 +1,66 @@
+id: okc_angle_2018_19
+name: Angle
+family: HC
+team: OKC
+season: 2018-19
+source_page: 607
+description: 1 dribbles up; 5 sets an angle ball screen; 2 cuts off 5 to the rim while
+  5 rolls; 4 and 3 space the corners.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Brings the ball up and uses 5's angle ball screen
+  2:
+    primary_action: Cut
+    description: Cuts off 5 to the basket on the give-and-go / split action
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets angle ball screen for 1, then rolls to the rim
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles up; 5 screens for 1; 2 cuts off 5 to the rim, 5 rolls
+  players:
+  - role: 1
+    x: 70.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 28.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 90.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 20.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 15.0

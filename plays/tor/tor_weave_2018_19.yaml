@@ -1,0 +1,127 @@
+id: tor_weave_2018_19
+name: Weave
+family: HC
+team: TOR
+season: 2018-19
+source_page: 842
+description: 'Half court weave action: 3 dribbles off a screen from 5, hands off to
+  2; sequence continues with multiple handoffs through the perimeter.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball handler involved in weave handoffs
+  2:
+    primary_action: Handoff
+    description: Wing receives dribble handoff in weave action
+  3:
+    primary_action: Handoff
+    description: Wing involved in weave handoff sequence
+  4:
+    primary_action: Spotup
+    description: Weak-side perimeter spacer; rotates through weave
+  5:
+    primary_action: PRRollMan
+    description: Big sets ball-screen / handoff screen at the top
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 'Frame 1: 3 dribbles off 5''s screen at the top and hands off to 2;
+    1 cuts to weak-side wing, 4 lifts.'
+  players:
+  - role: 1
+    x: 75.0
+    y: 8.0
+  - role: 2
+    x: 72.0
+    y: 28.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 72.0
+    y: 15.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 72.0
+    to_y: 28.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: handoff_to
+    target_role: 2
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 8.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 42.0
+- frame: 2
+  description: 'Frame 2: 2 dribbles off 5''s screen and hands off to 1; 4 cuts baseline.'
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 72.0
+    y: 28.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 15.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: handoff_to
+    target_role: 1
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 35.0
+- frame: 3
+  description: 'Frame 3: 1 now has the ball, dribbles off 5''s screen at the elbow
+    looking to attack or continue weave.'
+  players:
+  - role: 1
+    x: 70.0
+    y: 22.0
+  - role: 2
+    x: 72.0
+    y: 10.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 28.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1

@@ -1,0 +1,64 @@
+id: lal_double_drag_abort_pin_2022_23
+name: Double Drag Abort Pin
+family: HC
+team: LAL
+season: 2022-23
+source_page: 29
+description: 4 and 5 set up to set double drag ball screens. Then 4 aborts that and
+  sprints to set a pin down for the weak side corner shooter.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler using the double drag ball screen action
+  2:
+    primary_action: Spotup
+    description: Weak-side corner shooter who comes off 4's pin down
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets up double drag screen, aborts and sprints to set a pin down
+      for 2
+  5:
+    primary_action: PRRollMan
+    description: Sets the ball screen for 1 in the double drag action
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles using 5's ball screen; 4 aborts the second screen and sprints
+    to set a pin down for 2 in the weak-side corner
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 90.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 35.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 40.0

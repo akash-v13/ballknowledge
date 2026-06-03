@@ -1,0 +1,108 @@
+id: uta_sob_hand_back_pin_2018_19
+name: SOB - Hand Back Pin
+family: SLOB
+team: UTA
+season: 2018-19
+source_page: 900
+description: 'Sideline OOB: 1 inbounds, 5 sets pin screen for 3 cutting to corner,
+  1 cuts off and receives handback from 5 to attack.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Inbounder; cuts in and receives dribble handback from 5
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's pin screen up to the strong-side corner/wing
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer at the wing
+  5:
+    primary_action: Handoff
+    description: Sets pin screen for 3, then receives ball from 1 and hands it back
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 1 inbounds from sideline; 5 sets pin screen in the lane for 3 to cut
+    up to the corner
+  players:
+  - role: 1
+    x: 85.0
+    y: 48.0
+  - role: 2
+    x: 80.0
+    y: 2.0
+  - role: 3
+    x: 85.0
+    y: 30.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 86.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 48.0
+- frame: 2
+  description: 1 passes to 5 who flashes high; 5 dribbles toward 1 for handback
+  players:
+  - role: 1
+    x: 85.0
+    y: 48.0
+  - role: 2
+    x: 80.0
+    y: 2.0
+  - role: 3
+    x: 92.0
+    y: 48.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 75.0
+    to_y: 35.0
+- frame: 3
+  description: 1 cuts off 5's screen and receives handback to attack
+  players:
+  - role: 1
+    x: 82.0
+    y: 35.0
+  - role: 2
+    x: 80.0
+    y: 2.0
+  - role: 3
+    x: 92.0
+    y: 48.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 76.0
+    y: 38.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 76.0
+    to_y: 35.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1

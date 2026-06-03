@@ -1,0 +1,68 @@
+id: ind_swing_action_2018_19
+name: Swing Action
+family: HC
+team: IND
+season: 2018-19
+source_page: 369
+description: 1 passes to 5 trailing; 3 drives off 5's handoff/screen toward the rim;
+  2 cuts down from the wing as 4 lifts.
+roles:
+  1:
+    primary_action: Handoff
+    description: Passes to 5 to initiate the swing action
+  2:
+    primary_action: Cut
+    description: Cuts down from the wing along the baseline
+  3:
+    primary_action: PRBallHandler
+    description: Receives the action and drives off 5's screen toward the basket
+  4:
+    primary_action: Spotup
+    description: Lifts from under the basket to the weak-side wing
+  5:
+    primary_action: PRRollMan
+    description: Trails to the top, receives from 1 and sets a screen/handoff for
+      3
+shooters:
+- 3
+- 2
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 5 trailing at the top; 5 screens for 3 who drives to the
+    rim; 2 cuts down baseline as 4 lifts to the wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 15.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 35.0
+  - role: 4
+    x: 90.0
+    y: 20.0
+  - role: 5
+    x: 72.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 3.0
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 10.0

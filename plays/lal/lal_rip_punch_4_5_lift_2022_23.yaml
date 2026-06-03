@@ -1,0 +1,108 @@
+id: lal_rip_punch_4_5_lift_2022_23
+name: Rip Punch 4 5 Lift
+family: HC
+team: LAL
+season: 2022-23
+source_page: 45
+description: Corner player sets a rip back screen for the opposite slot to get post
+  position. Ball handler dribbles to the wing for post entry. After 5 catches in the
+  post, opposite wing makes a 45-degree cut to the rim and corner lifts to the wing.
+  Strong side wing screens away for slot.
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball handler dribbles to wing to make post entry
+  2:
+    primary_action: Spotup
+    description: Strong-side ball handler initially in slot
+  3:
+    primary_action: Spotup
+    description: Opposite slot receives rip back screen, lifts
+  4:
+    primary_action: PRRollMan
+    description: Corner player sets rip back screen for 3
+  5:
+    primary_action: Postup
+    description: Posts up after rip screen, catches in post
+shooters:
+- 5
+- 3
+- 1
+frames:
+- frame: 1
+  description: 4 sets rip back screen for 5 to get post position; 2 dribbles to wing
+    for post entry pass
+  players:
+  - role: 1
+    x: 72.0
+    y: 42.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 8.0
+  - role: 4
+    x: 88.0
+    y: 42.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 8.0
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 42.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 28.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 catches in post; 1 makes 45-cut to rim; 4 lifts to wing; 3 screens
+    away for 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 42.0
+  - role: 2
+    x: 75.0
+    y: 35.0
+  - role: 3
+    x: 78.0
+    y: 15.0
+  - role: 4
+    x: 88.0
+    y: 42.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 42.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 8.0

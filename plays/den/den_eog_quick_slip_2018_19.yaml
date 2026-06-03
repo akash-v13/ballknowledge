@@ -1,0 +1,97 @@
+id: den_eog_quick_slip_2018_19
+name: EOG - Quick - Slip
+family: EOG
+team: DEN
+season: 2018-19
+source_page: 159
+description: 'End of game ATO: 1 inbounds from the elbow area; 5 sets a stagger/screen
+  action with 2 - 5 slips to the rim for the lob while 2 and 4 space; 3 is the safety
+  release.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Inbounder from the elbow; passes lob to slipping 5, then pops to
+      the wing
+  2:
+    primary_action: OffScreen
+    description: Comes off screen action and clears to weak-side wing
+  3:
+    primary_action: Spotup
+    description: Safety/outlet on the weak-side perimeter
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 2 then slips to the rim for the lob finish
+shooters:
+- 5
+- 2
+- 1
+frames:
+- frame: 1
+  description: 'Setup: 1 inbounds at elbow; 5 and 2 in stack near rim; 5 sets screen
+    for 2 who curls toward the corner/wing; 3 is safety on weak side perimeter'
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 30.0
+  - role: 3
+    x: 75.0
+    y: 2.0
+  - role: 4
+    x: 88.0
+    y: 33.0
+  - role: 5
+    x: 90.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 10.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 15.0
+- frame: 2
+  description: 5 slips the screen to the rim for a lob from 1; 2 clears to weak-side
+    wing; 4 spaces to strong-side corner; 1 pops out
+  players:
+  - role: 1
+    x: 78.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 2.0
+  - role: 4
+    x: 85.0
+    y: 45.0
+  - role: 5
+    x: 90.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 45.0

@@ -1,0 +1,72 @@
+id: hou_drag_2018_19
+name: Drag
+family: HC
+team: HOU
+season: 2018-19
+source_page: 316
+description: 'Transition drag screen: 5 sets a ball screen for 1, who attacks the
+  rim; 2 spaces to weak-side corner, 3 and 4 fill strong-side wing/corner.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Brings the ball up, uses 5's drag screen, attacks the paint
+  2:
+    primary_action: Spotup
+    description: Spaces to the weak-side corner
+  3:
+    primary_action: Spotup
+    description: Fills strong-side corner
+  4:
+    primary_action: Spotup
+    description: Fills strong-side wing/corner
+  5:
+    primary_action: PRRollMan
+    description: Sets a drag ball screen for 1, then rolls to the rim
+shooters:
+- 1
+- 2
+- 4
+frames:
+- frame: 1
+  description: 5 sets a drag ball screen for 1; 1 attacks the paint; 2 spaces weak-side
+    corner, 3 and 4 fill strong-side.
+  players:
+  - role: 1
+    x: 55.0
+    y: 22.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 8.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 62.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 8.0
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 5.0

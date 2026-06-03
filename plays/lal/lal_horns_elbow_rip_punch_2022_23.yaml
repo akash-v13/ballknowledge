@@ -1,0 +1,87 @@
+id: lal_horns_elbow_rip_punch_2022_23
+name: Horns Elbow Rip Punch
+family: HC
+team: LAL
+season: 2022-23
+source_page: 23
+description: 5 v-cuts/starts at the block to rise up to the elbow and get the entry
+  pass; 1 back screens for 3 to cut to the rim — if no switch, 5 looks to hit 3 for
+  a layup; if switch, 3 posts up x1 and 5 feeds him; if advantage negated, 5 can flow
+  into a handoff with 1. Pressure release.
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Sets back screen for 3, then can flow into handoff with 5
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Cut
+    description: Cuts off 1's back screen to the rim or posts up on switch
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: Handoff
+    description: V-cuts from block up to elbow to receive entry pass and feed 3 or
+      DHO with 1
+shooters:
+- 3
+- 5
+- 1
+frames:
+- frame: 1
+  description: 5 v-cuts from block up to the elbow and receives entry pass from 3
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 1 back screens for 3 to cut to the rim; 5 looks to hit 3 for a layup
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 3

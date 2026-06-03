@@ -1,0 +1,82 @@
+id: okc_cross_2018_19
+name: Cross
+family: HC
+team: OKC
+season: 2018-19
+source_page: 615
+description: 'Half court set: 5 sets a cross screen for 2 cutting across the lane;
+  1 dribbles up and passes to 2 coming off the screen.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler dribbles up top and feeds 2 off the cross screen
+  2:
+    primary_action: OffScreen
+    description: Cuts across the lane off 5's cross screen to the opposite wing
+  3:
+    primary_action: Spotup
+    description: Strong-side wing/corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer along the baseline
+  5:
+    primary_action: PRRollMan
+    description: Sets a cross screen for 2 in the lane
+shooters:
+- 2
+- 1
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles up; 5 sets cross screen for 2 in the lane; 2 cuts across;
+    1 passes to 2
+  players:
+  - role: 1
+    x: 70.0
+    y: 10.0
+  - role: 2
+    x: 85.0
+    y: 22.0
+  - role: 3
+    x: 82.0
+    y: 35.0
+  - role: 4
+    x: 75.0
+    y: 25.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 12.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 83.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 2 has cut to the opposite wing off 5's screen; 5 seals in the lane
+  players:
+  - role: 1
+    x: 75.0
+    y: 10.0
+  - role: 2
+    x: 83.0
+    y: 40.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 90.0
+    y: 35.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions: []

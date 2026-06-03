@@ -1,0 +1,98 @@
+id: bkn_elbow_chicago_flare_2018_19
+name: Elbow - Chicago Flare
+family: ATO
+team: BKN
+season: 2018-19
+source_page: 74
+description: 'ATO Elbow set: 1 dribbles up and passes to 4 coming off a pin-down from
+  2; 4 attacks middle while 5 sets a flare screen for 3 on the weak-side wing for
+  a skip pass three.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the dribble, passes to 4 at the elbow
+  2:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 4 at the elbow
+  3:
+    primary_action: Spotup
+    description: Weak-side wing; flares off 5's screen for a catch-and-shoot three
+  4:
+    primary_action: OffScreen
+    description: Cuts off 2's pin-down to the elbow, catches and attacks middle
+  5:
+    primary_action: PRRollMan
+    description: Sets a flare screen for 3 on the weak-side
+shooters:
+- 3
+- 4
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles up; 2 sets pin-down for 4 cutting to the elbow; 1 passes
+    to 4
+  players:
+  - role: 1
+    x: 80.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 88.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 76.0
+    to_y: 15.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 4 attacks middle off the dribble; 5 sets a flare screen for 3; 4 skips
+    to 3 on the weak-side wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 10.0
+  - role: 2
+    x: 75.0
+    y: 15.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 35.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 48.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3

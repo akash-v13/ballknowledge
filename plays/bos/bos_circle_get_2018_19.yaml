@@ -1,0 +1,123 @@
+id: bos_circle_get_2018_19
+name: Circle Get
+family: HC
+team: BOS
+season: 2018-19
+source_page: 44
+description: 'Half court set: 1 enters to 3 at the elbow, 3 swings to 2; 5 sets a
+  flare/back screen for 1 cutting through, 4 lifts; flows into a side ball-screen
+  by 5 for 1.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from the top, makes entry pass and uses ball screen from
+      5
+  2:
+    primary_action: Spotup
+    description: Wing/corner shooter who receives swing pass
+  3:
+    primary_action: Handoff
+    description: Elbow receiver who swings the ball to 2 then exits
+  4:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer, lifts to slot
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 1 and then ball-screens for 1
+shooters:
+- 1
+- 2
+- 4
+frames:
+- frame: 1
+  description: 1 enters to 3 at the elbow; 3 reverses to 2 in the corner; 4 lifts
+    from the weak-side block
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 28.0
+  - role: 4
+    x: 85.0
+    y: 5.0
+  - role: 5
+    x: 86.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+- frame: 2
+  description: 5 sets a back/flare screen for 1 cutting through to the weak side;
+    3 clears
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 30.0
+  - role: 4
+    x: 80.0
+    y: 15.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 10.0
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 33.0
+- frame: 3
+  description: 5 comes up to ball-screen for 1 on the wing; 4 lifts to the slot; 3
+    spaces baseline; 2 spaces strong-side
+  players:
+  - role: 1
+    x: 78.0
+    y: 12.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 10.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 18.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 30.0

@@ -1,0 +1,75 @@
+id: lac_double_drag_2018_19
+name: Double Drag
+family: HC
+team: LAC
+season: 2018-19
+source_page: 387
+description: 'Double drag screen: 5 and 4 set consecutive ball screens for 1; 5 rolls
+  to the rim, 4 pops; 2 and 3 space to the corners.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler attacks off double drag screens
+  2:
+    primary_action: Spotup
+    description: Spaces to weak-side corner
+  3:
+    primary_action: Spotup
+    description: Spaces to strong-side corner
+  4:
+    primary_action: PRRollMan
+    description: Second drag screener; pops after the screen
+  5:
+    primary_action: PRRollMan
+    description: First drag screener; rolls to the rim
+shooters:
+- 1
+- 4
+- 5
+frames:
+- frame: 1
+  description: 5 and 4 set consecutive ball screens for 1; 5 rolls, 4 pops; 2 and
+    3 lift to corners
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 76.0
+    y: 18.0
+  - role: 5
+    x: 75.0
+    y: 27.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 5.0

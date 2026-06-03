@@ -1,0 +1,114 @@
+id: min_first_set_2018_19
+name: First Set
+family: HC
+team: MIN
+season: 2018-19
+source_page: 518
+description: 'Half court set: 1 enters from the top, 4 sets a screen for 2 cutting
+  up; progression has 5 dribbling and 2 curling off 4''s screen; final frame 4 screens
+  for 3 cutting to the basket for a pass from 2.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates the set from the top of the key
+  2:
+    primary_action: OffScreen
+    description: Cuts off 4's screen from the corner/wing area
+  3:
+    primary_action: Cut
+    description: Cuts off 4's screen to the basket in the final action
+  4:
+    primary_action: PRRollMan
+    description: Sets screens at the elbow/lane for 2 and then for 3
+  5:
+    primary_action: Spotup
+    description: Spaces opposite; handles ball briefly in second frame
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 'Initial setup: 2 and 3 in corners, 4 and 5 at elbows/block, 1 brings
+    ball up. 4 sets a screen for 2.'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 83.0
+    y: 22.0
+  - role: 5
+    x: 83.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+- frame: 2
+  description: 5 dribbles out from the block; 2 curls up off 4's screen toward the
+    basket area.
+  players:
+  - role: 1
+    x: 75.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 15.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 83.0
+    y: 28.0
+  - role: 5
+    x: 80.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 20.0
+- frame: 3
+  description: 4 screens for 3; 3 cuts to the basket and receives a pass from 2.
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 8.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 82.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 48.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3

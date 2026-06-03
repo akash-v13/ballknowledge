@@ -1,0 +1,66 @@
+id: tor_miami_pick_roll_2018_19
+name: Miami - Pick & Roll
+family: HC
+team: TOR
+season: 2018-19
+source_page: 833
+description: 'Half court set: 2 sets a back/pin screen for 5 who dives to the rim,
+  then 5 sets a ball screen for 1 with 2 popping out.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top, uses 5's ball screen to attack
+  2:
+    primary_action: PRRollMan
+    description: Sets pin screen for 5, then pops to the wing
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Cuts off 2's screen to the rim, then sets ball screen for 1 and rolls
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 2 screens for 5 who dives to rim; 5 then sets ball screen for 1
+  players:
+  - role: 1
+    x: 76.0
+    y: 27.0
+  - role: 2
+    x: 78.0
+    y: 38.0
+  - role: 3
+    x: 90.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 30.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

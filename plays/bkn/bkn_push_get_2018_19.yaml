@@ -1,0 +1,64 @@
+id: bkn_push_get_2018_19
+name: Push - Get
+family: HC
+team: BKN
+season: 2018-19
+source_page: 99
+description: 1 dribbles up the floor and gets a ball screen from 5; 2 cuts from the
+  wing to the basket off action while 3 and 4 space the right side.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Pushes the ball in transition, uses 5's ball screen at the wing
+  2:
+    primary_action: Cut
+    description: Cuts from left wing to the basket
+  3:
+    primary_action: Spotup
+    description: Spaces the right corner/wing
+  4:
+    primary_action: Spotup
+    description: Spaces the right wing
+  5:
+    primary_action: PRRollMan
+    description: Sets a 'get' ball screen for 1 and rolls to the rim
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 pushes the ball; 5 sets a ball screen ('get'); 2 cuts to the rim;
+    3 and 4 space right side
+  players:
+  - role: 1
+    x: 70.0
+    y: 10.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 80.0
+    y: 35.0
+  - role: 5
+    x: 78.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 28.0

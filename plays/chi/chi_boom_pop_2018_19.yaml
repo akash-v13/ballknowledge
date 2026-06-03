@@ -1,0 +1,92 @@
+id: chi_boom_pop_2018_19
+name: Boom Pop
+family: HC
+team: CHI
+season: 2018-19
+source_page: 115
+description: 'Half-court set: 5 sets a flare/back screen for 3 cutting up; 1 dribbles
+  and hits 3 popping off the screen; 3 then enters to 5 popping while 2 lifts.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with the dribble and delivers to 3 coming off the screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer; lifts to wing
+  3:
+    primary_action: OffScreen
+    description: Cuts up off 5's screen, receives from 1, then delivers to 5 popping
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets the screen for 3 then pops out for the shot
+shooters:
+- 5
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles at the wing; 5 sets a screen for 3 who cuts up
+  players:
+  - role: 1
+    x: 88.0
+    y: 30.0
+  - role: 2
+    x: 92.0
+    y: 47.0
+  - role: 3
+    x: 82.0
+    y: 40.0
+  - role: 4
+    x: 92.0
+    y: 3.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 has the ball, 5 pops off the screen and receives; 2 lifts
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 78.0
+    y: 47.0
+  - role: 3
+    x: 78.0
+    y: 35.0
+  - role: 4
+    x: 92.0
+    y: 3.0
+  - role: 5
+    x: 76.0
+    y: 20.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 76.0
+    to_y: 18.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 45.0

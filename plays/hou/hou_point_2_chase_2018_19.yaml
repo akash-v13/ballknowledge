@@ -1,0 +1,95 @@
+id: hou_point_2_chase_2018_19
+name: Point 2 - Chase
+family: HC
+team: HOU
+season: 2018-19
+source_page: 332
+description: 2 comes off staggered double screens from 3 and 5; 1 then dribbles into
+  a ball screen from 5 with 2 chasing for a DHO option.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top; uses 5's ball screen and looks for 2 on chase
+      action
+  2:
+    primary_action: OffScreen
+    description: Comes off staggered screens from 3 and 5 to the strong-side wing
+  3:
+    primary_action: PRRollMan
+    description: Sets first stagger screen for 2, then pops to weak-side wing
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets second stagger screen for 2, then sets ball screen for 1 and
+      rolls
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 2 chases off staggered screens from 3 and 5 to the strong-side area
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 80.0
+    y: 35.0
+  - role: 4
+    x: 88.0
+    y: 3.0
+  - role: 5
+    x: 83.0
+    y: 32.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+- frame: 2
+  description: 1 dribbles off 5's ball screen; 5 rolls; 3 pops to weak-side wing;
+    2 chases to strong-side wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 88.0
+    y: 3.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 30.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 5.0

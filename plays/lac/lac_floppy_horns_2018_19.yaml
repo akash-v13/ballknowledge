@@ -1,0 +1,92 @@
+id: lac_floppy_horns_2018_19
+name: Floppy - Horns
+family: HC
+team: LAC
+season: 2018-19
+source_page: 406
+description: 'Floppy action out of Horns: 3 starts under the basket and reads two
+  screens (4 and 5) at the elbows, choosing a side to come off; 1 dribbles into the
+  middle and hits the shooter coming off the screens.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top; dribbles in to deliver the pass off Floppy action
+  2:
+    primary_action: OffScreen
+    description: Coming off the floppy screens for a catch-and-shoot on the wing
+  3:
+    primary_action: OffScreen
+    description: Starts under the basket; reads 4 and 5's screens and pops to either
+      wing
+  4:
+    primary_action: PRRollMan
+    description: Sets a screen at the left elbow for 3
+  5:
+    primary_action: PRRollMan
+    description: Sets a screen at the right elbow for 3
+shooters:
+- 3
+- 2
+- 1
+frames:
+- frame: 1
+  description: 3 starts under the basket; 4 and 5 set elbow screens on either side;
+    2 spaces opposite; 1 has the ball at the top and looks to enter
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 42.0
+  - role: 3
+    x: 91.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 5.0
+- frame: 2
+  description: 1 dribbles to the middle; 3 has come off the screen and clears through;
+    2 lifts to the wing and receives the pass for a shot
+  players:
+  - role: 1
+    x: 78.0
+    y: 28.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 10.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

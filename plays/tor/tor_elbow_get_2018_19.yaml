@@ -1,0 +1,91 @@
+id: tor_elbow_get_2018_19
+name: Elbow - Get
+family: ATO
+team: TOR
+season: 2018-19
+source_page: 799
+description: 'ATO: 1 dribbles up; 4 screens for 3 cutting to slot, then 5 sets DHO/ball
+  screen for 4 attacking the rim while 3 spaces to weak-side wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from the wing, dribbles up to receive handoff/screen action
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 4's screen up to the slot, then relocates to weak-side wing
+  4:
+    primary_action: Handoff
+    description: Screens for 3 at the elbow then receives DHO/attacks off 5's screen
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen / handoff for 4 at the elbow
+shooters:
+- 4
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles up the wing; 4 sets a screen at the elbow for 3 who cuts
+    up
+  players:
+  - role: 1
+    x: 85.0
+    y: 3.0
+  - role: 2
+    x: 70.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 76.0
+    y: 22.0
+  - role: 5
+    x: 76.0
+    y: 15.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 22.0
+- frame: 2
+  description: 4 receives at elbow, 5 sets ball screen / handoff for 4 attacking rim;
+    3 spaces to weak-side wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 10.0
+  - role: 2
+    x: 70.0
+    y: 3.0
+  - role: 3
+    x: 72.0
+    y: 40.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 40.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 88.0
+    to_y: 25.0

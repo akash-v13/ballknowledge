@@ -1,0 +1,122 @@
+id: hou_point_2_chase_clear_2018_19
+name: Point 2 - Chase - Clear
+family: HC
+team: HOU
+season: 2018-19
+source_page: 333
+description: 'Point series: 2 chases off staggered screens from 3 and 5 to the strong-side
+  wing, receives a handoff from 1, then 5 clears as 1 attacks via DHO with 2.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Point guard with the ball; dribbles to deliver handoff to 2, then
+      attacks off the DHO
+  2:
+    primary_action: OffScreen
+    description: Chases off staggered screens from 3 and 5 to the wing, receives DHO
+      from 1
+  3:
+    primary_action: PRRollMan
+    description: First screener in the stagger for 2; then sets ball screen for 1
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Second screener in the stagger for 2; rolls/clears after the action
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 2 chases off staggered screens from 3 and 5, curling toward the strong-side
+    wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 82.0
+    y: 17.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 86.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+- frame: 2
+  description: 1 dribbles to 2 for a handoff; 2 attacks off the DHO toward the wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 28.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 84.0
+    to_y: 27.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 78.0
+    to_y: 40.0
+- frame: 3
+  description: 3 sets a screen for 1 who attacks middle while 5 clears with a dribble;
+    2 spaces to the wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 22.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 17.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 25.0
+  - actor_role: 5
+    type: dribble_to
+    to_x: 85.0
+    to_y: 30.0

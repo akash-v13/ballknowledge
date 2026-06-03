@@ -1,0 +1,95 @@
+id: lal_horns_elbow_chicago_exit_2022_23
+name: Horns Elbow Chicago Exit
+family: HC
+team: LAL
+season: 2022-23
+source_page: 23
+description: 1 passes to the elbow then sets a pin down weak side; 2 cuts to the opposite
+  block; 4 runs off a down screen into a handoff at the nail and attacks as an exit
+  screen occurs weak side.
+roles:
+  1:
+    primary_action: Handoff
+    description: Passes to elbow, then sets pin down screen weak side
+  2:
+    primary_action: Cut
+    description: Cuts to the opposite block
+  3:
+    primary_action: OffScreen
+    description: Receives 1's pin down weak side as exit screen
+  4:
+    primary_action: PRBallHandler
+    description: Runs off down screen into DHO at the nail and attacks
+  5:
+    primary_action: Handoff
+    description: Receives entry pass at elbow, sets down screen for 4 then hands off
+shooters:
+- 4
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow, then moves to set a pin down weak side;
+    2 cuts to opposite block
+  players:
+  - role: 1
+    x: 65.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 28.0
+  - role: 3
+    x: 82.0
+    y: 5.0
+  - role: 4
+    x: 82.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 8.0
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 33.0
+- frame: 2
+  description: 4 runs off down screen into handoff with 5 at the nail; 1 sets exit
+    screen for 3 weak side
+  players:
+  - role: 1
+    x: 80.0
+    y: 8.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 82.0
+    y: 5.0
+  - role: 4
+    x: 72.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 5.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 4
+  - actor_role: 4
+    type: dribble_to
+    to_x: 72.0
+    to_y: 22.0

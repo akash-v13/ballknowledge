@@ -1,0 +1,92 @@
+id: tor_chin_keep_strong_2018_19
+name: Chin Keep Strong
+family: HC
+team: TOR
+season: 2018-19
+source_page: 827
+description: 'Chin action: 1 passes to 2 and cuts off 5''s screen to the rim; then
+  3 dribbles into a side ball screen with 5/4.'
+roles:
+  1:
+    primary_action: Cut
+    description: Passes to 2 and UCLA cuts off 5's screen to the basket
+  2:
+    primary_action: Spotup
+    description: Receives entry pass on the wing
+  3:
+    primary_action: PRBallHandler
+    description: Receives the ball and dribbles into a side ball screen
+  4:
+    primary_action: PRRollMan
+    description: Sets ball screen for 3 on the wing
+  5:
+    primary_action: PRRollMan
+    description: Sets screen at the elbow for 1's cut, then sets/relocates for ball
+      action
+shooters:
+- 3
+- 1
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 2, then cuts off 5's screen to the rim
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 75.0
+    y: 40.0
+  - role: 4
+    x: 80.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: 2 swings to 3, who dribbles into a ball screen from 4/5
+  players:
+  - role: 1
+    x: 92.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 78.0
+    y: 35.0
+  - role: 4
+    x: 78.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 15.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 80.0
+    to_y: 10.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 15.0

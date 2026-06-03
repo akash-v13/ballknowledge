@@ -1,0 +1,93 @@
+id: hou_sob_chicago_2018_19
+name: SOB - Chicago
+family: HC
+team: HOU
+season: 2018-19
+source_page: 343
+description: 'Sideline OOB Chicago action: 3 sets a pin-down for 5 who pops to the
+  wing; 2 enters, 5 receives a pass from 2 and dribbles into a DHO with 3 while 2
+  cuts to the rim.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the strong-side wing, weak-side spacer after entry
+  2:
+    primary_action: Handoff
+    description: Inbound passer; receives back, then cuts off DHO action toward the
+      basket
+  3:
+    primary_action: OffScreen
+    description: Sets pin-down for 5, then receives DHO from 5 at the wing
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Pops off 3's pin-down to the wing, receives ball, dribbles into DHO
+      with 3
+shooters:
+- 3
+- 5
+- 2
+frames:
+- frame: 1
+  description: 3 sets a pin-down screen for 5 who pops to the wing for the inbound
+    pass
+  players:
+  - role: 1
+    x: 94.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 83.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 8.0
+  - role: 5
+    x: 86.0
+    y: 33.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 dribbles into DHO with 3 at the wing; 2 cuts to the rim off the handoff
+    action
+  players:
+  - role: 1
+    x: 94.0
+    y: 35.0
+  - role: 2
+    x: 86.0
+    y: 42.0
+  - role: 3
+    x: 78.0
+    y: 38.0
+  - role: 4
+    x: 80.0
+    y: 8.0
+  - role: 5
+    x: 80.0
+    y: 33.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 78.0
+    to_y: 38.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 30.0

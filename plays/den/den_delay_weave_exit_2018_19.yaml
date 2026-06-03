@@ -1,0 +1,95 @@
+id: den_delay_weave_exit_2018_19
+name: Delay - Weave - Exit
+family: HC
+team: DEN
+season: 2018-19
+source_page: 189
+description: 'Delay action: 1 dribble handoff with 5 to start weave, then exit screen
+  action with 4 screening for 3 to flow into a weave continuation.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball at the wing, gives DHO to 5, then continues
+      weave
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer, lifts off ball screen from 5
+  3:
+    primary_action: OffScreen
+    description: Comes off exit screen from 4 to receive pass on the wing
+  4:
+    primary_action: PRRollMan
+    description: Sets exit/pin screen for 3 then pops to the wing
+  5:
+    primary_action: Handoff
+    description: Receives DHO from 1 at the elbow, then dribbles into weave handoff
+      with 2
+shooters:
+- 3
+- 2
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles up and gives DHO to 5 at the elbow; 5 then dribbles toward
+    2 for the weave
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 75.0
+    to_y: 10.0
+- frame: 2
+  description: 5 hands off to 2 in the weave; 4 sets exit screen for 3 who lifts to
+    the wing for the pass
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 15.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 88.0
+    y: 28.0
+  - role: 5
+    x: 75.0
+    y: 12.0
+  actions:
+  - actor_role: 5
+    type: handoff_to
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 70.0
+    to_y: 45.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3

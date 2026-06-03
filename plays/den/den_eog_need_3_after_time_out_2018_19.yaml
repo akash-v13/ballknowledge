@@ -1,0 +1,121 @@
+id: den_eog_need_3_after_time_out_2018_19
+name: EOG - Need 3 - After Time Out
+family: EOG
+team: DEN
+season: 2018-19
+source_page: 157
+description: 'End of game ATO needing a 3: sequence of three frames showing 5 setting
+  screens to free shooters around the arc, with 3 as the inbounder.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts off 5's screen looking for a 3
+  2:
+    primary_action: Spotup
+    description: Shooter coming off screen to wing for 3
+  3:
+    primary_action: Spotup
+    description: Inbounder, primary passer
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer in corner/wing
+  5:
+    primary_action: PRRollMan
+    description: Sets screens for shooters to free them for 3
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 'Frame 1: 5 screens for 1 and 2 in the lane; 1 cuts to weak-side wing
+    for 3, 2 curls to strong-side area'
+  players:
+  - role: 1
+    x: 85.0
+    y: 22.0
+  - role: 2
+    x: 83.0
+    y: 24.0
+  - role: 3
+    x: 75.0
+    y: 0.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 86.0
+    y: 26.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 70.0
+    to_y: 5.0
+  - actor_role: 2
+    type: cut
+    to_x: 82.0
+    to_y: 30.0
+- frame: 2
+  description: 'Frame 2: 5 sets a screen for 1 who curls baseline; 2 lifts to top
+    for a 3'
+  players:
+  - role: 1
+    x: 82.0
+    y: 28.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 0.0
+  - role: 4
+    x: 78.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 15.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 50.0
+- frame: 3
+  description: 'Frame 3: 5 screens for 1 who pops out to receive inbound pass from
+    3 for the 3-point shot'
+  players:
+  - role: 1
+    x: 82.0
+    y: 28.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 70.0
+    y: 0.0
+  - role: 4
+    x: 80.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1

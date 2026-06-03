@@ -1,0 +1,62 @@
+id: hou_point_2_rip_2018_19
+name: Point 2 - Rip
+family: HC
+team: HOU
+season: 2018-19
+source_page: 335
+description: 'Half court set: 3 and 5 set a stagger/double screen for 2 cutting to
+  the rim; 1 hits 2 with a lob/pass at the basket.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at top; delivers pass to cutter
+  2:
+    primary_action: Cut
+    description: Cuts off staggered screens from 3 and 5 to the rim
+  3:
+    primary_action: PRRollMan
+    description: First screener in the stagger for 2
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Second screener in the stagger for 2
+shooters:
+- 2
+- 5
+- 3
+frames:
+- frame: 1
+  description: 3 and 5 set a stagger screen for 2 cutting from the wing to the basket;
+    1 passes to 2 at the rim
+  players:
+  - role: 1
+    x: 70.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 85.0
+    y: 18.0
+  - role: 4
+    x: 85.0
+    y: 45.0
+  - role: 5
+    x: 88.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

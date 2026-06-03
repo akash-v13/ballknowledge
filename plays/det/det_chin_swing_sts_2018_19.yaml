@@ -1,0 +1,89 @@
+id: det_chin_swing_sts_2018_19
+name: Chin Swing STS
+family: HC
+team: DET
+season: 2018-19
+source_page: 217
+description: 'Chin action with screen-the-screener: 5 screens for 4 cutting to the
+  rim, then 4 turns and screens for 5 popping; 1 reverses the ball through 5 to 3.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator with the ball at the wing; passes into 4 then swings to
+      5
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner/wing spacer; receives swing pass
+  4:
+    primary_action: OffScreen
+    description: Cuts off 5's screen to the rim, then turns and screens for 5 (screen-the-screener)
+  5:
+    primary_action: PRRollMan
+    description: Sets down screen for 4, then comes off 4's screen to pop and receive
+      the pass
+shooters:
+- 5
+- 3
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 4 cutting off 5's down screen toward the rim
+  players:
+  - role: 1
+    x: 80.0
+    y: 8.0
+  - role: 2
+    x: 85.0
+    y: 48.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 20.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 4 screens for 5 popping out; 5 receives and swings to 3
+  players:
+  - role: 1
+    x: 90.0
+    y: 30.0
+  - role: 2
+    x: 85.0
+    y: 48.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 86.0
+    y: 28.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 3

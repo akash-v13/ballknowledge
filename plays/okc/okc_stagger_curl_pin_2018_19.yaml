@@ -1,0 +1,103 @@
+id: okc_stagger_curl_pin_2018_19
+name: Stagger Curl Pin
+family: HC
+team: OKC
+season: 2018-19
+source_page: 665
+description: 'Frame 1: 2 cuts off 4 & 5 to set down screen for 3 (Durant). Frame 2:
+  ISO for Durant; 2 cuts off 4 & 5 to take defense away.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at top, hits 3 then clears for iso
+  2:
+    primary_action: OffScreen
+    description: Cuts off stagger from 4 & 5, sets pin-down for 3, then clears weak
+      side
+  3:
+    primary_action: Isolation
+    description: Durant - curls off pin-down screen from 2, receives ball for ISO
+  4:
+    primary_action: PRRollMan
+    description: Stagger screener for 2
+  5:
+    primary_action: PRRollMan
+    description: Stagger screener for 2
+shooters:
+- 3
+- 2
+frames:
+- frame: 1
+  description: 2 cuts off stagger from 4 & 5 to set a pin-down screen for 3 (Durant),
+    who curls to the rim; 1 passes to 3
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 15.0
+  - role: 4
+    x: 86.0
+    y: 32.0
+  - role: 5
+    x: 88.0
+    y: 36.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 86.0
+    to_y: 18.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: ISO for Durant at the wing; 2 cuts off 4 & 5 to clear weak side and
+    take defense away
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 40.0
+  - role: 3
+    x: 85.0
+    y: 8.0
+  - role: 4
+    x: 86.0
+    y: 28.0
+  - role: 5
+    x: 86.0
+    y: 32.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 45.0
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 8.0

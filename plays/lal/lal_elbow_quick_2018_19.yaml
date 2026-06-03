@@ -1,0 +1,63 @@
+id: lal_elbow_quick_2018_19
+name: Elbow (Quick)
+family: HC
+team: LAL
+season: 2018-19
+source_page: 462
+description: 'Half court set: 1 dribbles up to the wing, passes to 5 at the elbow,
+  who relays to 2 cutting off a flare/curl screen.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles up the right side, passes to 5 at the elbow
+  2:
+    primary_action: OffScreen
+    description: Cuts off screen at the wing to receive pass from 5
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side block spacer
+  5:
+    primary_action: Handoff
+    description: Receives pass at elbow and delivers to 2 coming off the screen
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles up the right wing, passes to 5 at the elbow, 5 swings ball
+    to 2 cutting off a screen at the wing
+  players:
+  - role: 1
+    x: 88.0
+    y: 42.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 2.0
+  - role: 4
+    x: 83.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 42.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 42.0

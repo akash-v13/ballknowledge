@@ -1,0 +1,93 @@
+id: phi_delay_elbow_hand_off_2018_19
+name: Delay - Elbow Hand Off
+family: HC
+team: PHI
+season: 2018-19
+source_page: 706
+description: 1 passes to 4 at the elbow then cuts off 5; 4 hands off to 3 cutting;
+  5 sets a screen for 2 cutting to the rim.
+roles:
+  1:
+    primary_action: Handoff
+    description: Passes to 4 at elbow, cuts off 5's screen toward the basket
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's screen to the rim
+  3:
+    primary_action: Handoff
+    description: Receives dribble handoff from 4 on the wing
+  4:
+    primary_action: Handoff
+    description: Receives pass at elbow, dribbles and hands off to 3
+  5:
+    primary_action: PRRollMan
+    description: Sets screens at the elbow for 1 and then for 2
+shooters:
+- 3
+- 2
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 4 at the elbow; 1 cuts off 5 toward the basket; 3 cuts
+    in from the wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 40.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 40.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+- frame: 2
+  description: 4 dribble handoff to 3; 5 screens for 2 who cuts to the rim
+  players:
+  - role: 1
+    x: 76.0
+    y: 15.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 76.0
+    y: 10.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 76.0
+    to_y: 15.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

@@ -1,0 +1,58 @@
+id: bos_horns_flare_empty_horns_2018_19
+name: Horns - Flare - Empty Horns
+family: HC
+team: BOS
+season: 2018-19
+source_page: 66
+description: 'Horns set: 1 passes to 3 at the elbow; 5 sets a flare screen for 3 who
+  pops to the wing while 4 empties the strong side.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiator at top of key, passes to 3 at elbow
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Receives pass at elbow then comes off 5's flare screen to the wing
+  4:
+    primary_action: Spotup
+    description: Empties to weak-side corner/baseline
+  5:
+    primary_action: PRRollMan
+    description: Sets flare screen for 3 at the elbow
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 3 at elbow; 5 sets flare screen for 3 who pops to wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 80.0
+    y: 21.0
+  - role: 4
+    x: 92.0
+    y: 8.0
+  - role: 5
+    x: 80.0
+    y: 29.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 76.0
+    to_y: 40.0

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Play Whiteboard — Analytics Platform</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --font-sans: system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', monospace;
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f8f8f8;
+    --color-background-tertiary: #f0f0f0;
+    --color-text-primary: #111111;
+    --color-text-secondary: #555555;
+    --color-text-tertiary: #999999;
+    --color-border-tertiary: rgba(0,0,0,0.10);
+    --color-border-secondary: rgba(0,0,0,0.18);
+    --color-border-primary: rgba(0,0,0,0.28);
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1a1a1a;
+      --color-background-secondary: #141414;
+      --color-background-tertiary: #0f0f0f;
+      --color-text-primary: #eeeeee;
+      --color-text-secondary: #aaaaaa;
+      --color-text-tertiary: #666666;
+      --color-border-tertiary: rgba(255,255,255,0.08);
+      --color-border-secondary: rgba(255,255,255,0.15);
+      --color-border-primary: rgba(255,255,255,0.25);
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-tertiary);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .page-wrap {
+    width: 100%;
+    max-width: 900px;
+  }
+  .page-header {
+    margin-bottom: 1.5rem;
+  }
+  .page-header h1 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+  .page-header p {
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>NBA play whiteboard</h1>
+    <p>ML-powered play recommendations · live API · Synergy PPP</p>
+  </div>
+
+  <!-- API form: edit then click Recommend to call /plays/recommend -->
+  <div id="api-form" style="
+    display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:12px 14px;
+    margin-bottom:14px;border:0.5px solid var(--color-border-tertiary);
+    border-radius:var(--border-radius-md);background:var(--color-background-primary);
+    font-family:var(--font-mono);font-size:11px;">
+    <label style="display:flex;flex-direction:column;gap:3px;">
+      <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">API base</span>
+      <input id="apiBase" value="http://localhost:8000" style="width:180px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:3px;">
+      <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">Season</span>
+      <input id="seasonIn" value="2024-25" style="width:80px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+    </label>
+    <!-- Lineup builders: name-typeahead UI on top, hidden ID inputs below
+         keep the existing JS unchanged. -->
+    <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:280px;">
+      <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">
+        Offense lineup <span id="offenseCount" style="opacity:.55;font-weight:400;">(0/5)</span>
+      </span>
+      <div id="offenseBuilder" class="lineup-builder"></div>
+      <input type="hidden" id="offenseIds" value="1628983,1631114,1631096,1630598,1628392">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:280px;">
+      <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">
+        Defense lineup <span id="defenseCount" style="opacity:.55;font-weight:400;">(optional)</span>
+      </span>
+      <div id="defenseBuilder" class="lineup-builder"></div>
+      <input type="hidden" id="defenseIds" value="">
+    </div>
+    <label style="display:flex;flex-direction:column;gap:3px;">
+      <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">Top N</span>
+      <input id="topN" value="5" type="number" min="1" max="10" style="width:50px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+    </label>
+    <button id="recBtn" onclick="fetchRecommendations()" style="padding:6px 14px;font-family:inherit;font-size:11px;font-weight:500;border:0.5px solid var(--color-text-primary);border-radius:4px;background:var(--color-text-primary);color:var(--color-background-primary);cursor:pointer;">Recommend</button>
+    <span id="apiStatus" style="font-size:10px;color:var(--color-text-tertiary);">click Recommend to load</span>
+  </div>
+
+  <!-- Whiteboard widget below — copy this div into any React/HTML app -->
+  <div id="whiteboard">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{font-family:var(--font-sans);color:var(--color-text-primary);display:flex;flex-direction:column;gap:0;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)}
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.header-left{display:flex;align-items:center;gap:10px}
+.hd-title{font-size:13px;font-weight:500}
+.hd-sub{font-size:11px;color:var(--color-text-tertiary);font-family:var(--font-mono)}
+.lineup-pills{display:flex;gap:6px}
+.pill{padding:4px 12px;font-size:11px;font-family:var(--font-mono);border:0.5px solid var(--color-border-secondary);border-radius:99px;cursor:pointer;background:transparent;color:var(--color-text-secondary);transition:all .15s}
+.pill.on{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.body{display:grid;grid-template-columns:172px 1fr 188px;min-height:580px}
+.plays-col{border-right:0.5px solid var(--color-border-tertiary);overflow-y:auto;background:var(--color-background-secondary)}
+.plays-label{font-size:10px;font-weight:500;letter-spacing:.08em;color:var(--color-text-tertiary);text-transform:uppercase;padding:12px 14px 6px}
+.pr-name{font-size:12px;color:var(--color-text-primary);line-height:1.3}
+.pr-ppp{font-size:11px;font-family:var(--font-mono);color:#185FA5}
+.court-col{display:flex;flex-direction:column}
+.court-frame{flex:1;padding:16px 12px 8px;display:flex;align-items:center;justify-content:center}
+.court-frame svg{display:block;width:100%;border-radius:6px;overflow:hidden}
+.play-label-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:0.5px solid var(--color-border-tertiary);border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.pl-badge{font-size:10px;font-family:var(--font-mono);padding:3px 8px;border-radius:99px;font-weight:500;flex-shrink:0;background:#E6F1FB;color:#0C447C}
+.pl-explain{font-size:11px;color:var(--color-text-secondary);line-height:1.5;flex:1}
+.legend-row{display:flex;align-items:center;gap:14px;padding:8px 14px}
+.leg{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--color-text-tertiary)}
+.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.leg-line{width:14px;height:0;border-top:2px dashed #888780;flex-shrink:0}
+.detail-col{border-left:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;background:var(--color-background-secondary)}
+.detail-label{font-size:10px;font-weight:500;letter-spacing:.08em;color:var(--color-text-tertiary);text-transform:uppercase;padding:12px 14px 6px}
+.p-card{padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.pc-row{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.pc-avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:500;flex-shrink:0;font-family:var(--font-mono)}
+.pc-name{font-size:12px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-role-pill{font-size:9px;padding:1px 6px;border-radius:99px;font-family:var(--font-mono);flex-shrink:0}
+.pc-pos{font-size:10px;color:var(--color-text-tertiary);font-family:var(--font-mono)}
+.pc-action{font-size:10px;color:var(--color-text-secondary);line-height:1.4;margin-top:3px}
+
+/* Lineup builder — name typeahead + chips */
+.lineup-builder{position:relative;display:flex;flex-direction:column;gap:4px;}
+.lb-search{padding:5px 7px;font-family:var(--font-mono);font-size:11px;
+           border:0.5px solid var(--color-border-secondary);border-radius:4px;
+           background:var(--color-background-secondary);color:var(--color-text-primary);}
+.lb-chips{display:flex;flex-wrap:wrap;gap:4px;min-height:22px;}
+.lb-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 6px 3px 8px;
+         background:var(--color-background-secondary);
+         border:0.5px solid var(--color-border-secondary);
+         border-radius:99px;font-family:var(--font-mono);font-size:10px;
+         color:var(--color-text-primary);}
+.lb-chip-x{cursor:pointer;color:var(--color-text-tertiary);padding:0 2px;
+           font-size:13px;line-height:1;border:none;background:transparent;}
+.lb-chip-x:hover{color:#B53D3D;}
+.lb-empty{font-size:10px;color:var(--color-text-tertiary);font-style:italic;padding:3px 0;}
+.lb-dropdown{position:absolute;top:100%;left:0;right:0;z-index:50;
+             max-height:220px;overflow-y:auto;background:var(--color-background-primary);
+             border:0.5px solid var(--color-border-secondary);border-radius:4px;
+             margin-top:2px;box-shadow:0 4px 12px rgba(0,0,0,0.08);
+             font-family:var(--font-mono);font-size:11px;display:none;}
+.lb-result{padding:5px 9px;cursor:pointer;color:var(--color-text-primary);
+           border-bottom:0.5px solid var(--color-border-tertiary);}
+.lb-result:last-child{border-bottom:none;}
+.lb-result:hover,.lb-result.lb-active{background:var(--color-background-secondary);}
+.lb-result-meta{font-size:9px;color:var(--color-text-tertiary);margin-left:6px;}
+</style>
+
+<div class="root">
+  <div class="header">
+    <div class="header-left">
+      <div>
+        <div class="hd-title">Play whiteboard</div>
+        <div class="hd-sub" id="hd-players"></div>
+      </div>
+    </div>
+    <div class="lineup-pills">
+      <button class="pill on" id="methodPill" disabled>method: synergy</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="plays-col">
+      <div class="plays-label">Plays by PPP</div>
+      <div id="playsList"></div>
+    </div>
+    <div class="court-col">
+      <div class="court-frame">
+        <svg id="court" viewBox="0 0 520 290" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="play-label-row">
+        <span class="pl-badge" id="methodBadge">synergy</span>
+        <span class="pl-explain" id="explainText">Click <em>Recommend</em> above to load play recommendations from the API.</span>
+      </div>
+      <div class="legend-row">
+        <span class="leg"><span class="leg-dot" style="background:#378ADD"></span>primary</span>
+        <span class="leg"><span class="leg-dot" style="background:#1D9E75"></span>secondary</span>
+        <span class="leg"><span class="leg-dot" style="background:#888780"></span>spacer</span>
+        <span class="leg"><span class="leg-line"></span>movement</span>
+      </div>
+    </div>
+    <div class="detail-col">
+      <div class="detail-label">Player roles</div>
+      <div id="detailCards"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// State — populated by /plays/recommend on Recommend click.
+let DATA = { recommendations: [], method: 'synergy', season: '' };
+let play = 0;
+
+const ROLE = {
+  primary:   { fill:'#E6F1FB', stroke:'#378ADD', text:'#0C447C' },
+  secondary: { fill:'#E1F5EE', stroke:'#1D9E75', text:'#085041' },
+  spacer:    { fill:'#F1EFE8', stroke:'#888780', text:'#444441' },
+};
+
+const CW=94,CH=50,VW=520,VH=290;
+const sx=x=>(x/CW)*VW, sy=y=>(y/CH)*VH;
+
+async function fetchRecommendations(){
+  const apiBase = document.getElementById('apiBase').value.trim().replace(/\/$/, '');
+  const season  = document.getElementById('seasonIn').value.trim();
+  const ids     = document.getElementById('offenseIds').value.split(',')
+                    .map(s => parseInt(s.trim(), 10)).filter(n => !isNaN(n));
+  const top_n   = parseInt(document.getElementById('topN').value, 10) || 5;
+  const status  = document.getElementById('apiStatus');
+
+  if (ids.length !== 5) {
+    status.textContent = `need exactly 5 player IDs (got ${ids.length})`;
+    status.style.color = '#B53D3D';
+    return;
+  }
+
+  status.textContent = 'loading…';
+  status.style.color = 'var(--color-text-tertiary)';
+  try {
+    const res = await fetch(`${apiBase}/plays/recommend`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({offense_ids: ids, season, top_n, method: 'synergy'}),
+    });
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`HTTP ${res.status}: ${text.slice(0, 200)}`);
+    }
+    const body = await res.json();
+    if (!body.recommendations || !body.recommendations.length) {
+      throw new Error('No recommendations (synergy data may be missing for this season — run ingest_analytics.py)');
+    }
+    DATA = body;
+    play = 0;
+    document.getElementById('methodPill').textContent = `method: ${body.method}`;
+    document.getElementById('methodBadge').textContent = body.method;
+    status.textContent = `${body.recommendations.length} plays · ${body.season}`;
+    status.style.color = '#1D9E75';
+    buildList(); render();
+  } catch (err) {
+    status.textContent = `error: ${err.message}`;
+    status.style.color = '#B53D3D';
+  }
+}
+
+function buildList(){
+  const recs = DATA.recommendations;
+  const hdEl = document.getElementById('hd-players');
+  hdEl.textContent = recs.length
+    ? recs[0].player_roles.map(p => p.name.split(' ').slice(-1)[0]).join(' · ')
+    : '';
+  const el = document.getElementById('playsList');
+  el.innerHTML = '';
+  if (!recs.length) return;
+  const maxP = recs[0].predicted_ppp;
+  const minP = recs[recs.length - 1].predicted_ppp;
+  recs.forEach((r,i)=>{
+    const pct=maxP===minP?100:Math.round(((r.predicted_ppp-minP)/(maxP-minP))*100);
+    const row=document.createElement('div');
+    row.style.cssText='display:grid;grid-template-columns:2px 18px 1fr auto;align-items:center;gap:6px;padding:9px 14px;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;transition:background .1s';
+    row.innerHTML=`
+      <div style="height:32px;background:${i===play?'#378ADD':'transparent'};border-radius:0"></div>
+      <span style="font-size:10px;font-family:var(--font-mono);color:var(--color-text-tertiary)">${r.rank}</span>
+      <div style="min-width:0">
+        <div class="pr-name">${r.display_name}</div>
+        <div style="height:2px;background:var(--color-border-tertiary);border-radius:1px;margin-top:4px">
+          <div style="width:${pct}%;height:100%;background:#378ADD;border-radius:1px;opacity:${i===play?'0.7':'0.35'}"></div>
+        </div>
+      </div>
+      <span class="pr-ppp">${r.predicted_ppp.toFixed(3)}</span>`;
+    row.onmouseenter=()=>{if(i!==play)row.style.background='var(--color-background-primary)'};
+    row.onmouseleave=()=>{if(i!==play)row.style.background=''};
+    row.onclick=()=>{play=i;buildList();render()};
+    el.appendChild(row);
+  });
+}
+
+function drawCourtBase(svg){
+  svg.innerHTML=`
+<defs>
+  <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6" fill="none" stroke="#378ADD" stroke-width="1.2"/></marker>
+  <marker id="arr2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M1,1 L6,3.5 L1,6" fill="none" stroke="#1D9E75" stroke-width="1.2"/></marker>
+</defs>
+<rect width="${VW}" height="${VH}" fill="#C8881A" opacity="0.07"/>
+<rect width="${VW}" height="${VH}" fill="none" stroke="var(--color-border-secondary)" stroke-width="1"/>
+<line x1="${sx(47)}" y1="0" x2="${sx(47)}" y2="${VH}" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
+<circle cx="${sx(47)}" cy="${sy(25)}" r="${sx(6)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
+<rect x="${sx(0)}" y="${sy(17)}" width="${sx(16)}" height="${sy(16)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
+<path d="M${sx(0)} ${sy(3)} L${sx(14)} ${sy(3)} A${sx(23.75)} ${sx(23.75)} 0 0 1 ${sx(14)} ${sy(47)} L${sx(0)} ${sy(47)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
+<circle cx="${sx(5.25)}" cy="${sy(25)}" r="4" fill="none" stroke="var(--color-border-secondary)" stroke-width="1.2"/>
+<rect x="${sx(78)}" y="${sy(17)}" width="${sx(16)}" height="${sy(16)}" fill="#378ADD" fill-opacity="0.05" stroke="#378ADD" stroke-width="1" stroke-opacity="0.3"/>
+<path d="M${sx(94)} ${sy(3)} L${sx(80)} ${sy(3)} A${sx(23.75)} ${sx(23.75)} 0 0 0 ${sx(80)} ${sy(47)} L${sx(94)} ${sy(47)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
+<circle cx="${sx(88.75)}" cy="${sy(25)}" r="4" fill="none" stroke="#BA7517" stroke-width="1.5"/>
+<circle cx="${sx(19)}" cy="${sy(25)}" r="${sx(6)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
+<circle cx="${sx(75)}" cy="${sy(25)}" r="${sx(6)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
+<g id="arrows"></g><g id="players"></g><g id="ball"></g>`;
+}
+
+function render(){
+  const svg = document.getElementById('court');
+  drawCourtBase(svg);
+  if (!DATA.recommendations.length) return;
+  const rec = DATA.recommendations[play];
+  const wb = rec.whiteboard_instructions;
+  document.getElementById('explainText').textContent = rec.explanation;
+  const primary=wb.players.find(p=>p.role==='primary');
+  const secondary=wb.players.find(p=>p.role==='secondary');
+  const arrowEl=document.getElementById('arrows');
+  const playerEl=document.getElementById('players');
+  const ballEl=document.getElementById('ball');
+  const bx_=sx(88.75),by_=sy(25);
+  if(primary){
+    const px=sx(primary.court_x),py=sy(primary.court_y);
+    const tx=px+(bx_-px)*0.5,ty=py+(by_-py)*0.5;
+    arrowEl.innerHTML+=`<line x1="${px}" y1="${py}" x2="${tx}" y2="${ty}" stroke="#378ADD" stroke-width="1.8" marker-end="url(#arr)" opacity="0.75"/>`;
+    if(secondary){
+      const sx2=sx(secondary.court_x),sy2=sy(secondary.court_y);
+      const cx=(px+sx2)/2,cy=Math.min(py,sy2)-14;
+      arrowEl.innerHTML+=`<path d="M${px},${py} Q${cx},${cy} ${sx2},${sy2}" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr2)" opacity="0.7"/>`;
+    }
+    wb.players.filter(p=>p.role==='spacer').forEach(sp=>{
+      arrowEl.innerHTML+=`<circle cx="${sx(sp.court_x)}" cy="${sy(sp.court_y)}" r="18" fill="none" stroke="#888780" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>`;
+    });
+  }
+  wb.players.forEach(p=>{
+    const cx=sx(p.court_x),cy=sy(p.court_y);
+    const r=ROLE[p.role]||ROLE.spacer;
+    const initials=p.name.split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const last=p.name.split(' ').slice(-1)[0];
+    playerEl.innerHTML+=`
+      <circle cx="${cx}" cy="${cy}" r="17" fill="${r.fill}" stroke="${r.stroke}" stroke-width="1.5"/>
+      <text x="${cx}" y="${cy+0.5}" text-anchor="middle" dominant-baseline="middle" font-size="8.5" font-weight="500" fill="${r.text}" font-family="var(--font-mono)">${initials}</text>
+      <text x="${cx}" y="${cy+25}" text-anchor="middle" font-size="8" fill="var(--color-text-secondary)" font-family="var(--font-sans)">${last.length>7?last.slice(0,7)+'.':last}</text>`;
+  });
+  const bx=sx(wb.ball_start.x),by=sy(wb.ball_start.y);
+  ballEl.innerHTML=`<circle cx="${bx}" cy="${by}" r="5.5" fill="#BA7517"/><circle cx="${bx}" cy="${by}" r="5.5" fill="none" stroke="#fff" stroke-width="0.8" opacity="0.5"/>`;
+  buildDetail(rec);
+}
+
+function buildDetail(rec){
+  const el=document.getElementById('detailCards');
+  el.innerHTML='';
+  rec.player_roles.forEach(pr=>{
+    const r=ROLE[pr.role]||ROLE.spacer;
+    const initials=pr.name.split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const card=document.createElement('div');
+    card.className='p-card';
+    card.innerHTML=`
+      <div class="pc-row">
+        <div class="pc-avatar" style="background:${r.fill};color:${r.text}">${initials}</div>
+        <span class="pc-name">${pr.name.split(' ').slice(-1)[0]}</span>
+        <span class="pc-role-pill" style="background:${r.fill};color:${r.text}">${pr.role}</span>
+      </div>
+      <div class="pc-pos">${pr.position} · ${pr.ppp.toFixed(3)} PPP</div>
+      <div class="pc-action">${pr.action}</div>`;
+    el.appendChild(card);
+  });
+}
+
+// Draw the empty court on first load.
+drawCourtBase(document.getElementById('court'));
+
+// =====================================================================
+// Named Play panel — fetches the play list and renders frames + breakdown
+// =====================================================================
+
+let CURRENT_PLAY = null;
+let CURRENT_FRAME_IDX = 0;
+let ALL_PLAYS = [];   // cached full list; filters re-render the picker client-side
+
+function renderPlayPicker(){
+  const picker = document.getElementById('playPicker');
+  const countEl = document.getElementById('playCount');
+  const teamFilter   = document.getElementById('teamFilter').value;
+  const familyFilter = document.getElementById('familyFilter').value;
+  const search = (document.getElementById('playSearch').value || '').trim().toLowerCase();
+  const filtered = ALL_PLAYS.filter(p =>
+    (!teamFilter   || p.team   === teamFilter) &&
+    (!familyFilter || p.family === familyFilter) &&
+    (!search       || (p.name || '').toLowerCase().includes(search))
+  );
+  countEl.textContent = `(${filtered.length} of ${ALL_PLAYS.length})`;
+  if (!filtered.length) {
+    picker.innerHTML = '<option value="">— no plays match the filters —</option>';
+    return;
+  }
+  // Cap the dropdown at 200 entries — beyond that, native <select> rendering
+  // gets sluggish. The user can narrow further with team / family / search.
+  const MAX_RENDER = 200;
+  const shown = filtered.slice(0, MAX_RENDER);
+  const hint  = filtered.length > MAX_RENDER
+    ? `<option disabled>— showing first ${MAX_RENDER}; narrow with filters or search —</option>`
+    : '';
+  picker.innerHTML = '<option value="">— pick a play —</option>'
+    + hint
+    + shown.map(p =>
+        `<option value="${p.play_id}">${p.team || '?'} · ${p.family || '?'} · ${p.name}</option>`
+      ).join('');
+}
+
+async function loadPlaysList(){
+  const apiBase = document.getElementById('apiBase').value.trim().replace(/\/$/, '');
+  const picker = document.getElementById('playPicker');
+  try {
+    const res = await fetch(`${apiBase}/plays`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    ALL_PLAYS = await res.json();
+    if (!ALL_PLAYS.length) {
+      picker.innerHTML = '<option value="">— no plays loaded yet (run ingestion.load_plays) —</option>';
+      return;
+    }
+    // Populate the team filter from the actual loaded data.
+    const teams = [...new Set(ALL_PLAYS.map(p => p.team).filter(Boolean))].sort();
+    const teamSelect = document.getElementById('teamFilter');
+    teamSelect.innerHTML = '<option value="">all</option>'
+      + teams.map(t => `<option value="${t}">${t}</option>`).join('');
+    renderPlayPicker();
+  } catch (err) {
+    picker.innerHTML = `<option value="">— error: ${err.message} —</option>`;
+  }
+}
+
+async function loadPlayDetail(playId){
+  if (!playId) {
+    CURRENT_PLAY = null; CURRENT_FRAME_IDX = 0;
+    drawCourtBase(document.getElementById('play-court'));
+    document.getElementById('np-title').textContent = 'Pick a play';
+    document.getElementById('np-subtitle').textContent = '';
+    document.getElementById('np-frame-label').textContent = 'frame —';
+    document.getElementById('np-description').innerHTML = 'Pick a play above and click <em>Compute probability</em>.';
+    document.getElementById('np-frame-prev').disabled = true;
+    document.getElementById('np-frame-next').disabled = true;
+    return;
+  }
+  const apiBase = document.getElementById('apiBase').value.trim().replace(/\/$/, '');
+  try {
+    const res = await fetch(`${apiBase}/plays/${encodeURIComponent(playId)}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    CURRENT_PLAY = await res.json();
+    CURRENT_FRAME_IDX = 0;
+    document.getElementById('np-title').textContent = CURRENT_PLAY.name;
+    document.getElementById('np-subtitle').textContent =
+      `${CURRENT_PLAY.team} · ${CURRENT_PLAY.family} · ${CURRENT_PLAY.season}`;
+    renderPlayFrame();
+  } catch (err) {
+    document.getElementById('np-title').textContent = `error: ${err.message}`;
+  }
+}
+
+function renderPlayFrame(){
+  const svg = document.getElementById('play-court');
+  drawCourtBase(svg);
+  if (!CURRENT_PLAY || !CURRENT_PLAY.frames || !CURRENT_PLAY.frames.length) return;
+
+  const idx   = CURRENT_FRAME_IDX;
+  const total = CURRENT_PLAY.frames.length;
+  const frame = CURRENT_PLAY.frames[idx];
+
+  document.getElementById('np-frame-label').textContent = `frame ${idx + 1} / ${total}`;
+  document.getElementById('np-frame-prev').disabled = (idx === 0);
+  document.getElementById('np-frame-next').disabled = (idx === total - 1);
+
+  if (frame.description) {
+    document.getElementById('np-description').textContent = frame.description;
+  }
+
+  // Render players: numbered circles at their court coords, color by shooter status.
+  const shooters = new Set(CURRENT_PLAY.shooters || []);
+  const playerEl = document.getElementById('players');  // not used here, we draw in the SVG directly
+  const players = frame.players || [];
+  for (const p of players) {
+    const cx = sx(p.x), cy = sy(p.y);
+    const isShooter = shooters.has(p.role);
+    const r = isShooter ? ROLE.primary : ROLE.spacer;
+    const action = (CURRENT_PLAY.role_actions && CURRENT_PLAY.role_actions[p.role])
+      ? CURRENT_PLAY.role_actions[p.role].primary_action : '';
+    svg.innerHTML += `
+      <circle cx="${cx}" cy="${cy}" r="17" fill="${r.fill}" stroke="${r.stroke}" stroke-width="1.5"/>
+      <text x="${cx}" y="${cy + 0.5}" text-anchor="middle" dominant-baseline="middle"
+            font-size="10" font-weight="600" fill="${r.text}" font-family="var(--font-mono)">${p.role}</text>
+      <text x="${cx}" y="${cy + 26}" text-anchor="middle"
+            font-size="8" fill="var(--color-text-secondary)" font-family="var(--font-sans)">${action}</text>`;
+  }
+
+  // Render actions: arrows + screens + passes
+  for (const act of (frame.actions || [])) {
+    const actor = players.find(p => p.role === act.actor_role);
+    if (!actor) continue;
+    const ax = sx(actor.x), ay = sy(actor.y);
+
+    if (act.type === 'cut' || act.type === 'dribble_to') {
+      const tx = sx(act.to_x), ty = sy(act.to_y);
+      const stroke = act.type === 'dribble_to' ? '#BA7517' : '#378ADD';
+      svg.innerHTML += `<line x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}" stroke="${stroke}" stroke-width="1.6" marker-end="url(#arr)" opacity="0.75"/>`;
+    } else if (act.type === 'pass_to_role' || act.type === 'handoff_to') {
+      const target = players.find(p => p.role === act.target_role);
+      if (target) {
+        const tx = sx(target.x), ty = sy(target.y);
+        const dash = act.type === 'pass_to_role' ? '5,3' : '2,2';
+        svg.innerHTML += `<line x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}" stroke="#1D9E75" stroke-width="1.4" stroke-dasharray="${dash}" marker-end="url(#arr2)" opacity="0.7"/>`;
+      }
+    } else if (act.type === 'screen_for') {
+      const target = players.find(p => p.role === act.target_role);
+      if (target) {
+        const tx = sx(target.x), ty = sy(target.y);
+        // small "T" perpendicular cap at the actor's spot, line to target
+        svg.innerHTML += `<line x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}" stroke="#888780" stroke-width="1.4" stroke-dasharray="3,3" opacity="0.6"/>`;
+      }
+    }
+  }
+}
+
+function stepFrame(delta){
+  if (!CURRENT_PLAY) return;
+  const total = CURRENT_PLAY.frames.length;
+  CURRENT_FRAME_IDX = Math.max(0, Math.min(total - 1, CURRENT_FRAME_IDX + delta));
+  renderPlayFrame();
+}
+
+function _parseIds(s){
+  return s.split(',').map(x => parseInt(x.trim(), 10)).filter(n => !isNaN(n));
+}
+
+async function computePlayProbability(){
+  const status = document.getElementById('playStatus');
+  if (!CURRENT_PLAY) {
+    status.textContent = 'pick a play first';
+    status.style.color = '#B53D3D';
+    return;
+  }
+  const apiBase = document.getElementById('apiBase').value.trim().replace(/\/$/, '');
+  const season  = document.getElementById('seasonIn').value.trim();
+  const offIds  = _parseIds(document.getElementById('offenseIds').value);
+  const defRaw  = document.getElementById('defenseIds').value.trim();
+  const defIds  = defRaw ? _parseIds(defRaw) : null;
+
+  if (offIds.length !== 5) {
+    status.textContent = `need 5 offense IDs (got ${offIds.length})`;
+    status.style.color = '#B53D3D';
+    return;
+  }
+  if (defIds !== null && defIds.length !== 5) {
+    status.textContent = `defense IDs must be empty or exactly 5 (got ${defIds.length})`;
+    status.style.color = '#B53D3D';
+    return;
+  }
+
+  status.textContent = 'computing…';
+  status.style.color = 'var(--color-text-tertiary)';
+  try {
+    const reqBody = { offense_ids: offIds, season };
+    if (defIds) reqBody.defense_ids = defIds;
+    const res = await fetch(`${apiBase}/plays/${encodeURIComponent(CURRENT_PLAY.play_id)}/probability`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(reqBody),
+    });
+    if (!res.ok) {
+      const t = await res.text();
+      throw new Error(`HTTP ${res.status}: ${t.slice(0, 200)}`);
+    }
+    const body = await res.json();
+    const matchupTag = defIds ? ' · vs defense' : '';
+    document.getElementById('np-ppp-badge').textContent = `ppp ${body.predicted_ppp.toFixed(3)}${matchupTag}`;
+    status.textContent = `shooters avg ${body.shooters_avg_ppp.toFixed(3)} · lineup avg ${body.lineup_avg_ppp.toFixed(3)}`;
+    status.style.color = '#1D9E75';
+
+    // Per-role rows: name + action + ppp on the offense side, defender + adj on the defense side.
+    const SOURCE_COLOR = {
+      shot_zone: '#1D9E75', blended: '#A77A1F', synergy: '#666666', default: '#B53D3D',
+    };
+    const lines = body.role_breakdown.map(row => {
+      const defenderBlock = row.defender_name
+        ? `<div style="font-size:10px;color:var(--color-text-tertiary);">vs ${row.defender_name}${
+              row.defender_adjustment != null
+                ? ` · ${row.defender_adjustment > 1 ? '+' : ''}${((row.defender_adjustment - 1) * 100).toFixed(1)}%`
+                : ' · no matchup data'
+            }</div>`
+        : '';
+      const srcLabel = row.ppp_source + (row.sample_size != null ? ` n=${row.sample_size}` : '');
+      const srcColor = SOURCE_COLOR[row.ppp_source] || '#666666';
+      return `
+      <div style="display:grid;grid-template-columns:14px 1fr auto;gap:6px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+        <div style="font-family:var(--font-mono);color:${row.is_shooter ? '#0C447C' : 'var(--color-text-tertiary)'};">${row.role}</div>
+        <div>
+          <div style="font-size:11px;color:var(--color-text-primary);">${row.player_name}</div>
+          <div style="font-size:10px;color:var(--color-text-tertiary);font-family:var(--font-mono);">${row.primary_action}${row.is_shooter ? ' · shooter' : ''}</div>
+          <div style="font-size:9px;color:${srcColor};font-family:var(--font-mono);">${srcLabel}</div>
+          ${defenderBlock}
+        </div>
+        <div style="font-size:11px;font-family:var(--font-mono);color:#185FA5;">${row.ppp.toFixed(3)}</div>
+      </div>`;
+    }).join('');
+    let html = lines;
+    if (body.notes && body.notes.length) {
+      html += `<div style="font-size:10px;color:var(--color-text-tertiary);margin-top:8px;border-top:0.5px solid var(--color-border-secondary);padding-top:8px;">
+        <strong>Notes:</strong><br>${body.notes.map(n => `· ${n}`).join('<br>')}</div>`;
+    }
+    document.getElementById('np-breakdown').innerHTML = html;
+  } catch (err) {
+    status.textContent = `error: ${err.message}`;
+    status.style.color = '#B53D3D';
+  }
+}
+
+// Wire it up: load plays on page open, react to picker + filter changes.
+document.getElementById('playPicker').addEventListener('change', e => {
+  loadPlayDetail(e.target.value);
+});
+document.getElementById('teamFilter').addEventListener('change', () => {
+  renderPlayPicker();
+  loadPlayDetail('');   // clear current play when filters change
+});
+document.getElementById('familyFilter').addEventListener('change', () => {
+  renderPlayPicker();
+  loadPlayDetail('');
+});
+// Debounce the search input so we don't re-render the <select> on every keystroke.
+let _searchTimer;
+document.getElementById('playSearch').addEventListener('input', () => {
+  clearTimeout(_searchTimer);
+  _searchTimer = setTimeout(() => { renderPlayPicker(); }, 120);
+});
+loadPlaysList();
+drawCourtBase(document.getElementById('play-court'));
+
+// =====================================================================
+// Lineup builder — typeahead picker that fills 5 slots and writes the
+// resulting CSV back into the hidden #offenseIds / #defenseIds inputs so
+// the existing fetch logic stays unchanged.
+// =====================================================================
+
+// Hard-coded names for the default offense lineup so the page renders
+// meaningfully on first load without an extra round-trip to /players/{id}.
+const DEFAULT_OFFENSE = [
+  {id: 1628983, name: 'Shai Gilgeous-Alexander'},
+  {id: 1631114, name: 'Jalen Williams'},
+  {id: 1631096, name: 'Chet Holmgren'},
+  {id: 1630598, name: 'Aaron Wiggins'},
+  {id: 1628392, name: 'Isaiah Hartenstein'},
+];
+
+function createLineupBuilder({rootId, hiddenInputId, countId, initial = [], optional = false}){
+  const root  = document.getElementById(rootId);
+  const hidden = document.getElementById(hiddenInputId);
+  const countEl = document.getElementById(countId);
+  let players = [...initial];   // [{id, name}]
+  let activeIdx = -1;            // keyboard nav index in dropdown
+  let lastResults = [];
+
+  // Build static DOM
+  root.innerHTML = `
+    <input class="lb-search" type="search" placeholder="type a player name…" autocomplete="off">
+    <div class="lb-chips"></div>
+    <div class="lb-dropdown"></div>
+  `;
+  const searchEl   = root.querySelector('.lb-search');
+  const chipsEl    = root.querySelector('.lb-chips');
+  const dropdownEl = root.querySelector('.lb-dropdown');
+
+  function updateHidden(){
+    hidden.value = players.map(p => p.id).join(',');
+    if (countEl) {
+      if (optional && players.length === 0) {
+        countEl.textContent = '(optional)';
+      } else {
+        countEl.textContent = `(${players.length}/5)`;
+      }
+    }
+  }
+
+  function renderChips(){
+    if (!players.length) {
+      chipsEl.innerHTML = `<span class="lb-empty">${optional ? 'leave empty to skip defender adjustment' : 'add 5 players'}</span>`;
+      return;
+    }
+    chipsEl.innerHTML = players.map((p, i) => `
+      <span class="lb-chip">
+        ${escapeHtml(p.name)}
+        <button class="lb-chip-x" data-idx="${i}" aria-label="remove">×</button>
+      </span>`).join('');
+    chipsEl.querySelectorAll('.lb-chip-x').forEach(btn => {
+      btn.onclick = () => {
+        const idx = parseInt(btn.dataset.idx, 10);
+        players.splice(idx, 1);
+        renderChips(); updateHidden();
+      };
+    });
+  }
+
+  function hideDropdown(){
+    dropdownEl.style.display = 'none';
+    dropdownEl.innerHTML = '';
+    activeIdx = -1;
+    lastResults = [];
+  }
+
+  // Normalize an API result row (player_id / full_name) or an internal
+  // {id, name} object into the internal shape the builder uses.
+  function _norm(p){
+    return {
+      id:   p.id ?? p.player_id,
+      name: p.name ?? p.full_name ?? `#${p.id ?? p.player_id}`,
+    };
+  }
+
+  function showDropdown(results){
+    lastResults = results;
+    if (!results.length) {
+      dropdownEl.innerHTML = `<div class="lb-result" style="cursor:default;color:var(--color-text-tertiary);">no players match</div>`;
+    } else {
+      dropdownEl.innerHTML = results.map((p, i) => {
+        const n = _norm(p);
+        const already = players.some(pp => pp.id === n.id);
+        const meta = already
+          ? '<span class="lb-result-meta">already added</span>'
+          : (p.position ? `<span class="lb-result-meta">${escapeHtml(p.position)}</span>` : '');
+        return `
+          <div class="lb-result" data-idx="${i}" data-already="${already ? '1' : '0'}"
+               style="${already ? 'opacity:.5;cursor:default;' : ''}">
+            ${escapeHtml(n.name)}${meta}
+          </div>`;
+      }).join('');
+      dropdownEl.querySelectorAll('.lb-result').forEach(el => {
+        if (el.dataset.already === '1') return;
+        el.onclick = () => addPlayer(results[parseInt(el.dataset.idx, 10)]);
+      });
+    }
+    dropdownEl.style.display = 'block';
+    activeIdx = -1;
+  }
+
+  function addPlayer(p){
+    if (!p) return;
+    if (players.length >= 5) {
+      searchEl.value = ''; hideDropdown();
+      return;
+    }
+    const n = _norm(p);
+    if (players.some(pp => pp.id === n.id)) return;
+    players.push(n);
+    renderChips(); updateHidden();
+    searchEl.value = '';
+    hideDropdown();
+  }
+
+  // Search debounce — 200ms is enough to not spam the API.
+  let timer;
+  searchEl.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = searchEl.value.trim();
+    if (q.length < 2) { hideDropdown(); return; }
+    timer = setTimeout(async () => {
+      const apiBase = document.getElementById('apiBase').value.trim().replace(/\/$/, '');
+      try {
+        const res = await fetch(`${apiBase}/players?search=${encodeURIComponent(q)}&limit=10`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const body = await res.json();
+        showDropdown(body);
+      } catch (err) {
+        dropdownEl.innerHTML = `<div class="lb-result" style="color:#B53D3D;cursor:default;">error: ${escapeHtml(err.message)}</div>`;
+        dropdownEl.style.display = 'block';
+      }
+    }, 200);
+  });
+
+  // Keyboard nav inside the dropdown
+  searchEl.addEventListener('keydown', e => {
+    if (dropdownEl.style.display !== 'block' || !lastResults.length) return;
+    const items = dropdownEl.querySelectorAll('.lb-result[data-already="0"]');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx = Math.min(activeIdx + 1, items.length - 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx = Math.max(activeIdx - 1, 0);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (activeIdx >= 0 && items[activeIdx]) {
+        items[activeIdx].click();
+      } else if (items[0]) {
+        items[0].click();
+      }
+      return;
+    } else if (e.key === 'Escape') {
+      hideDropdown();
+      return;
+    } else {
+      return;
+    }
+    items.forEach((el, i) => el.classList.toggle('lb-active', i === activeIdx));
+    if (items[activeIdx]) items[activeIdx].scrollIntoView({block: 'nearest'});
+  });
+
+  // Click outside closes the dropdown
+  document.addEventListener('click', e => {
+    if (!root.contains(e.target)) hideDropdown();
+  });
+
+  renderChips(); updateHidden();
+  return { addPlayer, getPlayers: () => [...players] };
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+createLineupBuilder({
+  rootId: 'offenseBuilder',
+  hiddenInputId: 'offenseIds',
+  countId: 'offenseCount',
+  initial: DEFAULT_OFFENSE,
+});
+createLineupBuilder({
+  rootId: 'defenseBuilder',
+  hiddenInputId: 'defenseIds',
+  countId: 'defenseCount',
+  initial: [],
+  optional: true,
+});
+</script>
+
+  </div><!-- #whiteboard -->
+
+  <!-- ==================================================================== -->
+  <!-- Named Play panel — pick a play from the playbook library, see        -->
+  <!-- predicted PPP for the lineup above, and step through the frames.     -->
+  <!-- ==================================================================== -->
+  <div id="named-play-panel" style="margin-top:24px;">
+    <div style="
+      display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:12px 14px;
+      margin-bottom:14px;border:0.5px solid var(--color-border-tertiary);
+      border-radius:var(--border-radius-md);background:var(--color-background-primary);
+      font-family:var(--font-mono);font-size:11px;">
+      <label style="display:flex;flex-direction:column;gap:3px;">
+        <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">Team</span>
+        <select id="teamFilter" style="width:90px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+          <option value="">all</option>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:3px;">
+        <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">Family</span>
+        <select id="familyFilter" style="width:80px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+          <option value="">all</option>
+          <option value="BOB">BOB</option>
+          <option value="SLOB">SLOB</option>
+          <option value="HC">HC</option>
+          <option value="ATO">ATO</option>
+          <option value="EOG">EOG</option>
+          <option value="PRESS">PRESS</option>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:280px;">
+        <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">
+          Named play <span id="playCount" style="opacity:.55;font-weight:400;"></span>
+        </span>
+        <div style="display:flex;gap:6px;">
+          <input id="playSearch" type="search" placeholder="search name (e.g. pin down, 5 flat, horns)"
+                 style="flex:1;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+          <select id="playPicker" style="flex:1.2;min-width:180px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+            <option value="">— loading plays… —</option>
+          </select>
+        </div>
+      </label>
+      <button id="computeBtn" onclick="computePlayProbability()" style="padding:6px 14px;font-family:inherit;font-size:11px;font-weight:500;border:0.5px solid var(--color-text-primary);border-radius:4px;background:var(--color-text-primary);color:var(--color-background-primary);cursor:pointer;">Compute probability</button>
+      <span id="playStatus" style="font-size:10px;color:var(--color-text-tertiary);"></span>
+    </div>
+
+    <div class="root">
+      <div class="header">
+        <div class="header-left">
+          <div>
+            <div class="hd-title" id="np-title">Pick a play</div>
+            <div class="hd-sub" id="np-subtitle"></div>
+          </div>
+        </div>
+        <div class="lineup-pills">
+          <button class="pill" id="np-frame-prev" onclick="stepFrame(-1)" disabled>‹ prev</button>
+          <button class="pill on" id="np-frame-label" disabled>frame —</button>
+          <button class="pill" id="np-frame-next" onclick="stepFrame(1)" disabled>next ›</button>
+        </div>
+      </div>
+
+      <div class="body" style="grid-template-columns:1fr 200px;">
+        <div class="court-col">
+          <div class="court-frame">
+            <svg id="play-court" viewBox="0 0 520 290" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="play-label-row">
+            <span class="pl-badge" id="np-ppp-badge" style="background:#FFEFD5;color:#8B4500;">ppp —</span>
+            <span class="pl-explain" id="np-description">Pick a play above and click <em>Compute probability</em>.</span>
+          </div>
+        </div>
+        <div class="detail-col">
+          <div class="detail-label">Role breakdown</div>
+          <div id="np-breakdown" style="padding:8px 14px;font-size:11px;color:var(--color-text-secondary);">
+            <div style="color:var(--color-text-tertiary);font-style:italic;">No probability computed yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- .page-wrap -->
+</body>
+</html>

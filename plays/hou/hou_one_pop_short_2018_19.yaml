@@ -1,0 +1,120 @@
+id: hou_one_pop_short_2018_19
+name: One Pop - Short
+family: HC
+team: HOU
+season: 2018-19
+source_page: 325
+description: 'Half court set: 4 sets a pin-down screen for 3 while 1 passes to 5 at
+  the FT line; 5 then handoffs/feeds 1 driving as 4 dives to rim.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with pass to 5, then drives off handoff
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: OffScreen
+    description: Comes off 4's pin-down screen to the wing
+  4:
+    primary_action: PRRollMan
+    description: Sets pin-down for 3, then dives to the rim
+  5:
+    primary_action: Handoff
+    description: Receives pass at FT line, hands off / feeds cutters
+shooters:
+- 1
+- 3
+- 4
+frames:
+- frame: 1
+  description: 4 sets pin-down for 3 cutting to wing; 1 passes to 5 flashing to FT
+    line; 2 spaces opposite corner
+  players:
+  - role: 1
+    x: 70.0
+    y: 15.0
+  - role: 2
+    x: 88.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 17.0
+  - role: 5
+    x: 75.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 8.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 catches at FT line; 2 lifts; 3 spaces; ball reversal setup
+  players:
+  - role: 1
+    x: 72.0
+    y: 20.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 8.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 3
+  description: 1 dribbles up to 5 for handoff; 5 handoffs to 1; 4 dives to rim; 5
+    also rolls/cuts to rim; 2 lifts to wing
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 48.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 20.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 25.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 70.0
+    to_y: 48.0

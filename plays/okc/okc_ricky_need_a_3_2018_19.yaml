@@ -1,0 +1,87 @@
+id: okc_ricky_need_a_3_2018_19
+name: Ricky - Need A 3
+family: EOG
+team: OKC
+season: 2018-19
+source_page: 579
+description: 'End of game need-a-3 SLOB: 5 screens for 1 popping to the corner, then
+  5 screens for 3 curling to the wing; 2 inbounds to 3 for the 3.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts off 5's screen to the strong-side corner for a 3
+  2:
+    primary_action: Spotup
+    description: Inbounder; passes to the open shooter
+  3:
+    primary_action: OffScreen
+    description: Curls off 5's screen to the wing/elbow for a 3
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer in the corner
+  5:
+    primary_action: PRRollMan
+    description: Sets staggered screens, first for 1, then for 3
+shooters:
+- 3
+- 1
+frames:
+- frame: 1
+  description: 5 screens for 1 popping to corner; 4 spaces weak-side corner
+  players:
+  - role: 1
+    x: 90.0
+    y: 27.0
+  - role: 2
+    x: 80.0
+    y: 50.0
+  - role: 3
+    x: 85.0
+    y: 33.0
+  - role: 4
+    x: 88.0
+    y: 35.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+- frame: 2
+  description: 5 screens for 3 curling out; 2 inbounds to 3
+  players:
+  - role: 1
+    x: 92.0
+    y: 5.0
+  - role: 2
+    x: 80.0
+    y: 50.0
+  - role: 3
+    x: 78.0
+    y: 28.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3

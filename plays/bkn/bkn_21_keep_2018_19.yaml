@@ -1,0 +1,95 @@
+id: bkn_21_keep_2018_19
+name: 21 - Keep
+family: HC
+team: BKN
+season: 2018-19
+source_page: 89
+description: 'Half court set: 5 sets a flare/pin screen for 2 popping to the wing,
+  1 passes to 2; then 5 sets a ball screen for 2 who keeps it and attacks while 4
+  cuts to the rim off a screen from 3.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Initiator at top of key; passes to 2 then spaces
+  2:
+    primary_action: PRBallHandler
+    description: Pops off 5's screen, receives pass, then keeps off ball screen and
+      attacks
+  3:
+    primary_action: PRRollMan
+    description: Weak-side corner; sets down screen for 4 cutting to rim
+  4:
+    primary_action: Cut
+    description: Cuts off 3's screen to the rim
+  5:
+    primary_action: PRRollMan
+    description: Sets pin/flare screen for 2, then sets ball screen for 2
+shooters:
+- 2
+- 4
+- 1
+frames:
+- frame: 1
+  description: 1 has ball at top of key; 5 sets screen for 2 popping to wing; 1 passes
+    to 2
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 35.0
+  - role: 3
+    x: 88.0
+    y: 48.0
+  - role: 4
+    x: 80.0
+    y: 48.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 5 sets ball screen for 2 who keeps and dribbles toward middle; 3 screens
+    for 4 cutting to rim
+  players:
+  - role: 1
+    x: 92.0
+    y: 48.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 88.0
+    y: 48.0
+  - role: 4
+    x: 82.0
+    y: 35.0
+  - role: 5
+    x: 78.0
+    y: 38.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 86.0
+    to_y: 30.0

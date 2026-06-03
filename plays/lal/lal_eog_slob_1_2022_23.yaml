@@ -1,0 +1,72 @@
+id: lal_eog_slob_1_2022_23
+name: EOG SLOB 1
+family: SLOB
+team: LAL
+season: 2022-23
+source_page: 68
+description: 1 runs around 5, then screens for him to pop to the corner. 1 cuts to
+  the rim after. 4 steps in to set a screen for 2, who then sets a screen for 4 to
+  pop back out to the 3-point line.
+roles:
+  1:
+    primary_action: OffScreen
+    description: Runs around 5, screens for 5, then cuts to the rim
+  2:
+    primary_action: OffScreen
+    description: Cuts off 4's screen, then sets a screen for 4
+  3:
+    primary_action: Spotup
+    description: Inbounder on the sideline
+  4:
+    primary_action: PRRollMan
+    description: Sets screen for 2, then pops back out to the 3-point line off 2's
+      screen
+  5:
+    primary_action: Spotup
+    description: Receives screen from 1, pops to the corner
+shooters:
+- 5
+- 4
+- 2
+frames:
+- frame: 1
+  description: 1 runs around 5 and screens for 5 to pop to corner; 4 screens for 2
+    then 2 screens for 4
+  players:
+  - role: 1
+    x: 80.0
+    y: 8.0
+  - role: 2
+    x: 80.0
+    y: 38.0
+  - role: 3
+    x: 75.0
+    y: 0.0
+  - role: 4
+    x: 82.0
+    y: 28.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 5.0
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

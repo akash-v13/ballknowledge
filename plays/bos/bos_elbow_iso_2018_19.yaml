@@ -1,0 +1,85 @@
+id: bos_elbow_iso_2018_19
+name: Elbow ISO
+family: HC
+team: BOS
+season: 2018-19
+source_page: 64
+description: 'Horns set: 1 passes to 3 at the elbow, then clears through; 4 lifts
+  and 5 clears the strong side to give 3 an isolation at the elbow.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler; passes to 3 at elbow then cuts through to the weak
+      side
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Isolation
+    description: Receives entry pass at elbow and attacks 1-on-1
+  4:
+    primary_action: Spotup
+    description: Strong-side corner; lifts to wing to space
+  5:
+    primary_action: Spotup
+    description: Other elbow; clears out to give 3 isolation space
+shooters:
+- 3
+- 4
+- 2
+frames:
+- frame: 1
+  description: 'Horns alignment: 3 and 5 at the elbows, 2 and 4 in the corners, 1
+    up top with the ball. 1 passes to 3 at the elbow.'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 22.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 catches and dribbles into the lane to attack; 5 clears across to
+    the weak side and 1 cuts through to the corner, giving 3 a clearout iso.
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 82.0
+    y: 22.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 40.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 35.0

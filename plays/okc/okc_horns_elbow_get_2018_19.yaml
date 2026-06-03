@@ -1,0 +1,86 @@
+id: okc_horns_elbow_get_2018_19
+name: Horns Elbow Get
+family: HC
+team: OKC
+season: 2018-19
+source_page: 631
+description: 'Horns set: 1 passes to 3 at the elbow and cuts; 2 cuts to the rim while
+  5 sets a ball screen for 3 attacking off the dribble.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator at top; passes to 3 at the elbow then cuts through, ends
+      in the corner
+  2:
+    primary_action: Cut
+    description: Starts in left corner, cuts to the basket
+  3:
+    primary_action: PRBallHandler
+    description: Receives pass at elbow, attacks off 5's ball screen
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen at the elbow for 3, then rolls
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 3 at the left elbow and makes a cut toward the wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 28.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 10.0
+- frame: 2
+  description: 2 cuts to the rim; 5 sets a ball screen for 3 who attacks off the dribble
+  players:
+  - role: 1
+    x: 80.0
+    y: 10.0
+  - role: 2
+    x: 85.0
+    y: 40.0
+  - role: 3
+    x: 75.0
+    y: 28.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 24.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 80.0
+    to_y: 24.0

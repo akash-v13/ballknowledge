@@ -1,0 +1,65 @@
+id: okc_pairs_2018_19
+name: Pairs
+family: HC
+team: OKC
+season: 2018-19
+source_page: 641
+description: Simultaneous pindowns for 2 & 3.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top of key; reads both pindowns and passes to open
+      shooter
+  2:
+    primary_action: OffScreen
+    description: Cuts off 4's pindown to the left wing/elbow
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's pindown to the right wing/elbow
+  4:
+    primary_action: PRRollMan
+    description: Sets pindown screen for 2
+  5:
+    primary_action: PRRollMan
+    description: Sets pindown screen for 3
+shooters:
+- 2
+- 3
+frames:
+- frame: 1
+  description: 'Simultaneous pindowns: 4 screens for 2, 5 screens for 3; 1 reads and
+    passes'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 8.0
+  - role: 3
+    x: 88.0
+    y: 42.0
+  - role: 4
+    x: 80.0
+    y: 18.0
+  - role: 5
+    x: 80.0
+    y: 32.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

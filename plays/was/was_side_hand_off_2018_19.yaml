@@ -1,0 +1,136 @@
+id: was_side_hand_off_2018_19
+name: Side Hand Off
+family: ATO
+team: WAS
+season: 2018-19
+source_page: 921
+description: 'After Time Out: 4 and 5 set staggered screens for 2 cutting baseline;
+  1 dribbles to the wing and hands off to 5, while 3 cuts off 5 and 4 to the opposite
+  wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; dribbles to wing then hands off to 5
+  2:
+    primary_action: OffScreen
+    description: Cuts baseline off staggered screens from 4 and 5 to opposite corner
+  3:
+    primary_action: OffScreen
+    description: Cuts up off 5 and 4 to the top/wing area
+  4:
+    primary_action: PRRollMan
+    description: Sets stagger screen for 2, then down screen for 3
+  5:
+    primary_action: Handoff
+    description: Sets stagger screen for 2, then receives dribble handoff from 1
+shooters:
+- 5
+- 3
+- 2
+frames:
+- frame: 1
+  description: 4 and 5 set staggered screens; 2 cuts baseline to opposite corner;
+    1 dribbles toward the wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 47.0
+  - role: 3
+    x: 80.0
+    y: 3.0
+  - role: 4
+    x: 82.0
+    y: 33.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 5.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 40.0
+- frame: 2
+  description: 1 hands off to 5 at the wing; 3 cuts off 5 and 4 to the opposite wing/top
+  players:
+  - role: 1
+    x: 78.0
+    y: 38.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 3.0
+  - role: 4
+    x: 78.0
+    y: 42.0
+  - role: 5
+    x: 78.0
+    y: 33.0
+  actions:
+  - actor_role: 1
+    type: handoff_to
+    target_role: 5
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 70.0
+    to_y: 40.0
+- frame: 3
+  description: 5 has the ball off the DHO; 3 curls to the rim; 2 spaces to weak-side
+    corner; 4 lifts; 1 clears
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 47.0
+  - role: 3
+    x: 82.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 68.0
+    to_y: 15.0
+  - actor_role: 4
+    type: cut
+    to_x: 85.0
+    to_y: 47.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 47.0

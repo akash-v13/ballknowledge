@@ -1,0 +1,81 @@
+id: hou_one_down_backdoor_2018_19
+name: One Down - Backdoor
+family: HC
+team: HOU
+season: 2018-19
+source_page: 321
+description: 1 fakes a pass to 2 who sets up the defender, then 2 cuts backdoor off
+  5's down screen for a layup from 1.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at the wing; delivers the backdoor pass to 2
+  2:
+    primary_action: Cut
+    description: Sets up defender then cuts backdoor off 5's down screen for the layup
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets a down screen near the elbow/lane for 2's backdoor cut
+shooters:
+- 2
+- 1
+frames:
+- frame: 1
+  description: 'Setup: 1 has the ball on the wing, 2 on the strong-side wing, 5 in
+    the lane, 4 weak-side wing, 3 weak-side corner'
+  players:
+  - role: 1
+    x: 85.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 75.0
+    y: 15.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 5 sets a down screen; 2 cuts backdoor to the rim; 1 throws the lob/bounce
+    pass for the layup
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 92.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 75.0
+    y: 15.0
+  - role: 5
+    x: 83.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

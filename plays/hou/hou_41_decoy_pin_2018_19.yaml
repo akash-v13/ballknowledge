@@ -1,0 +1,139 @@
+id: hou_41_decoy_pin_2018_19
+name: 41 - Decoy Pin
+family: ATO
+team: HOU
+season: 2018-19
+source_page: 280
+description: 'After Time Out: 1 dribbles up and passes to 3 coming off a pin-down
+  screen from 5; decoy pin action with 4 also screening on the second variation.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler initiates from the wing, passes to 3 coming off the
+      pin-down
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off pin-down screen from 5 to the strong-side corner/wing for
+      catch-and-shoot
+  4:
+    primary_action: Spotup
+    description: Strong-side elbow/wing spacer; also sets a screen in later action
+  5:
+    primary_action: PRRollMan
+    description: Sets the pin-down screen for 3 then relocates
+shooters:
+- 3
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 has the ball on the wing; 3 starts in the strong-side corner; 5 sets
+    a pin-down screen for 3 who pops up to the wing
+  players:
+  - role: 1
+    x: 88.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 2.0
+  - role: 3
+    x: 82.0
+    y: 8.0
+  - role: 4
+    x: 75.0
+    y: 18.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 10.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 receives the pass on the wing; 1 cuts through to the weak side off
+    the screen
+  players:
+  - role: 1
+    x: 80.0
+    y: 3.0
+  - role: 2
+    x: 75.0
+    y: 2.0
+  - role: 3
+    x: 78.0
+    y: 8.0
+  - role: 4
+    x: 75.0
+    y: 18.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 35.0
+- frame: 3
+  description: 'Reset: 5 has the ball at the elbow and passes out to 3 in the corner'
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 2.0
+  - role: 3
+    x: 85.0
+    y: 8.0
+  - role: 4
+    x: 75.0
+    y: 18.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 3
+- frame: 4
+  description: 4 sets a screen and 5 cuts across; 3 receives on the wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 2.0
+  - role: 3
+    x: 82.0
+    y: 8.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 84.0
+    to_y: 15.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5

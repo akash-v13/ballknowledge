@@ -1,0 +1,72 @@
+id: okc_horns_54_dive_lob_2018_19
+name: Horns 54 Dive Lob
+family: HC
+team: OKC
+season: 2018-19
+source_page: 673
+description: Pick & Pop decoy set, when defenders fall asleep on Roberson. 5 sets
+  ball screen for 1, then 4 dives for a lob while 5 pops; 3 and 2 cut to corners.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; uses 5's ball screen, looks for lob to 4 or kick to
+      5
+  2:
+    primary_action: Spotup
+    description: Starts at right elbow, cuts to strong-side corner
+  3:
+    primary_action: Spotup
+    description: Starts at left elbow, cuts to weak-side corner (Roberson - decoy)
+  4:
+    primary_action: Cut
+    description: Dives to the rim for the lob from the elbow
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 and pops
+shooters:
+- 4
+- 5
+- 1
+frames:
+- frame: 1
+  description: 5 ball-screens for 1; 4 fakes screen and dives for lob; 5 pops; 3 and
+    2 cut to corners
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 78.0
+    y: 8.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 18.0
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4

@@ -1,0 +1,118 @@
+id: uta_novak_2018_19
+name: Novak
+family: BOB
+team: UTA
+season: 2018-19
+source_page: 873
+description: 'BOB: 4 screens for 2 who curls to the rim; then 4 screens for 3 popping
+  to wing; 5 screens for 2 cutting to opposite corner for the inbound pass.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the baseline
+  2:
+    primary_action: OffScreen
+    description: Curls off 4's screen to the rim, then uses 5's screen to cut to opposite
+      corner as primary inbound target
+  3:
+    primary_action: Spotup
+    description: Pops off 4's screen to the wing
+  4:
+    primary_action: PRRollMan
+    description: Sets screen for 2, then screens for 3
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 2 to free them to the corner
+shooters:
+- 2
+- 3
+frames:
+- frame: 1
+  description: 'Setup: 1 inbounds; 4 sets screen for 2 who curls to the rim'
+  players:
+  - role: 1
+    x: 94.0
+    y: 18.0
+  - role: 2
+    x: 86.0
+    y: 22.0
+  - role: 3
+    x: 86.0
+    y: 25.0
+  - role: 4
+    x: 86.0
+    y: 19.0
+  - role: 5
+    x: 86.0
+    y: 32.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 91.0
+    to_y: 25.0
+- frame: 2
+  description: 4 screens for 3 who pops to the wing; 1 looks to pass
+  players:
+  - role: 1
+    x: 94.0
+    y: 18.0
+  - role: 2
+    x: 91.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 10.0
+  - role: 4
+    x: 86.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 32.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 10.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 3
+  description: 3 catches and dribbles; 5 screens for 2 cutting to the opposite corner;
+    3 passes to 2
+  players:
+  - role: 1
+    x: 94.0
+    y: 18.0
+  - role: 2
+    x: 91.0
+    y: 45.0
+  - role: 3
+    x: 82.0
+    y: 12.0
+  - role: 4
+    x: 84.0
+    y: 22.0
+  - role: 5
+    x: 84.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 85.0
+    to_y: 15.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 91.0
+    to_y: 45.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2

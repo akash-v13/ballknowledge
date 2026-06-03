@@ -1,0 +1,139 @@
+id: mil_single_down_elbow_strong_2018_19
+name: Single Down Elbow Strong
+family: HC
+team: MIL
+season: 2018-19
+source_page: 507
+description: 'Half-court set: 1 enters to 2 at the wing, 4 lifts off a down screen,
+  then 5 sets a flare/pin for 4 while 1 uses a screen from 4 for a DHO/ball screen
+  action.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates by passing to 2, then cuts off 4's screen and uses a ball
+      screen from 4
+  2:
+    primary_action: Handoff
+    description: Receives entry pass on the wing, then dribbles to deliver a handoff
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: OffScreen
+    description: Lifts off a down screen from 5 to the elbow, then screens for 1
+  5:
+    primary_action: PRRollMan
+    description: Sets a down screen for 4 at the elbow, then sets a screen for 1
+shooters:
+- 2
+- 4
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 2 on the wing; 4 lifts from corner toward the elbow
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 35.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 85.0
+    y: 45.0
+  - role: 5
+    x: 92.0
+    y: 47.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+- frame: 2
+  description: 5 sets a pin/flare screen for 4 who curls back to the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 15.0
+  - role: 2
+    x: 80.0
+    y: 30.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 85.0
+    y: 45.0
+  - role: 5
+    x: 82.0
+    y: 42.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 35.0
+- frame: 3
+  description: 1 cuts off 4's screen at the elbow toward 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 20.0
+  - role: 2
+    x: 78.0
+    y: 30.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 33.0
+  - role: 5
+    x: 92.0
+    y: 47.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 30.0
+- frame: 4
+  description: 2 dribbles toward 4 for a handoff/ball-screen; 5 lifts up to screen
+    as well
+  players:
+  - role: 1
+    x: 78.0
+    y: 32.0
+  - role: 2
+    x: 82.0
+    y: 28.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 33.0
+  - role: 5
+    x: 78.0
+    y: 40.0
+  actions:
+  - actor_role: 2
+    type: dribble_to
+    to_x: 80.0
+    to_y: 32.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2

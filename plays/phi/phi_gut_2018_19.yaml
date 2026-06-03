@@ -1,0 +1,85 @@
+id: phi_gut_2018_19
+name: Gut
+family: ATO
+team: PHI
+season: 2018-19
+source_page: 695
+description: 'ATO: 1 dribbles up and passes to 5 at the elbow; 5 attacks via DHO with
+  3 cutting off, while 3 uses a screen from 5.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Brings ball up, passes to 5 then cuts off the handoff
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's handoff/screen action toward the basket
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Receives pass at elbow, dribbles into handoff with 3
+shooters:
+- 3
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles up and passes to 5 flashing to the elbow
+  players:
+  - role: 1
+    x: 70.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 48.0
+  - role: 3
+    x: 88.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 2.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 68.0
+    to_y: 42.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 dribbles into a handoff with 3 who curls to the basket; 1 fills behind
+  players:
+  - role: 1
+    x: 72.0
+    y: 48.0
+  - role: 2
+    x: 80.0
+    y: 48.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 4
+    x: 80.0
+    y: 2.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 28.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

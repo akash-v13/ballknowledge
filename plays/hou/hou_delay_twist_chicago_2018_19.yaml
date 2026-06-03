@@ -1,0 +1,91 @@
+id: hou_delay_twist_chicago_2018_19
+name: Delay - Twist - Chicago
+family: HC
+team: HOU
+season: 2018-19
+source_page: 311
+description: 'Delay action: 1 passes to 4 at the elbow, 5 down-screens for 1 who curls
+  to the rim, then 4 dribble-handoffs to 5 popping out.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball, passes to 4, cuts off 5's down screen toward
+      the rim, then receives DHO action
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Handoff
+    description: Catches at the elbow, dribbles into a handoff with 5
+  5:
+    primary_action: PRRollMan
+    description: Sets down screen for 1, then pops to receive DHO from 4
+shooters:
+- 1
+- 5
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 4 at the elbow; 5 steps up to set a down screen for 1 who
+    cuts to the rim
+  players:
+  - role: 1
+    x: 86.0
+    y: 28.0
+  - role: 2
+    x: 72.0
+    y: 3.0
+  - role: 3
+    x: 72.0
+    y: 10.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 33.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+- frame: 2
+  description: 4 dribbles toward 5 and executes a Chicago dribble handoff; 1 continues
+    through to the weak side
+  players:
+  - role: 1
+    x: 92.0
+    y: 25.0
+  - role: 2
+    x: 72.0
+    y: 3.0
+  - role: 3
+    x: 72.0
+    y: 10.0
+  - role: 4
+    x: 84.0
+    y: 25.0
+  - role: 5
+    x: 78.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: dribble_to
+    to_x: 80.0
+    to_y: 28.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 5.0

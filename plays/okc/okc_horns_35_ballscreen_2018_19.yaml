@@ -1,0 +1,64 @@
+id: okc_horns_35_ballscreen_2018_19
+name: Horns - 35 - Ballscreen
+family: HC
+team: OKC
+season: 2018-19
+source_page: 670
+description: 'Horns set: 5 sets a ball screen for 1, then rolls to the rim while 3
+  cuts to the corner from the opposite elbow.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at the top using 5's ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: Cut
+    description: Starts at strong-side elbow, cuts down to the corner to space
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen at the elbow for 1, then rolls hard to the rim
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 5 sets ball screen for 1; 5 rolls to the rim; 3 cuts from elbow to
+    the corner; 1 dribbles off the screen
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 32.0
+  - role: 4
+    x: 85.0
+    y: 47.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 22.0
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 42.0

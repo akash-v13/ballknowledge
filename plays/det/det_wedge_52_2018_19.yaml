@@ -1,0 +1,91 @@
+id: det_wedge_52_2018_19
+name: Wedge - 52
+family: HC
+team: DET
+season: 2018-19
+source_page: 245
+description: 1 dribbles up; 5 sets a wedge screen for 2 to come off to the wing/elbow;
+  2 attacks with 5 rolling and 4/3 spacing the corners.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler, dribbles up the wing
+  2:
+    primary_action: OffScreen
+    description: Comes off 5's wedge screen, attacks middle for shot/finish
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets wedge screen for 2, then rolls to the rim
+shooters:
+- 2
+- 5
+- 4
+frames:
+- frame: 1
+  description: 1 dribbles up the left wing; 5 sets a wedge screen at the elbow for
+    2 who is positioned at the strong-side elbow
+  players:
+  - role: 1
+    x: 70.0
+    y: 5.0
+  - role: 2
+    x: 75.0
+    y: 22.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 75.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+- frame: 2
+  description: 2 comes off 5's screen, 1 dribbles into the middle; 5 rolls to the
+    rim, 2 attacks/lifts to wing with kick options to 4
+  players:
+  - role: 1
+    x: 75.0
+    y: 15.0
+  - role: 2
+    x: 75.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 22.0
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 15.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4

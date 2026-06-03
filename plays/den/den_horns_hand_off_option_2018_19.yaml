@@ -1,0 +1,114 @@
+id: den_horns_hand_off_option_2018_19
+name: Horns - Hand Off/Option
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 168
+description: 'Horns set: 1 passes to 5 at the elbow, then 5 dribbles into a handoff
+  with 3 while 4 screens for 2 cutting to the rim.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator at the top, passes to 5 then cuts off 4's screen
+  2:
+    primary_action: Cut
+    description: Starts on left wing, cuts off 4's down screen to the basket
+  3:
+    primary_action: Handoff
+    description: Receives DHO from 5 on the right side
+  4:
+    primary_action: PRRollMan
+    description: Sets down screen for 2 after initial Horns setup
+  5:
+    primary_action: Handoff
+    description: Catches at elbow, dribbles right to deliver DHO to 3
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: Horns setup; 1 passes to 5 at the right elbow
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 47.0
+  - role: 4
+    x: 85.0
+    y: 20.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 dribbles right toward 3 for DHO; 1 cuts to the basket
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 47.0
+  - role: 4
+    x: 85.0
+    y: 20.0
+  - role: 5
+    x: 83.0
+    y: 40.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 45.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 3
+  description: 4 down-screens for 2; 2 cuts to the rim; 5 hands off to 3 who attacks
+  players:
+  - role: 1
+    x: 80.0
+    y: 10.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 42.0
+  - role: 4
+    x: 82.0
+    y: 8.0
+  - role: 5
+    x: 83.0
+    y: 38.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 22.0
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 40.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3

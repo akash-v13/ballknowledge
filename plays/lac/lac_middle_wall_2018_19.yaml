@@ -1,0 +1,59 @@
+id: lac_middle_wall_2018_19
+name: Middle Wall
+family: BOB
+team: LAC
+season: 2018-19
+source_page: 422
+description: 'Baseline OOB: 5 sets a screen for 3 who curls out to the weak-side wing
+  for the inbound pass.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the baseline
+  2:
+    primary_action: Spotup
+    description: Strong-side elbow spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's screen out to the weak-side wing for the inbound
+  4:
+    primary_action: Spotup
+    description: Weak-side elbow spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 3 inside the lane
+shooters:
+- 3
+- 4
+- 2
+frames:
+- frame: 1
+  description: 5 screens for 3 who curls out to the weak-side wing; 1 inbounds to
+    3
+  players:
+  - role: 1
+    x: 94.0
+    y: 29.0
+  - role: 2
+    x: 80.0
+    y: 25.0
+  - role: 3
+    x: 82.0
+    y: 30.0
+  - role: 4
+    x: 82.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 27.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 7.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

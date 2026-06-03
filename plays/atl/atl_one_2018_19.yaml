@@ -1,0 +1,88 @@
+id: atl_one_2018_19
+name: One
+family: HC
+team: ATL
+season: 2018-19
+source_page: 11
+description: 'Half court set: 5 sets a ball screen for 1 at the wing; 1 dribbles off
+  and attacks, 5 rolls to the rim while 2 lifts.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; receives screen from 5 and attacks
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer who lifts to the wing
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then rolls to the rim
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 5 comes up to set a ball screen for 1 on the wing; 2 is in the strong-side
+    corner
+  players:
+  - role: 1
+    x: 80.0
+    y: 8.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 17.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 18.0
+- frame: 2
+  description: 1 dribbles toward the middle off the screen; 5 rolls to the rim and
+    2 lifts to the wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 80.0
+    y: 10.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 12.0

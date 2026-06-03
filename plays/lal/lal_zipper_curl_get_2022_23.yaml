@@ -1,0 +1,122 @@
+id: lal_zipper_curl_get_2022_23
+name: Zipper Curl Get
+family: SLOB
+team: LAL
+season: 2022-23
+source_page: 62
+description: 1 zipper cuts off 4 for inbound; 3 curls off 5's pindown and screener
+  pops to wing; cutter fakes a back screen for 1, then sprints around the ball handler
+  to receive a handoff and shoot.
+roles:
+  1:
+    primary_action: Handoff
+    description: Receives inbound at top of key, then gives handoff to 3 sprinting
+      around
+  2:
+    primary_action: Spotup
+    description: Inbounder; fills opposite wing/corner
+  3:
+    primary_action: OffScreen
+    description: Curls off 5's pindown, then fakes back screen and sprints into handoff
+      with 1
+  4:
+    primary_action: Spotup
+    description: Sets initial zipper screen for 1; fills opposite wing/corner
+  5:
+    primary_action: Spotup
+    description: Sets pindown for 3, then pops to the wing to receive ball
+shooters:
+- 3
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 zipper cuts off 4 for the inbound pass at the top of the key
+  players:
+  - role: 1
+    x: 80.0
+    y: 22.0
+  - role: 2
+    x: 94.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 15.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 3 curls off pindown from 5; screener 5 pops to wing to receive the
+    ball; 4 and 2 fill opposite wing and corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 15.0
+  - role: 4
+    x: 75.0
+    y: 40.0
+  - role: 5
+    x: 78.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 82.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 12.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 3
+  description: 3 fakes back screen for 1, then sprints around ball handler for handoff
+    and shot
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 18.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 10.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 12.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3

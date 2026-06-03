@@ -1,0 +1,89 @@
+id: lal_wide_curl_2022_23
+name: Wide Curl
+family: HC
+team: LAL
+season: 2022-23
+source_page: 49
+description: The off-ball slot player sets a pin down screen. The ball handler passes
+  to the shooter, who looks to attack off the catch. If 3 doesn't have an immediate
+  shot/drive, the screener flips into a ball screen and rolls middle.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Right-slot spacer; receives ball-screen action late
+  2:
+    primary_action: Handoff
+    description: Ball handler at top; passes to 3 coming off the pin down
+  3:
+    primary_action: OffScreen
+    description: Curls off 5's pin down screen, looks to attack off the catch
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets pin down for 3, then flips into a ball screen and rolls middle
+shooters:
+- 3
+- 5
+- 1
+frames:
+- frame: 1
+  description: 5 sets a pin-down screen for 3; 2 passes to 3 curling out to the wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 45.0
+  - role: 2
+    x: 75.0
+    y: 28.0
+  - role: 3
+    x: 80.0
+    y: 8.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 86.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 12.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: If no immediate shot, 5 flips into a ball screen for 3 and rolls middle
+  players:
+  - role: 1
+    x: 78.0
+    y: 45.0
+  - role: 2
+    x: 80.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 12.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 76.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 75.0
+    to_y: 20.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 25.0

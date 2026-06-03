@@ -1,0 +1,67 @@
+id: okc_5_flat_backdoor_lob_2018_19
+name: 5 Flat (Backdoor Lob)
+family: HC
+team: OKC
+season: 2018-19
+source_page: 593
+description: 5 sets a high ballscreen with shoulders flat to half court; after 1 attacks,
+  4 cuts outside and 2 (Roberson) cuts backdoor for a lob.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Attacks off 5's flat ballscreen
+  2:
+    primary_action: Cut
+    description: Roberson; cuts backdoor from the wing for a lob
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Cut
+    description: Cuts outside to the corner after 1 attacks
+  5:
+    primary_action: PRRollMan
+    description: Sets a high flat ballscreen, then becomes the lob passer
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 5 sets flat high ballscreen for 1; 1 attacks; 4 cuts outside; 2 cuts
+    backdoor for the lob from 5
+  players:
+  - role: 1
+    x: 62.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 72.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 20.0
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 45.0
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2

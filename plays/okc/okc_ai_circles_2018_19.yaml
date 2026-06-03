@@ -1,0 +1,122 @@
+id: okc_ai_circles_2018_19
+name: AI Circles
+family: HC
+team: OKC
+season: 2018-19
+source_page: 600
+description: 3 Iverson cuts off 4 & 5 to receive the ball; 4 & 5 then set a stagger
+  screen for 2; 4 & 5 continue to set another stagger screen for 3 to look for a shot.
+roles:
+  1:
+    primary_action: Spotup
+    description: Spaces strong-side corner / wing
+  2:
+    primary_action: OffScreen
+    description: Comes off stagger screens from 4 & 5 to the wing
+  3:
+    primary_action: OffScreen
+    description: Iverson cuts across the elbows off 4 & 5, then comes off another
+      stagger looking for a shot
+  4:
+    primary_action: PRRollMan
+    description: Sets stagger screens at the elbow for 3 and 2
+  5:
+    primary_action: PRRollMan
+    description: Sets stagger screens at the elbow for 3 and 2
+shooters:
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 Iverson cuts off 4 & 5 looking for the ball
+  players:
+  - role: 1
+    x: 92.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 33.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 8.0
+- frame: 2
+  description: 4 & 5 set a stagger screen for 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 33.0
+  - role: 3
+    x: 75.0
+    y: 10.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 3
+  description: 4 & 5 continue to set another stagger screen for 3 to look for a shot
+  players:
+  - role: 1
+    x: 78.0
+    y: 10.0
+  - role: 2
+    x: 80.0
+    y: 25.0
+  - role: 3
+    x: 90.0
+    y: 30.0
+  - role: 4
+    x: 78.0
+    y: 35.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3

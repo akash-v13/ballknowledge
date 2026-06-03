@@ -1,0 +1,92 @@
+id: uta_delay_2_man_2018_19
+name: Delay 2 Man
+family: HC
+team: UTA
+season: 2018-19
+source_page: 882
+description: 1 dribbles at 3 for a handoff; 3 attacks and gets a ball screen from
+  5 at the elbow.
+roles:
+  1:
+    primary_action: Handoff
+    description: Brings ball up, dribbles toward 3 for a handoff, then relocates
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: PRBallHandler
+    description: Receives DHO from 1, then uses ball screen from 5
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 3 at the elbow after the handoff
+shooters:
+- 3
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles at 3 for a handoff; 5 passes out to 5 at the elbow area
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 78.0
+    y: 3.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 5.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 3
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 3 attacks off ball screen from 5 at the elbow; 1 lifts to the wing
+  players:
+  - role: 1
+    x: 72.0
+    y: 3.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 76.0
+    y: 15.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 1
+    type: cut
+    to_x: 72.0
+    to_y: 3.0

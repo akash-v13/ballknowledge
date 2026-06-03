@@ -1,0 +1,93 @@
+id: hou_point_2_horns_flare_2018_19
+name: Point 2 - Horns Flare
+family: ATO
+team: HOU
+season: 2018-19
+source_page: 291
+description: 'Horns ATO: 2 cuts off staggered screens from 5 and 4 through the lane
+  to the strong-side wing; then 5 sets a flare screen for 3 as 1 dribbles for the
+  skip pass.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Point guard initiates from top of key, dribbles for skip-pass angle
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5 and 4's stagger from weak-side corner through lane to
+      strong-side wing
+  3:
+    primary_action: Spotup
+    description: Strong-side wing shooter; receives flare screen from 5 for catch-and-shoot
+  4:
+    primary_action: PRRollMan
+    description: Sets second screen at the elbow for 2's cut
+  5:
+    primary_action: PRRollMan
+    description: Sets first screen for 2, then sets flare screen for 3
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: 2 cuts off staggered screens from 5 and 4 to the strong-side wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 40.0
+- frame: 2
+  description: 1 dribbles to wing; 5 sets flare screen for 3; 1 skips to 3
+  players:
+  - role: 1
+    x: 75.0
+    y: 20.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 85.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 28.0
+  - role: 5
+    x: 75.0
+    y: 35.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 20.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 47.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

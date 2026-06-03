@@ -1,0 +1,94 @@
+id: lal_ram_ghost_fist_veer_2022_23
+name: Ram Ghost Fist Veer
+family: HC
+team: LAL
+season: 2022-23
+source_page: 45
+description: 5 sets a ram screen for the dunker spot player, who ghosts a ball screen
+  with the ball handler. Then 5 sets a ball screen, then sets a veer down screen for
+  3 then cuts to the rim.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top of key, attacks off ball screen
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's veer down screen
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ram screen, then ghosts ball screen, then sets veer down screen
+      for 3 and cuts to rim
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 5 sets ram screen for 3 (dunker spot), then 3 ghosts ball screen with
+    1
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 88.0
+    y: 28.0
+  - role: 4
+    x: 75.0
+    y: 8.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+- frame: 2
+  description: 5 sets ball screen, then sets veer down screen for 3 who cuts to rim
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 80.0
+    y: 22.0
+  - role: 4
+    x: 75.0
+    y: 8.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 30.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

@@ -1,0 +1,91 @@
+id: uta_out_get_horns_2018_19
+name: Out - Get Horns
+family: HC
+team: UTA
+season: 2018-19
+source_page: 908
+description: 'Horns set: 5 sets a flare/pin screen for 2 on the wing, then 1 dribbles
+  off 5''s ball screen attacking the rim while 5 rolls.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Brings ball up, uses 5's ball screen to attack the basket
+  2:
+    primary_action: OffScreen
+    description: Starts at left wing, comes off 5's screen to the corner/wing
+  3:
+    primary_action: Spotup
+    description: Right wing spacer
+  4:
+    primary_action: Spotup
+    description: Right elbow horns spot, spaces to weak-side wing
+  5:
+    primary_action: PRRollMan
+    description: Left elbow; screens for 2, then ball-screens for 1 and rolls to the
+      rim
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: Horns alignment; 5 screens for 2 on the wing while 1 brings the ball
+    up
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 3.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 22.0
+- frame: 2
+  description: 5 sets a ball screen for 1; 1 attacks the rim and 5 rolls
+  players:
+  - role: 1
+    x: 80.0
+    y: 22.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 86.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 25.0

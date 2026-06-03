@@ -1,0 +1,63 @@
+id: hou_point_2_2018_19
+name: Point 2
+family: HC
+team: HOU
+season: 2018-19
+source_page: 331
+description: 'Half-court set: 2 curls off staggered down screens from 3 and 5 to the
+  strong-side block to receive a pass from 1.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Point guard with the ball on the wing; passes to 2 coming off the
+      staggered screens
+  2:
+    primary_action: OffScreen
+    description: Cuts off staggered down screens from 3 and 5 to the strong-side block
+  3:
+    primary_action: PRRollMan
+    description: Sets the first (higher) down screen for 2
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets the second (lower) down screen for 2
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 3 and 5 set staggered down screens for 2; 2 curls to the strong-side
+    block; 1 passes to 2
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 15.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 84.0
+    y: 18.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 86.0
+    to_y: 20.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

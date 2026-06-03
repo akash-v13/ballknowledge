@@ -1,0 +1,94 @@
+id: uta_ai_elbow_rip_dho_2018_19
+name: AI Elbow Rip DHO
+family: HC
+team: UTA
+season: 2018-19
+source_page: 879
+description: 1 passes to 5 at the elbow; 2 cuts off a rip screen from 4 to the wing
+  while 3 lifts; 5 hands off to the cutter.
+roles:
+  1:
+    primary_action: Handoff
+    description: Passes to 5 at the elbow then relocates
+  2:
+    primary_action: OffScreen
+    description: Cuts from strong-side block off 4's rip screen up to the wing/corner
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer who lifts to the wing
+  4:
+    primary_action: PRRollMan
+    description: Sets rip screen for 2 at the elbow
+  5:
+    primary_action: Handoff
+    description: Receives pass at elbow, hands off to incoming cutter
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow; 4 sets a rip screen for 2 who cuts up;
+    3 spaces weak side
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 30.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+- frame: 2
+  description: 2 comes off to receive DHO from 5; 3 lifts to wing; 1 cuts to weak-side
+    wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 28.0
+  - role: 3
+    x: 75.0
+    y: 10.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: handoff_to
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 35.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

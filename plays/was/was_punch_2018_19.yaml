@@ -1,0 +1,83 @@
+id: was_punch_2018_19
+name: Punch
+family: ATO
+team: WAS
+season: 2018-19
+source_page: 920
+description: 'After timeout: 1 dribbles off 3''s ball screen at the elbow, 4 lifts
+  from the block, and 1 can hit 2 popping out for a shot.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; uses 3's ball screen and looks for 2 or 4
+  2:
+    primary_action: Spotup
+    description: Pops out to the wing for a catch-and-shoot
+  3:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 at the elbow, then rolls
+  4:
+    primary_action: OffScreen
+    description: Lifts from the block to the elbow
+  5:
+    primary_action: Spotup
+    description: Strong-side spacer in the paint/short corner
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 1 dribbles off 3's ball screen; 4 lifts from the block; 1 passes to
+    2 on the wing
+  players:
+  - role: 1
+    x: 90.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 10.0
+  - role: 3
+    x: 80.0
+    y: 30.0
+  - role: 4
+    x: 85.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 28.0
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 'Reset positions: 4 at high post/elbow, 5 in lane, 2 and 3 spaced on
+    wings'
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 8.0
+  - role: 3
+    x: 78.0
+    y: 42.0
+  - role: 4
+    x: 82.0
+    y: 28.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions: []

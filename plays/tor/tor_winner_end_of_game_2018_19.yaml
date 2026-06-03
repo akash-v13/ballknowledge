@@ -1,0 +1,98 @@
+id: tor_winner_end_of_game_2018_19
+name: Winner - End of Game
+family: EOG
+team: TOR
+season: 2018-19
+source_page: 809
+description: 'SLOB end of game: 4 screens for 5 who curls to the ball; 3 lifts and
+  2 fades to corner as 1 inbounds.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the sideline
+  2:
+    primary_action: Spotup
+    description: Starts strong-side near baseline, fades along the baseline to opposite
+      corner
+  3:
+    primary_action: Spotup
+    description: Lifts from low block to wing
+  4:
+    primary_action: PRRollMan
+    description: Sets screen at the elbow for 5
+  5:
+    primary_action: OffScreen
+    description: Curls off 4's screen toward the ball; primary scoring option
+shooters:
+- 5
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 inbounds from sideline; 4 screens for 5 who curls toward ball; 3
+    lifts to wing; 2 fades baseline to opposite corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 0.0
+  - role: 2
+    x: 75.0
+    y: 47.0
+  - role: 3
+    x: 88.0
+    y: 33.0
+  - role: 4
+    x: 78.0
+    y: 28.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 76.0
+    to_y: 15.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 47.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 35.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 'Second option: 5 screens for 4 who cuts to the rim for the inbound
+    pass'
+  players:
+  - role: 1
+    x: 75.0
+    y: 5.0
+  - role: 2
+    x: 80.0
+    y: 47.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 25.0
+  - role: 5
+    x: 83.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4

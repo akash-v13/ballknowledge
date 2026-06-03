@@ -1,0 +1,118 @@
+id: tor_double_drag_boston_2018_19
+name: Double Drag - Boston
+family: HC
+team: TOR
+season: 2018-19
+source_page: 830
+description: 'Double drag screen action: 4 and 5 set consecutive ball screens for
+  1; 1 attacks off the screens and hits 5 rolling while 2 cuts to the rim and 3 lifts.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off the double drag screens
+  2:
+    primary_action: Cut
+    description: Strong-side wing/corner; cuts to the rim on the second action
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer; lifts to the wing
+  4:
+    primary_action: PRRollMan
+    description: First drag screener; pops or spaces
+  5:
+    primary_action: PRRollMan
+    description: Second drag screener; rolls to the rim
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles up; 4 and 5 set consecutive drag ball screens at the top
+  players:
+  - role: 1
+    x: 60.0
+    y: 10.0
+  - role: 2
+    x: 88.0
+    y: 3.0
+  - role: 3
+    x: 88.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 75.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 40.0
+- frame: 2
+  description: 1 turns the corner; 5 rolls to the rim; 2 lifts/cuts and 4 spaces
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 88.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 15.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 47.0
+- frame: 3
+  description: 1 passes to 5 rolling; 2 cuts to the rim; 3 spaces down
+  players:
+  - role: 1
+    x: 80.0
+    y: 35.0
+  - role: 2
+    x: 80.0
+    y: 25.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 72.0
+    y: 15.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

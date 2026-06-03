@@ -1,0 +1,98 @@
+id: det_hand_off_knicks_2018_19
+name: Hand Off Knicks
+family: HC
+team: DET
+season: 2018-19
+source_page: 225
+description: 'Half court set: 1 dribbles up and hands off to 2 coming off a screen
+  from 4; then 2 swings the ball to 3 who attacks off a screen/handoff with 5 cutting
+  to the rim.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Brings the ball up, dribble handoff to 2
+  2:
+    primary_action: Handoff
+    description: Receives DHO from 1, then swings to 3
+  3:
+    primary_action: PRBallHandler
+    description: Receives ball on the wing and attacks via handoff with 5
+  4:
+    primary_action: Spotup
+    description: Sets pin/back screen for 2 on the DHO; spaces weak side
+  5:
+    primary_action: PRRollMan
+    description: Comes up to handoff with 3, then cuts to the rim
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles up the strong side; 4 sets a screen for 2 who comes off
+    to receive a dribble handoff from 1; 3 spots on the weak-side wing; 5 in the lane.
+  players:
+  - role: 1
+    x: 70.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 1
+    type: handoff_to
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 72.0
+    to_y: 10.0
+- frame: 2
+  description: 2 passes across to 3 on the wing; 5 comes up to handoff with 3 then
+    cuts to the rim.
+  players:
+  - role: 1
+    x: 75.0
+    y: 18.0
+  - role: 2
+    x: 75.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 70.0
+    y: 8.0
+  - role: 5
+    x: 80.0
+    y: 35.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

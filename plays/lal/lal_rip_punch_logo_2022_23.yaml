@@ -1,0 +1,91 @@
+id: lal_rip_punch_logo_2022_23
+name: Rip Punch Logo
+family: HC
+team: LAL
+season: 2022-23
+source_page: 46
+description: 4 cuts off a rip screen from the dunker spot player and clears to opposite
+  corner; strong-side corner lifts to wing to receive ball; ball handler feeds the
+  post then sets a logo ball screen.
+roles:
+  1:
+    primary_action: Spotup
+    description: Strong-side wing/slot ball handler
+  2:
+    primary_action: Handoff
+    description: Strong-side corner; lifts to wing to receive the ball, feeds post,
+      then uses logo ball screen
+  3:
+    primary_action: Cut
+    description: Weak-side slot; cuts off rip screen and clears to opposite corner
+  4:
+    primary_action: OffScreen
+    description: Cuts off rip screen from 5, clears to opposite corner
+  5:
+    primary_action: PRRollMan
+    description: Dunker spot player; sets rip screen for 4, then sets logo ball screen
+      for ball handler
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 5 sets rip screen for 4; 4 clears to opposite corner; 2 lifts to wing
+    to receive ball
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 88.0
+    y: 20.0
+  - role: 5
+    x: 83.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 38.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: Ball handler feeds the post, then 5 sets a logo ball screen
+  players:
+  - role: 1
+    x: 85.0
+    y: 40.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 5.0
+  - role: 5
+    x: 70.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 2

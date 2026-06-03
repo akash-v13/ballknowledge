@@ -1,0 +1,127 @@
+id: lac_pitch_rip_pin_2018_19
+name: Pitch - Rip Pin
+family: HC
+team: LAC
+season: 2018-19
+source_page: 428
+description: 1 dribbles at 2 for a pitch/handoff; 4 sets a back/rip pin screen for
+  2 cutting to the wing; then 4 reverses ball to 5 coming off a pin-down from 3.
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with dribble pitch to 2, then becomes ball-handler attacking
+      off the action
+  2:
+    primary_action: Handoff
+    description: Receives pitch from 1 on the wing, uses pin screen
+  3:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 5 in the second action
+  4:
+    primary_action: PRBallHandler
+    description: Receives pitch, dribbles into action, then passes to 5 coming off
+      pin-down
+  5:
+    primary_action: OffScreen
+    description: Comes off 3's pin-down screen to receive pass for shot
+shooters:
+- 5
+- 4
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles toward 2 on the wing for a pitch; 4 in strong-side corner,
+    5 at high post, 3 in weak-side corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 92.0
+    y: 15.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 12.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 2
+- frame: 2
+  description: 2 cuts off 4's rip/pin screen to the wing; 1 dribbles into the lane
+    and kicks to 4
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 25.0
+  - role: 5
+    x: 78.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 22.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 5.0
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 35.0
+- frame: 3
+  description: 4 has the ball at the elbow and passes to 5 coming off 3's pin-down;
+    1 clears to weak-side corner
+  players:
+  - role: 1
+    x: 92.0
+    y: 45.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 80.0
+    y: 42.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 78.0
+    y: 35.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 45.0

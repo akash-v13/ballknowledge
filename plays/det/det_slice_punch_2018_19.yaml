@@ -1,0 +1,100 @@
+id: det_slice_punch_2018_19
+name: Slice Punch
+family: HC
+team: DET
+season: 2018-19
+source_page: 235
+description: 'Slice action: 3 cuts off a screen from 2 to the strong-side block, then
+  4 sets a cross-screen for 3 to post up while 1 swings the ball through 2 to feed
+  the post.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler at the wing; passes to 2 then receives ball back after
+      swing
+  2:
+    primary_action: PRRollMan
+    description: Sets slice screen for 3, then receives swing pass and feeds post
+  3:
+    primary_action: Postup
+    description: Cuts off 2's slice screen to the block, then uses 4's cross-screen
+      to post up
+  4:
+    primary_action: PRRollMan
+    description: Sets cross-screen for 3 to seal post position
+  5:
+    primary_action: Spotup
+    description: Weak-side spacer at the elbow / lane area
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 3 cuts off 2's slice screen to the strong-side block; 1 has the ball
+    at the wing, 4 spaces to the strong-side short corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 15.0
+  - role: 3
+    x: 78.0
+    y: 40.0
+  - role: 4
+    x: 86.0
+    y: 30.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 86.0
+    to_y: 30.0
+- frame: 2
+  description: 1 passes to 2; 4 sets cross-screen for 3 to post up; 2 swings ball
+    back to 1 to feed 3
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 78.0
+    y: 25.0
+  - role: 3
+    x: 86.0
+    y: 25.0
+  - role: 4
+    x: 85.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 18.0
+  actions:
+  - actor_role: 2
+    type: dribble_to
+    to_x: 78.0
+    to_y: 30.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 20.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

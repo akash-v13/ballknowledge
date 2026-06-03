@@ -1,0 +1,132 @@
+id: sas_slice_punch_2018_19
+name: Slice Punch
+family: HC
+team: SAS
+season: 2018-19
+source_page: 793
+description: 'Half-court set: 3 slice cuts off 4''s screen to the rim, 5 sets a cross/back
+  screen for 1 who cuts to the strong-side wing, then 1 enters to 3 posting up.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiator at top of key; uses 5's screen to get to the wing and feed
+      the post
+  2:
+    primary_action: Spotup
+    description: Strong-side corner/wing spacer
+  3:
+    primary_action: Cut
+    description: Slice cuts off 4's screen across the lane, posts up on the block
+  4:
+    primary_action: PRRollMan
+    description: Sets slice screen for 3, then spaces to the elbow/short corner
+  5:
+    primary_action: PRRollMan
+    description: Sets back/cross screen for 1 to free him to the wing
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 has the ball up top; 3 slice-cuts off 4's screen toward the rim/strong-side
+    block
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 86.0
+    y: 22.0
+  - role: 4
+    x: 86.0
+    y: 15.0
+  - role: 5
+    x: 86.0
+    y: 33.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 33.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 5 sets a back screen for 1 who cuts to the wing; 3 receives in the
+    post area
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 86.0
+    y: 15.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 5 pops out to the slot to receive from 1; 3 posts up on the block
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 33.0
+  - role: 4
+    x: 86.0
+    y: 15.0
+  - role: 5
+    x: 78.0
+    y: 15.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 4
+  description: 'Final spacing: 3 at elbow, 5 in the dunker, 1 and 4 on the wings,
+    2 in the corner'
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 22.0
+  - role: 4
+    x: 80.0
+    y: 10.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions: []

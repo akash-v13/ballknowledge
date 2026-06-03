@@ -1,0 +1,85 @@
+id: lal_t_out_up_2022_23
+name: T Out Up
+family: BOB
+team: LAL
+season: 2022-23
+source_page: 57
+description: 1 fakes towards a screen for 5, then comes off 3's screen to the corner.
+  5 dives to the rim as 3 sprints up to the 3-point line as a release valve.
+roles:
+  1:
+    primary_action: OffScreen
+    description: Fakes a screen for 5, then cuts off 3's screen to the corner
+  2:
+    primary_action: Spotup
+    description: Inbounder on the baseline
+  3:
+    primary_action: PRRollMan
+    description: Screens for 1, then sprints up to the 3-point line as release valve
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: Cut
+    description: Fake recipient of 1's screen, dives to the rim
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 1 fakes a screen for 5, then comes off 3's screen to the corner
+  players:
+  - role: 1
+    x: 88.0
+    y: 25.0
+  - role: 2
+    x: 94.0
+    y: 28.0
+  - role: 3
+    x: 84.0
+    y: 32.0
+  - role: 4
+    x: 80.0
+    y: 3.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 5
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+- frame: 2
+  description: 5 dives to the rim; 3 sprints up to the 3-point line as a release valve
+  players:
+  - role: 1
+    x: 92.0
+    y: 45.0
+  - role: 2
+    x: 94.0
+    y: 28.0
+  - role: 3
+    x: 76.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 3.0
+  - role: 5
+    x: 92.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 76.0
+    to_y: 25.0

@@ -1,0 +1,116 @@
+id: hou_thru_reverse_chicago_2018_19
+name: Thru - Reverse - Chicago
+family: HC
+team: HOU
+season: 2018-19
+source_page: 349
+description: 'Half court set: 1 passes to 3 on the wing, 4 sets a cross/flare action
+  and 3 reverses to 5; finishes with a Chicago action (pin down into DHO) for the
+  ball-handler off 4 and 5.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball, passes to 3, then comes off pin down and
+      DHO from 5
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Receives pass on the wing, reverses ball to 5
+  4:
+    primary_action: PRRollMan
+    description: Sets pin down screen for 1, then rolls/cuts to the rim
+  5:
+    primary_action: Handoff
+    description: Receives reversal, dribbles into a handoff with 1
+shooters:
+- 1
+- 3
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 3 on the wing; 4 cuts/flares from elbow
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 76.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 15.0
+- frame: 2
+  description: 3 reverses the ball to 5; 4 cuts to the rim
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 76.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 3
+  description: 'Chicago action: 4 pin-downs for 1, 5 dribbles into DHO with 1'
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 35.0
+  - role: 4
+    x: 82.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 20.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 18.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1

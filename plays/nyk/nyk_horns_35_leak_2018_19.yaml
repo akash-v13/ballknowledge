@@ -1,0 +1,60 @@
+id: nyk_horns_35_leak_2018_19
+name: Horns 35 Leak
+family: HC
+team: NYK
+season: 2018-19
+source_page: 546
+description: 'Horns set: 1 attacks middle off 5''s screen; 3 leaks from the elbow
+  to the rim for a lob/dump-off as 5 screens and seals.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Attacks middle off 5's ball screen, looks for 3 leaking to rim
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  3:
+    primary_action: Cut
+    description: Leaks from the elbow to the rim for layup/lob
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen at the elbow for 1
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 'Horns alignment: 4 and 2 in corners, 5 and 3 at the elbows. 5 screens
+    for 1 who attacks middle; 3 leaks from the elbow to the rim.'
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 28.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 18.0
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

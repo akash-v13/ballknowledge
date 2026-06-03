@@ -1,0 +1,86 @@
+id: was_oklahoma_empty_vs_top_lock_2018_19
+name: Oklahoma Empty - vs Top Lock
+family: HC
+team: WAS
+season: 2018-19
+source_page: 928
+description: 'Counter to top-lock defense on Oklahoma Empty: 5 back-screens for 3
+  who cuts to the rim for a lob from 1.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler dribbles at the wing and delivers the lob pass to 3
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Cut
+    description: Being top-locked; uses 5's back-screen to cut to the rim for a lob
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets a back-screen on 3's defender (x3)
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles at the wing; 5 sets a flare/down screen action with 3 on
+    the strong side
+  players:
+  - role: 1
+    x: 80.0
+    y: 8.0
+  - role: 2
+    x: 78.0
+    y: 47.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 4
+    x: 78.0
+    y: 3.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 25.0
+- frame: 2
+  description: 5 back-screens x3; 3 cuts to the rim and 1 throws the lob
+  players:
+  - role: 1
+    x: 78.0
+    y: 15.0
+  - role: 2
+    x: 78.0
+    y: 47.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 3.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

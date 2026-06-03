@@ -1,0 +1,91 @@
+id: den_triple_2018_19
+name: Triple
+family: HC
+team: DEN
+season: 2018-19
+source_page: 204
+description: 'Stagger/triple screen action: 4 and 3 screen for 5 cutting to the wing,
+  1 passes to 5, then 5 dribbles off a screen from 2.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at top, passes to 5 coming off screens, then spaces
+      to the slot
+  2:
+    primary_action: PRRollMan
+    description: Sets a ball screen for 5 after 5 receives the pass
+  3:
+    primary_action: Spotup
+    description: Sets a screen as part of the triple/stagger for 5, then spaces to
+      weak-side wing
+  4:
+    primary_action: PRRollMan
+    description: Sets the first screen for 5, then spaces
+  5:
+    primary_action: OffScreen
+    description: Cuts off staggered screens from 4 and 3 to the wing, then attacks
+      off ball screen from 2
+shooters:
+- 5
+- 2
+- 1
+frames:
+- frame: 1
+  description: 5 cuts off staggered screens from 4 and 3 up to the wing; 1 passes
+    to 5
+  players:
+  - role: 1
+    x: 70.0
+    y: 28.0
+  - role: 2
+    x: 88.0
+    y: 5.0
+  - role: 3
+    x: 86.0
+    y: 18.0
+  - role: 4
+    x: 83.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 22.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 dribbles off a ball screen from 2 toward the lane
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 86.0
+    y: 5.0
+  - role: 4
+    x: 86.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 38.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 85.0
+    to_y: 28.0

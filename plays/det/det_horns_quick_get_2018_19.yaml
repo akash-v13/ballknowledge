@@ -1,0 +1,87 @@
+id: det_horns_quick_get_2018_19
+name: Horns Quick Get
+family: HC
+team: DET
+season: 2018-19
+source_page: 228
+description: 'Horns set: 2 sets a back/flare screen for 1, then 1 receives a DHO from
+  4 while 5 lifts.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler at the top; uses 2's screen then takes DHO from 4 attacking
+      the lane
+  2:
+    primary_action: PRRollMan
+    description: Sets a screen for 1 at the top of the key, then spaces
+  3:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  4:
+    primary_action: Handoff
+    description: Elbow big who delivers the dribble handoff to 1
+  5:
+    primary_action: PRRollMan
+    description: Other elbow big; lifts/pops as 1 attacks off the DHO
+shooters:
+- 1
+- 4
+- 5
+frames:
+- frame: 1
+  description: 'Setup: 1 has the ball up top, 2 and 3 in the corners, 4 and 5 at the
+    elbows. 1 passes to 4 at the elbow.'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 2 sets a screen for 1, who cuts to receive a DHO from 4. 5 lifts off
+    the elbow.
+  players:
+  - role: 1
+    x: 76.0
+    y: 28.0
+  - role: 2
+    x: 80.0
+    y: 35.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 78.0
+    y: 18.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 1
+  - actor_role: 5
+    type: cut
+    to_x: 72.0
+    to_y: 18.0

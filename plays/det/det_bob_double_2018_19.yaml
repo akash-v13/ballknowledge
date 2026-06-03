@@ -1,0 +1,62 @@
+id: det_bob_double_2018_19
+name: BOB - Double
+family: BOB
+team: DET
+season: 2018-19
+source_page: 208
+description: 'Baseline OOB: 3 cuts up the middle off a double screen from 4 and 5;
+  2 spaces the weak-side wing; 1 inbounds and looks for 3 popping for the shot.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the baseline; looks for 3 off the double screen
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off the double screen from 4 and 5 to the foul line / top for
+      the shot
+  4:
+    primary_action: PRRollMan
+    description: Sets one half of the double screen at the elbow for 3
+  5:
+    primary_action: PRRollMan
+    description: Sets the other half of the double screen at the elbow for 3
+shooters:
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 cuts up through the lane off a double screen by 4 and 5; 1 inbounds
+    to 3 popping near the foul line
+  players:
+  - role: 1
+    x: 94.0
+    y: 30.0
+  - role: 2
+    x: 76.0
+    y: 8.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 82.0
+    y: 21.0
+  - role: 5
+    x: 82.0
+    y: 29.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

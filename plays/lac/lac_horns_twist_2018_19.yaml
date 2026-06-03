@@ -1,0 +1,91 @@
+id: lac_horns_twist_2018_19
+name: Horns - Twist
+family: HC
+team: LAC
+season: 2018-19
+source_page: 415
+description: 'Horns set: 1 uses ball screen from 4 while 5 lifts; 1 attacks and looks
+  for 3 cutting backdoor or 5 rolling.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off 4's ball screen at the top
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Cut
+    description: Strong-side corner; backdoor cuts to the rim
+  4:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 at the top, then clears
+  5:
+    primary_action: PRRollMan
+    description: Lifts from the elbow and rolls to the rim as the second screener
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 1 uses 4's ball screen at the top of the key while 5 lifts up from
+    the strong-side elbow
+  players:
+  - role: 1
+    x: 74.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 20.0
+  - actor_role: 5
+    type: cut
+    to_x: 70.0
+    to_y: 35.0
+- frame: 2
+  description: 1 attacks; 3 cuts backdoor from the corner and 5 rolls to the rim;
+    1 reads the pass to 3 or 5
+  players:
+  - role: 1
+    x: 72.0
+    y: 15.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 88.0
+    y: 8.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 20.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

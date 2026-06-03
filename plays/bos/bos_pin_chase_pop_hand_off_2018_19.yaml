@@ -1,0 +1,122 @@
+id: bos_pin_chase_pop_hand_off_2018_19
+name: Pin Chase Pop Hand Off
+family: ATO
+team: BOS
+season: 2018-19
+source_page: 27
+description: 'ATO: 1 enters to 3 coming off a pin-down from 5; 3 then DHOs with 5
+  while 2 cuts to the rim and 4 spaces.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator at the top; passes to 3 then receives a hand-off action
+      / fills
+  2:
+    primary_action: Cut
+    description: Weak-side wing who cuts hard to the rim
+  3:
+    primary_action: OffScreen
+    description: Comes off 5's pin-down to the wing, catches and executes DHO with
+      5
+  4:
+    primary_action: Spotup
+    description: Strong-side corner / wing spacer
+  5:
+    primary_action: Handoff
+    description: Pins down for 3, then pops and dribbles into a hand-off with 3
+shooters:
+- 3
+- 5
+- 2
+frames:
+- frame: 1
+  description: 5 sets a pin-down for 3 who pops to the wing; 1 passes to 3
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 82.0
+    y: 35.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 38.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 2
+  description: 3 dribbles into a hand-off with 5; 1 lifts; 4 spaces corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 30.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 78.0
+    y: 35.0
+  actions:
+  - actor_role: 3
+    type: dribble_to
+    to_x: 77.0
+    to_y: 33.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 3
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+- frame: 3
+  description: After the DHO, 5 dribbles to the wing/corner area while 2 curls off
+    a stagger from 5/3 toward the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 47.0
+  - role: 3
+    x: 85.0
+    y: 10.0
+  - role: 4
+    x: 92.0
+    y: 3.0
+  - role: 5
+    x: 80.0
+    y: 35.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 82.0
+    to_y: 40.0
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 25.0

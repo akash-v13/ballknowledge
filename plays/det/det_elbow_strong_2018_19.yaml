@@ -1,0 +1,90 @@
+id: det_elbow_strong_2018_19
+name: Elbow Strong
+family: HC
+team: DET
+season: 2018-19
+source_page: 223
+description: 'Half court set: 1 passes to 4 at the elbow, 5 sets a screen for 3 cutting
+  to the basket; 1 cuts off 4 for a handoff and attacks.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Passes to 4 at elbow, then cuts off 4 for a dribble handoff and attacks
+  2:
+    primary_action: Spotup
+    description: Strong-side wing/corner spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's screen across the lane to the weak-side block/corner
+  4:
+    primary_action: Handoff
+    description: Receives pass at elbow, hands off to 1 coming around
+  5:
+    primary_action: PRRollMan
+    description: Sets cross-screen for 3, then steps up to the elbow area
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 4 at the elbow; 5 screens across for 3 who cuts to the
+    weak-side corner
+  players:
+  - role: 1
+    x: 70.0
+    y: 5.0
+  - role: 2
+    x: 88.0
+    y: 47.0
+  - role: 3
+    x: 80.0
+    y: 33.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 40.0
+  - actor_role: 1
+    type: cut
+    to_x: 60.0
+    to_y: 5.0
+- frame: 2
+  description: 1 cuts to 4 for a dribble handoff and attacks the lane; 5 pops to elbow,
+    3 spaces weak-side corner, 2 spaces weak-side wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 18.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 94.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 75.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 22.0

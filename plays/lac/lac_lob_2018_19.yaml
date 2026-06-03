@@ -1,0 +1,65 @@
+id: lac_lob_2018_19
+name: Lob
+family: BOB
+team: LAC
+season: 2018-19
+source_page: 419
+description: 'Baseline OOB lob: 5 screens for 2 cutting to the rim for a lob; 4 screens
+  for 3 popping out to the wing.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder; throws lob to 2
+  2:
+    primary_action: Cut
+    description: Cuts off 5's screen to the rim for a lob finish
+  3:
+    primary_action: Spotup
+    description: Comes off 4's screen out to the weak-side wing
+  4:
+    primary_action: PRRollMan
+    description: Sets screen for 3
+  5:
+    primary_action: PRRollMan
+    description: Screens for 2's lob cut to the rim
+shooters:
+- 2
+- 3
+frames:
+- frame: 1
+  description: 5 screens for 2 cutting to the rim for a lob; 4 screens for 3 popping
+    to the wing
+  players:
+  - role: 1
+    x: 94.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 25.0
+  - role: 3
+    x: 86.0
+    y: 18.0
+  - role: 4
+    x: 86.0
+    y: 32.0
+  - role: 5
+    x: 86.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 91.0
+    to_y: 25.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 8.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

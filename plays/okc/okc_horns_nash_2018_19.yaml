@@ -1,0 +1,90 @@
+id: okc_horns_nash_2018_19
+name: Horns Nash
+family: HC
+team: OKC
+season: 2018-19
+source_page: 679
+description: 'Horns set: 1 passes to 2 coming off a screen from 5, then 5 sets a ball
+  screen for 2 with 1 cutting through. Horns Nash action.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates from top, passes to 2 then cuts through after 5 screens
+  2:
+    primary_action: PRBallHandler
+    description: Comes off 5's screen to receive pass, then attacks off ball screen
+      from 5
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets pin-down for 2, then sets ball screen for 2 and rolls
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 at top passes to 2 popping out off 5's screen at the elbow
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 20.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 18.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 5 sets ball screen for 2 who dribbles to middle; 1 cuts through to
+    basket
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 20.0
+  - role: 3
+    x: 92.0
+    y: 3.0
+  - role: 4
+    x: 92.0
+    y: 47.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 82.0
+    to_y: 30.0
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

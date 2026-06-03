@@ -1,0 +1,94 @@
+id: atl_exit_get_2018_19
+name: Exit - Get
+family: ATO
+team: ATL
+season: 2018-19
+source_page: 10
+description: 'After timeout: 5 screens for 3 who curls to the rim; 2 cuts baseline;
+  1 dribbles into a handoff with 5 while 5 pops.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler at top, dribbles into DHO with 5
+  2:
+    primary_action: Cut
+    description: Cuts baseline from weak-side wing
+  3:
+    primary_action: OffScreen
+    description: Curls off 5's screen toward the rim
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Sets screen for 3, then steps out for DHO with 1 and pops
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 5 screens for 3 who pops out near elbow; 1 has the ball at the top
+  players:
+  - role: 1
+    x: 72.0
+    y: 28.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 25.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 30.0
+- frame: 2
+  description: 3 curls to the rim; 2 cuts baseline; 1 dribbles into DHO with 5 who
+    pops
+  players:
+  - role: 1
+    x: 70.0
+    y: 20.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 88.0
+    y: 25.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 40.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 25.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 15.0

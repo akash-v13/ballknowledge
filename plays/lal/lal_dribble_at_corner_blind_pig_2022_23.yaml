@@ -1,0 +1,65 @@
+id: lal_dribble_at_corner_blind_pig_2022_23
+name: 'Dribble at Corner: Blind Pig'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 9
+description: If the corner player is overplayed, they cut back door. If the cutter
+  isn't available, 1 continues dribbling toward corner and other perimeter players
+  rotate to fill open spots. Ball handler can reset with a pass to the slot.
+roles:
+  1:
+    primary_action: Handoff
+    description: Dribbles at 3; passes to backdoor cutter or continues to corner
+  2:
+    primary_action: Cut
+    description: Rotates up to fill slot
+  3:
+    primary_action: Cut
+    description: Overplayed (x3); cuts backdoor to the rim
+  4:
+    primary_action: Spotup
+    description: Lifts from corner to wing to fill
+  5:
+    primary_action: PRRollMan
+    description: Big at the rim ready to pass to backdoor cutter
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 3 cuts backdoor against overplay; 4 lifts; 2 fills slot
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 90.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 22.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 2
+    type: cut
+    to_x: 70.0
+    to_y: 30.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 10.0

@@ -1,0 +1,67 @@
+id: orl_eog_get_it_in_2018_19
+name: EOG - Get It In
+family: EOG
+team: ORL
+season: 2018-19
+source_page: 733
+description: 'End of game get-it-in: full court action with 5 screening for 1 at half
+  court, 3 cutting to the rim off action, and 2 popping out as outlet.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at half court, uses screen from 5 to attack
+  2:
+    primary_action: Spotup
+    description: Starts on weak-side block, pops out high to receive
+  3:
+    primary_action: Cut
+    description: Cuts across to the rim, primary scoring option
+  4:
+    primary_action: Spotup
+    description: Inbounder on the sideline near half court
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 at half court
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 4 inbounds from sideline; 5 screens for 1 at half court; 3 cuts from
+    strong-side block toward 2's spot, 2 pops up
+  players:
+  - role: 1
+    x: 70.0
+    y: 24.0
+  - role: 2
+    x: 85.0
+    y: 8.0
+  - role: 3
+    x: 85.0
+    y: 20.0
+  - role: 4
+    x: 70.0
+    y: 48.0
+  - role: 5
+    x: 70.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 35.0
+  - actor_role: 3
+    type: cut
+    to_x: 82.0
+    to_y: 12.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 22.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 1

@@ -1,0 +1,63 @@
+id: okc_stack_2018_19
+name: Stack
+family: HC
+team: OKC
+season: 2018-19
+source_page: 658
+description: 5 sets ballscreen for 1 and rolls to the rim, 4 pops.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler uses 5's ball screen and attacks
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Stacked at the elbow; pops out after 5's screen
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 and rolls to the rim
+shooters:
+- 1
+- 4
+- 5
+frames:
+- frame: 1
+  description: 5 sets ball screen for 1; 1 attacks; 5 rolls to the rim and 4 pops
+    out
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 72.0
+    to_y: 35.0

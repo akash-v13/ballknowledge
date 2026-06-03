@@ -1,0 +1,63 @@
+id: nop_horns_pairs_2018_19
+name: Horns - Pairs
+family: HC
+team: NOP
+season: 2018-19
+source_page: 525
+description: 'Horns set: 3 and 2 in the corners flash up to the elbows to receive
+  the ball from 1, with 5 and 4 stepping into Horns elbow positions.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top of key, passes to elbow
+  2:
+    primary_action: Spotup
+    description: Starts in strong-side corner, flashes up to elbow
+  3:
+    primary_action: Spotup
+    description: Starts in weak-side corner, flashes up to elbow
+  4:
+    primary_action: PRRollMan
+    description: Big steps to strong-side elbow in Horns alignment
+  5:
+    primary_action: PRRollMan
+    description: Big steps to weak-side elbow in Horns alignment
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 'Horns setup: 3 and 2 lift from corners to the elbows; 1 has options
+    to pass to either side'
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 90.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 20.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 18.0
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 32.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4

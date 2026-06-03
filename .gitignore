@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database — never commit the live DB
+db/nba_platform.db
+
+# ML model artifacts — large binaries, regenerate from training
+ml/saved_models/*.pkl
+ml/saved_models/*.json
+
+# Ingestion checkpoints — machine-specific resume state
+checkpoints/*.json
+
+# SportVU data — large raw files
+data/sportvu/*.json
+data/sportvu/*.7z
+data/sportvu/*.csv
+
+# Generated data files
+*.json
+!package.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Secrets — never commit
+claude_key.txt
+*.key
+*.pem
+secrets/
+
+# Bulk archives + extracted CSVs (gigabytes, regenerate from upstream)
+data/bulk/*.tar.xz
+data/bulk/_extracted/
+
+# Playbook PDFs (potentially copyrighted, large)
+data/playbook/*.pdf
+
+# Extraction artifacts (raw model responses for debugging — large, regenerable)
+plays/.extraction/
+
+# Run logs (extraction output, may contain debug API response details)
+logs/

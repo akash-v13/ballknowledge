@@ -1,0 +1,100 @@
+id: phx_pitch_side_hammer_2018_19
+name: Pitch Side Hammer
+family: ATO
+team: PHX
+season: 2018-19
+source_page: 753
+description: 'ATO: 1 dribbles toward middle after handoff action with 4; 5 sets a
+  back (hammer) screen for 3 cutting to the weak-side corner for a skip pass.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler; receives handoff/pitch from 4 and dribbles to attack
+      the middle, then skips to 3
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer who relocates after receiving ball
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's hammer back screen from the weak-side wing to the strong-side
+      corner for the skip-pass three
+  4:
+    primary_action: Handoff
+    description: Delivers pitch/handoff to 1 then spaces out
+  5:
+    primary_action: PRRollMan
+    description: Sets a hammer back screen for 3 along the baseline
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 'Setup: 4 pitches/hands off to 1 at the top; 5 is at the strong-side
+    block, 3 on the weak-side wing, 2 in weak-side corner'
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 5.0
+  - role: 3
+    x: 72.0
+    y: 42.0
+  - role: 4
+    x: 72.0
+    y: 30.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 30.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 40.0
+- frame: 2
+  description: 1 dribbles middle; 5 sets a hammer back screen for 3 who cuts to the
+    weak-side corner; 1 skips to 3
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 12.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 18.0
+  - role: 5
+    x: 82.0
+    y: 40.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 20.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

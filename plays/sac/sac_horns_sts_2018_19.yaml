@@ -1,0 +1,91 @@
+id: sac_horns_sts_2018_19
+name: Horns - STS
+family: HC
+team: SAC
+season: 2018-19
+source_page: 782
+description: 'Horns Screen-the-Screener: 5 screens for 4 popping to the elbow, then
+  3 screens for 5 cutting to the rim; 4 hits 5 on the dive.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, passes to 4 at the elbow
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets back-screen for 5 then spaces
+  4:
+    primary_action: PRRollMan
+    description: Pops to elbow, receives pass and feeds 5 on the roll
+  5:
+    primary_action: Cut
+    description: Sets initial screen for 4, then cuts off 3's screen to the rim
+shooters:
+- 5
+- 4
+- 1
+frames:
+- frame: 1
+  description: Horns set; 5 screens for 4 popping up; 1 passes to 4
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 3 screens for 5 cutting to the rim; 4 passes to 5 on the dive; 2 lifts
+  players:
+  - role: 1
+    x: 68.0
+    y: 15.0
+  - role: 2
+    x: 78.0
+    y: 10.0
+  - role: 3
+    x: 82.0
+    y: 35.0
+  - role: 4
+    x: 78.0
+    y: 28.0
+  - role: 5
+    x: 88.0
+    y: 30.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 28.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 45.0

@@ -1,0 +1,103 @@
+id: lal_double_drag_stagger_2022_23
+name: Double Drag Stagger
+family: HC
+team: LAL
+season: 2022-23
+source_page: 27
+description: 1 dribbles off ball screen from 5 and 4. 4 and 5 set a staggered pin
+  down screen for the opposite corner player. 5 cuts to the rim after his screen looking
+  for a pass, then fills the corner. 4 rolls after his screen. 1 passes to 2, who
+  catches and looks to attack.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler off double drag, then passes to 2
+  2:
+    primary_action: OffScreen
+    description: Opposite corner player who curls off the staggered pin down to the
+      wing
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets first drag, then second pin down screen for 2, then rolls
+  5:
+    primary_action: PRRollMan
+    description: Sets first drag, then first pin down screen for 2, cuts to rim then
+      fills corner
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 1 dribbles off double drag ball screen from 5 and 4.
+  players:
+  - role: 1
+    x: 60.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 72.0
+    y: 28.0
+  - role: 5
+    x: 70.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0
+- frame: 2
+  description: 4 and 5 set a staggered pin down for 2; 5 cuts to rim then fills corner;
+    4 rolls; 1 passes to 2 who looks to attack.
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 78.0
+    y: 18.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 72.0
+    to_y: 8.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 20.0
+  - actor_role: 4
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

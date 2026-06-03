@@ -1,0 +1,60 @@
+id: lal_dribble_at_slot_pin_down_2022_23
+name: 'Dribble at Slot: Pin Down'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 10
+description: The ball handler drives at the opposite slot and that player screens
+  away to set a pin down screen. Can flow into a pass for a shot/drive, a handoff
+  (Chicago/Zoom action), a pass into a ball screen, or a pass to a reset.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler dribbles at opposite slot (2)
+  2:
+    primary_action: OffScreen
+    description: Receives pin down screen from 4 and pops
+  3:
+    primary_action: Spotup
+    description: Weak-side slot spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets pin down screen for 2 after vacating slot
+  5:
+    primary_action: Postup
+    description: Inside player at the rim
+shooters:
+- 2
+- 1
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles at 2's slot; 4 cuts up to set pin down for 2
+  players:
+  - role: 1
+    x: 70.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 75.0
+    y: 10.0
+  - role: 4
+    x: 80.0
+    y: 42.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 74.0
+    to_y: 35.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 42.0

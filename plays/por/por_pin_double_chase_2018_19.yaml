@@ -1,0 +1,86 @@
+id: por_pin_double_chase_2018_19
+name: Pin Double Chase
+family: HC
+team: POR
+season: 2018-19
+source_page: 763
+description: 'Half-court set: 2 sets a pin-down for 5 to flash to the elbow; then
+  1 dribbles toward 2 for a handoff while 5 continues into a ball screen action.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top; dribbles into handoff/ball-screen action
+  2:
+    primary_action: Handoff
+    description: Sets pin-down for 5, then receives DHO from 1 on the wing
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Cuts off 2's pin-down to the elbow, then sets ball screen for 1
+shooters:
+- 1
+- 2
+- 5
+frames:
+- frame: 1
+  description: 2 sets a pin-down screen for 5; 5 cuts up to the elbow
+  players:
+  - role: 1
+    x: 65.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 7.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 42.0
+  - role: 5
+    x: 88.0
+    y: 15.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 15.0
+- frame: 2
+  description: 1 dribbles to the wing for DHO; 5 flashes up to set ball screen; 1
+    attacks off the screen
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 15.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 78.0
+    y: 42.0
+  - role: 5
+    x: 72.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 18.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 30.0

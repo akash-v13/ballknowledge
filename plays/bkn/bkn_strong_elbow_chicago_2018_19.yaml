@@ -1,0 +1,141 @@
+id: bkn_strong_elbow_chicago_2018_19
+name: Strong - Elbow Chicago
+family: HC
+team: BKN
+season: 2018-19
+source_page: 101
+description: 'Half court set: 1 dribbles off a high stagger from 5 (and screen action)
+  while 4 lifts; 3 enters to 5 at the elbow with a pin-down/Chicago action for 4 cutting
+  off a screen from 3.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from the wing, uses screen from 5
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer, lifts to wing
+  3:
+    primary_action: OffScreen
+    description: Cuts from weak-side corner off screen from 5, then enters ball to
+      5 at elbow
+  4:
+    primary_action: OffScreen
+    description: Comes off Chicago action (pin-down + DHO) for shot/attack
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 1, then receives entry at elbow and screens for 4
+      in Chicago action
+shooters:
+- 4
+- 1
+- 3
+frames:
+- frame: 1
+  description: 1 has the ball on the wing; 5 sets a screen at the elbow for 1 while
+    4 lifts to the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 8.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 42.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 18.0
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 42.0
+- frame: 2
+  description: 3 cuts off screen from 5 to the lane and 4 lifts; ball reverses
+  players:
+  - role: 1
+    x: 72.0
+    y: 18.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 42.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 82.0
+    to_y: 25.0
+- frame: 3
+  description: 3 has the ball at the elbow area; passes to 5 popping up
+  players:
+  - role: 1
+    x: 75.0
+    y: 3.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 82.0
+    y: 25.0
+  - role: 4
+    x: 78.0
+    y: 42.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+- frame: 4
+  description: 'Chicago action: 3 sets pin-down for 4 who cuts to the elbow into a
+    handoff with 5'
+  players:
+  - role: 1
+    x: 75.0
+    y: 3.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 28.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 4

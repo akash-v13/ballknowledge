@@ -1,0 +1,90 @@
+id: sas_21_basic_2018_19
+name: 21 (Basic)
+family: HC
+team: SAS
+season: 2018-19
+source_page: 784
+description: 2 sets ballscreen for 1 who looks to attack; 4 sets flare screen for
+  2. Then 4 continues and sets a wing ballscreen for 1.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off the ballscreens from 2 and then 4
+  2:
+    primary_action: PRRollMan
+    description: Sets the initial ballscreen for 1, then comes off a flare screen
+      from 4
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets a flare screen for 2, then continues into a wing ballscreen
+      for 1
+  5:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+shooters:
+- 1
+- 2
+- 4
+frames:
+- frame: 1
+  description: 2 sets ballscreen for 1 who attacks; 4 sets flare screen for 2
+  players:
+  - role: 1
+    x: 70.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 28.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 10.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 70.0
+    to_y: 5.0
+- frame: 2
+  description: 4 continues and sets a wing ballscreen for 1
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 10.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0

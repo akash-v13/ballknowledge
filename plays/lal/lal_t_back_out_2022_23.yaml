@@ -1,0 +1,88 @@
+id: lal_t_back_out_2022_23
+name: T Back Out
+family: BOB
+team: LAL
+season: 2022-23
+source_page: 56
+description: 1 sets a back screen for 5 to cut to the rim. After faking as an inbounds
+  outlet, 3 gets into position just outside and below the strong side elbow. Then
+  3 sets an out screen for 1, who can fade off the screen if his man goes under.
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Sets a back screen for 5, then comes off 3's out screen
+  2:
+    primary_action: Spotup
+    description: Inbounder on the baseline
+  3:
+    primary_action: PRRollMan
+    description: Fakes as inbounds outlet, repositions below strong-side elbow, then
+      sets out screen for 1
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer
+  5:
+    primary_action: Cut
+    description: Cuts off 1's back screen to the rim
+shooters:
+- 5
+- 1
+- 3
+frames:
+- frame: 1
+  description: 1 sets back screen for 5 to cut to the rim; 3 fakes as outlet then
+    repositions near strong-side elbow
+  players:
+  - role: 1
+    x: 88.0
+    y: 22.0
+  - role: 2
+    x: 94.0
+    y: 25.0
+  - role: 3
+    x: 86.0
+    y: 35.0
+  - role: 4
+    x: 86.0
+    y: 3.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 22.0
+  - actor_role: 3
+    type: cut
+    to_x: 76.0
+    to_y: 30.0
+- frame: 2
+  description: 3 sets an out screen for 1, who fades off the screen
+  players:
+  - role: 1
+    x: 86.0
+    y: 25.0
+  - role: 2
+    x: 94.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 28.0
+  - role: 4
+    x: 86.0
+    y: 3.0
+  - role: 5
+    x: 86.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 38.0

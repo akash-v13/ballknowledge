@@ -1,0 +1,117 @@
+id: bos_sob_sts_2018_19
+name: SOB - STS
+family: SLOB
+team: BOS
+season: 2018-19
+source_page: 70
+description: 'Sideline OOB Screen-the-Screener: 5 screens for 4, then 3 inbounds to
+  4 cutting to the wing across three frames showing the progression.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Lifts to top of the key as a relief option
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer; lifts to wing
+  3:
+    primary_action: Handoff
+    description: Inbounder; passes to 4 then relocates
+  4:
+    primary_action: OffScreen
+    description: Cuts off 5's screen to the wing/elbow to receive the inbound
+  5:
+    primary_action: PRRollMan
+    description: Sets screen-the-screener for 4, then pops
+shooters:
+- 4
+- 3
+- 2
+frames:
+- frame: 1
+  description: 'Frame 1: 5 screens for 4 who cuts to the wing; 3 inbounds to 4'
+  players:
+  - role: 1
+    x: 78.0
+    y: 28.0
+  - role: 2
+    x: 80.0
+    y: 2.0
+  - role: 3
+    x: 88.0
+    y: 2.0
+  - role: 4
+    x: 82.0
+    y: 22.0
+  - role: 5
+    x: 80.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 18.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 8.0
+- frame: 2
+  description: 'Frame 2: 5 has the ball and passes to 4 cutting to the elbow; 3 lifts'
+  players:
+  - role: 1
+    x: 78.0
+    y: 30.0
+  - role: 2
+    x: 88.0
+    y: 2.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+- frame: 3
+  description: 'Frame 3: 4 passes to 3 popping to the wing while 5 sets screen for
+    1, then 4 passes to 5'
+  players:
+  - role: 1
+    x: 78.0
+    y: 28.0
+  - role: 2
+    x: 88.0
+    y: 2.0
+  - role: 3
+    x: 80.0
+    y: 35.0
+  - role: 4
+    x: 82.0
+    y: 18.0
+  - role: 5
+    x: 82.0
+    y: 24.0
+  actions:
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5

@@ -1,0 +1,111 @@
+id: bos_pin_clear_chase_back_2018_19
+name: Pin Clear Chase Back
+family: ATO
+team: BOS
+season: 2018-19
+source_page: 28
+description: 'ATO set: 5 pin-screens for 3 who chases to the corner, then 5 sets a
+  ball screen for 1 who attacks; 3 chases back to receive a pitch.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top, uses 5's ball screen and attacks middle
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: OffScreen
+    description: Comes off 5's pin screen to the corner, then chases back to receive
+      pitch from 1
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets pin-down for 3, then flips into a ball screen for 1
+shooters:
+- 3
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 sets a pin-down screen for 3, who cuts to the corner
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 82.0
+    y: 30.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 84.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 5.0
+- frame: 2
+  description: 5 sets a ball screen for 1 who dribbles middle
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 90.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 74.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 22.0
+- frame: 3
+  description: 3 chases back; 1 pitches to 3 coming back to the wing
+  players:
+  - role: 1
+    x: 72.0
+    y: 35.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 18.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 18.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

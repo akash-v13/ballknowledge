@@ -1,0 +1,96 @@
+id: uta_quad_get_spain_2018_19
+name: Quad - Get Spain
+family: HC
+team: UTA
+season: 2018-19
+source_page: 894
+description: 'Quad set: 4 and 3 cut to the wings off staggered/quad action while 5
+  sets a ball screen for 1 with 2 in the dunker spot for a Spain pick-and-roll.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at the top; uses 5's ball screen in Spain action
+  2:
+    primary_action: Postup
+    description: Starts at the strong-side block; back-screens 5 in the Spain action
+  3:
+    primary_action: Spotup
+    description: Sprints to the right wing/corner for spacing
+  4:
+    primary_action: Spotup
+    description: Sprints to the left wing/corner for spacing
+  5:
+    primary_action: PRRollMan
+    description: Comes up to set ball screen for 1, then rolls after 2's back-screen
+      (Spain)
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 'Setup: 4 and 3 cut from the lane to the wings/corners; 5 steps up
+    to screen for 1'
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 87.0
+    y: 22.0
+  - role: 3
+    x: 87.0
+    y: 28.0
+  - role: 4
+    x: 87.0
+    y: 20.0
+  - role: 5
+    x: 87.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 3.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 47.0
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+- frame: 2
+  description: 1 uses 5's ball screen; 2 back-screens 5 (Spain) as 5 rolls to the
+    rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 90.0
+    y: 47.0
+  - role: 4
+    x: 90.0
+    y: 3.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 30.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

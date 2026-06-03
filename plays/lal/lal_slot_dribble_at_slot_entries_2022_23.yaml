@@ -1,0 +1,52 @@
+id: lal_slot_dribble_at_slot_entries_2022_23
+name: Slot Dribble at Slot Entries
+family: HC
+team: LAL
+season: 2022-23
+source_page: 9
+description: These entries begin with the ball handler dribbling up to fill one slot
+  area and dribbling toward the opposite slot.
+roles:
+  1:
+    primary_action: Handoff
+    description: Dribbles up into slot, then dribbles toward opposite slot to initiate
+      entry
+  2:
+    primary_action: Handoff
+    description: Slot player; receives dribble action
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Big in the lane, available for screen action
+shooters:
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles up to fill slot, then dribbles toward opposite slot at 2
+  players:
+  - role: 1
+    x: 70.0
+    y: 10.0
+  - role: 2
+    x: 75.0
+    y: 35.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0

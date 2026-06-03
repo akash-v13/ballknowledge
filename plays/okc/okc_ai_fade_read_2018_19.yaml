@@ -1,0 +1,62 @@
+id: okc_ai_fade_read_2018_19
+name: AI (Fade Read)
+family: HC
+team: OKC
+season: 2018-19
+source_page: 597
+description: 3 Iverson cuts off 4 & 5 looking to catch and shoot. 3 (Durant) fades
+  the cut and looks to shoot when his defender goes under the screen.
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at the top, passes to 3 coming off the Iverson screens
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Iverson cuts off 4 & 5 across the elbows; reads defender and fades
+      for catch-and-shoot
+  4:
+    primary_action: PRRollMan
+    description: Sets Iverson screen at the elbow for 3
+  5:
+    primary_action: PRRollMan
+    description: Sets second Iverson screen at the elbow for 3
+shooters:
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 Iverson cuts off the double screen from 4 and 5; fades when defender
+    goes under; 1 passes to 3
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 8.0
+  - role: 4
+    x: 78.0
+    y: 30.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

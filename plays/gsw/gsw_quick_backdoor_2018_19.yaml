@@ -1,0 +1,63 @@
+id: gsw_quick_backdoor_2018_19
+name: Quick Backdoor
+family: ATO
+team: GSW
+season: 2018-19
+source_page: 276
+description: 'ATO: 1 dribbles toward the wing as 4 sets a screen; 2 fakes coming up
+  and cuts backdoor for a layup off a pass from 1.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; dribbles toward the wing and delivers the backdoor
+      pass to 2
+  2:
+    primary_action: Cut
+    description: Fakes up to receive, then cuts backdoor to the rim for the layup
+  3:
+    primary_action: Spotup
+    description: Weak-side spacer in the strong-side block area
+  4:
+    primary_action: PRRollMan
+    description: Sets a screen near the elbow/middle to free up the backdoor cut
+  5:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+shooters:
+- 2
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles toward the wing while 4 screens; 2 fakes up and cuts backdoor;
+    1 hits 2 for the layup
+  players:
+  - role: 1
+    x: 75.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 5.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 15.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 15.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

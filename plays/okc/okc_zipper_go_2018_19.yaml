@@ -1,0 +1,63 @@
+id: okc_zipper_go_2018_19
+name: Zipper Go
+family: EOG
+team: OKC
+season: 2018-19
+source_page: 580
+description: 1 cuts off zipper screen staying tight and quickly attacks. 2 dribbles
+  up and hits 1 coming off the screen.
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts up off 5's zipper screen to the wing and attacks
+  2:
+    primary_action: Handoff
+    description: Ball-handler dribbles up and passes/hands off to 1 coming off screen
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets the zipper screen at the elbow for 1
+shooters:
+- 1
+- 2
+- 4
+frames:
+- frame: 1
+  description: 5 sets zipper screen for 1 who cuts up to the wing; 2 dribbles up to
+    deliver ball to 1
+  players:
+  - role: 1
+    x: 80.0
+    y: 35.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 85.0
+    y: 2.0
+  - role: 4
+    x: 80.0
+    y: 42.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 8.0
+  - actor_role: 2
+    type: dribble_to
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3

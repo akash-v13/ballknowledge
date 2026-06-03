@@ -1,0 +1,88 @@
+id: bkn_sob_spread_2018_19
+name: SOB - Spread
+family: SLOB
+team: BKN
+season: 2018-19
+source_page: 106
+description: 'Sideline OOB Spread: 5 sets a ball screen for 1 attacking the basket
+  while 4 spaces weak side. Frame 1: 3 inbounds to 1 with 5 setting a screen at the
+  elbow. Frame 2: 1 attacks off 5''s ball screen as 5 rolls to the rim.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Receives inbound and attacks off 5's ball screen toward the rim
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Inbounder; passes to 1 then spaces to the wing
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 and rolls to the basket
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 3 inbounds from the sideline to 1 at the elbow; 5 positioned next to
+    1 to set the ball screen
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 2.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+- frame: 2
+  description: 1 attacks off 5's ball screen toward the basket; 5 rolls to the rim;
+    3 spaces to the wing
+  players:
+  - role: 1
+    x: 76.0
+    y: 22.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 10.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 86.0
+    to_y: 28.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 10.0

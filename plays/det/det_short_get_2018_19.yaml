@@ -1,0 +1,71 @@
+id: det_short_get_2018_19
+name: Short Get
+family: HC
+team: DET
+season: 2018-19
+source_page: 233
+description: 'Half court set: 5 sets a ball screen / get for 1, then dives to the
+  rim. 2 and 3 lift from corners; 4 flashes to the elbow as 1 attacks.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the wing, uses 5's ball screen and attacks
+  2:
+    primary_action: Spotup
+    description: Weak-side corner shooter, lifts to the wing
+  3:
+    primary_action: Spotup
+    description: Strong-side corner shooter, lifts to the wing
+  4:
+    primary_action: Spotup
+    description: High post / elbow flash, second-side option
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1, then rolls hard to the rim
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 5 sets a screen for 1; 1 dribbles off; 5 rolls to the rim. 2 and 3
+    lift from the corners; 4 flashes from the high post.
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 8.0
+  - actor_role: 3
+    type: cut
+    to_x: 82.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

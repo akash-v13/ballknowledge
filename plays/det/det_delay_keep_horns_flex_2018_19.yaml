@@ -1,0 +1,119 @@
+id: det_delay_keep_horns_flex_2018_19
+name: Delay Keep Horns Flex
+family: HC
+team: DET
+season: 2018-19
+source_page: 219
+description: 'Horns Flex action: 1 keeps and dribbles off 4''s screen, then 5 sets
+  a pin-down for 2 cutting to the wing while 4 sets a flex screen for 5 to dive to
+  the rim.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Point guard with the ball; takes a keep/handoff off 4's screen at
+      the top
+  2:
+    primary_action: OffScreen
+    description: Weak-side wing; cuts off 5's pin-down up to the wing/top
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets ball-screen for 1, then sets flex cross-screen for 5
+  5:
+    primary_action: PRRollMan
+    description: Sets pin-down for 2, then cuts off 4's flex screen to the rim
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 takes a keep/handoff off 4's screen at the top of the key
+  players:
+  - role: 1
+    x: 75.0
+    y: 30.0
+  - role: 2
+    x: 85.0
+    y: 47.0
+  - role: 3
+    x: 85.0
+    y: 3.0
+  - role: 4
+    x: 73.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 20.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 73.0
+    to_y: 22.0
+- frame: 2
+  description: 5 pin-downs for 2 who cuts to the wing; 1 dribbles to receive
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 85.0
+    y: 3.0
+  - role: 4
+    x: 75.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 'Flex action: 4 cross-screens for 5 who cuts to the rim; 5 passes to
+    1 at the elbow then 1 hits 2 popping'
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 47.0
+  - role: 3
+    x: 85.0
+    y: 3.0
+  - role: 4
+    x: 85.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 15.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

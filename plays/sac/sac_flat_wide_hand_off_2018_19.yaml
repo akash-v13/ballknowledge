@@ -1,0 +1,93 @@
+id: sac_flat_wide_hand_off_2018_19
+name: Flat - Wide Hand Off
+family: BOB
+team: SAC
+season: 2018-19
+source_page: 775
+description: 'Baseline OOB: 3 inbounds to 2 cutting off 4''s screen; then 1 dribbles
+  into a wide handoff with 4 as 3 cuts to the corner.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler on the wing; dribbles into a wide handoff with 4
+  2:
+    primary_action: OffScreen
+    description: Cuts off 4's screen to receive the inbound near the rim
+  3:
+    primary_action: Spotup
+    description: Inbounder; cuts to weak-side corner after the inbound
+  4:
+    primary_action: Handoff
+    description: Screens for 2, then receives the ball from 2 and executes a wide
+      handoff with 1
+  5:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 3 inbounds; 4 screens for 2 cutting to the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 2.0
+  - role: 2
+    x: 86.0
+    y: 25.0
+  - role: 3
+    x: 94.0
+    y: 25.0
+  - role: 4
+    x: 86.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 48.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 22.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 1 dribbles down for a wide handoff with 4; 3 cuts to the weak-side
+    corner
+  players:
+  - role: 1
+    x: 76.0
+    y: 4.0
+  - role: 2
+    x: 88.0
+    y: 28.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 86.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 48.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 18.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 1
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 47.0

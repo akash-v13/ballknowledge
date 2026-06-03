@@ -1,0 +1,98 @@
+id: cha_delay_chicago_2018_19
+name: Delay - Chicago
+family: HC
+team: CHA
+season: 2018-19
+source_page: 110
+description: 'Delay set: 1 enters to 5 at the elbow, 4 cuts off 5 to the rim while
+  3 lifts; then 5 dribble-handoffs to 4 with staggered down screens for 2 and 3.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Point guard, enters to 5 then clears
+  2:
+    primary_action: OffScreen
+    description: Comes off down screen from 4 to the wing
+  3:
+    primary_action: OffScreen
+    description: Comes off down screen from 1 to the wing
+  4:
+    primary_action: Handoff
+    description: Cuts off 5, then receives dribble handoff from 5
+  5:
+    primary_action: Handoff
+    description: High-post hub; receives entry then dribble-hands off to 4
+shooters:
+- 4
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow; 4 cuts off 5 to the basket; 3 lifts to
+    the wing
+  players:
+  - role: 1
+    x: 72.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 2.0
+  - role: 3
+    x: 80.0
+    y: 48.0
+  - role: 4
+    x: 78.0
+    y: 10.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+- frame: 2
+  description: 5 dribbles into a handoff with 4; 1 down-screens for 2 and 3 down-screens
+    (stagger) to free shooters
+  players:
+  - role: 1
+    x: 80.0
+    y: 10.0
+  - role: 2
+    x: 80.0
+    y: 2.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 78.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 4
+  - actor_role: 1
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 5.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 48.0

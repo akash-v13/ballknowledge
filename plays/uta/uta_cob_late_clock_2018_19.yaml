@@ -1,0 +1,77 @@
+id: uta_cob_late_clock_2018_19
+name: COB Late Clock
+family: HC
+team: UTA
+season: 2018-19
+source_page: 881
+description: 'Corner out of bounds late clock: 5 sets a screen for 1 to cut to the
+  rim, then 2 inbounds to 5 popping out.'
+roles:
+  1:
+    primary_action: Cut
+    description: Cuts off 5's screen to the rim looking for a layup
+  2:
+    primary_action: Spotup
+    description: Inbounder from the corner; passes to 5 after the screen
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Top of key spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 1 cutting to rim, then pops to receive inbound pass
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 5 screens for 1 who cuts to the rim
+  players:
+  - role: 1
+    x: 86.0
+    y: 15.0
+  - role: 2
+    x: 94.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 70.0
+    y: 25.0
+  - role: 5
+    x: 84.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+- frame: 2
+  description: 5 pops to the elbow and receives inbound pass from 2
+  players:
+  - role: 1
+    x: 92.0
+    y: 25.0
+  - role: 2
+    x: 94.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 70.0
+    y: 25.0
+  - role: 5
+    x: 80.0
+    y: 20.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5

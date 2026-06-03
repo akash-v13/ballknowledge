@@ -1,0 +1,106 @@
+id: lal_ucla_fist_punch_2022_23
+name: UCLA Fist Punch
+family: HC
+team: LAL
+season: 2022-23
+source_page: 34
+description: 1 passes to the wing then cuts to the nail and turns to set a UCLA screen
+  for 4 to cut to the block. 2 passes back to the top. 3 sets a down screen for 5,
+  who then sets a ball screen and rolls to the rim. If not open, 5 posts up to receive
+  an entry pass.
+roles:
+  1:
+    primary_action: Handoff
+    description: Passes to wing, cuts to nail, sets UCLA screen for 4
+  2:
+    primary_action: Spotup
+    description: Receives wing pass then passes back to top of key
+  3:
+    primary_action: PRRollMan
+    description: Sets down screen for 5, then spaces
+  4:
+    primary_action: Cut
+    description: Cuts off UCLA screen to the block, posts up
+  5:
+    primary_action: PRRollMan
+    description: Comes off down screen, sets ball screen and rolls to rim
+shooters:
+- 4
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 2 on the wing, then cuts to the nail to set a UCLA screen
+    for 4 cutting to the block
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 80.0
+    y: 28.0
+  - role: 5
+    x: 86.0
+    y: 45.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 1
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 17.0
+- frame: 2
+  description: 2 passes back to 1 at top. 3 sets down screen for 5, who comes up and
+    sets a ball screen for 1; 5 rolls to rim. If not open, 5 posts up.
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 88.0
+    y: 17.0
+  - role: 5
+    x: 88.0
+    y: 33.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 28.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 32.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

@@ -1,0 +1,90 @@
+id: phi_elbow_middle_seal_2018_19
+name: Elbow Middle Seal
+family: HC
+team: PHI
+season: 2018-19
+source_page: 711
+description: 1 dribbles toward the elbow as 5 ball-screens; 4 seals into the post
+  for the high-low entry from 1, with 5 cutting to the rim.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; uses 5's ball screen and feeds 4 sealing in the lane
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Postup
+    description: Seals defender at the elbow/lane and posts up for the entry pass
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 then rolls / cuts to the rim
+shooters:
+- 4
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 sets a ball screen for 1 at the top; 4 starts at the elbow preparing
+    to seal
+  players:
+  - role: 1
+    x: 70.0
+    y: 28.0
+  - role: 2
+    x: 88.0
+    y: 5.0
+  - role: 3
+    x: 88.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 72.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 74.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 82.0
+    to_y: 25.0
+- frame: 2
+  description: 1 passes to 4 sealing in the lane; 5 cuts to the rim for a finish
+  players:
+  - role: 1
+    x: 74.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 25.0
+  - role: 5
+    x: 90.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

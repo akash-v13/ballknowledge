@@ -1,0 +1,106 @@
+id: bos_flip_rip_strong_2018_19
+name: Flip - Rip - Strong
+family: ATO
+team: BOS
+season: 2018-19
+source_page: 21
+description: 'After timeout: 1 passes to 4 coming off a pin-down, then 2 cuts baseline
+  off staggered screens from 5 and 3 for a layup; 4 reverses to weak side.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler who passes to 4 and relocates to weak-side wing
+  2:
+    primary_action: OffScreen
+    description: Cuts baseline off staggered screens from 5 and 3 to the rim
+  3:
+    primary_action: PRRollMan
+    description: Sets second screen for 2's baseline cut
+  4:
+    primary_action: Spotup
+    description: Pops off pin-down to receive pass; reverses ball to weak side
+  5:
+    primary_action: PRRollMan
+    description: Sets first (cross/down) screen for 2
+shooters:
+- 2
+- 4
+- 3
+frames:
+- frame: 1
+  description: 1 passes to 4 popping off a pin-down on the wing
+  players:
+  - role: 1
+    x: 85.0
+    y: 30.0
+  - role: 2
+    x: 94.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 33.0
+  - role: 4
+    x: 78.0
+    y: 8.0
+  - role: 5
+    x: 80.0
+    y: 17.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 2 cuts baseline off 5's screen then 3's screen toward the rim
+  players:
+  - role: 1
+    x: 85.0
+    y: 30.0
+  - role: 2
+    x: 90.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 33.0
+  - role: 4
+    x: 78.0
+    y: 8.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 3
+  description: 4 swings ball to weak side; 2 finishes at rim off staggers
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 90.0
+    y: 25.0
+  - role: 3
+    x: 80.0
+    y: 33.0
+  - role: 4
+    x: 75.0
+    y: 10.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 85.0
+    to_y: 48.0

@@ -1,0 +1,118 @@
+id: hou_one_pop_miami_2018_19
+name: One Pop - Miami
+family: HC
+team: HOU
+season: 2018-19
+source_page: 324
+description: 'Half-court set: 4 down-screens for 3 in the corner; 1 passes to 5 at
+  the elbow; 2 cuts to 5 for a DHO while 5 ball-screens 1 attacking the rim.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with the ball; passes to 5, then attacks off 5's ball screen
+      after the DHO action
+  2:
+    primary_action: Handoff
+    description: Cuts to 5 to receive a dribble handoff on the wing
+  3:
+    primary_action: OffScreen
+    description: Comes off 4's down screen to the corner/wing as a spotup option
+  4:
+    primary_action: PRRollMan
+    description: Sets a down screen for 3, then spaces
+  5:
+    primary_action: Handoff
+    description: Receives ball at the elbow, hands off to 2, then sets a ball screen
+      for 1
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 4 down-screens for 3; 1 passes to 5 flashing to the elbow; 2 spaces
+    the right wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 15.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 86.0
+    y: 17.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 5.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 3 fades to corner; 2 cuts down to 5 for a DHO at the elbow
+  players:
+  - role: 1
+    x: 75.0
+    y: 15.0
+  - role: 2
+    x: 80.0
+    y: 42.0
+  - role: 3
+    x: 75.0
+    y: 3.0
+  - role: 4
+    x: 70.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 28.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 2
+- frame: 3
+  description: 5 ball-screens for 1 who attacks the rim; 2 spaces the wing after the
+    DHO action
+  players:
+  - role: 1
+    x: 76.0
+    y: 28.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 78.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

@@ -1,0 +1,92 @@
+id: okc_ram_replace_2018_19
+name: Ram - Replace
+family: HC
+team: OKC
+season: 2018-19
+source_page: 649
+description: 'Ram action: 5 sets a down screen for 3 to come up and screen for 1;
+  1 dribbles off the screen as 5 replaces and 3 pops.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at the top; uses 5's ball screen to attack
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Receives down screen from 5 (ram), then sets ball screen for 1 and
+      pops
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets down screen for 3 (the ram), then replaces up to set/handle
+      action and roll
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 5 sets a down screen (ram) for 3 in the lane; 3 cuts up to set a ball
+    screen for 1
+  players:
+  - role: 1
+    x: 74.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 82.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 86.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+- frame: 2
+  description: 3 ball-screens for 1; 1 dribbles off; 5 replaces up and pops/rolls;
+    pass back to 3 or 5 at the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 28.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 82.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 22.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5

@@ -1,0 +1,69 @@
+id: okc_ram_slide_2018_19
+name: Ram - Slide
+family: HC
+team: OKC
+season: 2018-19
+source_page: 650
+description: 'Ram action: 3 sets a down screen for 5, then 5 comes up to set a ball
+  screen for 1; 1 attacks off the ball screen.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top, dribbles off 5's ball screen and attacks to
+      the wing
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets ram down screen for 5, then pops out
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Receives ram screen from 3, then comes up to set ball screen for
+      1 and rolls
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 3 sets a down screen (ram) for 5; 5 comes up to ball screen for 1;
+    1 dribbles off the screen toward the wing
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 87.0
+    y: 28.0
+  - role: 4
+    x: 85.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 40.0

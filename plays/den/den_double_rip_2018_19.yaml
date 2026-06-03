@@ -1,0 +1,91 @@
+id: den_double_rip_2018_19
+name: Double Rip
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 154
+description: 'After Time Out: 1 passes to 2 in the lane and 5 in the corner; then
+  3 dribbles off staggered screens from 4 and 5 while 2 lifts to the wing.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator with the ball at the FT line; passes to 2 and 5, then occupies
+      the lane
+  2:
+    primary_action: OffScreen
+    description: Starts in the lane, receives initial pass, then lifts to weak-side
+      wing
+  3:
+    primary_action: PRBallHandler
+    description: Strong-side wing; dribbles off double staggered screens to attack
+  4:
+    primary_action: PRRollMan
+    description: Sets second screen in the lane for 3, then rolls
+  5:
+    primary_action: PRRollMan
+    description: Sets first screen on the wing for 3 after receiving pass from 1
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: 1 has the ball at the elbow and passes to 2 cutting in the lane and
+    to 5 popping to the strong-side wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 82.0
+    y: 30.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 30.0
+  - role: 5
+    x: 82.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 3 dribbles off staggered screens from 5 then 4; 2 lifts to weak-side
+    wing
+  players:
+  - role: 1
+    x: 85.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 28.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 28.0
+  - role: 5
+    x: 82.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 82.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

@@ -1,0 +1,61 @@
+id: lal_slot_slot_screen_chicago_away_2022_23
+name: 'Slot -> Slot: Screen Chicago Away'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 8
+description: 1 down screens away from their pass for the corner player, who then receives
+  a handoff/flip/dribble pitch from the ball handler.
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Down screens away for corner player 3 after passing
+  2:
+    primary_action: Handoff
+    description: Receives slot pass, gives handoff/flip/pitch to 3
+  3:
+    primary_action: OffScreen
+    description: Corner player coming off 1's down screen to receive handoff
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Big at the rim
+shooters:
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 2 then down screens for 3; 3 comes up to receive handoff
+    from 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 18.0
+  - role: 2
+    x: 72.0
+    y: 30.0
+  - role: 3
+    x: 80.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 88.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 1
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 15.0
+  - actor_role: 2
+    type: handoff_to
+    target_role: 3

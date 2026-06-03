@@ -1,0 +1,90 @@
+id: tor_weak_punch_strong_2018_19
+name: Weak - Punch - Strong
+family: HC
+team: TOR
+season: 2018-19
+source_page: 841
+description: 'Weak side action: 5 down-screens for 3 cutting to weak-side wing while
+  2 lifts; 1 passes to 4 who reverses to 5 popping out, then enters to post.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiator at top of key, makes entry pass
+  2:
+    primary_action: Spotup
+    description: Lifts from weak-side corner/wing area
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's down screen to the weak-side wing
+  4:
+    primary_action: Spotup
+    description: Strong-side wing relay/spacer
+  5:
+    primary_action: Postup
+    description: Sets down screen for 3, then pops to receive and posts up
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: 5 sets down screen for 3 cutting to weak-side wing; 2 lifts; 1 passes
+    to 4 who swings to 5 popping out
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 48.0
+  - role: 3
+    x: 90.0
+    y: 30.0
+  - role: 4
+    x: 75.0
+    y: 8.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 42.0
+- frame: 2
+  description: 'Strong side punch: 5 receives and posts up, 3 spaces opposite, 2 in
+    corner, 4 wide'
+  players:
+  - role: 1
+    x: 80.0
+    y: 15.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 33.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 33.0

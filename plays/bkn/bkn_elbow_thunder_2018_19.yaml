@@ -1,0 +1,93 @@
+id: bkn_elbow_thunder_2018_19
+name: Elbow Thunder
+family: ATO
+team: BKN
+season: 2018-19
+source_page: 75
+description: 'After Time Out: 2 cuts off a screen from 5 to receive the pass from
+  1, then 2 passes to 4 cutting off a screen from 3 to the rim while 5 lifts to the
+  wing.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder/initiator at the wing; passes to 2 coming off screen
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's screen to the elbow to receive the pass, then passes
+      to 4
+  3:
+    primary_action: PRRollMan
+    description: Sets a screen for 4 cutting to the rim
+  4:
+    primary_action: Cut
+    description: Cuts off 3's screen to the basket for the scoring opportunity
+  5:
+    primary_action: PRRollMan
+    description: Sets a screen for 2 at the elbow, then lifts to the wing
+shooters:
+- 4
+- 2
+- 5
+frames:
+- frame: 1
+  description: 5 screens for 2 who cuts to the elbow; 1 passes to 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 10.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 4
+    x: 85.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 3 screens for 4 cutting to the rim; 2 passes to 4; 5 lifts to the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 10.0
+  - role: 2
+    x: 80.0
+    y: 25.0
+  - role: 3
+    x: 85.0
+    y: 22.0
+  - role: 4
+    x: 90.0
+    y: 25.0
+  - role: 5
+    x: 75.0
+    y: 45.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4

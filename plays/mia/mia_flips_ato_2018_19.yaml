@@ -1,0 +1,112 @@
+id: mia_flips_ato_2018_19
+name: Flips - ATO
+family: ATO
+team: MIA
+season: 2018-19
+source_page: 486
+description: 'ATO action: 1 passes to 5 then to 2; 2 passes back to 5 who DHOs to
+  1 cutting off; 1 attacks the rim while 5 rolls.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball, passes out and then receives DHO from 5
+      to attack the basket
+  2:
+    primary_action: Spotup
+    description: Receives reversal pass on the wing and feeds 5 at the elbow
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Trails to the elbow, receives pass from 2, and delivers DHO to 1,
+      then rolls to the rim
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow who passes to 2 in the corner
+  players:
+  - role: 1
+    x: 85.0
+    y: 35.0
+  - role: 2
+    x: 88.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 2 passes back to 5 at the elbow; 1 cuts toward 5 to receive a DHO
+  players:
+  - role: 1
+    x: 80.0
+    y: 15.0
+  - role: 2
+    x: 88.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+- frame: 3
+  description: 5 hands off to 1 who attacks the rim; 2 passes to 5 then 5 hits 1 cutting;
+    1 drives to basket
+  players:
+  - role: 1
+    x: 75.0
+    y: 20.0
+  - role: 2
+    x: 88.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 92.0
+    to_y: 25.0

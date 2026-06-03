@@ -1,0 +1,87 @@
+id: nyk_brush_punch_2018_19
+name: Brush - Punch
+family: HC
+team: NYK
+season: 2018-19
+source_page: 532
+description: 5 sets a brush screen for 2 cutting to the rim; 1 dribbles and passes
+  to 2; 5 then ducks into the post for the punch action.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the top; dribbles and feeds 2 cutting off the brush
+      screen
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's brush screen toward the rim for the catch and finish
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  5:
+    primary_action: Postup
+    description: Sets a brush screen for 2, then ducks into the post
+shooters:
+- 2
+- 5
+- 3
+frames:
+- frame: 1
+  description: 5 sets a brush screen for 2 cutting across to the rim; 1 dribbles to
+    the wing and passes to 2
+  players:
+  - role: 1
+    x: 80.0
+    y: 22.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 90.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 15.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 86.0
+    to_y: 22.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 35.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 5 ducks into the post for the punch; 2 spaces to the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 90.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 15.0
+  - role: 5
+    x: 86.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 22.0

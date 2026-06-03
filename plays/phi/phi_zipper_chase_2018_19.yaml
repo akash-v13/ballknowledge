@@ -1,0 +1,92 @@
+id: phi_zipper_chase_2018_19
+name: Zipper Chase
+family: HC
+team: PHI
+season: 2018-19
+source_page: 720
+description: 5 sets a zipper screen for 3 cutting up to the wing; 1 passes to 3, then
+  3 chases the ball with a dribble handoff action while 1 cuts through.
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler on the wing, passes to 3 then cuts through to the opposite
+      wing
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts up off 5's zipper screen to the wing, receives pass, then dribble
+      handoff
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets zipper screen for 3, then executes dribble handoff chase action
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 5 sets a zipper screen for 3 who cuts up from the block to the wing;
+    1 has the ball on the opposite wing
+  players:
+  - role: 1
+    x: 85.0
+    y: 8.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 92.0
+    y: 2.0
+  - role: 4
+    x: 75.0
+    y: 3.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 10.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 receives, 5 comes up for a dribble handoff with 3 while 1 chases
+    through to the opposite side
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 78.0
+    y: 10.0
+  - role: 4
+    x: 75.0
+    y: 3.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 3
+    type: handoff_to
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 18.0
+  - actor_role: 1
+    type: cut
+    to_x: 60.0
+    to_y: 25.0

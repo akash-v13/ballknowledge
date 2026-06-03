@@ -1,0 +1,86 @@
+id: phi_horns_flare_slip_hand_off_2018_19
+name: Horns - Flare Slip Hand Off
+family: HC
+team: PHI
+season: 2018-19
+source_page: 722
+description: 'Horns set: 1 passes to 5 at the elbow, then 2 sets a flare screen for
+  5 who slips into a dribble handoff with 1.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler at top of key; passes to 5, then receives DHO from 5
+  2:
+    primary_action: PRRollMan
+    description: Sets flare screen for 5 at the elbow
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Receives pass at elbow, slips the flare screen and hands off to 1
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 at the right elbow; 2 is at the left elbow; 3 and 4 spot
+    up in the corners
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 28.0
+  - role: 5
+    x: 75.0
+    y: 22.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 2 sets a flare screen for 5; 5 slips the screen and meets 1 for a dribble
+    handoff while 2 pops to the wing
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 24.0
+  - role: 5
+    x: 75.0
+    y: 20.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 72.0
+    to_y: 40.0
+  - actor_role: 5
+    type: cut
+    to_x: 72.0
+    to_y: 22.0
+  - actor_role: 1
+    type: handoff_to
+    target_role: 5

@@ -1,0 +1,67 @@
+id: cha_delay_flare_slip_2018_19
+name: Delay - Flare Slip
+family: HC
+team: CHA
+season: 2018-19
+source_page: 111
+description: 'Delay action: 1 passes to 5 at the elbow; 2 sets a flare screen but
+  slips to the rim while 3 lifts from the corner.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball-handler at the wing/slot, passes to 5 at the elbow
+  2:
+    primary_action: Cut
+    description: Sets flare screen action then slips to the rim
+  3:
+    primary_action: Spotup
+    description: Lifts from weak-side corner toward the wing
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer, lifts to wing
+  5:
+    primary_action: PRRollMan
+    description: Receives pass at elbow, distributes to slipping 2
+shooters:
+- 2
+- 5
+- 3
+frames:
+- frame: 1
+  description: 1 passes to 5 at elbow; 2 fakes flare screen and slips to rim; 3 lifts
+    from corner; 4 lifts from corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 18.0
+  - role: 2
+    x: 80.0
+    y: 8.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 42.0
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 35.0

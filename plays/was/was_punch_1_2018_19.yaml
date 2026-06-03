@@ -1,0 +1,88 @@
+id: was_punch_1_2018_19
+name: Punch 1
+family: HC
+team: WAS
+season: 2018-19
+source_page: 929
+description: 1 dribbles toward the wing while 5 sets a flare/back screen for 2 cutting
+  to the corner; 3 and 4 lift to fill.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles from the top toward the wing/elbow to initiate
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's screen up to the wing/corner for a shot
+  3:
+    primary_action: Spotup
+    description: Lifts from the wing to fill the slot
+  4:
+    primary_action: Cut
+    description: Cuts up from the corner to the wing
+  5:
+    primary_action: PRRollMan
+    description: Sets the screen for 2 then rolls/seals near the rim
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles to the wing; 5 screens for 2 who cuts to the wing/corner;
+    3 and 4 lift to fill
+  players:
+  - role: 1
+    x: 60.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 15.0
+  - role: 4
+    x: 70.0
+    y: 25.0
+  - role: 5
+    x: 88.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 35.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 5.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 20.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 28.0
+- frame: 2
+  description: 'Final spacing: 1 on the wing, 2 in the corner, 5 at the elbow, 3 and
+    4 filling'
+  players:
+  - role: 1
+    x: 80.0
+    y: 40.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 15.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions: []

@@ -1,0 +1,111 @@
+id: den_up_dive_2018_19
+name: Up Dive
+family: HC
+team: DEN
+season: 2018-19
+source_page: 206
+description: 1 passes to 2 on the wing then cuts off a 4 screen to the basket; 3 cuts
+  off a screen from 1 across to the weak side as 2 feeds 5 in the post.
+roles:
+  1:
+    primary_action: Cut
+    description: Initiates from the top, passes to 2, then cuts off 4's screen to
+      the basket; later screens for 3
+  2:
+    primary_action: Spotup
+    description: Receives pass on the wing, then feeds 5 in the post
+  3:
+    primary_action: OffScreen
+    description: Starts on weak-side wing, cuts off 1's screen across the lane
+  4:
+    primary_action: PRRollMan
+    description: Sets a screen for 1's cut to the basket
+  5:
+    primary_action: Postup
+    description: Posts up and receives entry pass from 2
+shooters:
+- 5
+- 1
+- 3
+frames:
+- frame: 1
+  description: 1 passes to 2 on the wing then cuts off 4's screen toward the basket
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 82.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: 2 looks at 1's cut; 5 is in the lane
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 28.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 3
+  description: 1 screens across for 3 cutting to weak side; 2 enters ball to 5 in
+    the post
+  players:
+  - role: 1
+    x: 80.0
+    y: 35.0
+  - role: 2
+    x: 78.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 88.0
+    y: 28.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 15.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5

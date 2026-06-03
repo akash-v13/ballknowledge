@@ -1,0 +1,88 @@
+id: det_slob_zipper_short_2018_19
+name: SLOB - Zipper Short
+family: SLOB
+team: DET
+season: 2018-19
+source_page: 254
+description: 'Sideline OOB: 4 sets a zipper screen for 2 cutting up to receive the
+  inbound; 3 spaces to the weak-side wing. On the catch, 2 dribbles toward the middle
+  as 5 sets a ball screen.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder on the sideline; spaces to the wing after entry
+  2:
+    primary_action: OffScreen
+    description: Cuts off 4's zipper screen up to the wing/slot to receive the inbound,
+      then attacks off 5's ball screen
+  3:
+    primary_action: Spotup
+    description: Spaces to the weak-side wing/corner
+  4:
+    primary_action: PRRollMan
+    description: Sets zipper screen for 2 along the lane, then relocates
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 2 after the catch and rolls
+shooters:
+- 2
+- 3
+- 4
+frames:
+- frame: 1
+  description: 4 sets zipper screen for 2 cutting up to receive the inbound from 1;
+    3 spaces weak side
+  players:
+  - role: 1
+    x: 90.0
+    y: 48.0
+  - role: 2
+    x: 80.0
+    y: 35.0
+  - role: 3
+    x: 85.0
+    y: 5.0
+  - role: 4
+    x: 85.0
+    y: 30.0
+  - role: 5
+    x: 88.0
+    y: 20.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 2 catches and dribbles toward the middle off 5's ball screen; 4 lifts
+    to the wing; 3 stays in weak-side corner
+  players:
+  - role: 1
+    x: 92.0
+    y: 48.0
+  - role: 2
+    x: 78.0
+    y: 38.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 42.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 30.0

@@ -1,0 +1,85 @@
+id: lac_delay_kickback_2018_19
+name: Delay - Kickback
+family: HC
+team: LAC
+season: 2018-19
+source_page: 382
+description: 1 passes to 5 at the elbow and cuts off 5; 5 dribbles at 1's defender
+  and 1 attacks the basket off the handoff/screen.
+roles:
+  1:
+    primary_action: Handoff
+    description: Passes to 5, cuts off the handoff and attacks the rim
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: Handoff
+    description: Receives pass at elbow, dribbles into handoff with 1
+shooters:
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow/free-throw area and cuts toward 5
+  players:
+  - role: 1
+    x: 70.0
+    y: 18.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 40.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+- frame: 2
+  description: 5 dribbles toward 1 for handoff; 1 takes handoff and drives to the
+    rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 28.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 40.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 25.0

@@ -1,0 +1,68 @@
+id: okc_curl_step_2018_19
+name: Curl Step
+family: HC
+team: OKC
+season: 2018-19
+source_page: 617
+description: 2 curls and rubs 5's defender and clears. 5 steps up for wing ballscreen
+  for 3 and rolls to the rim. 4 lifts, taking his defender away.
+roles:
+  1:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  2:
+    primary_action: OffScreen
+    description: Curls off 5 and rubs 5's defender, clearing to the weak side
+  3:
+    primary_action: PRBallHandler
+    description: Receives ball screen from 5 on the wing and attacks
+  4:
+    primary_action: Spotup
+    description: Lifts from weak-side area to take his defender away
+  5:
+    primary_action: PRRollMan
+    description: Steps up to set wing ballscreen for 3, then rolls to the rim
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: 2 curls off 5 and clears to weak side; 5 steps up to set ballscreen
+    for 3; 4 lifts
+  players:
+  - role: 1
+    x: 80.0
+    y: 45.0
+  - role: 2
+    x: 86.0
+    y: 18.0
+  - role: 3
+    x: 82.0
+    y: 5.0
+  - role: 4
+    x: 86.0
+    y: 30.0
+  - role: 5
+    x: 88.0
+    y: 20.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 85.0
+    to_y: 48.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 35.0

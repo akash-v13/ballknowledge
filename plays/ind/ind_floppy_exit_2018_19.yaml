@@ -1,0 +1,82 @@
+id: ind_floppy_exit_2018_19
+name: Floppy Exit
+family: HC
+team: IND
+season: 2018-19
+source_page: 363
+description: 'Floppy action: 3 cuts off staggered screens from 2 and 4 to the weak-side
+  wing while 5 sets a screen on the opposite side; 1 passes to 3.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball handler at top of key, passes to shooter coming off floppy
+  2:
+    primary_action: PRRollMan
+    description: Inside screener at the elbow; sets first screen for 3
+  3:
+    primary_action: OffScreen
+    description: Cuts from strong-side block off staggered screens (2 then 4) to weak-side
+      wing
+  4:
+    primary_action: PRRollMan
+    description: Outside screener; sets second stagger screen for 3
+  5:
+    primary_action: PRRollMan
+    description: Sets screen on opposite side as decoy
+shooters:
+- 3
+- 1
+frames:
+- frame: 1
+  description: 'Setup: 1 has ball at top; 2 and 4 form stagger on right side of lane;
+    5 sets screen on left side; 3 starts at the strong-side block and curls off the
+    staggers'
+  players:
+  - role: 1
+    x: 65.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 27.0
+  - role: 3
+    x: 86.0
+    y: 22.0
+  - role: 4
+    x: 80.0
+    y: 33.0
+  - role: 5
+    x: 80.0
+    y: 18.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 3
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 8.0
+- frame: 2
+  description: 3 arrives at the weak-side wing; 1 passes to 3 for the shot
+  players:
+  - role: 1
+    x: 65.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 27.0
+  - role: 3
+    x: 78.0
+    y: 8.0
+  - role: 4
+    x: 80.0
+    y: 33.0
+  - role: 5
+    x: 80.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

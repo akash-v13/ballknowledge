@@ -1,0 +1,63 @@
+id: gsw_35_empty_kd_slip_2018_19
+name: 35 Empty (KD Slip)
+family: HC
+team: GSW
+season: 2018-19
+source_page: 268
+description: 'Empty side ball screen action: 5 sets a screen then slips while 3 lifts
+  off a screen from 5 to the wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler on the right wing, uses ball screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Lifts off 5's screen to the wing/elbow as KD slip option
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 3 then slips to the rim
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 5 screens for 3 who lifts; 1 dribbles toward the action as 5 slips
+  players:
+  - role: 1
+    x: 80.0
+    y: 38.0
+  - role: 2
+    x: 92.0
+    y: 47.0
+  - role: 3
+    x: 82.0
+    y: 28.0
+  - role: 4
+    x: 82.0
+    y: 10.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 76.0
+    to_y: 30.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 33.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

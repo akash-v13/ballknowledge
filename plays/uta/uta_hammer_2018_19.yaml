@@ -1,0 +1,96 @@
+id: uta_hammer_2018_19
+name: Hammer
+family: ATO
+team: UTA
+season: 2018-19
+source_page: 857
+description: 'ATO Hammer action: 1 passes to 5 at the elbow as 2 lifts; 5 dribbles
+  into a hammer screen from 4 for 2 cutting to the weak-side corner for a skip pass
+  three.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiator at top; passes to 5 then relocates
+  2:
+    primary_action: Spotup
+    description: Lifts from corner, then cuts baseline off 4's hammer screen for weak-side
+      corner three
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets the hammer (back) screen for 2 in the weak-side corner
+  5:
+    primary_action: Handoff
+    description: Receives pass at elbow, dribbles to wing, throws skip pass to 2 in
+      weak-side corner
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow; 2 lifts to the wing; 1 cuts away
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 42.0
+  - role: 5
+    x: 82.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 8.0
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 40.0
+- frame: 2
+  description: 5 dribbles to wing; 4 sets hammer (back) screen for 2 cutting to weak-side
+    corner; 5 skips to 2
+  players:
+  - role: 1
+    x: 85.0
+    y: 35.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 85.0
+    y: 40.0
+  - role: 5
+    x: 80.0
+    y: 10.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 80.0
+    to_y: 10.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2

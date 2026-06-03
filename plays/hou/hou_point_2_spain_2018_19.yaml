@@ -1,0 +1,95 @@
+id: hou_point_2_spain_2018_19
+name: Point 2 - Spain
+family: HC
+team: HOU
+season: 2018-19
+source_page: 336
+description: 'Spain pick-and-roll variant initiated for the 2: 3 and 5 set staggered
+  down screens for 2 to curl to the rim, while 5 then sets a ball screen for 1 with
+  2 setting a back screen on 5''s defender.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the wing; uses 5's ball screen
+  2:
+    primary_action: OffScreen
+    description: Curls off staggered down screens from 3 and 5 to the rim/elbow, then
+      sets back screen on 5's defender (Spain action)
+  3:
+    primary_action: Spotup
+    description: Sets first down screen for 2, then spaces to weak side
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets second down screen for 2, then sets ball screen for 1 and rolls
+shooters:
+- 1
+- 2
+- 4
+frames:
+- frame: 1
+  description: 3 and 5 set staggered down screens for 2 cutting up from the corner
+    toward the basket
+  players:
+  - role: 1
+    x: 70.0
+    y: 40.0
+  - role: 2
+    x: 90.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 18.0
+  - role: 4
+    x: 90.0
+    y: 47.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 85.0
+    to_y: 25.0
+- frame: 2
+  description: 5 sets ball screen for 1; 2 sets back screen on 5's defender (Spain);
+    1 attacks
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 82.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 90.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 2
+    type: screen_for
+    target_role: 5
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

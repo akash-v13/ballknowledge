@@ -1,0 +1,94 @@
+id: lal_rip_punch_exit_2022_23
+name: Rip Punch Exit
+family: HC
+team: LAL
+season: 2022-23
+source_page: 46
+description: Corner player sets a rip back screen for the opposite slot to get post
+  position; ball handler dribbles to wing for post entry, then 1 runs off an exit
+  screen weak side and the post player attacks.
+roles:
+  1:
+    primary_action: Handoff
+    description: Ball handler; dribbles to wing for post entry, then runs off exit
+      screen to weak side
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer / dunker spot fill
+  3:
+    primary_action: Spotup
+    description: Weak-side slot; receives rip back screen and posts up
+  4:
+    primary_action: Postup
+    description: Post player; receives entry pass and attacks
+  5:
+    primary_action: PRRollMan
+    description: Corner player who steps in to set rip back screen for 3
+shooters:
+- 3
+- 4
+- 1
+frames:
+- frame: 1
+  description: 5 sets rip back screen for 3 to gain post position; 1 dribbles to wing
+    to make post entry
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 88.0
+    y: 18.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 22.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 40.0
+- frame: 2
+  description: After post entry, 1 runs off exit screen weak side; 2 (passer) clears
+    to slot; post player attacks
+  players:
+  - role: 1
+    x: 86.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 5.0
+  - role: 4
+    x: 78.0
+    y: 10.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 5.0
+  - actor_role: 2
+    type: cut
+    to_x: 70.0
+    to_y: 35.0
+  - actor_role: 3
+    type: postup
+    to_x: 86.0
+    to_y: 25.0

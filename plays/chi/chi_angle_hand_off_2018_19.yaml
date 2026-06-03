@@ -1,0 +1,89 @@
+id: chi_angle_hand_off_2018_19
+name: Angle Hand Off
+family: HC
+team: CHI
+season: 2018-19
+source_page: 114
+description: 1 dribbles up the middle; 5 receives a handoff after a flare action with
+  3, then attacks while 3 sets a ball screen for 1 on the wing.
+roles:
+  1:
+    primary_action: Handoff
+    description: Dribbles up the middle, hands off / uses ball screen from 3
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: PRRollMan
+    description: Comes off 5 to receive handoff area, then sets ball screen for 1
+  4:
+    primary_action: Spotup
+    description: Strong-side corner/wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screen at the elbow, slips/rolls to the rim
+shooters:
+- 1
+- 3
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles up; 3 cuts off 5's screen toward the basket while 5 pops
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 22.0
+  - role: 4
+    x: 72.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 20.0
+- frame: 2
+  description: 3 sets ball screen for 1 on the wing; 5 rolls/pops to the elbow
+  players:
+  - role: 1
+    x: 75.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 73.0
+    y: 38.0
+  - role: 4
+    x: 72.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 35.0
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 22.0

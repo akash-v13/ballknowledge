@@ -1,0 +1,94 @@
+id: det_sob_sts_2018_19
+name: SOB STS
+family: SLOB
+team: DET
+season: 2018-19
+source_page: 255
+description: 'Sideline OOB: 1 inbounds to 4 or 5 at the elbows; then 5 sets a screen-the-screener
+  for 2 who curls to the rim while 1 comes off for the ball.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Inbounder from sideline; comes off 5's screen after passing
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's screen to the rim
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Pops to elbow as inbound option
+  5:
+    primary_action: PRRollMan
+    description: Pops to elbow as inbound option, then screens for 2 and screens for
+      1
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 4 and 5 pop to the elbows as inbound options; 1 passes to one of them
+  players:
+  - role: 1
+    x: 72.0
+    y: 50.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 20.0
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 30.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 5 screens for 2 cutting to the rim, then screens for 1 coming to the
+    ball
+  players:
+  - role: 1
+    x: 72.0
+    y: 50.0
+  - role: 2
+    x: 88.0
+    y: 25.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 78.0
+    y: 35.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 40.0

@@ -1,0 +1,58 @@
+id: lal_dribble_at_slot_spread_p_r_2022_23
+name: 'Dribble at Slot: Spread P&R'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 9
+description: The ball handler drives behind the opposite slot to execute a spread
+  ball screen with the screener popping/rolling toward the middle of the floor.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Drives behind opposite slot 2 to use spread ball screen
+  2:
+    primary_action: PRRollMan
+    description: Sets spread ball screen for 1, then pops/rolls toward middle
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: Spotup
+    description: Big spaces to weak-side wing/slot
+shooters:
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles behind 2; 2 sets spread ball screen and pops to middle
+  players:
+  - role: 1
+    x: 70.0
+    y: 10.0
+  - role: 2
+    x: 75.0
+    y: 35.0
+  - role: 3
+    x: 80.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 45.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 28.0
+  - actor_role: 2
+    type: screen_for
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 72.0
+    to_y: 22.0

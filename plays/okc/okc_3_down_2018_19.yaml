@@ -1,0 +1,84 @@
+id: okc_3_down_2018_19
+name: 3 Down
+family: HC
+team: OKC
+season: 2018-19
+source_page: 586
+description: 1 passes to 5 who reverses to 2. 3 comes off cross screen from 4. Post
+  up for Kevin Durant.
+roles:
+  1:
+    primary_action: Spotup
+    description: Initiates with the pass to 5
+  2:
+    primary_action: Spotup
+    description: Receives reversal on the weak-side wing
+  3:
+    primary_action: OffScreen
+    description: Comes off 4's cross screen and posts up (Kevin Durant)
+  4:
+    primary_action: PRRollMan
+    description: Sets cross screen for 3 at the elbow
+  5:
+    primary_action: Handoff
+    description: Receives entry pass from 1 and reverses to 2
+shooters:
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5, 5 reverses to 2; 4 sets cross screen for 3 who cuts
+    across to post up
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 78.0
+    y: 8.0
+  - role: 3
+    x: 75.0
+    y: 42.0
+  - role: 4
+    x: 85.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 22.0
+- frame: 2
+  description: 3 posts up for Kevin Durant on the strong-side block
+  players:
+  - role: 1
+    x: 80.0
+    y: 45.0
+  - role: 2
+    x: 78.0
+    y: 8.0
+  - role: 3
+    x: 88.0
+    y: 20.0
+  - role: 4
+    x: 78.0
+    y: 42.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 20.0

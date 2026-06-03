@@ -1,0 +1,109 @@
+id: orl_cross_5_2018_19
+name: Cross 5
+family: HC
+team: ORL
+season: 2018-19
+source_page: 729
+description: 'Half court set: 1 dribbles to wing, 5 sets cross screen for 2 cutting
+  across the lane, then 3 down-screens for 5 popping to top.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, dribbles to wing
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's cross screen from weak-side block to strong-side wing/corner
+  3:
+    primary_action: PRRollMan
+    description: Down-screens for 5 after the cross screen action
+  4:
+    primary_action: Spotup
+    description: Weak-side spacer in corner/wing
+  5:
+    primary_action: PRRollMan
+    description: Sets cross screen for 2, then comes off 3's down screen to the top
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles to the wing; 5 sets a cross screen for 2 who cuts to the
+    strong-side corner
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 33.0
+  - role: 3
+    x: 82.0
+    y: 28.0
+  - role: 4
+    x: 83.0
+    y: 23.0
+  - role: 5
+    x: 86.0
+    y: 17.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 10.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+- frame: 2
+  description: 1 passes back to 2; 3 sets a down screen for 5 who pops to the top
+  players:
+  - role: 1
+    x: 85.0
+    y: 10.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 22.0
+  - role: 4
+    x: 85.0
+    y: 5.0
+  - role: 5
+    x: 86.0
+    y: 33.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+- frame: 3
+  description: Reset / final spacing with 5 at top, 3 and 4 wings, 2 corner, 1 in
+    slot
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 78.0
+    y: 40.0
+  - role: 4
+    x: 78.0
+    y: 10.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions: []

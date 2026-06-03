@@ -1,0 +1,57 @@
+id: lal_dribble_at_corner_step_up_p_r_2022_23
+name: 'Dribble at Corner: Step-Up P&R'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 9
+description: 3 runs in front of the driving ball handler to set a step-up ball screen.
+  After setting the screen, the screener can roll/pop. Ball handler reads defense
+  to score, hit screener on pop/roll, dump off to dunker, or skip to 4.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Drives off step-up ball screen from 3
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: PRRollMan
+    description: Runs in front of ball handler to set step-up ball screen, then rolls/pops
+  4:
+    primary_action: Spotup
+    description: Strong-side wing skip target
+  5:
+    primary_action: Postup
+    description: Dunker spot; seals x4 for dump-off
+shooters:
+- 1
+- 3
+- 4
+frames:
+- frame: 1
+  description: 1 dribbles toward corner; 3 sets step-up ball screen; 5 seals in dunker
+    spot
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 88.0
+    y: 3.0
+  - role: 4
+    x: 80.0
+    y: 47.0
+  - role: 5
+    x: 88.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 82.0
+    to_y: 12.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 1

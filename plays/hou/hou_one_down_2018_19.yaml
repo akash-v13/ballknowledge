@@ -1,0 +1,74 @@
+id: hou_one_down_2018_19
+name: One Down
+family: HC
+team: HOU
+season: 2018-19
+source_page: 320
+description: 1 cuts to the rim and receives a pass from 2; 2 then relocates to the
+  wing.
+roles:
+  1:
+    primary_action: Cut
+    description: Cuts from the strong-side slot to the rim, receives pass for finish
+  2:
+    primary_action: Spotup
+    description: Passes to 1 cutting, then relocates to the wing
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: Spotup
+    description: Strong-side mid-post / dunker spacer
+shooters:
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 cuts down the lane to the basket and receives a pass from 2
+  players:
+  - role: 1
+    x: 80.0
+    y: 28.0
+  - role: 2
+    x: 82.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 2.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 'After the action: 1 has finished at the rim, 2 has relocated to the
+    wing'
+  players:
+  - role: 1
+    x: 92.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 2.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions: []

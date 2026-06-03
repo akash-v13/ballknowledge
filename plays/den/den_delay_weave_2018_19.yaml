@@ -1,0 +1,89 @@
+id: den_delay_weave_2018_19
+name: Delay - Weave
+family: HC
+team: DEN
+season: 2018-19
+source_page: 188
+description: 'Delay action: 1 passes to 5 at the elbow and cuts off 5''s handoff/screen;
+  5 then hands off to 2 coming up, while 1 cuts to the rim.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates with the ball, passes to 5 then cuts off 5 to the basket
+  2:
+    primary_action: Handoff
+    description: Receives dribble handoff from 5 coming off the elbow
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: Handoff
+    description: Receives pass at the elbow, then dribble handoffs to 2
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow and cuts toward 5; 2 lifts to receive handoff
+  players:
+  - role: 1
+    x: 70.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 94.0
+    y: 45.0
+  - role: 4
+    x: 78.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 22.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+- frame: 2
+  description: 5 dribble handoffs to 2; 1 cuts to the rim off 5
+  players:
+  - role: 1
+    x: 78.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 15.0
+  - role: 3
+    x: 94.0
+    y: 45.0
+  - role: 4
+    x: 78.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 76.0
+    to_y: 18.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 2
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

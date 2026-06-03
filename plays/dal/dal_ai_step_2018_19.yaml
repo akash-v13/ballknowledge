@@ -1,0 +1,98 @@
+id: dal_ai_step_2018_19
+name: AI Step
+family: HC
+team: DAL
+season: 2018-19
+source_page: 131
+description: 'AI (Allen Iverson) action: 1 dribbles up using a step-up screen from
+  5; meanwhile 3 cuts off staggered/double screens from 4 and 5 across to the opposite
+  wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at top; uses step-up screen from 5 to attack
+  2:
+    primary_action: Spotup
+    description: Strong-side wing/corner spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts across the lane off screens from 4 and 5 to the opposite wing/corner
+  4:
+    primary_action: PRRollMan
+    description: Sets first screen for 3's cut across the lane
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 3, then steps up to screen for 1
+shooters:
+- 3
+- 1
+- 2
+frames:
+- frame: 1
+  description: 3 cuts across the lane off staggered screens from 4 and 5 to the opposite
+    wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 85.0
+    y: 5.0
+  - role: 4
+    x: 87.0
+    y: 18.0
+  - role: 5
+    x: 87.0
+    y: 28.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 45.0
+  - actor_role: 4
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+- frame: 2
+  description: 5 steps up to screen for 1, who attacks off the dribble; 3 relocates
+    to weak-side corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 15.0
+  - role: 5
+    x: 78.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 18.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 45.0

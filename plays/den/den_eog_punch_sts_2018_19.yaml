@@ -1,0 +1,115 @@
+id: den_eog_punch_sts_2018_19
+name: EOG - Punch - STS
+family: EOG
+team: DEN
+season: 2018-19
+source_page: 158
+description: 'After Time Out: 1 cuts to the elbow off 5''s screen, then 5 screens
+  for 1 cutting to the rim (screen-the-screener); 4 hits 1 for the finish.'
+roles:
+  1:
+    primary_action: Cut
+    description: Cuts off 5's screen to the elbow, then comes off 5's second screen
+      to the rim
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side spacer at the top, then sets screen for 5
+  4:
+    primary_action: PRRollMan
+    description: Inbounder; delivers ball to 1 cutting to the rim
+  5:
+    primary_action: PRRollMan
+    description: Screens for 1 to elbow, then receives screen from 3 and pops/cuts
+      to weak-side
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 1 cuts off 5's screen up to the elbow; 5 screens then relocates
+  players:
+  - role: 1
+    x: 75.0
+    y: 2.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 25.0
+  - role: 4
+    x: 90.0
+    y: 30.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 82.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 1 catches at the elbow and cuts to the rim off 4's down screen
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 75.0
+    y: 25.0
+  - role: 4
+    x: 88.0
+    y: 25.0
+  - role: 5
+    x: 86.0
+    y: 15.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+- frame: 3
+  description: 4 inbounds to 1 cutting; 3 screens for 5 who pops to weak side
+  players:
+  - role: 1
+    x: 88.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 82.0
+    y: 22.0
+  - role: 4
+    x: 94.0
+    y: 15.0
+  - role: 5
+    x: 85.0
+    y: 10.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 8.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 1

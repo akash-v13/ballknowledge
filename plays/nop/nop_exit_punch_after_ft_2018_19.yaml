@@ -1,0 +1,91 @@
+id: nop_exit_punch_after_ft_2018_19
+name: Exit - Punch (After FT)
+family: HC
+team: NOP
+season: 2018-19
+source_page: 524
+description: 'After FT exit action: 1 dribbles up, 5 sets a pin-down for 2 who pops
+  to wing for entry; 2 then feeds 4 posting up while 3 spaces strong-side corner.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Brings ball up, passes to 2 on the wing
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5's pin-down to receive on the wing, then enters ball to
+      4 in the post
+  3:
+    primary_action: Spotup
+    description: Spaces to strong-side corner
+  4:
+    primary_action: Postup
+    description: Posts up on the block to receive entry pass
+  5:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 2
+shooters:
+- 4
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles up; 5 pin-downs for 2 who pops to the wing; 4 flashes to
+    the lane; 3 lifts to the corner
+  players:
+  - role: 1
+    x: 90.0
+    y: 22.0
+  - role: 2
+    x: 86.0
+    y: 30.0
+  - role: 3
+    x: 75.0
+    y: 5.0
+  - role: 4
+    x: 80.0
+    y: 25.0
+  - role: 5
+    x: 84.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 80.0
+    to_y: 18.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 10.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+- frame: 2
+  description: 2 has the ball on the wing; 4 posts up and receives entry; 5 clears,
+    3 spaces corner, 1 spaces opposite
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 78.0
+    y: 10.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 85.0
+    y: 18.0
+  - role: 5
+    x: 82.0
+    y: 22.0
+  actions:
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4

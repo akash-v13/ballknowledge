@@ -1,0 +1,97 @@
+id: lal_wing_fist_pin_in_2022_23
+name: Wing Fist Pin-In
+family: HC
+team: LAL
+season: 2022-23
+source_page: 50
+description: Ball handler swings to trailing big who passes to corner lifting to the
+  wing; 5 follows pass with screen then rolls as 3 attacks middle, while dunker spot
+  player sets a pin-in flare for the weak side corner shooter.
+roles:
+  1:
+    primary_action: Handoff
+    description: Initial ball handler; swings to trailing big 5
+  2:
+    primary_action: Spotup
+    description: Strong-side corner / weak-side flare shooter
+  3:
+    primary_action: PRBallHandler
+    description: Corner player who lifts to wing, receives pass, then attacks middle
+      off 5's ball screen
+  4:
+    primary_action: Spotup
+    description: Dunker spot player who sets pin-in flare screen for weak-side corner
+      shooter
+  5:
+    primary_action: PRRollMan
+    description: Trailing big; receives swing pass, hits 3 lifting, then sets ball
+      screen and rolls
+shooters:
+- 3
+- 2
+- 5
+frames:
+- frame: 1
+  description: Ball handler 1 swings to trailing big 5 who passes to 3 lifting from
+    corner to the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 75.0
+    y: 8.0
+  - role: 4
+    x: 85.0
+    y: 25.0
+  - role: 5
+    x: 70.0
+    y: 18.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 10.0
+- frame: 2
+  description: 5 follows pass with ball screen then rolls down empty side as 3 attacks
+    middle; 4 sets pin-in flare for 2
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 78.0
+    y: 42.0
+  - role: 3
+    x: 72.0
+    y: 12.0
+  - role: 4
+    x: 88.0
+    y: 30.0
+  - role: 5
+    x: 72.0
+    y: 18.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 80.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 15.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2

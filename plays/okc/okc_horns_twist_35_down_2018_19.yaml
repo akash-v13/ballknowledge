@@ -1,0 +1,98 @@
+id: okc_horns_twist_35_down_2018_19
+name: Horns Twist 35 Down
+family: HC
+team: OKC
+season: 2018-19
+source_page: 683
+description: 'Horns set: 1 dribbles off ballscreen from 3 who slips it; 1 turns and
+  dribbles off ballscreen from 5, who then sets a pindown for 3. 1 passes to 3 for
+  a shot.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles off ballscreen from 3, then off ballscreen from 5; passes
+      to 3 for shot
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Sets initial ballscreen and slips, then comes off pindown from 5
+      for the shot
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets second ballscreen for 1, then sets pindown for 3
+shooters:
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles off ballscreen from 3 who slips it
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 28.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 18.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 35.0
+- frame: 2
+  description: 1 turns and dribbles off ballscreen from 5; 5 then sets pindown for
+    3; 1 passes to 3 for a shot
+  players:
+  - role: 1
+    x: 72.0
+    y: 38.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 35.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 30.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 30.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 72.0
+    to_y: 40.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

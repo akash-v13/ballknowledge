@@ -1,0 +1,101 @@
+id: bkn_3_exit_2018_19
+name: 3 Exit
+family: BOB
+team: BKN
+season: 2018-19
+source_page: 83
+description: 'BOB: 3 & 5 split and cut away; 1 screens for 4 popping; ball reverses
+  through 1, then 5 cross-screens for 2 in the corner.'
+roles:
+  1:
+    primary_action: PRRollMan
+    description: In the lane, screens for 4 to pop, then becomes ball reversal option
+  2:
+    primary_action: OffScreen
+    description: Inbounder; cuts off 5's cross-screen to the strong-side corner for
+      the shot
+  3:
+    primary_action: Cut
+    description: Splits and cuts away from the basket to weak-side wing
+  4:
+    primary_action: Spotup
+    description: Pops out off 1's screen to receive first pass, then reverses to 1
+  5:
+    primary_action: PRRollMan
+    description: Splits with 3, then sets a cross-screen for 2; can post-up after
+shooters:
+- 2
+- 4
+- 5
+frames:
+- frame: 1
+  description: 3 & 5 split and cut away from the basket. 1 turns and screens for 4.
+    4 pops, 2 passes to 4.
+  players:
+  - role: 1
+    x: 86.0
+    y: 25.0
+  - role: 2
+    x: 94.0
+    y: 28.0
+  - role: 3
+    x: 86.0
+    y: 22.0
+  - role: 4
+    x: 86.0
+    y: 30.0
+  - role: 5
+    x: 86.0
+    y: 27.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 85.0
+    to_y: 5.0
+  - actor_role: 5
+    type: cut
+    to_x: 85.0
+    to_y: 45.0
+  - actor_role: 1
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 82.0
+    to_y: 35.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 4 reverses to 1, 5 sets a cross-screen for 2, 1 passes to 2. If 2 does
+    not have an open look, 2 can ISO or dump to 5 in the post.
+  players:
+  - role: 1
+    x: 80.0
+    y: 35.0
+  - role: 2
+    x: 88.0
+    y: 42.0
+  - role: 3
+    x: 80.0
+    y: 8.0
+  - role: 4
+    x: 82.0
+    y: 22.0
+  - role: 5
+    x: 86.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 86.0
+    to_y: 15.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2

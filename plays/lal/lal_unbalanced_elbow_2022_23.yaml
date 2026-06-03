@@ -1,0 +1,63 @@
+id: lal_unbalanced_elbow_2022_23
+name: 'Unbalanced: Elbow'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 11
+description: 5 lifts to just outside the high post for an entry. 1 then cuts to the
+  rim, and the other perimeter players rotate behind him to keep spacing.
+roles:
+  1:
+    primary_action: Cut
+    description: Passes to 5 at the elbow, then cuts to the rim
+  2:
+    primary_action: Spotup
+    description: Rotates behind 1 to keep spacing
+  3:
+    primary_action: Spotup
+    description: Rotates up behind 1 to fill
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: Postup
+    description: Lifts to just outside the high post for an entry, hits cutter
+shooters:
+- 1
+- 5
+- 3
+frames:
+- frame: 1
+  description: 5 lifts to high post; 1 enters and cuts to the rim; perimeter rotates
+  players:
+  - role: 1
+    x: 72.0
+    y: 20.0
+  - role: 2
+    x: 78.0
+    y: 40.0
+  - role: 3
+    x: 85.0
+    y: 35.0
+  - role: 4
+    x: 75.0
+    y: 45.0
+  - role: 5
+    x: 75.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 75.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 20.0

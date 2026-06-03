@@ -1,0 +1,85 @@
+id: den_delay_2_man_2018_19
+name: Delay - 2 Man
+family: HC
+team: DEN
+season: 2018-19
+source_page: 185
+description: 'Delay action: 1 passes to 5 at the elbow then cuts to receive a dribble
+  handoff from 5, attacking off the screen.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Passes to 5, then receives DHO and attacks
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: Handoff
+    description: Receives pass at elbow, dribbles into handoff with 1
+shooters:
+- 1
+- 5
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow and cuts toward 5
+  players:
+  - role: 1
+    x: 70.0
+    y: 15.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 42.0
+  - role: 5
+    x: 75.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 25.0
+- frame: 2
+  description: 5 dribbles into a handoff with 1, who attacks toward the rim
+  players:
+  - role: 1
+    x: 76.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 80.0
+    y: 42.0
+  - role: 5
+    x: 75.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 76.0
+    to_y: 25.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 25.0

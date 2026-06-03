@@ -1,0 +1,66 @@
+id: okc_stack_inverted_2018_19
+name: Stack (Inverted)
+family: HC
+team: OKC
+season: 2018-19
+source_page: 660
+description: Stack ballscreen with 2 guards in the stack.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off the stack ballscreen
+  2:
+    primary_action: OffScreen
+    description: Top guard in the stack pops out to the wing
+  3:
+    primary_action: PRRollMan
+    description: Bottom of stack sets the ballscreen, then rolls to the rim
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles up; 3 sets ballscreen out of the stack while 2 pops to the
+    wing; 3 rolls to rim
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 25.0
+  - role: 3
+    x: 83.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 92.0
+    y: 45.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 20.0
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

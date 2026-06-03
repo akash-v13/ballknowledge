@@ -1,0 +1,94 @@
+id: hou_horns_quick_2018_19
+name: Horns - Quick
+family: ATO
+team: HOU
+season: 2018-19
+source_page: 287
+description: 'Horns ATO: 5 sets a back screen for 1 cutting to the rim; 5 then ball-screens
+  for 2 attacking the wing while 3 dives to the basket.'
+roles:
+  1:
+    primary_action: Cut
+    description: Starts at elbow with ball; uses 5's back screen to cut to the basket
+  2:
+    primary_action: PRBallHandler
+    description: Receives the ball after 1 cuts; attacks off 5's ball screen
+  3:
+    primary_action: Cut
+    description: Strong-side corner; cuts to the rim on the second action
+  4:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets back screen for 1, then ball screen for 2 and rolls
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 sets back screen for 1 who cuts to the rim; 2 passes to 1's spot
+    area
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 65.0
+    y: 25.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 90.0
+    to_y: 22.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 5 sets ball screen for 2 attacking right wing; 3 cuts to the rim from
+    weak side
+  players:
+  - role: 1
+    x: 75.0
+    y: 22.0
+  - role: 2
+    x: 75.0
+    y: 25.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 92.0
+    y: 45.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

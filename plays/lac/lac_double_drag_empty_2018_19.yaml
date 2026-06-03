@@ -1,0 +1,75 @@
+id: lac_double_drag_empty_2018_19
+name: Double Drag - Empty
+family: HC
+team: LAC
+season: 2018-19
+source_page: 389
+description: 'Double drag ball screen action with empty corner: 5 and 4 set consecutive
+  ball screens for 1; 5 rolls to the rim and 4 pops while 2 lifts and 3 spaces.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler attacks off the double drag screens
+  2:
+    primary_action: Spotup
+    description: Lifts from the corner to the wing for spacing
+  3:
+    primary_action: Spotup
+    description: Weak-side spacer lifting to the wing
+  4:
+    primary_action: PRRollMan
+    description: Second drag screener, pops to the perimeter
+  5:
+    primary_action: PRRollMan
+    description: First drag screener, rolls hard to the rim
+shooters:
+- 1
+- 4
+- 2
+frames:
+- frame: 1
+  description: 5 and 4 set double drag ball screens for 1; 5 rolls to the rim, 4 pops;
+    2 lifts from the corner, 3 spaces weak-side wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 18.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 72.0
+    y: 48.0
+  - role: 4
+    x: 76.0
+    y: 30.0
+  - role: 5
+    x: 76.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 4
+    type: cut
+    to_x: 74.0
+    to_y: 32.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 45.0
+  - actor_role: 3
+    type: cut
+    to_x: 70.0
+    to_y: 48.0

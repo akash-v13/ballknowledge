@@ -1,0 +1,99 @@
+id: lal_cross_punch_flip_2022_23
+name: Cross Punch Flip
+family: HC
+team: LAL
+season: 2022-23
+source_page: 37
+description: 2 sets a cross screen for 4, who receives a post entry. 2 then sprints
+  around 4 to receive the ball back on a flip, and can shoot, drive, or use 4 as a
+  ball screen to drive middle. 5 fills the dunker spot and 1 spaces to the opposite
+  slot.
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at top; passes to 4 in post, then spaces to opposite
+      slot
+  2:
+    primary_action: PRBallHandler
+    description: Sets cross screen for 4, then sprints around 4 for a flip handoff
+      and can shoot/drive
+  3:
+    primary_action: Spotup
+    description: Wing spacer
+  4:
+    primary_action: Postup
+    description: Cuts off 2's cross screen to the post, receives entry, then sets
+      ball screen for 2 on the flip
+  5:
+    primary_action: Cut
+    description: Fills the dunker spot
+shooters:
+- 2
+- 4
+- 1
+frames:
+- frame: 1
+  description: 2 sets cross screen for 4, who cuts to post and receives entry from
+    1
+  players:
+  - role: 1
+    x: 74.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 8.0
+  - role: 3
+    x: 80.0
+    y: 42.0
+  - role: 4
+    x: 86.0
+    y: 28.0
+  - role: 5
+    x: 82.0
+    y: 30.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 2 sprints around 4 for flip handoff; 5 fills dunker, 1 spaces to opposite
+    slot
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 86.0
+    y: 22.0
+  - role: 3
+    x: 80.0
+    y: 42.0
+  - role: 4
+    x: 86.0
+    y: 28.0
+  - role: 5
+    x: 75.0
+    y: 35.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 80.0
+    to_y: 20.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 2
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 30.0
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 35.0

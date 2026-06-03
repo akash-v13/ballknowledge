@@ -1,0 +1,99 @@
+id: lal_clear_punch_cut_pin_2022_23
+name: Clear Punch Cut Pin
+family: HC
+team: LAL
+season: 2022-23
+source_page: 35
+description: Strong side corner clears to weak side; weak side corner lifts to wing.
+  Ball is entered to 5 in the post. 1 cuts to the rim then clears to the weak side
+  corner. As that cut happens, 4 sets a pin down screen for 3, then cuts to the rim
+  and clears to the dunker spot.
+roles:
+  1:
+    primary_action: Cut
+    description: Ball handler enters ball to 5, cuts to rim, then clears to weak-side
+      corner
+  2:
+    primary_action: Spotup
+    description: Strong-side corner clears to weak-side corner
+  3:
+    primary_action: OffScreen
+    description: Comes off 4's pin down screen up to the wing
+  4:
+    primary_action: PRRollMan
+    description: Sets pin down screen for 3, then cuts to rim and clears to dunker
+      spot
+  5:
+    primary_action: Postup
+    description: Posts up; receives entry pass
+shooters:
+- 5
+- 3
+- 4
+frames:
+- frame: 1
+  description: Strong side corner (2) clears to weak side; weak side corner (3) lifts
+    to wing; ball entered to 5 in post
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 85.0
+    y: 42.0
+  - role: 4
+    x: 90.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 45.0
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+- frame: 2
+  description: 1 cuts to rim then clears weak side corner; 4 sets pin down for 3,
+    then cuts to rim/dunker spot
+  players:
+  - role: 1
+    x: 80.0
+    y: 15.0
+  - role: 2
+    x: 75.0
+    y: 40.0
+  - role: 3
+    x: 78.0
+    y: 42.0
+  - role: 4
+    x: 85.0
+    y: 35.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 30.0

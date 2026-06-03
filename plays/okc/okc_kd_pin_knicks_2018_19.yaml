@@ -1,0 +1,92 @@
+id: okc_kd_pin_knicks_2018_19
+name: KD Pin Knicks
+family: ATO
+team: OKC
+season: 2018-19
+source_page: 560
+description: 5 sets pindown for 3 (Durant); 3 passes back to 1 into a step-up ballscreen
+  for a quick attack.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Passes to 3, then attacks off step-up ballscreen from 4
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: OffScreen
+    description: Durant - cuts off 5's pindown to receive ball, then passes back to
+      1
+  4:
+    primary_action: PRRollMan
+    description: Sets step-up ballscreen for 1
+  5:
+    primary_action: PRRollMan
+    description: Sets pindown for 3
+shooters:
+- 3
+- 1
+- 4
+frames:
+- frame: 1
+  description: 5 sets pindown for 3; 1 passes to 3 popping out
+  players:
+  - role: 1
+    x: 90.0
+    y: 18.0
+  - role: 2
+    x: 78.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 28.0
+  - role: 4
+    x: 80.0
+    y: 12.0
+  - role: 5
+    x: 85.0
+    y: 24.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 passes back to 1; 4 sets step-up ballscreen for 1 to attack
+  players:
+  - role: 1
+    x: 83.0
+    y: 30.0
+  - role: 2
+    x: 92.0
+    y: 47.0
+  - role: 3
+    x: 80.0
+    y: 38.0
+  - role: 4
+    x: 78.0
+    y: 25.0
+  - role: 5
+    x: 85.0
+    y: 42.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 20.0

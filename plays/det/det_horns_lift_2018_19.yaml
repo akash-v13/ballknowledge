@@ -1,0 +1,92 @@
+id: det_horns_lift_2018_19
+name: Horns Lift
+family: HC
+team: DET
+season: 2018-19
+source_page: 227
+description: 'Horns set: 1 dribbles at 4 to initiate; 4 lifts to the wing while 5
+  sets a screen for 2 lifting from the corner. 1 hits 4 who looks for 2 cutting off
+  5''s screen.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, dribbles toward 4 then passes to 4 on wing
+  2:
+    primary_action: OffScreen
+    description: Lifts from corner off 5's screen toward the elbow/wing
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Handoff
+    description: Starts at elbow, lifts to wing to receive pass from 1
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 2 lifting from the corner, then rolls to rim
+shooters:
+- 2
+- 4
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles at 4 at the elbow; 4 begins to clear; 5 prepares to screen
+    for 2
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 48.0
+  - role: 3
+    x: 92.0
+    y: 2.0
+  - role: 4
+    x: 76.0
+    y: 30.0
+  - role: 5
+    x: 76.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 74.0
+    to_y: 30.0
+  - actor_role: 4
+    type: cut
+    to_x: 80.0
+    to_y: 40.0
+- frame: 2
+  description: 1 passes to 4 lifting to the wing; 5 screens for 2 cutting up from
+    the corner; 5 rolls to the rim
+  players:
+  - role: 1
+    x: 72.0
+    y: 10.0
+  - role: 2
+    x: 80.0
+    y: 40.0
+  - role: 3
+    x: 92.0
+    y: 2.0
+  - role: 4
+    x: 75.0
+    y: 18.0
+  - role: 5
+    x: 80.0
+    y: 30.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 42.0
+  - actor_role: 5
+    type: cut
+    to_x: 86.0
+    to_y: 25.0

@@ -1,0 +1,87 @@
+id: bkn_1_thru_sts_2018_19
+name: 1 Thru STS
+family: HC
+team: BKN
+season: 2018-19
+source_page: 84
+description: 1 dribbles up and passes to 2 on the wing, then cuts off a staggered
+  screen from 5 and 4 to the rim.
+roles:
+  1:
+    primary_action: Cut
+    description: Ball-handler passes to 2 then cuts off staggered screens to the rim
+  2:
+    primary_action: Spotup
+    description: Receives pass on the wing, looks to feed cutter at the rim
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Second screener in the stagger for 1
+  5:
+    primary_action: PRRollMan
+    description: First screener in the stagger for 1
+shooters:
+- 1
+- 2
+frames:
+- frame: 1
+  description: 1 dribbles up the floor and passes to 2 on the wing
+  players:
+  - role: 1
+    x: 60.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 78.0
+    y: 10.0
+  - role: 5
+    x: 85.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 70.0
+    to_y: 30.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 1 cuts off staggered screens from 5 and 4 to the basket; 2 looks to
+    feed 1 at the rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 82.0
+    y: 18.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 92.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 1

@@ -1,0 +1,60 @@
+id: mil_speed_2018_19
+name: Speed
+family: HC
+team: MIL
+season: 2018-19
+source_page: 495
+description: 1 dribbles at 4 for a handoff/ball screen action; 3 cuts off backscreen
+  action toward the weak side.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles up to receive handoff/ball screen from 4
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Cut
+    description: Cuts to the weak side off action in the lane
+  4:
+    primary_action: Handoff
+    description: Comes up to give handoff/ball screen to 1
+  5:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+shooters:
+- 1
+- 4
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles toward 4 who steps up to deliver a handoff/ball screen;
+    3 cuts to weak-side wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 88.0
+    y: 33.0
+  - role: 4
+    x: 80.0
+    y: 22.0
+  - role: 5
+    x: 90.0
+    y: 5.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 22.0
+  - actor_role: 4
+    type: handoff_to
+    target_role: 1
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 42.0

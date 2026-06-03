@@ -1,0 +1,79 @@
+id: hou_bob_punch_iso_2018_19
+name: BOB - Punch/ISO
+family: BOB
+team: HOU
+season: 2018-19
+source_page: 296
+description: 'Baseline OOB: 3 inbounds to 1 on the wing for an isolation; 4 and 5
+  set up in the paint with 2 spacing the weak-side corner.'
+roles:
+  1:
+    primary_action: Isolation
+    description: Receives the inbound on the strong-side wing and attacks 1v1
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer
+  3:
+    primary_action: Spotup
+    description: Inbounder; steps in to the corner after the pass
+  4:
+    primary_action: Postup
+    description: Strong-side block / paint presence
+  5:
+    primary_action: Postup
+    description: Strong-side block / paint presence
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 inbounds to 1 on the wing
+  players:
+  - role: 1
+    x: 85.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 94.0
+    y: 35.0
+  - role: 4
+    x: 86.0
+    y: 20.0
+  - role: 5
+    x: 86.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 85.0
+    to_y: 40.0
+- frame: 2
+  description: 3 cuts baseline to the weak-side corner after inbounding; 1 isolates
+    on the wing
+  players:
+  - role: 1
+    x: 85.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 86.0
+    y: 20.0
+  - role: 5
+    x: 86.0
+    y: 28.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 5.0

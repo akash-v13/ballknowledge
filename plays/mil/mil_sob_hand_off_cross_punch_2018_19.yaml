@@ -1,0 +1,111 @@
+id: mil_sob_hand_off_cross_punch_2018_19
+name: SOB - Hand Off - Cross Punch
+family: SLOB
+team: MIL
+season: 2018-19
+source_page: 514
+description: 'Sideline OOB: 5 sets a cross screen for 3 going to the weak-side block,
+  then 5 pops out to receive the inbound and DHO with 1; 2 lifts to the slot.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Inbounder; receives DHO from 5 after the inbound and attacks
+  2:
+    primary_action: Spotup
+    description: Starts on weak-side wing, lifts to the slot for spacing
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's cross screen across the lane to the weak-side block
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer / lifts to wing
+  5:
+    primary_action: Handoff
+    description: Sets cross screen for 3, pops out to receive inbound, then dribble
+      handoff to 1
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 'Setup: 1 inbounds from sideline; 5 in lane, 3 at elbow, 2 weak-side
+    wing, 4 strong-side corner'
+  players:
+  - role: 1
+    x: 75.0
+    y: 0.0
+  - role: 2
+    x: 78.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 28.0
+  - role: 4
+    x: 78.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 86.0
+    to_y: 40.0
+- frame: 2
+  description: 5 pops out to wing, receives inbound from 1, then dribble handoff back
+    to 1; 2 lifts to slot; 4 spaces corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 2.0
+  - role: 2
+    x: 78.0
+    y: 28.0
+  - role: 3
+    x: 86.0
+    y: 40.0
+  - role: 4
+    x: 90.0
+    y: 5.0
+  - role: 5
+    x: 78.0
+    y: 10.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: dribble_to
+    to_x: 75.0
+    to_y: 8.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 28.0
+- frame: 3
+  description: 'After DHO: 1 attacks from wing, 5 rolls/spaces to strong-side elbow,
+    3 in weak-side post, 2 at top, 4 in corner'
+  players:
+  - role: 1
+    x: 80.0
+    y: 10.0
+  - role: 2
+    x: 75.0
+    y: 35.0
+  - role: 3
+    x: 80.0
+    y: 40.0
+  - role: 4
+    x: 78.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions: []

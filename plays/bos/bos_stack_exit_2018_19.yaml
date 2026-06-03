@@ -1,0 +1,58 @@
+id: bos_stack_exit_2018_19
+name: Stack - Exit
+family: HC
+team: BOS
+season: 2018-19
+source_page: 53
+description: 'Half court stack set: 5 sets a screen for 3 who exits to the wing for
+  a pass from 1.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler at the top, passes to 3 coming off the screen
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Cuts off 5's screen out to the wing for a catch-and-shoot
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets the screen for 3 to exit to the wing
+shooters:
+- 3
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 screens for 3 who exits to the wing; 1 passes to 3
+  players:
+  - role: 1
+    x: 75.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 86.0
+    y: 25.0
+  - role: 4
+    x: 92.0
+    y: 5.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 12.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3

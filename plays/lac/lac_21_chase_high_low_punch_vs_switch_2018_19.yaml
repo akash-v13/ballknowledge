@@ -1,0 +1,86 @@
+id: lac_21_chase_high_low_punch_vs_switch_2018_19
+name: 21 - Chase - High Low Punch vs Switch
+family: HC
+team: LAC
+season: 2018-19
+source_page: 374
+description: 'Half court set vs switch: 1 dribbles up while 5 sets a screen for 2
+  cutting to the basket; 1 then hits 5 who finds 2 on the high-low.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler dribbles up the wing using 5's screen
+  2:
+    primary_action: Cut
+    description: Cuts off 5's screen toward the rim for the high-low finish
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 2's cut, then posts up to receive pass and deliver
+      high-low to 2
+shooters:
+- 2
+- 5
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles up the left side; 5 sets a screen on x1 for 2 who cuts to
+    the basket
+  players:
+  - role: 1
+    x: 88.0
+    y: 8.0
+  - role: 2
+    x: 80.0
+    y: 12.0
+  - role: 3
+    x: 78.0
+    y: 48.0
+  - role: 4
+    x: 75.0
+    y: 35.0
+  - role: 5
+    x: 82.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 10.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+- frame: 2
+  description: 1 passes to 5 who hits 2 cutting to the rim for the high-low
+  players:
+  - role: 1
+    x: 78.0
+    y: 10.0
+  - role: 2
+    x: 88.0
+    y: 25.0
+  - role: 3
+    x: 78.0
+    y: 48.0
+  - role: 4
+    x: 75.0
+    y: 35.0
+  - role: 5
+    x: 84.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 2

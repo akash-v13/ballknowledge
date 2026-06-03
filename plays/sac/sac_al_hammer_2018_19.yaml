@@ -1,0 +1,93 @@
+id: sac_al_hammer_2018_19
+name: Al Hammer
+family: BOB
+team: SAC
+season: 2018-19
+source_page: 774
+description: 'BOB Al Hammer: 5 screens for 3 cutting to the ball-side corner; 1 inbounds
+  to 3, then 4 sets a hammer screen for 2 cutting to the weak-side corner for a skip
+  pass.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounder; passes to 3 in the corner then dribbles to the wing to
+      make the skip pass
+  2:
+    primary_action: OffScreen
+    description: Cuts off 4's hammer screen to the weak-side corner for a catch-and-shoot
+  3:
+    primary_action: Spotup
+    description: Cuts off 5's screen to the ball-side corner to receive the inbound
+  4:
+    primary_action: PRRollMan
+    description: Sets the hammer (back) screen for 2 along the baseline
+  5:
+    primary_action: PRRollMan
+    description: Screens for 3 to free the corner shooter
+shooters:
+- 2
+- 3
+frames:
+- frame: 1
+  description: 5 screens for 3 cutting to the ball-side corner; 1 inbounds to 3
+  players:
+  - role: 1
+    x: 94.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 42.0
+  - role: 3
+    x: 80.0
+    y: 8.0
+  - role: 4
+    x: 86.0
+    y: 30.0
+  - role: 5
+    x: 86.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 8.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 1 dribbles up; 4 sets hammer screen for 2 cutting to weak-side corner;
+    3 skips to 2
+  players:
+  - role: 1
+    x: 80.0
+    y: 15.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 8.0
+  - role: 4
+    x: 84.0
+    y: 35.0
+  - role: 5
+    x: 86.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 18.0
+  - actor_role: 4
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 92.0
+    to_y: 45.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2

@@ -1,0 +1,93 @@
+id: bkn_fist_up_2_backdoor_2018_19
+name: Fist Up 2 - Backdoor
+family: ATO
+team: BKN
+season: 2018-19
+source_page: 77
+description: 'ATO: 1 dribbles toward 2''s wing as 2 sets a flare/pin screen and 4
+  pops; on the catch, 4 sets a back screen for 2 to cut backdoor for the lob.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler; dribbles at 2 and delivers the lob pass to 2 on the
+      backdoor cut
+  2:
+    primary_action: Cut
+    description: Starts on left wing, screens briefly, then cuts backdoor off 4's
+      screen for the lob finish
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Pops out from the elbow to receive ball, then sets a back screen
+      for 2
+  5:
+    primary_action: Spotup
+    description: High-post spacer / decoy
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 1 dribbles left toward 2; 2 sets a screen; 4 pops out to receive a
+    pass
+  players:
+  - role: 1
+    x: 80.0
+    y: 30.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 78.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 15.0
+  - actor_role: 4
+    type: cut
+    to_x: 76.0
+    to_y: 22.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 4
+- frame: 2
+  description: 4 has the ball at the elbow; 5 sets a back screen for 2 who cuts backdoor;
+    4 throws the lob to 2
+  players:
+  - role: 1
+    x: 78.0
+    y: 35.0
+  - role: 2
+    x: 80.0
+    y: 8.0
+  - role: 3
+    x: 90.0
+    y: 45.0
+  - role: 4
+    x: 76.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 15.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 20.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 2

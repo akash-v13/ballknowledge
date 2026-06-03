@@ -1,0 +1,63 @@
+id: nyk_elbow_pin_slip_2018_19
+name: Elbow - Pin Slip
+family: HC
+team: NYK
+season: 2018-19
+source_page: 540
+description: 'Half court set: 1 passes to 5 at the elbow, 3 fakes a pin screen for
+  5 and slips to the rim, 5 attacks the basket.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at top; passes to 5 and spaces
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Cut
+    description: Fakes pin screen for 5 and slips to the rim
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Catches at elbow, attacks basket as 3 slips
+shooters:
+- 5
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 5 at the elbow; 3 sets up to pin for 5 but slips to the
+    rim; 5 attacks the basket
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 85.0
+    y: 3.0
+  - role: 3
+    x: 78.0
+    y: 32.0
+  - role: 4
+    x: 85.0
+    y: 47.0
+  - role: 5
+    x: 78.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 3
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

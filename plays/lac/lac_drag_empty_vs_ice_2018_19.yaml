@@ -1,0 +1,68 @@
+id: lac_drag_empty_vs_ice_2018_19
+name: Drag - Empty vs ICE
+family: HC
+team: LAC
+season: 2018-19
+source_page: 395
+description: 'Empty-side drag screen vs ICE coverage: 5 sets a drag for 1, then slips
+  to the rim as 1 attacks; 2 and 3 lift to the weak side.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off 5's drag screen vs ICE coverage
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer, lifts to the wing
+  3:
+    primary_action: Spotup
+    description: Weak-side wing spacer, lifts higher
+  4:
+    primary_action: Spotup
+    description: Strong-side / lane spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets drag screen for 1, then slips/rolls to the rim
+shooters:
+- 1
+- 5
+- 2
+frames:
+- frame: 1
+  description: 5 sets drag screen for 1; vs ICE 1 rejects toward the middle and 5
+    slips to the rim; 2 and 3 lift on the weak side
+  players:
+  - role: 1
+    x: 70.0
+    y: 40.0
+  - role: 2
+    x: 90.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 2.0
+  - role: 4
+    x: 80.0
+    y: 18.0
+  - role: 5
+    x: 72.0
+    y: 32.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 35.0
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 5.0
+  - actor_role: 3
+    type: cut
+    to_x: 65.0
+    to_y: 2.0

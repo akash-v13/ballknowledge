@@ -1,0 +1,60 @@
+id: lac_delay_flare_2018_19
+name: Delay - Flare
+family: HC
+team: LAC
+season: 2018-19
+source_page: 381
+description: 1 passes to 5 popping out, then comes off a flare screen from 3 on the
+  weak side wing for a catch-and-shoot.
+roles:
+  1:
+    primary_action: OffScreen
+    description: Passes to 5 then cuts off 3's flare screen to the weak-side wing
+      for a shot
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  3:
+    primary_action: PRRollMan
+    description: Sets a flare screen for 1 on the weak-side wing
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  5:
+    primary_action: Handoff
+    description: Pops out to receive pass from 1, looks to swing to 1 off the flare
+shooters:
+- 1
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 popping out; 3 sets a flare screen for 1, who cuts to
+    the weak-side wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 12.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 8.0
+  - role: 4
+    x: 78.0
+    y: 40.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 80.0
+    to_y: 8.0

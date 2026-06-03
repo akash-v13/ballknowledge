@@ -1,0 +1,96 @@
+id: den_ai_gap_2018_19
+name: AI - Gap
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 141
+description: 'After Time Out: 3 runs baseline from weak-side corner to strong-side
+  wing off staggered screens from 4 and 5; 1 hits 3, then 2 dribbles into a ball screen
+  from 5 attacking the rim.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates with the ball at the top, passes to 3 coming off staggered
+      screens
+  2:
+    primary_action: PRBallHandler
+    description: Starts on strong-side wing; in frame 2 receives pass from 3 and attacks
+      off 5's ball screen to the rim
+  3:
+    primary_action: OffScreen
+    description: Runs baseline from weak-side corner off staggered screens from 4
+      and 5 to the strong-side wing
+  4:
+    primary_action: PRRollMan
+    description: Sets first staggered screen at the strong-side elbow/lane for 3
+  5:
+    primary_action: PRRollMan
+    description: Sets second staggered screen for 3, then sets a ball screen for 2
+      attacking the rim
+shooters:
+- 2
+- 3
+- 1
+frames:
+- frame: 1
+  description: 3 runs baseline off staggered screens from 4 and 5; 1 passes to 3 on
+    strong-side wing
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 84.0
+    y: 45.0
+  - role: 3
+    x: 84.0
+    y: 5.0
+  - role: 4
+    x: 84.0
+    y: 18.0
+  - role: 5
+    x: 84.0
+    y: 32.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 84.0
+    to_y: 45.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 swings to 2; 2 attacks off 5's ball screen to the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 30.0
+  - role: 2
+    x: 82.0
+    y: 8.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 84.0
+    y: 22.0
+  - role: 5
+    x: 82.0
+    y: 18.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: dribble_to
+    to_x: 92.0
+    to_y: 25.0

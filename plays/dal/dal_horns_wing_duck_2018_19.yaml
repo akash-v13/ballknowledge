@@ -1,0 +1,59 @@
+id: dal_horns_wing_duck_2018_19
+name: Horns Wing Duck
+family: HC
+team: DAL
+season: 2018-19
+source_page: 136
+description: 'Horns set: 1 passes to 3 on the wing; 4 ducks in from the elbow to the
+  rim for a post-up seal.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Point guard; passes to 3 on the wing
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Wing receiver of the entry pass
+  4:
+    primary_action: Postup
+    description: Ducks in from the elbow to seal at the rim
+  5:
+    primary_action: Spotup
+    description: Strong-side elbow spacer
+shooters:
+- 4
+- 3
+- 1
+frames:
+- frame: 1
+  description: 1 passes to 3 on the wing; 4 ducks in from the elbow to seal at the
+    rim
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 90.0
+    y: 45.0
+  - role: 3
+    x: 80.0
+    y: 38.0
+  - role: 4
+    x: 78.0
+    y: 8.0
+  - role: 5
+    x: 85.0
+    y: 20.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 4
+    type: cut
+    to_x: 90.0
+    to_y: 22.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 4

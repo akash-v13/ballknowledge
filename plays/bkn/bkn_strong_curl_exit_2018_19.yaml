@@ -1,0 +1,84 @@
+id: bkn_strong_curl_exit_2018_19
+name: Strong - Curl Exit
+family: ATO
+team: BKN
+season: 2018-19
+source_page: 81
+description: 'After timeout: 3 curls off 5''s down screen to the wing for a catch;
+  on the second action 5 curls off 3''s screen to the rim.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Ball-handler at top, passes to 3 curling off the screen
+  2:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  3:
+    primary_action: OffScreen
+    description: Curls off 5's down screen to the wing, then sets a screen for 5
+  4:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  5:
+    primary_action: OffScreen
+    description: Sets down screen for 3, then curls off 3's screen to the rim
+shooters:
+- 3
+- 5
+- 1
+frames:
+- frame: 1
+  description: 3 curls off 5's down screen toward the wing; 1 passes to 3
+  players:
+  - role: 1
+    x: 70.0
+    y: 30.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 92.0
+    y: 45.0
+  - role: 4
+    x: 80.0
+    y: 35.0
+  - role: 5
+    x: 85.0
+    y: 40.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 35.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+- frame: 2
+  description: 3 then sets a screen for 5 who curls to the rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 92.0
+    y: 5.0
+  - role: 3
+    x: 80.0
+    y: 35.0
+  - role: 4
+    x: 78.0
+    y: 25.0
+  - role: 5
+    x: 88.0
+    y: 42.0
+  actions:
+  - actor_role: 3
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 90.0
+    to_y: 25.0

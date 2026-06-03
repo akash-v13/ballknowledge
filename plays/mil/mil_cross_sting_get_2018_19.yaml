@@ -1,0 +1,88 @@
+id: mil_cross_sting_get_2018_19
+name: Cross - Sting - Get
+family: HC
+team: MIL
+season: 2018-19
+source_page: 498
+description: 'Half court set: 3 cross-screens for 2 to the weak side, then 1 dribbles
+  into a get/DHO action with 3 while 4 and 5 stack on the strong-side elbow.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles up and into a handoff/get action with 3
+  2:
+    primary_action: OffScreen
+    description: Cuts off 3's cross-screen across the lane to the weak side
+  3:
+    primary_action: Handoff
+    description: Sets cross-screen for 2, then comes up to receive the get/DHO from
+      1 and attacks
+  4:
+    primary_action: PRRollMan
+    description: Stacked at the strong-side elbow as a screener / spacer
+  5:
+    primary_action: Spotup
+    description: Stacked behind 4; pops/spaces on the strong side
+shooters:
+- 3
+- 2
+- 1
+frames:
+- frame: 1
+  description: 1 dribbles up the floor; 3 sets a cross-screen for 2 in the lane; 4
+    and 5 stack on the strong-side elbow
+  players:
+  - role: 1
+    x: 70.0
+    y: 40.0
+  - role: 2
+    x: 86.0
+    y: 28.0
+  - role: 3
+    x: 86.0
+    y: 22.0
+  - role: 4
+    x: 80.0
+    y: 18.0
+  - role: 5
+    x: 80.0
+    y: 15.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 75.0
+    to_y: 25.0
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 86.0
+    to_y: 40.0
+- frame: 2
+  description: 3 pops up to meet 1 for a get/DHO; 1 passes to 3 and 3 attacks while
+    2 spaces weak side and 4/5 set elbow screens
+  players:
+  - role: 1
+    x: 72.0
+    y: 30.0
+  - role: 2
+    x: 80.0
+    y: 42.0
+  - role: 3
+    x: 78.0
+    y: 25.0
+  - role: 4
+    x: 80.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 17.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 85.0
+    to_y: 15.0

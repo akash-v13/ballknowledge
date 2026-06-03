@@ -1,0 +1,92 @@
+id: hou_iso_2018_19
+name: ISO
+family: ATO
+team: HOU
+season: 2018-19
+source_page: 288
+description: 'After Time Out ISO: 1 passes to 3, 5 sets a screen for 4 cutting up;
+  ball reverses and 2 isolates from the wing.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Initiates from the wing, passes to 3 then cuts to the basket
+  2:
+    primary_action: Isolation
+    description: Receives the ball on the wing and attacks 1v1
+  3:
+    primary_action: Spotup
+    description: Receives pass from 1, reverses ball to 2
+  4:
+    primary_action: Cut
+    description: Cuts up off 5's screen to the wing
+  5:
+    primary_action: PRRollMan
+    description: Sets screen for 4, then pops/relocates
+shooters:
+- 2
+- 1
+- 4
+frames:
+- frame: 1
+  description: 1 passes to 3 on the wing, then cuts to the basket; 5 screens for 4
+  players:
+  - role: 1
+    x: 92.0
+    y: 18.0
+  - role: 2
+    x: 75.0
+    y: 5.0
+  - role: 3
+    x: 75.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 15.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 3
+  - actor_role: 1
+    type: cut
+    to_x: 70.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 15.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 relocates to wing, 2 isolates from the wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 45.0
+  - role: 3
+    x: 78.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 5.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 2
+    type: dribble_to
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 5
+    type: cut
+    to_x: 80.0
+    to_y: 35.0

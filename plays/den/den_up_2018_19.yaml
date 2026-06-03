@@ -1,0 +1,114 @@
+id: den_up_2018_19
+name: Up
+family: ATO
+team: DEN
+season: 2018-19
+source_page: 179
+description: 'ATO: 1 cuts off 4''s screen to the elbow, 5 sets a ball screen for 1
+  who attacks while 4 lifts to the wing.'
+roles:
+  1:
+    primary_action: OffScreen
+    description: Cuts off 4's screen to the elbow, then uses 5's ball screen to attack
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer; receives outlet pass option
+  4:
+    primary_action: PRRollMan
+    description: Sets pin-down screen for 1, then lifts to weak-side wing
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 at the elbow, then rolls
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 starts with the ball below the FT line; 4 sets pin-down screen for
+    1 to cut to elbow
+  players:
+  - role: 1
+    x: 86.0
+    y: 28.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 82.0
+    y: 25.0
+  - role: 5
+    x: 85.0
+    y: 18.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+- frame: 2
+  description: 1 receives ball at elbow; 5 sets ball screen; 4 lifts to weak-side
+    wing
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 47.0
+  - role: 4
+    x: 70.0
+    y: 47.0
+  - role: 5
+    x: 80.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 4
+    type: cut
+    to_x: 70.0
+    to_y: 47.0
+- frame: 3
+  description: 1 dribbles off 5's screen toward the lane; 5 rolls; 3 receives pass
+    option; 4 spaces to wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 3.0
+  - role: 3
+    x: 85.0
+    y: 40.0
+  - role: 4
+    x: 75.0
+    y: 47.0
+  - role: 5
+    x: 82.0
+    y: 20.0
+  actions:
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 85.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0

@@ -1,0 +1,107 @@
+id: lal_zipper_sts_2022_23
+name: Zipper STS
+family: HC
+team: LAL
+season: 2022-23
+source_page: 52
+description: 5 zipper cuts off of 4 to catch the ball at the top of the key; 1 cuts
+  underneath 5 and receives the ball back at the wing. Then 2 sets a cross screen
+  for 4 cutting to the block; 2 receives a down screen from 5 to catch and attack
+  from the top of the key while 3 clears to opposite corner.
+roles:
+  1:
+    primary_action: Handoff
+    description: Enters to 5 at top, cuts underneath to wing and receives ball back
+  2:
+    primary_action: OffScreen
+    description: Cross-screens for 4, then comes off 5's down screen to top of key
+      to attack
+  3:
+    primary_action: Spotup
+    description: Clears to the opposite corner
+  4:
+    primary_action: Cut
+    description: Cuts to the block off 2's cross screen
+  5:
+    primary_action: OffScreen
+    description: Zipper cuts off 4 to top of key, then sets down screen for 2
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 zipper cuts off 4 to top of key; 1 cuts under and gets ball back
+    at wing
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 88.0
+    y: 17.0
+  - role: 3
+    x: 88.0
+    y: 33.0
+  - role: 4
+    x: 85.0
+    y: 20.0
+  - role: 5
+    x: 85.0
+    y: 23.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 5
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 1
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 1
+- frame: 2
+  description: 2 cross-screens for 4 to block; 5 down-screens for 2 to top of key;
+    3 clears to opposite corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 10.0
+  - role: 2
+    x: 88.0
+    y: 25.0
+  - role: 3
+    x: 88.0
+    y: 33.0
+  - role: 4
+    x: 85.0
+    y: 28.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 2
+    type: screen_for
+    target_role: 4
+  - actor_role: 4
+    type: cut
+    to_x: 88.0
+    to_y: 17.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 3
+    type: cut
+    to_x: 92.0
+    to_y: 5.0

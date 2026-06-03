@@ -1,0 +1,93 @@
+id: lac_delay_chicago_2018_19
+name: Delay - Chicago
+family: HC
+team: LAC
+season: 2018-19
+source_page: 380
+description: 'Delay set: 1 passes to 5 at the elbow, 4 and 3 cut off cross/down screens,
+  then 5 dribble-handoffs with 4 while 3 uses a pin-down from 1.'
+roles:
+  1:
+    primary_action: Handoff
+    description: Point guard; passes to 5 then sets a pin-down for 3
+  2:
+    primary_action: Spotup
+    description: Weak-side wing spacer
+  3:
+    primary_action: OffScreen
+    description: Comes off pin-down from 1 on the strong-side wing
+  4:
+    primary_action: Handoff
+    description: Cuts off cross-screen, receives DHO from 5 at the elbow
+  5:
+    primary_action: Handoff
+    description: Trails to elbow, receives pass and executes DHO with 4
+shooters:
+- 4
+- 3
+- 2
+frames:
+- frame: 1
+  description: 1 passes to 5 trailing to the elbow; 4 cuts up from the block; 3 prepares
+    to come off down screen; 2 spaces weak side
+  players:
+  - role: 1
+    x: 70.0
+    y: 35.0
+  - role: 2
+    x: 75.0
+    y: 3.0
+  - role: 3
+    x: 75.0
+    y: 47.0
+  - role: 4
+    x: 85.0
+    y: 15.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 22.0
+  - actor_role: 3
+    type: cut
+    to_x: 80.0
+    to_y: 45.0
+- frame: 2
+  description: 5 dribble-handoffs with 4; 1 sets pin-down for 3 who pops to the wing
+  players:
+  - role: 1
+    x: 80.0
+    y: 42.0
+  - role: 2
+    x: 75.0
+    y: 3.0
+  - role: 3
+    x: 80.0
+    y: 45.0
+  - role: 4
+    x: 75.0
+    y: 22.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 76.0
+    to_y: 23.0
+  - actor_role: 5
+    type: handoff_to
+    target_role: 4
+  - actor_role: 1
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 45.0

@@ -1,0 +1,92 @@
+id: por_21_back_2018_19
+name: 21 - Back
+family: HC
+team: POR
+season: 2018-19
+source_page: 757
+description: 'Half-court set: 1 dribbles right as 2 backdoor cuts to the rim; reset
+  into a side ball screen from 5 with 3 lifting.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler; dribbles right, looks for backdoor cut, then uses 5's
+      ball screen
+  2:
+    primary_action: Cut
+    description: Backdoor cuts from the wing to the rim
+  3:
+    primary_action: OffScreen
+    description: Lifts from weak-side corner up to the wing
+  4:
+    primary_action: Spotup
+    description: Weak-side block / dunker spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets side ball screen for 1, then rolls
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles toward the right wing; 2 backdoor cuts to the rim
+  players:
+  - role: 1
+    x: 78.0
+    y: 40.0
+  - role: 2
+    x: 75.0
+    y: 42.0
+  - role: 3
+    x: 68.0
+    y: 25.0
+  - role: 4
+    x: 85.0
+    y: 20.0
+  - role: 5
+    x: 80.0
+    y: 28.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 76.0
+    to_y: 42.0
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 25.0
+- frame: 2
+  description: 2 clears across to weak side; 5 sets a ball screen for 1; 3 lifts to
+    the wing
+  players:
+  - role: 1
+    x: 75.0
+    y: 45.0
+  - role: 2
+    x: 90.0
+    y: 10.0
+  - role: 3
+    x: 78.0
+    y: 40.0
+  - role: 4
+    x: 85.0
+    y: 20.0
+  - role: 5
+    x: 78.0
+    y: 38.0
+  actions:
+  - actor_role: 2
+    type: cut
+    to_x: 90.0
+    to_y: 10.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 3
+    type: cut
+    to_x: 78.0
+    to_y: 40.0
+  - actor_role: 1
+    type: dribble_to
+    to_x: 72.0
+    to_y: 38.0

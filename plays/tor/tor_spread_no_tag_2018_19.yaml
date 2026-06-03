@@ -1,0 +1,67 @@
+id: tor_spread_no_tag_2018_19
+name: Spread - No Tag
+family: HC
+team: TOR
+season: 2018-19
+source_page: 835
+description: 'Spread pick-and-roll: 5 sets ball screen for 3, 5 rolls to the rim while
+  4 lifts from the corner; 3 attacks and looks for the roller.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  2:
+    primary_action: Spotup
+    description: Strong-side wing spacer; lifts for spacing
+  3:
+    primary_action: PRBallHandler
+    description: Ball-handler attacks off 5's ball screen
+  4:
+    primary_action: Spotup
+    description: Strong-side corner; lifts up the wing
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 3 and rolls hard to the rim
+shooters:
+- 3
+- 5
+- 4
+frames:
+- frame: 1
+  description: 5 sets ball screen for 3; 3 dribbles off; 5 rolls to rim and receives
+    pocket pass; 4 lifts from corner
+  players:
+  - role: 1
+    x: 75.0
+    y: 48.0
+  - role: 2
+    x: 75.0
+    y: 15.0
+  - role: 3
+    x: 80.0
+    y: 35.0
+  - role: 4
+    x: 90.0
+    y: 2.0
+  - role: 5
+    x: 78.0
+    y: 28.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: dribble_to
+    to_x: 76.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 25.0
+  - actor_role: 3
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 4
+    type: cut
+    to_x: 78.0
+    to_y: 8.0

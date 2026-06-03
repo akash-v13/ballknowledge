@@ -1,0 +1,100 @@
+id: mil_peel_2_man_sting_2018_19
+name: Peel 2-Man Sting
+family: HC
+team: MIL
+season: 2018-19
+source_page: 505
+description: 'Half court set: 1 dribbles up while 5 and 3 set staggered screens for
+  2 cutting to the wing; on the second action 4 and 5 stagger for 3 cutting to the
+  opposite wing.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball handler, dribbles up and initiates with pass to 2
+  2:
+    primary_action: OffScreen
+    description: Cuts off staggered screens from 5 and 3 to the wing for catch
+  3:
+    primary_action: OffScreen
+    description: Initial screener, then cuts off stagger from 4 and 5 to opposite
+      wing
+  4:
+    primary_action: PRRollMan
+    description: Sets second-action stagger screen for 3
+  5:
+    primary_action: PRRollMan
+    description: Sets staggered screens in both actions
+shooters:
+- 2
+- 3
+frames:
+- frame: 1
+  description: 1 dribbles up; 5 and 3 set stagger screens for 2 cutting from the weak-side
+    block up to the wing; 1 passes to 2
+  players:
+  - role: 1
+    x: 85.0
+    y: 15.0
+  - role: 2
+    x: 80.0
+    y: 8.0
+  - role: 3
+    x: 85.0
+    y: 30.0
+  - role: 4
+    x: 85.0
+    y: 35.0
+  - role: 5
+    x: 85.0
+    y: 27.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 20.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 2
+  - actor_role: 3
+    type: screen_for
+    target_role: 2
+  - actor_role: 2
+    type: cut
+    to_x: 75.0
+    to_y: 10.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: After pass to 2, 4 and 5 set stagger screens for 3 cutting to the opposite
+    wing; 2 passes to 3
+  players:
+  - role: 1
+    x: 78.0
+    y: 25.0
+  - role: 2
+    x: 75.0
+    y: 10.0
+  - role: 3
+    x: 85.0
+    y: 32.0
+  - role: 4
+    x: 85.0
+    y: 22.0
+  - role: 5
+    x: 85.0
+    y: 30.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 3
+  - actor_role: 5
+    type: screen_for
+    target_role: 3
+  - actor_role: 3
+    type: cut
+    to_x: 75.0
+    to_y: 40.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 3

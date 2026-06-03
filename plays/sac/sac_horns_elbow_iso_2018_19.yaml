@@ -1,0 +1,87 @@
+id: sac_horns_elbow_iso_2018_19
+name: Horns Elbow ISO
+family: HC
+team: SAC
+season: 2018-19
+source_page: 779
+description: 'Horns set: 5 sets a ball screen for 1 while 4 lifts to the wing for
+  an isolation opportunity.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiates from top, uses 5's screen and attacks
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  3:
+    primary_action: Isolation
+    description: Strong-side corner spacer / iso option
+  4:
+    primary_action: Isolation
+    description: Lifts from elbow to wing for isolation
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen at the elbow then rolls to the rim
+shooters:
+- 1
+- 4
+- 5
+frames:
+- frame: 1
+  description: 1 has the ball up top; 4 and 5 are at the elbows; 5 steps up to screen
+    for 1 and 1 passes to 5 area
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 30.0
+  - role: 5
+    x: 75.0
+    y: 22.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 5
+- frame: 2
+  description: 5 attacks off the dribble toward the rim while 4 lifts to the wing
+    for iso; 1 cuts to the corner
+  players:
+  - role: 1
+    x: 85.0
+    y: 20.0
+  - role: 2
+    x: 92.0
+    y: 45.0
+  - role: 3
+    x: 92.0
+    y: 5.0
+  - role: 4
+    x: 75.0
+    y: 12.0
+  - role: 5
+    x: 80.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: dribble_to
+    to_x: 85.0
+    to_y: 28.0
+  - actor_role: 4
+    type: cut
+    to_x: 75.0
+    to_y: 12.0
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 15.0

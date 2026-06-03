@@ -1,0 +1,123 @@
+id: orl_option_2018_19
+name: Option
+family: HC
+team: ORL
+season: 2018-19
+source_page: 739
+description: 'Half court set with three options: 3 cuts off a screen to the basket,
+  5 flashes high for a pass, and 1 uses a pin-down from 5 plus a stagger from 3 to
+  come off screens.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Initiator with the ball; in option 3 uses screens from 5 and 3 to
+      cut to the wing
+  2:
+    primary_action: Spotup
+    description: Weak-side wing/corner spacer; outlet pass option
+  3:
+    primary_action: OffScreen
+    description: Cuts off screen to the basket in option 1; sets stagger screen for
+      1 in option 3
+  4:
+    primary_action: Spotup
+    description: Strong-side wing spacer; receives skip pass in option 2
+  5:
+    primary_action: PRRollMan
+    description: Flashes to the elbow/foul line in option 2; sets pin-down screen
+      for 1 in option 3
+shooters:
+- 3
+- 1
+- 4
+frames:
+- frame: 1
+  description: 'Option 1: 3 cuts off screen from baseline to the basket; 1 has the
+    ball at the top'
+  players:
+  - role: 1
+    x: 70.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 8.0
+  - role: 3
+    x: 88.0
+    y: 40.0
+  - role: 4
+    x: 80.0
+    y: 35.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 3
+    type: cut
+    to_x: 88.0
+    to_y: 20.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+- frame: 2
+  description: 'Option 2: 5 flashes to the elbow/foul line; 2 passes to 5 who looks
+    to 4 on the wing'
+  players:
+  - role: 1
+    x: 75.0
+    y: 40.0
+  - role: 2
+    x: 80.0
+    y: 10.0
+  - role: 3
+    x: 80.0
+    y: 18.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 78.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: cut
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 2
+    type: pass_to_role
+    target_role: 5
+  - actor_role: 5
+    type: pass_to_role
+    target_role: 4
+- frame: 3
+  description: 'Option 3: 5 sets pin-down for 1, 3 sets stagger; 1 cuts to wing and
+    receives pass from 4'
+  players:
+  - role: 1
+    x: 80.0
+    y: 28.0
+  - role: 2
+    x: 80.0
+    y: 5.0
+  - role: 3
+    x: 82.0
+    y: 20.0
+  - role: 4
+    x: 80.0
+    y: 40.0
+  - role: 5
+    x: 85.0
+    y: 25.0
+  actions:
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 3
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: cut
+    to_x: 88.0
+    to_y: 42.0
+  - actor_role: 4
+    type: pass_to_role
+    target_role: 1

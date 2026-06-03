@@ -1,0 +1,64 @@
+id: gsw_25_get_2018_19
+name: 25 Get
+family: HC
+team: GSW
+season: 2018-19
+source_page: 264
+description: 1 dribbles toward the elbow where 5 sets a ball screen; 2 cuts off 5
+  to the basket while 5 dives through the lane.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles up to use 5's ball screen at the elbow
+  2:
+    primary_action: OffScreen
+    description: Cuts off 5 toward the basket for a layup/finish
+  3:
+    primary_action: Spotup
+    description: Weak-side corner spacer
+  4:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  5:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 then rolls/cuts to the rim
+shooters:
+- 2
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 dribbles up to the elbow off 5's screen; 2 cuts off 5 to the rim
+    and 5 dives
+  players:
+  - role: 1
+    x: 72.0
+    y: 25.0
+  - role: 2
+    x: 80.0
+    y: 27.0
+  - role: 3
+    x: 88.0
+    y: 5.0
+  - role: 4
+    x: 88.0
+    y: 45.0
+  - role: 5
+    x: 80.0
+    y: 23.0
+  actions:
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 25.0
+  - actor_role: 5
+    type: screen_for
+    target_role: 1
+  - actor_role: 2
+    type: cut
+    to_x: 86.0
+    to_y: 25.0
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 20.0

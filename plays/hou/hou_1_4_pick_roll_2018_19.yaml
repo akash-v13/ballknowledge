@@ -1,0 +1,64 @@
+id: hou_1_4_pick_roll_2018_19
+name: 1-4 Pick & Roll
+family: HC
+team: HOU
+season: 2018-19
+source_page: 298
+description: '1-4 high pick and roll: 4 sets a ball screen for 1, 5 lifts from the
+  strong-side block to the weak-side rim, 1 attacks and can hit 2 in the corner.'
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Ball-handler at top, uses 4's ball screen and attacks toward the
+      wing
+  2:
+    primary_action: Spotup
+    description: Weak-side corner spacer; outlet pass option
+  3:
+    primary_action: Spotup
+    description: Strong-side corner spacer
+  4:
+    primary_action: PRRollMan
+    description: Sets ball screen for 1 from the high post / elbow area
+  5:
+    primary_action: Cut
+    description: Lifts across the lane from strong-side block to weak-side rim
+shooters:
+- 1
+- 2
+- 3
+frames:
+- frame: 1
+  description: 4 sets ball screen for 1; 1 dribbles to wing and passes to 2 in corner;
+    5 cuts across the lane to the weak-side rim
+  players:
+  - role: 1
+    x: 75.0
+    y: 28.0
+  - role: 2
+    x: 92.0
+    y: 3.0
+  - role: 3
+    x: 92.0
+    y: 47.0
+  - role: 4
+    x: 75.0
+    y: 33.0
+  - role: 5
+    x: 86.0
+    y: 20.0
+  actions:
+  - actor_role: 4
+    type: screen_for
+    target_role: 1
+  - actor_role: 1
+    type: dribble_to
+    to_x: 78.0
+    to_y: 12.0
+  - actor_role: 1
+    type: pass_to_role
+    target_role: 2
+  - actor_role: 5
+    type: cut
+    to_x: 88.0
+    to_y: 40.0
