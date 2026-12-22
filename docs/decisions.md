@@ -1,0 +1,47 @@
+# Decisions
+
+Newest first. Each entry says what we chose, why, and what would change our mind.
+
+## 2026-12-22: Read geometry from the PDF, use Claude for meaning
+
+The playbooks are vector files, so positions and arrows can be read exactly, for free, in about a second. Claude is still needed for things that are not drawn (main shooter, action type, description) and for playbooks that are only pictures. Asking a model for numbers we can read directly costs money and adds mistakes. Measurements are in [play-geometry.md](play-geometry.md).
+
+*Would change if:* a playbook we care about is a scan. Then Opus 5.6 reads it, and we check a sample by eye.
+
+## 2026-12-22: Do not repair the old play files by hand
+
+Only 8% of them have every action right, and their descriptions were written from the same misreadings. Fixing them one at a time would take longer than rebuilding and would hide which files can be trusted. One exception: a player at position (1111, 1111) was corrected because it was plainly corrupt, and loading now rejects positions off the court.
+
+## 2026-12-22: Default model is Claude Opus 5.6 at medium effort
+
+It costs less than Opus 4.7 ($4 in and $20 out per million tokens, against $5 and $25) and read the test pages far better. Medium is its default effort. Its thinking is billed as output and cannot be turned off, so measure the real cost per page on a small run first. Anthropic keeps Opus 5.6 requests for 30 days, which is fine for this project.
+
+## 2026-12-22: uv and a lock file replace requirements.txt
+
+`requirements.txt` set only minimum versions, so an install today got different packages from one in June. `uv.lock` pins exact versions, so the Mac, Windows and CI all run the same thing.
+
+## 2026-12-22: The two playbook PDFs stay in the repo
+
+The owner downloaded both for free from the internet and chose to keep them public. The geometry parser and its tests read them, so a fresh clone works without hunting for files. `.gitignore` still ignores any other PDF put in `data/playbook/`, so adding a new one is a deliberate step.
+
+*Would change if:* someone with rights to them objects.
+
+## 2026-12-22: What we took from the Claude Code playbook
+
+Source: [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) (16 December 2026).
+
+| Idea | Here |
+|---|---|
+| CLAUDE.md holds only what the code can't show, with reasons | Yes. Folder tours live in READMEs for people |
+| One script that runs every check, also used by CI | Yes, `scripts/check.sh` |
+| A `verify` skill that runs the real app | Yes. The page had crashed on load for months while all 222 tests passed |
+| Block commands that can't be undone | Yes, in `.claude/settings.json` |
+| Tests that define "done" before the work starts | For the library rebuild. The audit is that test |
+| A hook that stops Claude finishing while checks fail | Not yet. The post runs it only in cloud sessions, which we don't use |
+| CODEOWNERS, approval policies, parallel cloud threads | No. They solve problems teams have |
+
+## Earlier choices, kept
+
+- **SQLite, not a database server.** One user, one machine.
+- **One YAML file per play.** Easy to read and compare in git.
+- **Synergy's play-type names** (Spotup, PRBallHandler and so on) label every action, so plays connect to the stats.
