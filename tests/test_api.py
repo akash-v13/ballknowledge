@@ -4,6 +4,7 @@ Uses the FastAPI TestClient. Patches `get_connection` across every module
 that imported it so the live DB is never touched.
 """
 
+import asyncio
 import pathlib
 import sys
 import tempfile
@@ -24,6 +25,7 @@ from db.database import (
 )
 from ingestion.utils import make_lineup_key
 
+import httpx
 from fastapi.testclient import TestClient
 from api.main import app
 
@@ -183,6 +185,18 @@ class TestHealth(ApiTestBase):
         r = self.client.get("/health")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json(), {"status": "ok"})
+
+
+class TestSimultaneousRequests(ApiTestBase):
+    def test_requests_at_the_same_time_all_succeed(self):
+        """The page asks for seasons and plays together. FastAPI can open a request's
+        connection on one thread and use it on another, which SQLite refuses by default."""
+        async def ask_together():
+            server = httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test")
+            async with server:
+                return await asyncio.gather(*(server.get(url) for url in ["/seasons", "/teams"] * 20))
+
+        self.assertEqual({r.status_code for r in asyncio.run(ask_together())}, {200})
 
 
 class TestReference(ApiTestBase):
