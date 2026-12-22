@@ -1,24 +1,24 @@
 """
-ingestion/extract_plays.py — Multimodal extraction of NBA play diagrams from PDF.
+ingestion/extract_plays.py — Read NBA play diagrams from a playbook PDF with Claude.
 
-Reads a playbook PDF, renders each page to PNG, sends it to Claude Opus 4.7
-with a prompt-cached system prompt + few-shot examples, parses the response
-into our existing Play YAML schema (validated by `ingestion.load_plays`),
-and writes one YAML file per play to plays/<team>/<id>.yaml.
+Renders each page to PNG, sends it to Claude with a cached system prompt, checks
+the answer against the play schema (`ingestion.load_plays.validate_play`), and
+writes one YAML file per play to plays/<team>/<id>.yaml.
 
-Cost shape (Opus 4.7, with caching):
-  Page 1:           ~4500 input tokens (uncached) + ~700 output ≈ $0.04
-  Pages 2..N:       ~3000 cached + ~1500 fresh + ~700 output    ≈ $0.027
-  1000 pages:       ~$30 total
+For PDFs exported from FastDraw (both of ours), positions and arrows can be read
+exactly and for free with `ingestion/vector_geometry.py`. Use this script for
+what a PDF cannot tell you (Synergy actions, shooters, descriptions) and for
+playbooks that only exist as pictures.
+
+Every page costs money. Try a few pages with --max-cost before a full run, then
+score the result with `python -m ingestion.audit_plays`.
 
 Run:
     export ANTHROPIC_API_KEY=...
-    python -m ingestion.extract_plays --pdf playbook.pdf
-    python -m ingestion.extract_plays --pdf playbook.pdf --pages 1-50    # subset
-    python -m ingestion.extract_plays --pdf playbook.pdf --resume         # skip done
+    uv run --extra extract python -m ingestion.extract_plays --pdf playbook.pdf --season 2018-19 --pages 1-10 --max-cost 1
 
 Then:
-    python -m ingestion.load_plays                # validate + load to DB
+    uv run python -m ingestion.load_plays         # validate + load to DB
 """
 
 import argparse
@@ -50,11 +50,14 @@ PLAYS_DIR        = pathlib.Path(__file__).parent.parent / "plays"
 EXTRACT_LOG_DIR  = PLAYS_DIR / ".extraction"   # raw model responses for debugging
 TAXONOMY_PATH    = PLAYS_DIR / "_taxonomy.yaml"  # rendered into SYSTEM_PROMPT below
 
-# Opus 4.7 pricing (per million tokens) — for in-line cost reporting only.
-PRICE_INPUT_PER_MTOK       = 5.00
-PRICE_CACHE_WRITE_PER_MTOK = 6.25   # 1.25× input
-PRICE_CACHE_READ_PER_MTOK  = 0.50   # 0.10× input
-PRICE_OUTPUT_PER_MTOK      = 25.00
+DEFAULT_MODEL = "claude-opus-5-6"
+
+# Claude Opus 5.6 prices, USD per million tokens (checked 2026-12-22). Used only
+# for the running cost printout and --max-cost; update them with DEFAULT_MODEL.
+PRICE_INPUT_PER_MTOK       = 4.00
+PRICE_CACHE_WRITE_PER_MTOK = 5.00
+PRICE_CACHE_READ_PER_MTOK  = 0.20
+PRICE_OUTPUT_PER_MTOK      = 20.00
 
 
 # ---------------------------------------------------------------------------
@@ -200,20 +203,18 @@ If the play continues onto the NEXT page, output what you can see and we'll merg
 # Team abbreviation
 3-letter NBA code from the team name in the sub-header. Atlanta Hawks → ATL, Boston Celtics → BOS, etc.
 
-# Court coordinates
-The diagram's basket is at the TOP. In our coordinate system:
-- x ∈ [47, 94], with x=94 = baseline (basket end), x=47 = half-court line
-- y ∈ [0, 50], with y=25 = middle of the court
-- y=0 corresponds to one sideline, y=50 to the other
-- Common positions:
-  · Inbounder on the baseline: x≈94, y depends on side
-  · Top of key: (78, 25)
-  · Free-throw line / elbow: (75, 22) and (75, 28)
-  · Wing: (75, 10) or (75, 40)
-  · Corner: (92, 5) or (92, 45)
-  · Post / block: (88, 17) or (88, 33)
-- Translate the diagram's vertical axis (top-to-bottom) to OUR x-axis (94 down to 47).
-- Translate the diagram's horizontal axis (left-to-right) to OUR y-axis (0 to 50). Pick the orientation that puts the inbounder near the baseline (x≈94) and ball-handlers near the top of the key.
+# Court coordinates: measure, do not guess
+Each diagram sits in a thick black rectangle that is 50 ft wide, with the basket
+at the top. Work from that frame:
+- y = (px - frame_left) * 50 / frame_width. Left edge = 0, right edge = 50.
+  Always keep the printed left/right. Never mirror a diagram.
+- x = 94 - (py - frame_top) * 50 / frame_width. The top edge (baseline) = 94 and
+  half court = 47.
+- Measure the centre of the printed number, not the arrow beside it.
+Check yourself against the printed lines: rim (88.75, 25); free-throw line x=75;
+NBA lane edges y=17 and y=33; top of the three-point arc x=65. A guard above the
+arc is around x=50 to 63. Corner players hug the sideline, y=1 to 3 or 47 to 49.
+An inbounder drawn above the frame has x greater than 94.
 
 # Text-as-ground-truth (use the caption when present)
 Some pages — especially modern Lakers-style books — include a plain-English
@@ -229,42 +230,31 @@ When a caption is present, treat it as AUTHORITATIVE:
 - If the caption disagrees with your reading of the diagram, the caption wins
 - If multiple sentences describe sequential actions, output them in order
 
-# Diagram notation (for pages without captions, or to verify against captions)
-- Numbered circles (1-5): offensive players
-- Solid arrow: player movement (cut, drive)
-- Dashed arrow: pass between players
-- Squiggly arrow: dribble
-- Short perpendicular line / "T" mark: a screen being set
+# Diagram notation
+- Number 1-5: an offensive player. A circle round it means that player has the
+  ball when the diagram starts.
+- Small "x" plus a number: a defender. Ignore defenders and their arrows.
+- Solid line with an arrowhead: cut.
+- Dashed line with an arrowhead: pass_to_role.
+- Wavy line with an arrowhead: dribble_to.
+- Solid line ending in a short perpendicular bar, no arrowhead: screen_for. The
+  screen is set where the bar is.
+- Short line crossed by two ticks (like ++): handoff_to. The giver is whoever
+  already has the ball: circled, just caught a pass, or dribbled into the spot.
 
-# Screener vs cutter — DISAMBIGUATE CAREFULLY
-Many plays have a screen action where two players are close together. The most
-common error is flipping the screener and the cutter. Resolve it with these rules:
-
-1. The SCREENER is the player whose number is at the location of the short
-   perpendicular line / "T" mark. The screener is essentially STATIONARY when
-   the screen is being set — they may have a small repositioning arrow but they
-   do not have the long curved cutting path.
-2. The CUTTER is the player whose CURVED ARROW LEADS THROUGH OR PAST the
-   screen mark. The cutter is the one moving — their arrow is the long one that
-   ends near the basket, the elbow, the corner, etc.
-3. In the JSON output, the action is `{actor_role: <SCREENER>, type: screen_for, target_role: <CUTTER>}`.
-   Followed by `{actor_role: <CUTTER>, type: cut, to_x, to_y}`.
-4. If you find yourself writing `{actor_role: A, type: screen_for, target_role: B}`
-   while A has a long curved arrow and B has only the screen mark — STOP.
-   You have flipped them. Swap A and B.
-
-# Play-name parsing convention (use as a tiebreaker)
-NBA play names often encode WHICH ROLE INITIATES the action:
-- "BOB - 3 Weak" / "BOB - 5 High" / "Pin Down 4" → the named number is the
-  INITIATOR, which in baseline-OOB and pin-down sets is typically the SCREENER,
-  not the cutter.
-- "Floppy 5" / "Stagger 3" → the named number is the screen TARGET (the cutter
-  coming off the screens).
-- "Horns 4" / "Elbow 5" → the named number is in the high-post setup spot.
-
-If your role-action assignment doesn't match the play-name convention, treat
-that as a strong signal you have the screener/cutter flipped — re-read the
-diagram and verify.
+# Who owns each mark
+A mark belongs to the player whose number it starts beside, or to the player
+whose previous mark ended where it starts. Players chain actions: screen then
+roll, or cut then take a handoff then dribble. Trace every line from its start.
+- Pass target: the player at the arrow tip, or whose own arrow ends there.
+- Screen target: the player whose path runs past the bar. For a ball screen that
+  is the dribbler. The screener is the player the line starts from, even when
+  that line is long or curved.
+- Report what is drawn even when the play's name suggests something else. The
+  number in a name is often the shooter ("BOB - 3 Weak" frees 3 in the weak-side
+  corner), not the screener.
+- List every mark once, including late cuts and spacing moves, then count the
+  arrowheads, bars and ticks to check that nothing is missing.
 
 # Synergy action taxonomy (use EXACTLY these strings)
 Each role's primary_action must be one of:
@@ -302,84 +292,62 @@ List the role numbers in PRIORITY ORDER of who is most likely to take the shot. 
 # When the page isn't a play
 If the page is a title page, table of contents, blank, or otherwise NOT a play diagram, return `plays: []`. Don't fabricate plays.
 
-# Common play patterns (priors for unfamiliar play names)
-When a play title contains one of these primitives, expect the matching action
-structure. Treat this as a STRONG PRIOR — it tells you which player does which
-job, what `screen_for` / `cut` / `handoff_to` actions to emit, and which role
-deserves which Synergy action. If the diagram or a caption clearly contradicts
-the prior, the diagram/caption wins; otherwise default to the pattern.
+# Common play patterns
+Vocabulary for naming what you see and choosing each role's Synergy action. The
+drawing decides who does what; never change an action to fit a pattern below.
 
 __GLOSSARY_BODY__
 
-# Worked example 1 — 2018-19 style page with no caption (read visual cues only)
+# Worked example 1 — a page with no caption
 
-Page banner: "Baseline out of Bounds" (so family = BOB).
-Team: "Atlanta Hawks (Lloyd Pierce)" → ATL.
-Play title above each frame: "BOB - 3 Weak".
-Two frames are shown. NO text caption beneath the diagrams (the 2018-19 book doesn't have them).
+Banner "Baseline out of Bounds" (family BOB), team "Atlanta Hawks (Lloyd Pierce)"
+(ATL), and two diagrams both titled "BOB - 3 Weak".
 
-Frame 1 visual cues:
-- Player 1 stands on the baseline (top of diagram) holding the ball — INBOUNDER.
-- Player 3 is INSIDE THE LANE, near the dotted FT-line area, with a small
-  PERPENDICULAR LINE / "T" MARK at their position. That mark means 3 is
-  setting a SCREEN. 3 is essentially stationary.
-- Player 4 starts BELOW 3 (closer to the baseline) and has a LONG CURVED ARROW
-  pointing UP THROUGH the lane, past where 3 is standing, toward the FT-line
-  area. That arrow means 4 is the CUTTER going OFF 3's screen.
-- Player 2 is in the lane area on the strong side with a baseline cut arrow
-  going to the weak-side corner — a primary scoring option.
-- Player 5 is positioned as a strong-side spacer, no movement arrow.
-
-Apply the play-name convention check: "BOB - 3 Weak" → role 3 initiates, which
-in BOB plays typically means 3 is the SCREENER (not the cutter). The visual
-cues above match: 3 has the screen mark, 4 has the cutting arrow.
-
-Frame 2: 1 passes to 2 in the weak-side corner (dashed arrow). 4 has cut up
-through to the FT line. 3 has slipped the screen toward the basket.
-
-Correct output for this page (one entry in `plays[]`):
+Diagram 1: 1 is circled above the baseline (inbounder). A line from 3 ends in a
+bar beside the path of 4, who cuts from above the arc to the rim. 2 cuts across
+to the far block. 5 cuts to the near corner.
+Diagram 2: a line from 2 ends in a bar at the elbow. 3 cuts past that bar to the
+weak-side corner, and a dashed line runs from 1 to the end of 3's cut.
 
   plays:
     - name: "BOB - 3 Weak"
       family: BOB
       team: ATL
       season: "2018-19"
-      description: "Baseline OOB: 3 sets a cross-screen for 4 to cut to the elbow; meanwhile 2 cuts baseline to the weak-side corner as the primary inbound option."
+      description: "3 screens for 4 diving to the rim, then comes off 2's screen to the weak-side corner for the inbound pass and a shot."
       roles:
-        - {primary_action: Spotup,     description: "Inbounder; pops to weak-side perimeter after the inbound"}
-        - {primary_action: Cut,         description: "Baseline cut to weak-side corner; primary scoring option"}
-        - {primary_action: PRRollMan,   description: "Sets cross-screen for 4 inside the paint, then slips toward the rim"}
-        - {primary_action: OffScreen,   description: "Cuts off 3's screen up to the elbow / FT-line area"}
-        - {primary_action: Spotup,      description: "Strong-side spacer / outlet"}
-      shooters: [2, 4, 3]
+        - {primary_action: Spotup,     description: "Inbounds from the baseline and hits 3 in the weak-side corner"}
+        - {primary_action: PRRollMan,  description: "Clears to the weak-side block, then screens for 3"}
+        - {primary_action: OffScreen,  description: "Screens for 4, then comes off 2's screen to the weak-side corner"}
+        - {primary_action: Cut,        description: "Dives to the rim off 3's screen"}
+        - {primary_action: Spotup,     description: "Clears to the strong-side corner"}
+      shooters: [3, 4]
       frames:
         - frame: 1
-          description: "Setup; 3 screens for 4 cutting up; 2 cuts baseline to weak-side corner"
+          description: "3 screens for 4 diving to the rim; 2 clears across; 5 goes to the corner"
           players:
-            - {role: 1, x: 94, y: 32}
-            - {role: 2, x: 84, y: 30}
-            - {role: 3, x: 80, y: 25}
-            - {role: 4, x: 76, y: 22}
-            - {role: 5, x: 84, y: 20}
+            - {role: 1, x: 96.8, y: 35.3}
+            - {role: 2, x: 86.4, y: 34.7}
+            - {role: 3, x: 72.4, y: 25.0}
+            - {role: 4, x: 62.4, y: 24.9}
+            - {role: 5, x: 82.3, y: 34.8}
           actions:
             - {actor_role: 3, type: screen_for, target_role: 4}
-            - {actor_role: 4, type: cut,        to_x: 80, to_y: 25}
-            - {actor_role: 2, type: cut,        to_x: 90, to_y: 5}
+            - {actor_role: 4, type: cut, to_x: 82.6, to_y: 29.9}
+            - {actor_role: 2, type: cut, to_x: 88.8, to_y: 11.7}
+            - {actor_role: 5, type: cut, to_x: 86.1, to_y: 49.2}
         - frame: 2
-          description: "Inbound pass to 2 in corner"
+          description: "2 screens for 3, who takes the inbound pass in the weak-side corner"
           players:
-            - {role: 1, x: 94, y: 32}
-            - {role: 2, x: 90, y: 5}
-            - {role: 3, x: 86, y: 25}
-            - {role: 4, x: 80, y: 25}
-            - {role: 5, x: 92, y: 25}
+            - {role: 1, x: 96.8, y: 35.3}
+            - {role: 2, x: 88.4, y: 13.3}
+            - {role: 3, x: 69.4, y: 29.4}
+            - {role: 4, x: 86.2, y: 30.9}
+            - {role: 5, x: 85.4, y: 47.4}
           actions:
-            - {actor_role: 1, type: pass_to_role, target_role: 2}
-
-Note how the action `{actor_role: 3, type: screen_for, target_role: 4}` matches
-the visual cues (3 has the T mark, 4 has the cutting arrow) AND the play-name
-convention (3 is the named initiator, screening for 4). The whole play sits
-inside the page-level `plays:` list.
+            - {actor_role: 2, type: screen_for, target_role: 3}
+            - {actor_role: 3, type: cut, to_x: 87.7, to_y: 6.0}
+            - {actor_role: 1, type: pass_to_role, target_role: 3}
 
 # Worked example 2 — Lakers-style page with caption (use the caption verbatim)
 
@@ -387,9 +355,9 @@ Page banner: "2022-23 Lakers Playbook / Half Court Sets"
 Title above diagram: "Horns Clearout (1/1)" → strip "(1/1)" suffix; play name is "Horns Clearout".
 Sub-banner under title: "Horns" (a play family / set name within the team's terminology).
 Single diagram. Players 4 and 3 in the corners (top of diagram = baseline).
-Players 2 and 5 at the elbows. Player 1 at top of key with the ball.
-Movement arrows: 1 dribbles up to attack. 2 has an arrow toward the weak-side
-wing. 5 has a screen mark and a small action toward 3.
+Players 2 and 5 at the elbows. Player 1 has the ball on the left, above the arc.
+Marks: 1 dribbles to the rim. 2 cuts to the far wing. A line from 5 ends in a bar
+next to 3.
 
 Caption below the diagram (treat as ground truth):
 - "2 clears to the weak side wing."
@@ -415,15 +383,15 @@ Correct output for this page (one entry in `plays[]`):
         - frame: 1
           description: "1 attacks; 2 clears weak side; 5 dummy-screens for 3"
           players:
-            - {role: 1, x: 65, y: 25}
-            - {role: 2, x: 80, y: 28}
-            - {role: 3, x: 90, y: 45}
-            - {role: 4, x: 90, y: 5}
-            - {role: 5, x: 80, y: 22}
+            - {role: 1, x: 62, y: 15}
+            - {role: 2, x: 75, y: 18}
+            - {role: 3, x: 88, y: 49}
+            - {role: 4, x: 88, y: 1}
+            - {role: 5, x: 75, y: 33}
           actions:
-            - {actor_role: 1, type: dribble_to,  to_x: 75, to_y: 25}
+            - {actor_role: 1, type: dribble_to,  to_x: 86, to_y: 23}
             - {actor_role: 5, type: screen_for,  target_role: 3}
-            - {actor_role: 2, type: cut,         to_x: 75, to_y: 40}
+            - {actor_role: 2, type: cut,         to_x: 77, to_y: 48}
 
 Notice three things this example demonstrates:
 1. The caption is quoted (condensed) into the `description` field.
@@ -449,7 +417,6 @@ output them as TWO entries in `plays[]`:
 # Final reminders
 - Output the FULL `ExtractedPage` object containing a `plays` list (0, 1, or many entries).
 - For each play: include every role 1-5 in every frame's `players` list — never omit a role.
-- Coordinates are estimates: precise pixel-perfection isn't required, but RELATIVE positions must match the diagram (corners near baselines, top-of-key away from baseline).
 - For empty pages (TOC, title, blank), simply return `plays: []`.
 """
 
@@ -462,7 +429,7 @@ SYSTEM_PROMPT = SYSTEM_PROMPT_TEMPLATE.replace("__GLOSSARY_BODY__", _GLOSSARY)
 # Anthropic call
 # ---------------------------------------------------------------------------
 
-def _build_user_message(page_image_b64: str, page_number: int) -> dict:
+def _build_user_message(page_image_b64: str, page_number: int, season: str) -> dict:
     return {
         "role": "user",
         "content": [
@@ -477,35 +444,39 @@ def _build_user_message(page_image_b64: str, page_number: int) -> dict:
             {
                 "type": "text",
                 "text": (
-                    f"Extract the play on this page. Page number: {page_number}. "
-                    f"Season: 2018-19. Output the structured object."
+                    f"Extract every play on this page. Page number: {page_number}. "
+                    f"Season: {season}. Output the structured object."
                 ),
             },
         ],
     }
 
 
+class ExtractionStopped(RuntimeError):
+    """Claude ended the response before giving a complete, schema-valid answer."""
+
+
 def extract_one_page(
     client,
     page_image_b64: str,
     page_number: int,
-    model: str = "claude-opus-4-7",
-    max_tokens: int = 8000,
+    season: str,
+    model: str = DEFAULT_MODEL,
+    effort: str = "medium",
+    max_tokens: int = 16000,
 ) -> tuple[ExtractedPage, dict]:
     """
-    Send one page image to Claude. Returns (parsed_page, usage_dict). The
-    parsed_page may contain 0 plays (TOC/title), 1 play (typical 2018-19),
-    or many (Lakers).
+    Send one page image to Claude. Returns (parsed_page, usage_dict). The page
+    may contain 0 plays (contents, title), 1 play (typical 2018-19) or several
+    (Lakers).
 
-    `max_tokens` defaults to 8000 since multi-play pages can produce 6+ plays
-    that need to fit in the output.
+    `max_tokens` also has to cover the model's thinking, which is always on for
+    Opus 5.6 and is billed as output. `effort` controls how much it thinks.
     """
     response = client.messages.parse(
         model=model,
         max_tokens=max_tokens,
-        # Block-level cache_control: caches the system prompt across every
-        # page call. Top-level `cache_control` is only on messages.create();
-        # parse() needs the explicit typed block form.
+        # Caches the long system prompt across every page of the run.
         system=[
             {
                 "type":          "text",
@@ -513,9 +484,13 @@ def extract_one_page(
                 "cache_control": {"type": "ephemeral"},
             }
         ],
-        messages=[_build_user_message(page_image_b64, page_number)],
+        messages=[_build_user_message(page_image_b64, page_number, season)],
+        output_config={"effort": effort},
         output_format=ExtractedPage,
     )
+    # Refusals, truncation and schema failures all arrive as a normal HTTP 200.
+    if response.stop_reason != "end_turn" or response.parsed_output is None:
+        raise ExtractionStopped(f"stop_reason={response.stop_reason}")
 
     usage = {
         "input_tokens":               response.usage.input_tokens,
@@ -720,7 +695,10 @@ def main() -> None:
     parser.add_argument("--pdf",     required=True, help="Path to the playbook PDF")
     parser.add_argument("--pages",   default="all",
                         help="Page range, e.g. '1-50' or '1,3,5-9' or 'all' (default)")
-    parser.add_argument("--model",   default="claude-opus-4-7")
+    parser.add_argument("--season",  required=True, help="Season printed on the playbook, e.g. 2018-19")
+    parser.add_argument("--model",   default=DEFAULT_MODEL)
+    parser.add_argument("--effort",  default="medium", choices=("low", "medium", "high", "xhigh", "max"),
+                        help="How hard Claude thinks per page (default medium)")
     parser.add_argument("--dpi",     type=int, default=150,
                         help="Render DPI for page images (default 150)")
     parser.add_argument("--resume",  action="store_true",
@@ -778,7 +756,8 @@ def main() -> None:
 
         try:
             page, usage = extract_one_page(
-                client, b64, page_number, model=args.model,
+                client, b64, page_number, args.season,
+                model=args.model, effort=args.effort,
             )
         except Exception as exc:
             logger.error("API error on page %d: %s", page_number, exc)
