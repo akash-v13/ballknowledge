@@ -35,7 +35,6 @@ from ingestion.derive_possessions import (
     _classify_play_type,
     _is_last_ft,
     derive_game_possessions,
-    attach_lineup_keys,
     derive_for_game as derive_possessions_for_game,
 )
 from ingestion.utils import make_lineup_key
@@ -101,7 +100,7 @@ def seed_minimal(conn, game_id="0022300001"):
     for pid in (*HOME_STARTERS, *HOME_BENCH, *AWAY_STARTERS, *AWAY_BENCH):
         upsert_player(conn, {
             "player_id": pid,
-            "first_name": f"Test",
+            "first_name": "Test",
             "last_name":  f"Player{pid}",
             "is_active":  1,
             "height_in":  78,

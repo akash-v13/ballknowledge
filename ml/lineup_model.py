@@ -25,7 +25,6 @@ import pickle
 import sys
 from typing import Optional
 
-import numpy as np
 import pandas as pd
 from sklearn.model_selection import KFold, RandomizedSearchCV, cross_val_score
 from sklearn.pipeline import Pipeline
@@ -136,7 +135,7 @@ class LineupModel:
                 objective="reg:squarederror",
                 random_state=self.random_state,
                 verbosity=0,
-                n_jobs=-1,
+                n_jobs=1,   # the search below already uses every core; both at once is ~10x slower
             )),
         ])
 

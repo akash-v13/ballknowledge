@@ -4,11 +4,9 @@ All ingestion scripts import from here.
 """
 
 import sqlite3
-import json
 import logging
 import pathlib
 from contextlib import contextmanager
-from typing import Any
 
 logger = logging.getLogger(__name__)
 

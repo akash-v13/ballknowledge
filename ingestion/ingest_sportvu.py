@@ -18,7 +18,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 
 from db.database import get_connection, init_db, insert_tracking_moments, upsert_game
-from ingestion.utils import Checkpoint, rate_limited_call
+from ingestion.utils import Checkpoint
 
 logging.basicConfig(
     level=logging.INFO,

@@ -2,7 +2,6 @@
 
 import json
 import pathlib
-import sqlite3
 import sys
 import tempfile
 import unittest
@@ -10,18 +9,16 @@ import unittest
 ROOT = pathlib.Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
 
-import yaml
 
 from db.database import (
     get_connection, init_db,
     upsert_team, upsert_player, upsert_synergy_row, upsert_play,
 )
 from ingestion.load_plays import (
-    validate_play, load_yaml_file, load_directory,
+    validate_play, load_directory,
 )
 from ml.play_probability import (
-    PlayProbabilityEstimator, load_play_from_db, list_plays,
-    LEAGUE_DEFAULT_PPP,
+    PlayProbabilityEstimator, load_play_from_db, LEAGUE_DEFAULT_PPP,
 )
 
 
@@ -333,7 +330,6 @@ class TestShotZoneTier(unittest.TestCase):
                 "loc_x": 0.0, "loc_y": 240.0,
                 "made_flag": 1 if i < n_made else 0,
             })
-        from db.database import replace_shot_charts
         # We need additive inserts across multiple test calls — do them inline.
         self.conn.executemany("""
             INSERT INTO shot_charts
