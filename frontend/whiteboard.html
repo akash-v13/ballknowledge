@@ -277,7 +277,13 @@
       <div class="body" style="grid-template-columns:1fr 200px;">
         <div class="court-col">
           <div class="court-frame">
-            <svg id="play-court" viewBox="0 0 520 276.6" xmlns="http://www.w3.org/2000/svg"></svg>
+            <svg id="play-court" viewBox="-60 -70 620 560" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div style="padding:6px 14px;font-size:10px;color:var(--color-text-tertiary);">
+            <span style="color:#5BA3E8;">→</span> cut &nbsp; <span style="color:#E0A04A;">〰</span> dribble &nbsp;
+            <span style="color:#35B98D;">⇢</span> pass &nbsp; <span style="color:#C9C7BE;">⊣</span> screen &nbsp;
+            <span style="color:#E0A04A;">‖</span> handoff &nbsp; <span style="color:#E0A04A;">◯</span> has the ball &nbsp;
+            <span style="color:#378ADD;">●</span> shooter
           </div>
           <div class="play-label-row">
             <span class="pl-badge" id="np-ppp-badge" style="background:#FFEFD5;color:#8B4500;">ppp —</span>
@@ -507,10 +513,14 @@ function renderPlayPicker(){
   const hint  = filtered.length > MAX_RENDER
     ? `<option disabled>— showing first ${MAX_RENDER}; narrow with filters or search —</option>`
     : '';
+  // A team can have two plays with one name. Tell them apart by page.
+  const times = {};
+  for (const p of ALL_PLAYS) times[`${p.team}|${p.season}|${p.name}`] = (times[`${p.team}|${p.season}|${p.name}`] || 0) + 1;
+  const page = p => times[`${p.team}|${p.season}|${p.name}`] > 1 ? ` (p. ${p.source_page})` : '';
   picker.innerHTML = '<option value="">— pick a play —</option>'
     + hint
     + shown.map(p =>
-        `<option value="${p.play_id}">${p.team || '?'} · ${p.family || '?'} · ${p.name}</option>`
+        `<option value="${p.play_id}">${p.team || '?'} · ${p.family || '?'} · ${escapeHtml(p.name)}${page(p)}</option>`
       ).join('');
 }
 
@@ -539,7 +549,7 @@ async function loadPlaysList(){
 async function loadPlayDetail(playId){
   if (!playId) {
     CURRENT_PLAY = null; CURRENT_FRAME_IDX = 0;
-    drawCourtBase(document.getElementById('play-court'));
+    renderPlayFrame();
     document.getElementById('np-title').textContent = 'Pick a play';
     document.getElementById('np-subtitle').textContent = '';
     document.getElementById('np-frame-label').textContent = 'frame —';
@@ -558,72 +568,125 @@ async function loadPlayDetail(playId){
     document.getElementById('np-subtitle').textContent =
       `${CURRENT_PLAY.team} · ${CURRENT_PLAY.family} · ${CURRENT_PLAY.season}`;
     renderPlayFrame();
+    renderRoles();
   } catch (err) {
     document.getElementById('np-title').textContent = `error: ${err.message}`;
   }
 }
 
+// Named plays are drawn the way the book prints them: basket at the top, left on
+// the left. The words in each play ("left corner") only make sense that way round.
+const PF = 10;                                   // pixels per foot
+const SPOT_R = 14;                               // radius of a player's circle
+const toPage = p => [p.y * PF, (94 - p.x) * PF];
+const MARK = { cut:'#5BA3E8', dribble_to:'#E0A04A', pass_to_role:'#35B98D', handoff_to:'#E0A04A', screen_for:'#C9C7BE' };
+
+function drawPlayCourt(svg, deepest){
+  const bottom = (94 - deepest) * PF, line = 'fill="none" stroke="var(--color-border-secondary)" stroke-width="1.5"';
+  // Room round the edge for inbounders, who stand out of bounds.
+  svg.setAttribute('viewBox', `-60 -70 ${50 * PF + 120} ${bottom + 90}`);
+  const heads = Object.entries(MARK).map(([type, colour]) =>
+    `<marker id="head-${type}" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M1,1 L8,4.5 L1,8 Z" fill="${colour}"/></marker>`).join('');
+  svg.innerHTML = `<defs>${heads}</defs>
+    <rect x="0" y="0" width="${50 * PF}" height="${bottom}" fill="#C8881A" fill-opacity="0.06" stroke="var(--color-text-tertiary)" stroke-width="2"/>
+    <rect x="${17 * PF}" y="0" width="${16 * PF}" height="${19 * PF}" ${line}/>
+    <circle cx="${25 * PF}" cy="${19 * PF}" r="${6 * PF}" ${line}/>
+    <path d="M${3 * PF} 0 V${14 * PF} A${23.75 * PF} ${23.75 * PF} 0 0 0 ${47 * PF} ${14 * PF} V0" ${line}/>
+    <line x1="${22 * PF}" y1="${4 * PF}" x2="${28 * PF}" y2="${4 * PF}" stroke="var(--color-text-tertiary)" stroke-width="2"/>
+    <circle cx="${25 * PF}" cy="${5.25 * PF}" r="${0.75 * PF}" fill="none" stroke="#BA7517" stroke-width="2"/>
+    ${deepest < 47 ? `<line x1="0" y1="${47 * PF}" x2="${50 * PF}" y2="${47 * PF}" ${line}/>` : ''}`;
+}
+
+// A smooth line through the points, as many short steps. TIGHT keeps sharp turns sharp.
+const TIGHT = 0.33;
+function smoothLine(points){
+  if (points.length === 2) points = [points[0], points[0].map((v, k) => (v + points[1][k]) / 2), points[1]];
+  const out = [points[0]];
+  for (let i = 0; i < points.length - 1; i++) {
+    const [a, b, c, d] = [points[i - 1] || points[i], points[i], points[i + 1], points[i + 2] || points[i + 1]];
+    for (let n = 1; n <= 16; n++) {
+      const t = n / 16;
+      out.push([0, 1].map(k => (2 * t ** 3 - 3 * t * t + 1) * b[k] + (3 * t * t - 2 * t ** 3) * c[k]
+        + (t ** 3 - 2 * t * t + t) * TIGHT * (c[k] - a[k]) + (t ** 3 - t * t) * TIGHT * (d[k] - b[k])));
+    }
+  }
+  return out;
+}
+
+// Turn a line into the wave the book uses for a dribble. Straight at the tip, so
+// the arrowhead points the right way.
+function waveLine(line){
+  const steps = [0];
+  for (let i = 1; i < line.length; i++) steps.push(steps[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+  const total = steps[steps.length - 1], out = [];
+  for (let s = 0, i = 1; s < total - 12; s += 2) {
+    while (steps[i] < s) i++;
+    const [p, q] = [line[i - 1], line[i]], len = steps[i] - steps[i - 1] || 1, t = (s - steps[i - 1]) / len;
+    const [dx, dy] = [(q[0] - p[0]) / len, (q[1] - p[1]) / len], off = 4 * Math.sin(s / 2.6);
+    out.push([p[0] + (q[0] - p[0]) * t - dy * off, p[1] + (q[1] - p[1]) * t + dx * off]);
+  }
+  return [...out, line[line.length - 1]];
+}
+
+function drawAction(act, start, clear){
+  const colour = MARK[act.type], end = toPage({ x: act.to_x, y: act.to_y });
+  if (act.type === 'handoff_to') {                // two ticks across the exchange
+    return [-4, 4].map(o => `<line x1="${end[0] + o}" y1="${end[1] - 9}" x2="${end[0] + o}" y2="${end[1] + 9}" stroke="${colour}" stroke-width="2.5"/>`).join('');
+  }
+  let line = smoothLine([start, ...(act.via || []).map(([x, y]) => toPage({ x, y })), end]);
+  // Start at the edge of the player's circle, not under the number.
+  if (clear) while (line.length > 2 && Math.hypot(line[0][0] - start[0], line[0][1] - start[1]) < SPOT_R + 2) line.shift();
+  const before = line[Math.max(0, line.length - 4)];
+  if (act.type === 'dribble_to') line = waveLine(line);
+  const d = 'M' + line.map(q => q.map(v => v.toFixed(1)).join(',')).join(' L');
+  const path = `<path d="${d}" fill="none" stroke="${colour}" stroke-width="2.2" ${act.type === 'pass_to_role' ? 'stroke-dasharray="7,5"' : ''} ${act.type === 'screen_for' ? '' : `marker-end="url(#head-${act.type})"`}/>`;
+  if (act.type !== 'screen_for') return path;
+  const len = Math.hypot(end[0] - before[0], end[1] - before[1]) || 1;
+  const [nx, ny] = [-(end[1] - before[1]) / len * 11, (end[0] - before[0]) / len * 11];
+  return path + `<line x1="${end[0] - nx}" y1="${end[1] - ny}" x2="${end[0] + nx}" y2="${end[1] + ny}" stroke="${colour}" stroke-width="4"/>`;
+}
+
 function renderPlayFrame(){
   const svg = document.getElementById('play-court');
-  drawCourtBase(svg);
-  if (!CURRENT_PLAY || !CURRENT_PLAY.frames || !CURRENT_PLAY.frames.length) return;
+  const frames = CURRENT_PLAY ? CURRENT_PLAY.frames : [];
+  // Full-court plays need more floor. Keep it the same for every frame of a play.
+  drawPlayCourt(svg, Math.min(47, ...frames.flatMap(f => f.players.map(p => p.x - 2))));
+  if (!frames.length) return;
 
-  const idx   = CURRENT_FRAME_IDX;
-  const total = CURRENT_PLAY.frames.length;
-  const frame = CURRENT_PLAY.frames[idx];
-
+  const idx = CURRENT_FRAME_IDX, total = frames.length, frame = frames[idx];
   document.getElementById('np-frame-label').textContent = `frame ${idx + 1} / ${total}`;
   document.getElementById('np-frame-prev').disabled = (idx === 0);
   document.getElementById('np-frame-next').disabled = (idx === total - 1);
+  if (frame.description) document.getElementById('np-description').textContent = frame.description;
 
-  if (frame.description) {
-    document.getElementById('np-description').textContent = frame.description;
-  }
-
-  // Render players: numbered circles at their court coords, color by shooter status.
-  const shooters = new Set(CURRENT_PLAY.shooters || []);
-  const playerEl = document.getElementById('players');  // not used here, we draw in the SVG directly
-  const players = frame.players || [];
-  for (const p of players) {
-    const cx = sx(p.x), cy = sy(p.y);
-    const isShooter = shooters.has(p.role);
-    const r = isShooter ? ROLE.primary : ROLE.spacer;
-    const action = (CURRENT_PLAY.role_actions && CURRENT_PLAY.role_actions[p.role])
-      ? CURRENT_PLAY.role_actions[p.role].primary_action : '';
-    svg.innerHTML += `
-      <circle cx="${cx}" cy="${cy}" r="17" fill="${r.fill}" stroke="${r.stroke}" stroke-width="1.5"/>
-      <text x="${cx}" y="${cy + 0.5}" text-anchor="middle" dominant-baseline="middle"
-            font-size="10" font-weight="600" fill="${r.text}" font-family="var(--font-mono)">${p.role}</text>
-      <text x="${cx}" y="${cy + 26}" text-anchor="middle"
-            font-size="8" fill="var(--color-text-secondary)" font-family="var(--font-sans)">${action}</text>`;
-  }
-
-  // Render actions: arrows + screens + passes
-  for (const act of (frame.actions || [])) {
-    const actor = players.find(p => p.role === act.actor_role);
-    if (!actor) continue;
-    const ax = sx(actor.x), ay = sy(actor.y);
-
-    if (act.type === 'cut' || act.type === 'dribble_to') {
-      const tx = sx(act.to_x), ty = sy(act.to_y);
-      const stroke = act.type === 'dribble_to' ? '#BA7517' : '#378ADD';
-      svg.innerHTML += `<line x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}" stroke="${stroke}" stroke-width="1.6" marker-end="url(#arr)" opacity="0.75"/>`;
-    } else if (act.type === 'pass_to_role' || act.type === 'handoff_to') {
-      const target = players.find(p => p.role === act.target_role);
-      if (target) {
-        const tx = sx(target.x), ty = sy(target.y);
-        const dash = act.type === 'pass_to_role' ? '5,3' : '2,2';
-        svg.innerHTML += `<line x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}" stroke="#1D9E75" stroke-width="1.4" stroke-dasharray="${dash}" marker-end="url(#arr2)" opacity="0.7"/>`;
-      }
-    } else if (act.type === 'screen_for') {
-      const target = players.find(p => p.role === act.target_role);
-      if (target) {
-        const tx = sx(target.x), ty = sy(target.y);
-        // small "T" perpendicular cap at the actor's spot, line to target
-        svg.innerHTML += `<line x1="${ax}" y1="${ay}" x2="${tx}" y2="${ty}" stroke="#888780" stroke-width="1.4" stroke-dasharray="3,3" opacity="0.6"/>`;
-      }
+  // Actions are listed in playing order, so each one starts where the player's last one ended.
+  const where = Object.fromEntries(frame.players.map(p => [p.role, toPage(p)])), moved = new Set();
+  let marks = '';
+  for (const act of frame.actions) {
+    marks += drawAction(act, where[act.actor_role], !moved.has(act.actor_role));
+    if (['cut', 'dribble_to', 'screen_for'].includes(act.type)) {
+      where[act.actor_role] = toPage({ x: act.to_x, y: act.to_y });
+      moved.add(act.actor_role);
     }
   }
+  const shooters = new Set(CURRENT_PLAY.shooters);
+  const spots = frame.players.map(p => {
+    const [cx, cy] = toPage(p), r = shooters.has(p.role) ? ROLE.primary : ROLE.spacer;
+    const ball = frame.ball === p.role ? `<circle cx="${cx}" cy="${cy}" r="${SPOT_R + 4}" fill="none" stroke="#E0A04A" stroke-width="3"/>` : '';
+    return `${ball}<circle cx="${cx}" cy="${cy}" r="${SPOT_R}" fill="${r.fill}" stroke="${r.stroke}" stroke-width="1.5"/>
+      <text x="${cx}" y="${cy + 0.5}" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="700" fill="${r.text}" font-family="var(--font-mono)">${p.role}</text>`;
+  }).join('');
+  svg.innerHTML += marks + spots;
+}
+
+// What each player does, shown until a probability replaces it.
+function renderRoles(){
+  document.getElementById('np-breakdown').innerHTML = Object.entries(CURRENT_PLAY.role_actions).map(([role, info]) => `
+    <div style="padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);">
+      <b style="color:var(--color-text-primary);">${role}</b>
+      <span style="font-family:var(--font-mono);font-size:10px;">${escapeHtml(info.primary_action)}${CURRENT_PLAY.shooters.includes(+role) ? ' · shooter' : ''}</span>
+      <div>${escapeHtml(info.description || '')}</div>
+    </div>`).join('');
 }
 
 function stepFrame(delta){
@@ -738,7 +801,7 @@ document.getElementById('playSearch').addEventListener('input', () => {
   _searchTimer = setTimeout(() => { renderPlayPicker(); }, 120);
 });
 loadPlaysList();
-drawCourtBase(document.getElementById('play-court'));
+renderPlayFrame();
 
 // =====================================================================
 // Lineup builder — typeahead picker that fills 5 slots and writes the

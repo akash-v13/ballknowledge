@@ -219,8 +219,9 @@ class RoleAction(BaseModel):
 class PlayFrame(BaseModel):
     frame:       int
     description: Optional[str] = None
+    ball:        Optional[int] = None    # role holding the ball as the frame starts
     players:     list[dict]    # [{role, x, y}]
-    actions:     list[dict]    # heterogeneous; left as dicts for now
+    actions:     list[dict]    # {actor_role, type, to_x, to_y}, plus target_role and via (bends)
 
 
 class PlayDetail(PlaySummary):
