@@ -18,7 +18,6 @@ Each recommendation includes a whiteboard_instructions dict — structured
 player position/movement data that feeds directly into the diagram engine.
 """
 
-import json
 import logging
 import pathlib
 import pickle
@@ -301,7 +300,7 @@ class PlayRecommender:
                 action = self._secondary_action(play_type, p_pos)
             else:
                 role   = "spacer"
-                action = "Space the floor in the corner"
+                action = "Space the floor"
 
             roles.append(PlayerRole(
                 player_id=player_id,
@@ -373,22 +372,24 @@ class PlayRecommender:
     ) -> dict:
         """
         Build structured whiteboard data consumed by the diagram engine.
-        Court coordinates are in feet (origin at corner, 94×50 court).
+        Court coordinates are in feet (94 x 50; x=94 is the attacking baseline).
         Positions here are canonical starting positions — the diagram engine
         renders movement arrows from these.
         """
         # Canonical starting positions per role (right-side half-court)
         role_positions: dict[str, tuple[float, float]] = {
-            "primary":   (78.0, 25.0),   # top of key
-            "secondary": (68.0, 25.0),   # high post / elbow
-            "spacer":    (65.0, 42.0),   # wing / corner
+            "primary":   (62.0, 25.0),   # above the arc (its top is x=65)
+            "secondary": (73.0, 32.0),   # elbow (free-throw line is x=75)
+            "spacer":    (68.0,  8.0),   # wing
         }
 
-        # For 3 spacers we spread them: left corner, right corner, weak-side wing
+        # Play types with no secondary player have four spacers, so there must be
+        # four spots or two players are drawn on top of each other.
         spacer_positions = [
-            (65.0, 42.0),   # left corner
-            (65.0,  8.0),   # right corner
-            (72.0, 40.0),   # left wing
+            (90.0,  3.0),   # left corner
+            (90.0, 47.0),   # right corner
+            (68.0,  8.0),   # left wing
+            (68.0, 42.0),   # right wing
         ]
         spacer_idx = 0
 
@@ -415,7 +416,7 @@ class PlayRecommender:
             "play_type":   play_type,
             "diagram_key": PLAY_TYPE_META[play_type]["diagram_key"],
             "players":     players_out,
-            "ball_start":  {"x": 78.0, "y": 25.0},
+            "ball_start":  dict(zip(("x", "y"), role_positions["primary"])),
         }
 
     # -----------------------------------------------------------------------

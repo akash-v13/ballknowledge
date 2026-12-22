@@ -25,9 +25,8 @@ sys.path.insert(0, str(ROOT))
 
 from db.database import (
     init_db, get_connection,
-    upsert_team, upsert_player, upsert_game,
-    upsert_lineup_stat, upsert_synergy_row,
-    upsert_pass_row, upsert_player_season_stat,
+    upsert_team, upsert_player, upsert_lineup_stat, upsert_synergy_row,
+    upsert_player_season_stat,
 )
 from ml.features import FeatureStore, PLAYER_FEATURE_COLS, SYNERGY_PLAY_TYPES, AGGS
 from ml.lineup_model import LineupModel
@@ -422,6 +421,12 @@ class TestPlayRecommender(unittest.TestCase):
         recs = self.rec.recommend(LINEUP_A, top_n=1)
         wb = recs[0].whiteboard_instructions
         self.assertEqual(len(wb["players"]), 5)
+
+    def test_whiteboard_players_never_share_a_spot(self):
+        """Play types with no secondary player have four spacers to place."""
+        for rec in self.rec.recommend(LINEUP_A, top_n=11):
+            spots = [(p["court_x"], p["court_y"]) for p in rec.whiteboard_instructions["players"]]
+            self.assertEqual(len(set(spots)), 5, rec.play_type)
 
     def test_whiteboard_players_have_court_coords(self):
         recs = self.rec.recommend(LINEUP_A, top_n=1)

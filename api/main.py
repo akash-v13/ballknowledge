@@ -8,6 +8,7 @@ Run locally:
 Endpoints overview:
     GET  /                     (the whiteboard frontend)
     GET  /health
+    GET  /seasons
     GET  /teams
     GET  /teams/{team_id}/roster?season=
     GET  /players?search=&limit=

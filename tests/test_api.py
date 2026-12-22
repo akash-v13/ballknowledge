@@ -4,7 +4,6 @@ Uses the FastAPI TestClient. Patches `get_connection` across every module
 that imported it so the live DB is never touched.
 """
 
-import json
 import pathlib
 import sys
 import tempfile
@@ -20,8 +19,7 @@ import ml.play_recommender as pm
 import api.deps as deps_mod
 from db.database import (
     init_db, get_connection,
-    upsert_team, upsert_player, upsert_game, insert_pbp_rows,
-    upsert_synergy_row, upsert_player_season_stat,
+    upsert_team, upsert_player, upsert_game, upsert_synergy_row, upsert_player_season_stat,
     replace_possession_events, replace_shot_charts, replace_player_matchups,
 )
 from ingestion.utils import make_lineup_key
@@ -188,6 +186,22 @@ class TestHealth(ApiTestBase):
 
 
 class TestReference(ApiTestBase):
+    def test_seasons_newest_first(self):
+        """The page starts on the first one."""
+        self.assertEqual(self.client.get("/seasons").json(), [SEASON])
+        row = {
+            "player_id": 1001, "team_id": HOME, "season": "2025-26",
+            "play_type": "Cut", "type_grouping": "offensive", "poss_pg": 5.0,
+            "ppp": 1.0, "efg_pct": 0.5, "fg_pct": 0.5, "tov_pct": 0.1, "percentile": 50.0,
+        }
+        upsert_synergy_row(self.conn, row)
+        self.conn.commit()
+        try:
+            self.assertEqual(self.client.get("/seasons").json(), ["2025-26", SEASON])
+        finally:
+            self.conn.execute("DELETE FROM synergy_play_types WHERE season = '2025-26'")
+            self.conn.commit()
+
     def test_list_teams(self):
         r = self.client.get("/teams")
         self.assertEqual(r.status_code, 200)
