@@ -16,7 +16,6 @@ import logging
 import pathlib
 import sqlite3
 import sys
-from typing import Any
 
 import yaml
 
@@ -41,6 +40,13 @@ VALID_FAMILIES = ("BOB", "SLOB", "HC", "ATO", "EOG", "PRESS")
 # ---------------------------------------------------------------------------
 # Validation
 # ---------------------------------------------------------------------------
+
+def _on_court(x, y) -> bool:
+    """True for a spot on the 94 x 50 ft court, allowing a few feet of overhang
+    because inbounders stand just out of bounds."""
+    numbers = isinstance(x, (int, float)) and isinstance(y, (int, float))
+    return numbers and -6 <= x <= 100 and -6 <= y <= 56
+
 
 def validate_play(play: dict, source: pathlib.Path) -> list[str]:
     """Return a list of validation error messages; empty list = valid."""
@@ -92,6 +98,11 @@ def validate_play(play: dict, source: pathlib.Path) -> list[str]:
                 errors.append(
                     f"frame {i + 1}: must place all 5 roles, got {roles_in_frame}"
                 )
+            spots = [(p.get("x"), p.get("y")) for p in players]
+            spots += [(a["to_x"], a.get("to_y")) for a in frame.get("actions") or [] if "to_x" in a]
+            for x, y in spots:
+                if not _on_court(x, y):
+                    errors.append(f"frame {i + 1}: ({x}, {y}) is off the court")
 
     return errors
 
