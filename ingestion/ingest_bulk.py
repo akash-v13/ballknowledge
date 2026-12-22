@@ -27,7 +27,6 @@ Run
 
 import argparse
 import csv
-import json
 import logging
 import pathlib
 import sqlite3
@@ -111,7 +110,7 @@ def extracted_csv(dataset: str, season: str) -> Optional[pathlib.Path]:
         # Stream straight to the cache path; defend against path traversal.
         target_name = pathlib.Path(member.name).name
         member.name = target_name
-        tar.extract(member, path=cache_dir)
+        tar.extract(member, path=cache_dir, filter="data")
         actual = cache_dir / target_name
         if actual != expected_csv:
             actual.rename(expected_csv)
@@ -396,7 +395,7 @@ def ingest_pbpstats(conn: sqlite3.Connection, season: str) -> dict:
     by_game: dict[str, list[dict]] = {}
     skipped_games: set[str] = set()
 
-    for key, p in possessions.items():
+    for p in possessions.values():
         gid = p["game_id"]
         defense_tricode = p["opponent"]
         defense_team_id = tri_to_id.get(defense_tricode)
@@ -569,8 +568,7 @@ def ingest_shotdetail(conn: sqlite3.Connection, season: str) -> dict:
         tid  = _coerce_int(row.get("TEAM_ID"))
         meta = game_meta.setdefault(gid, {"htm": htm, "vtm": vtm, "date": date, "ids_by_tri": {}})
         if tid:
-            tricode = htm if (row.get("TEAM_NAME") or "") and tid not in meta["ids_by_tri"].values() else None
-            # Unreliable to infer tricode from TEAM_NAME alone; map shooter team to HTM/VTM by elimination later.
+            # TEAM_NAME alone does not give a reliable tricode, so the shooter's team is matched to HTM/VTM later.
             meta["ids_by_tri"][tid] = (row.get("TEAM_NAME") or "")
 
         pid = _coerce_int(row.get("PLAYER_ID"))

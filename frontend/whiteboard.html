@@ -78,7 +78,7 @@
     font-family:var(--font-mono);font-size:11px;">
     <label style="display:flex;flex-direction:column;gap:3px;">
       <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">API base</span>
-      <input id="apiBase" value="http://localhost:8000" style="width:180px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+      <input id="apiBase" value="" placeholder="http://localhost:8000" style="width:180px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
     </label>
     <label style="display:flex;flex-direction:column;gap:3px;">
       <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">Season</span>
@@ -193,7 +193,7 @@
     </div>
     <div class="court-col">
       <div class="court-frame">
-        <svg id="court" viewBox="0 0 520 290" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="court" viewBox="0 0 520 276.6" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
       <div class="play-label-row">
         <span class="pl-badge" id="methodBadge">synergy</span>
@@ -213,7 +213,95 @@
   </div>
 </div>
 
+  </div><!-- #whiteboard -->
+
+  <!-- ==================================================================== -->
+  <!-- Named Play panel — pick a play from the playbook library, see        -->
+  <!-- predicted PPP for the lineup above, and step through the frames.     -->
+  <!-- ==================================================================== -->
+  <div id="named-play-panel" style="margin-top:24px;">
+    <div style="
+      display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:12px 14px;
+      margin-bottom:14px;border:0.5px solid var(--color-border-tertiary);
+      border-radius:var(--border-radius-md);background:var(--color-background-primary);
+      font-family:var(--font-mono);font-size:11px;">
+      <label style="display:flex;flex-direction:column;gap:3px;">
+        <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">Team</span>
+        <select id="teamFilter" style="width:90px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+          <option value="">all</option>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:3px;">
+        <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">Family</span>
+        <select id="familyFilter" style="width:80px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+          <option value="">all</option>
+          <option value="BOB">BOB</option>
+          <option value="SLOB">SLOB</option>
+          <option value="HC">HC</option>
+          <option value="ATO">ATO</option>
+          <option value="EOG">EOG</option>
+          <option value="PRESS">PRESS</option>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:280px;">
+        <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">
+          Named play <span id="playCount" style="opacity:.55;font-weight:400;"></span>
+        </span>
+        <div style="display:flex;gap:6px;">
+          <input id="playSearch" type="search" placeholder="search name (e.g. pin down, 5 flat, horns)"
+                 style="flex:1;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+          <select id="playPicker" style="flex:1.2;min-width:180px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
+            <option value="">— loading plays… —</option>
+          </select>
+        </div>
+      </label>
+      <button id="computeBtn" onclick="computePlayProbability()" style="padding:6px 14px;font-family:inherit;font-size:11px;font-weight:500;border:0.5px solid var(--color-text-primary);border-radius:4px;background:var(--color-text-primary);color:var(--color-background-primary);cursor:pointer;">Compute probability</button>
+      <span id="playStatus" style="font-size:10px;color:var(--color-text-tertiary);"></span>
+    </div>
+
+    <div class="root">
+      <div class="header">
+        <div class="header-left">
+          <div>
+            <div class="hd-title" id="np-title">Pick a play</div>
+            <div class="hd-sub" id="np-subtitle"></div>
+          </div>
+        </div>
+        <div class="lineup-pills">
+          <button class="pill" id="np-frame-prev" onclick="stepFrame(-1)" disabled>‹ prev</button>
+          <button class="pill on" id="np-frame-label" disabled>frame —</button>
+          <button class="pill" id="np-frame-next" onclick="stepFrame(1)" disabled>next ›</button>
+        </div>
+      </div>
+
+      <div class="body" style="grid-template-columns:1fr 200px;">
+        <div class="court-col">
+          <div class="court-frame">
+            <svg id="play-court" viewBox="0 0 520 276.6" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="play-label-row">
+            <span class="pl-badge" id="np-ppp-badge" style="background:#FFEFD5;color:#8B4500;">ppp —</span>
+            <span class="pl-explain" id="np-description">Pick a play above and click <em>Compute probability</em>.</span>
+          </div>
+        </div>
+        <div class="detail-col">
+          <div class="detail-label">Role breakdown</div>
+          <div id="np-breakdown" style="padding:8px 14px;font-size:11px;color:var(--color-text-secondary);">
+            <div style="color:var(--color-text-tertiary);font-style:italic;">No probability computed yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- .page-wrap -->
+
+<!-- Must stay last: it looks up elements in both panels as soon as it runs. -->
 <script>
+// When the page is served by FastAPI, use that same server. Port 8000 is only
+// the fallback for opening the file directly from disk.
+document.getElementById('apiBase').value =
+  location.protocol.startsWith('http') ? location.origin : 'http://localhost:8000';
+
 // State — populated by /plays/recommend on Recommend click.
 let DATA = { recommendations: [], method: 'synergy', season: '' };
 let play = 0;
@@ -224,8 +312,9 @@ const ROLE = {
   spacer:    { fill:'#F1EFE8', stroke:'#888780', text:'#444441' },
 };
 
-const CW=94,CH=50,VW=520,VH=290;
-const sx=x=>(x/CW)*VW, sy=y=>(y/CH)*VH;
+// One scale for both axes, so circles are round and distances are true.
+const CW=94,CH=50,VW=520,FT=VW/CW,VH=CH*FT;
+const sx=x=>x*FT, sy=y=>y*FT;
 
 async function fetchRecommendations(){
   const apiBase = document.getElementById('apiBase').value.trim().replace(/\/$/, '');
@@ -312,10 +401,10 @@ function drawCourtBase(svg){
 <rect width="${VW}" height="${VH}" fill="none" stroke="var(--color-border-secondary)" stroke-width="1"/>
 <line x1="${sx(47)}" y1="0" x2="${sx(47)}" y2="${VH}" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
 <circle cx="${sx(47)}" cy="${sy(25)}" r="${sx(6)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
-<rect x="${sx(0)}" y="${sy(17)}" width="${sx(16)}" height="${sy(16)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
+<rect x="${sx(0)}" y="${sy(17)}" width="${sx(19)}" height="${sy(16)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
 <path d="M${sx(0)} ${sy(3)} L${sx(14)} ${sy(3)} A${sx(23.75)} ${sx(23.75)} 0 0 1 ${sx(14)} ${sy(47)} L${sx(0)} ${sy(47)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
 <circle cx="${sx(5.25)}" cy="${sy(25)}" r="4" fill="none" stroke="var(--color-border-secondary)" stroke-width="1.2"/>
-<rect x="${sx(78)}" y="${sy(17)}" width="${sx(16)}" height="${sy(16)}" fill="#378ADD" fill-opacity="0.05" stroke="#378ADD" stroke-width="1" stroke-opacity="0.3"/>
+<rect x="${sx(75)}" y="${sy(17)}" width="${sx(19)}" height="${sy(16)}" fill="#378ADD" fill-opacity="0.05" stroke="#378ADD" stroke-width="1" stroke-opacity="0.3"/>
 <path d="M${sx(94)} ${sy(3)} L${sx(80)} ${sy(3)} A${sx(23.75)} ${sx(23.75)} 0 0 0 ${sx(80)} ${sy(47)} L${sx(94)} ${sy(47)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
 <circle cx="${sx(88.75)}" cy="${sy(25)}" r="4" fill="none" stroke="#BA7517" stroke-width="1.5"/>
 <circle cx="${sx(19)}" cy="${sy(25)}" r="${sx(6)}" fill="none" stroke="var(--color-border-tertiary)" stroke-width="0.7"/>
@@ -847,88 +936,18 @@ createLineupBuilder({
   initial: [],
   optional: true,
 });
+
+// Start on the newest season that has stats. The value in the HTML is only a
+// fallback for when the server has none.
+(async () => {
+  const input = document.getElementById('seasonIn');
+  const fallback = input.value;
+  try {
+    const res = await fetch(`${location.origin}/seasons`);
+    const seasons = res.ok ? await res.json() : [];
+    if (seasons.length && input.value === fallback) input.value = seasons[0];
+  } catch (_) { /* page opened without a server: keep the fallback */ }
+})();
 </script>
-
-  </div><!-- #whiteboard -->
-
-  <!-- ==================================================================== -->
-  <!-- Named Play panel — pick a play from the playbook library, see        -->
-  <!-- predicted PPP for the lineup above, and step through the frames.     -->
-  <!-- ==================================================================== -->
-  <div id="named-play-panel" style="margin-top:24px;">
-    <div style="
-      display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:12px 14px;
-      margin-bottom:14px;border:0.5px solid var(--color-border-tertiary);
-      border-radius:var(--border-radius-md);background:var(--color-background-primary);
-      font-family:var(--font-mono);font-size:11px;">
-      <label style="display:flex;flex-direction:column;gap:3px;">
-        <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">Team</span>
-        <select id="teamFilter" style="width:90px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
-          <option value="">all</option>
-        </select>
-      </label>
-      <label style="display:flex;flex-direction:column;gap:3px;">
-        <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">Family</span>
-        <select id="familyFilter" style="width:80px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
-          <option value="">all</option>
-          <option value="BOB">BOB</option>
-          <option value="SLOB">SLOB</option>
-          <option value="HC">HC</option>
-          <option value="ATO">ATO</option>
-          <option value="EOG">EOG</option>
-          <option value="PRESS">PRESS</option>
-        </select>
-      </label>
-      <label style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:280px;">
-        <span style="color:var(--color-text-tertiary);font-size:10px;letter-spacing:.06em;text-transform:uppercase;">
-          Named play <span id="playCount" style="opacity:.55;font-weight:400;"></span>
-        </span>
-        <div style="display:flex;gap:6px;">
-          <input id="playSearch" type="search" placeholder="search name (e.g. pin down, 5 flat, horns)"
-                 style="flex:1;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
-          <select id="playPicker" style="flex:1.2;min-width:180px;padding:5px 7px;font-family:inherit;font-size:11px;border:0.5px solid var(--color-border-secondary);border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-primary);">
-            <option value="">— loading plays… —</option>
-          </select>
-        </div>
-      </label>
-      <button id="computeBtn" onclick="computePlayProbability()" style="padding:6px 14px;font-family:inherit;font-size:11px;font-weight:500;border:0.5px solid var(--color-text-primary);border-radius:4px;background:var(--color-text-primary);color:var(--color-background-primary);cursor:pointer;">Compute probability</button>
-      <span id="playStatus" style="font-size:10px;color:var(--color-text-tertiary);"></span>
-    </div>
-
-    <div class="root">
-      <div class="header">
-        <div class="header-left">
-          <div>
-            <div class="hd-title" id="np-title">Pick a play</div>
-            <div class="hd-sub" id="np-subtitle"></div>
-          </div>
-        </div>
-        <div class="lineup-pills">
-          <button class="pill" id="np-frame-prev" onclick="stepFrame(-1)" disabled>‹ prev</button>
-          <button class="pill on" id="np-frame-label" disabled>frame —</button>
-          <button class="pill" id="np-frame-next" onclick="stepFrame(1)" disabled>next ›</button>
-        </div>
-      </div>
-
-      <div class="body" style="grid-template-columns:1fr 200px;">
-        <div class="court-col">
-          <div class="court-frame">
-            <svg id="play-court" viewBox="0 0 520 290" xmlns="http://www.w3.org/2000/svg"></svg>
-          </div>
-          <div class="play-label-row">
-            <span class="pl-badge" id="np-ppp-badge" style="background:#FFEFD5;color:#8B4500;">ppp —</span>
-            <span class="pl-explain" id="np-description">Pick a play above and click <em>Compute probability</em>.</span>
-          </div>
-        </div>
-        <div class="detail-col">
-          <div class="detail-label">Role breakdown</div>
-          <div id="np-breakdown" style="padding:8px 14px;font-size:11px;color:var(--color-text-secondary);">
-            <div style="color:var(--color-text-tertiary);font-style:italic;">No probability computed yet.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div><!-- .page-wrap -->
 </body>
 </html>

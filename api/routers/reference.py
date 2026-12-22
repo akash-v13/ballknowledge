@@ -14,6 +14,19 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
+@router.get("/seasons", response_model=list[str])
+def list_seasons(conn: sqlite3.Connection = Depends(get_db)):
+    """Seasons that have play-type stats, newest first.
+
+    The page starts on the first one. A fixed default goes stale every year,
+    and a season with no data shows 0.0 PPP instead of an error.
+    """
+    rows = conn.execute(
+        "SELECT DISTINCT season FROM synergy_play_types ORDER BY season DESC"
+    ).fetchall()
+    return [r["season"] for r in rows]
+
+
 @router.get("/teams", response_model=list[Team])
 def list_teams(conn: sqlite3.Connection = Depends(get_db)):
     rows = conn.execute(

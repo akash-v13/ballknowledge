@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 from db.database import (
     get_connection, init_db, _apply_column_migrations,
-    upsert_team, upsert_player, upsert_game,
+    upsert_team, upsert_game,
 )
 import ingestion.ingest_bulk as bulk
 from ingestion.ingest_bulk import (

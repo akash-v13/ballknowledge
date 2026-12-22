@@ -4,11 +4,9 @@ All ingestion scripts import from here.
 """
 
 import sqlite3
-import json
 import logging
 import pathlib
 from contextlib import contextmanager
-from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +16,9 @@ SCHEMA_PATH = pathlib.Path(__file__).parent / "schema.sql"
 
 def get_connection(db_path: pathlib.Path = DB_PATH) -> sqlite3.Connection:
     """Return a connection with row_factory and FK enforcement on."""
-    conn = sqlite3.connect(db_path)
+    # FastAPI may open a request's connection on one thread and use it on another.
+    # That is safe here because no connection is ever used by two threads at once.
+    conn = sqlite3.connect(db_path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")

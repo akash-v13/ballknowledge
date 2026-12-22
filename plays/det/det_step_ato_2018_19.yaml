@@ -60,8 +60,8 @@ frames:
     pass
   players:
   - role: 1
-    x: 1111.0
-    y: 1111.0
+    x: 76.8
+    y: 47.4
   - role: 2
     x: 75.0
     y: 10.0

@@ -10,7 +10,6 @@ nba_api endpoints used:
 """
 
 import argparse
-import json
 import logging
 import sys
 import pathlib

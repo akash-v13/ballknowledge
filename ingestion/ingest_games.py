@@ -24,7 +24,6 @@ import logging
 import pathlib
 import sqlite3
 import sys
-from typing import Optional
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 
@@ -92,7 +91,6 @@ def ingest_team_game_log(conn, team_id: int, season: str) -> list[dict]:
 
 def _build_pbp_row(game_id: str, event: dict) -> dict:
     """Map a PlayByPlayV3 event dict to a play_by_play table row."""
-    clock_str = event.get("clock") or event.get("actionNumber") and None
     # PlayByPlayV3 uses 'clock' field in ISO 8601
     clock_raw = event.get("clock", "")
 

@@ -30,7 +30,7 @@ import logging
 import pathlib
 import sqlite3
 import sys
-from typing import Iterable, Optional
+from typing import Optional
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 

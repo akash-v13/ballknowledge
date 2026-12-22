@@ -1,0 +1,56 @@
+[project]
+name = "ballknowledge"
+version = "0.2.0"
+description = "NBA play library, exact play-diagram geometry, and lineup / play recommendations"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Data
+    "nba-api>=1.12",
+    "pandas>=3.0",
+    "numpy>=2.4",
+    "requests>=2.34",
+    "PyYAML>=6.0",
+    # Models
+    "scikit-learn>=1.8",
+    "xgboost>=3.2",
+    # API
+    "fastapi>=0.130",
+    "uvicorn[standard]>=0.40",
+    "pydantic>=2.12",
+    # Playbook PDFs
+    "pypdfium2>=5.0",
+    "Pillow>=12.0",
+]
+
+[project.optional-dependencies]
+# Only needed to read playbooks with Claude (ingestion/extract_plays.py).
+extract = ["anthropic>=1.0"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+    "httpx>=0.28",
+    "ruff>=0.14",
+    "pytest-xdist>=3.9.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["plays", "data"]
+
+[tool.ruff.lint]
+# Real mistakes only (undefined names, unused code). Style is left alone so
+# lint never forces a rewrite of working files.
+select = ["F", "E9", "B"]
+ignore = [
+    "B008",   # FastAPI's Depends() / Query() defaults are meant to be calls
+    "B023",   # small row helpers here are defined and called in the same loop pass
+    "B905",   # zip() without strict=
+]

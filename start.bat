@@ -1,6 +1,6 @@
 @echo off
-REM Double-click launcher. Hands off to start.py which runs uvicorn + opens the browser.
+REM Double-click launcher for Windows. Needs uv: https://docs.astral.sh/uv/
 cd /d "%~dp0"
-py -3.14 start.py
-REM If the server exits or errors, keep the window open so the message is readable.
+uv run start.py
+REM Keep the window open if the server stops, so the message is readable.
 pause

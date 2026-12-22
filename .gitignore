@@ -16,6 +16,7 @@ env/
 
 # Testing
 .pytest_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 
@@ -37,6 +38,8 @@ data/sportvu/*.csv
 # Generated data files
 *.json
 !package.json
+!.claude/settings.json
+.claude/settings.local.json
 
 # IDE
 .vscode/
@@ -62,7 +65,7 @@ secrets/
 data/bulk/*.tar.xz
 data/bulk/_extracted/
 
-# Playbook PDFs (potentially copyrighted, large)
+# Playbook PDFs. Two are tracked by choice (docs/decisions.md); add others only on purpose
 data/playbook/*.pdf
 
 # Extraction artifacts (raw model responses for debugging — large, regenerable)

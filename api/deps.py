@@ -7,7 +7,7 @@ from typing import Iterator, Optional
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 
-from db.database import get_connection, DB_PATH
+from db.database import get_connection
 from ml.features import FeatureStore
 from ml.lineup_model import LineupModel, MODEL_FILE
 from ml.play_recommender import PlayRecommender
