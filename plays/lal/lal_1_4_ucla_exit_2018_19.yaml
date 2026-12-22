@@ -4,114 +4,67 @@ family: HC
 team: LAL
 season: 2018-19
 source_page: 452
-description: '1-4 high alignment: 1 passes to 2 on the wing then makes a UCLA cut
-  off 4''s screen to the rim; 4 then dribbles at 2 for a handoff while 3 lifts to
-  the wing.'
+description: After a UCLA cut, 1 exits to the left corner off 5's screen. 2 dribbles off 4's screen, the ball swings
+  through 3 to 1, who feeds 5 posting.
 roles:
   1:
-    primary_action: Cut
-    description: UCLA cuts off 4's elbow screen to the basket
+    primary_action: OffScreen
+    description: Exits off 5's screen to corner, then feeds 5
   2:
-    primary_action: Handoff
-    description: Receives entry pass, then gives it up to 4 in dribble handoff sequence
+    primary_action: PRBallHandler
+    description: Dribbles off 4's screen and passes to 3
   3:
     primary_action: Spotup
-    description: Weak-side wing/corner spacer, lifts to receive pass
+    description: Lifts to the slot and relays to 1
   4:
-    primary_action: Handoff
-    description: Sets UCLA screen for 1, then dribbles at 2 for handoff/swing
+    primary_action: PRRollMan
+    description: Screens for 1, then screens for 2
   5:
-    primary_action: Spotup
-    description: Strong-side elbow spacer
+    primary_action: Postup
+    description: Screens for 1, then posts at short corner
 shooters:
-- 2
-- 3
+- 5
 - 1
 frames:
 - frame: 1
-  description: '1-4 high set: 1 has the ball at the top, 3 and 2 on the wings, 5 and
-    4 at the elbows. 1 passes to 2 and cuts off 4''s screen to the rim.'
+  description: 4 screens for 1 at the right slot; 1 passes to 2 at the right wing; 1 cuts to the right block
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 42.0
-  - role: 3
-    x: 78.0
-    y: 8.0
-  - role: 4
-    x: 78.0
-    y: 30.0
-  - role: 5
-    x: 78.0
-    y: 20.0
+  - {role: 1, x: 57.6, y: 33.2}
+  - {role: 2, x: 73.3, y: 47.7}
+  - {role: 3, x: 72.9, y: 3.2}
+  - {role: 4, x: 72.8, y: 33.3}
+  - {role: 5, x: 72.2, y: 16.8}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 69.3, to_y: 33.5}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 72.0, to_y: 46.7}
+  - {actor_role: 1, type: cut, to_x: 84.3, to_y: 33.1, via: [[73.4, 36.7]]}
+  ball: 1
 - frame: 2
-  description: 1 clears through to weak side. 2 passes to 4 who dribbles toward the
-    wing for a handoff; 3 lifts and receives a swing pass.
+  description: 5 screens for 1 at the left short corner; 4 screens for 2 at the right wing; 1 cuts to the left corner;
+    3 cuts to the left wing; 2 dribbles to the top; 2 passes to 3 at the left slot; 3 passes to 1 at the left corner
   players:
-  - role: 1
-    x: 90.0
-    y: 8.0
-  - role: 2
-    x: 78.0
-    y: 45.0
-  - role: 3
-    x: 78.0
-    y: 8.0
-  - role: 4
-    x: 75.0
-    y: 30.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 82.7, y: 33.8}
+  - {role: 2, x: 73.3, y: 47.7}
+  - {role: 3, x: 72.9, y: 3.2}
+  - {role: 4, x: 69.2, y: 33.5}
+  - {role: 5, x: 72.2, y: 16.8}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 4
-    type: dribble_to
-    to_x: 75.0
-    to_y: 15.0
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 83.8, to_y: 13.9, via: [[79.3, 12.6]]}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 71.6, to_y: 39.6}
+  - {actor_role: 1, type: cut, to_x: 81.6, to_y: 0.2, via: [[86.4, 14.9], [85.3, 7.0]]}
+  - {actor_role: 3, type: cut, to_x: 66.4, to_y: 11.9}
+  - {actor_role: 2, type: dribble_to, to_x: 67.5, to_y: 27.6, via: [[67.1, 36.1]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 3, to_x: 66.6, to_y: 12.2}
+  - {actor_role: 3, type: pass_to_role, target_role: 1, to_x: 81.3, to_y: 0.7}
+  ball: 2
 - frame: 3
-  description: 1 exits to the weak-side corner via a screen from 5; final spacing
-    has 3 on the wing with the ball, 2 in the corner, 4 on the wing, 1 lifted.
+  description: 1 passes to 5 at the left short corner
   players:
-  - role: 1
-    x: 75.0
-    y: 5.0
-  - role: 2
-    x: 85.0
-    y: 25.0
-  - role: 3
-    x: 80.0
-    y: 15.0
-  - role: 4
-    x: 80.0
-    y: 40.0
-  - role: 5
-    x: 75.0
-    y: 18.0
+  - {role: 1, x: 82.6, y: 1.3}
+  - {role: 2, x: 64.5, y: 31.9}
+  - {role: 3, x: 67.2, y: 10.4}
+  - {role: 4, x: 73.3, y: 46.9}
+  - {role: 5, x: 83.7, y: 13.9}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 5.0
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 84.7, to_y: 13.3, via: [[86.2, 8.5]]}
+  ball: 1

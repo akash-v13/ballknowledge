@@ -4,64 +4,42 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 338
-description: 'Ram action: 2 sets a screen for 5, who lifts to set a ball screen for
-  1.'
+description: 2 screens for 5, who runs up to ball screen for 1. 1 drives right to the paint, 5 rolls to the rim
+  and 2 lifts to the left slot.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler at top, attacks off 5's ball screen
+    description: Drives right off 5's ball screen
   2:
-    primary_action: PRRollMan
-    description: Sets ram (down) screen for 5, then rolls to the basket
+    primary_action: Spotup
+    description: Ram screens for 5, then lifts left
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   5:
     primary_action: PRRollMan
-    description: Receives ram screen from 2, lifts up to set ball screen for 1
+    description: Uses the ram screen, ball screens and rolls
 shooters:
 - 1
 - 5
-- 3
 frames:
 - frame: 1
-  description: 2 sets a ram screen for 5, then dives to the rim; 5 lifts up to set
-    ball screen for 1, who dribbles off it
+  description: 2 screens for 5 at the free-throw line; 5 screens for 1 at the top; 2 cuts to the left slot; 5 cuts
+    to the rim; 1 dribbles to the paint
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 82.0
-    y: 25.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 85.0
-    y: 22.0
+  - {role: 1, x: 54.5, y: 25.2}
+  - {role: 2, x: 68.3, y: 26.0}
+  - {role: 3, x: 89.7, y: 48.8}
+  - {role: 4, x: 88.4, y: 2.0}
+  - {role: 5, x: 81.1, y: 21.6}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 28.0
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 28.0
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 76.2, to_y: 23.5}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 63.0, to_y: 27.8, via: [[76.5, 25.9], [72.1, 28.5],
+      [67.2, 29.2]]}
+  - {actor_role: 2, type: cut, to_x: 62.1, to_y: 17.1, via: [[71.2, 18.6]]}
+  - {actor_role: 5, type: cut, to_x: 89.5, to_y: 21.8, via: [[68.5, 22.3], [75.4, 19.1], [81.3, 18.7]]}
+  - {actor_role: 1, type: dribble_to, to_x: 78.1, to_y: 32.5, via: [[59.1, 30.1], [64.8, 32.6]]}
+  ball: 1

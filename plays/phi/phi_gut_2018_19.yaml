@@ -4,82 +4,51 @@ family: ATO
 team: PHI
 season: 2018-19
 source_page: 695
-description: 'ATO: 1 dribbles up and passes to 5 at the elbow; 5 attacks via DHO with
-  3 cutting off, while 3 uses a screen from 5.'
+description: 1 dribbles left and passes to 5 at the free-throw line. 3 comes up to take 5's handoff and drives into
+  the paint while 5 rolls.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Brings ball up, passes to 5 then cuts off the handoff
+    primary_action: Spotup
+    description: Dribbles left and enters to 5
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   3:
-    primary_action: OffScreen
-    description: Cuts off 5's handoff/screen action toward the basket
+    primary_action: Handoff
+    description: Takes 5's handoff and drives to the paint
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
-    primary_action: Handoff
-    description: Receives pass at elbow, dribbles into handoff with 3
+    primary_action: PRRollMan
+    description: Hands off to 3 and rolls to the block
 shooters:
 - 3
-- 1
 - 5
 frames:
 - frame: 1
-  description: 1 dribbles up and passes to 5 flashing to the elbow
+  description: 1 dribbles to the left wing; 1 passes to 5 at the free-throw line
   players:
-  - role: 1
-    x: 70.0
-    y: 40.0
-  - role: 2
-    x: 80.0
-    y: 48.0
-  - role: 3
-    x: 88.0
-    y: 25.0
-  - role: 4
-    x: 80.0
-    y: 2.0
-  - role: 5
-    x: 82.0
-    y: 30.0
+  - {role: 1, x: 58.9, y: 4.8}
+  - {role: 2, x: 89.6, y: 1.4}
+  - {role: 3, x: 86.8, y: 35.7}
+  - {role: 4, x: 89.0, y: 48.1}
+  - {role: 5, x: 71.9, y: 24.9}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 68.0
-    to_y: 42.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 1, type: dribble_to, to_x: 73.8, to_y: 4.0}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 72.1, to_y: 23.3}
+  ball: 1
 - frame: 2
-  description: 5 dribbles into a handoff with 3 who curls to the basket; 1 fills behind
+  description: 3 cuts to the top; 5 hands off to 3 at the top; 5 cuts to the right block; 3 dribbles to the paint
   players:
-  - role: 1
-    x: 72.0
-    y: 48.0
-  - role: 2
-    x: 80.0
-    y: 48.0
-  - role: 3
-    x: 85.0
-    y: 22.0
-  - role: 4
-    x: 80.0
-    y: 2.0
-  - role: 5
-    x: 80.0
-    y: 28.0
+  - {role: 1, x: 72.6, y: 3.5}
+  - {role: 2, x: 89.6, y: 1.4}
+  - {role: 3, x: 86.8, y: 35.7}
+  - {role: 4, x: 89.0, y: 48.1}
+  - {role: 5, x: 71.9, y: 24.9}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 80.0
-    to_y: 28.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 3, type: cut, to_x: 67.5, to_y: 30.9, via: [[76.8, 36.5]]}
+  - {actor_role: 5, type: handoff_to, target_role: 3, to_x: 69.7, to_y: 28.4}
+  - {actor_role: 5, type: cut, to_x: 85.3, to_y: 30.4, via: [[78.6, 31.4]]}
+  - {actor_role: 3, type: dribble_to, to_x: 78.6, to_y: 17.8, via: [[66.8, 26.8], [69.2, 21.3], [76.1, 16.4]]}
+  ball: 5

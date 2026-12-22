@@ -4,61 +4,41 @@ family: EOG
 team: ATL
 season: 2018-19
 source_page: 9
-description: 'End of game full-court inbound: 4 inbounds, 3 sets a screen near half
-  court for 2 cutting deep, then 3 flashes to the rim for the long pass.'
+description: 'Full-court inbound: 2 screens for 5 and 1 screens for 3, who runs back toward half court. 1 then slips
+  to the right block and catches 4''s pass.'
 roles:
   1:
-    primary_action: Spotup
-    description: Receiver near half court / safety
-  2:
-    primary_action: OffScreen
-    description: Cuts off 3's screen toward the offensive end
-  3:
     primary_action: Cut
-    description: Sets screen near half court then flashes long to the rim for the
-      inbound pass
+    description: Screens for 3, then cuts to the block for the pass
+  2:
+    primary_action: Spotup
+    description: Screens for 5 near half court
+  3:
+    primary_action: OffScreen
+    description: Uses 1's screen to run back toward half court
   4:
     primary_action: Spotup
-    description: Inbounder under defensive basket
+    description: Inbounds from the sideline to 1
   5:
     primary_action: Spotup
-    description: Deep target / outlet at offensive end
+    description: Waits in the backcourt behind 2's screen
 shooters:
+- 1
 - 3
-- 2
-- 5
 frames:
 - frame: 1
-  description: 4 inbounds; 3 screens near half court for 2 cutting away, then 3 flashes
-    long to the rim where 4 hits him with the long pass
+  description: 1 screens for 3 at the top; 2 screens for 5 at half court; 3 cuts to half court; 1 cuts to the right
+    block; 4 passes to 1 at the right block
   players:
-  - role: 1
-    x: 70.0
-    y: 28.0
-  - role: 2
-    x: 68.0
-    y: 20.0
-  - role: 3
-    x: 75.0
-    y: 25.0
-  - role: 4
-    x: 75.0
-    y: 40.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 56.6, y: 28.4}
+  - {role: 2, x: 57.1, y: 11.2}
+  - {role: 3, x: 72.1, y: 25.9}
+  - {role: 4, x: 73.3, y: 52.7}
+  - {role: 5, x: 26.0, y: 30.4}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 58.0
-    to_y: 18.0
-  - actor_role: 3
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 66.3, to_y: 26.7}
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 34.3, to_y: 27.9}
+  - {actor_role: 3, type: cut, to_x: 35.2, to_y: 15.2, via: [[53.6, 17.8]]}
+  - {actor_role: 1, type: cut, to_x: 81.4, to_y: 32.5}
+  - {actor_role: 4, type: pass_to_role, target_role: 1, to_x: 81.0, to_y: 33.5}
+  ball: 4

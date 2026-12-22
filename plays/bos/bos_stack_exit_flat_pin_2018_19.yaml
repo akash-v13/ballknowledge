@@ -4,87 +4,65 @@ family: ATO
 team: BOS
 season: 2018-19
 source_page: 33
-description: 'ATO Stack Exit Flat Pin: 1 passes to 3 popping out, 5 sets a flat pin
-  screen for 4 cutting to the rim while 1 cuts to the elbow.'
+description: 3 catches on the left wing and 1 cuts to the rim off 5's screen. 5 then screens for 4, who comes from
+  the right corner to the free-throw line for 3's pass.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler at top; passes to 3 then cuts to the elbow
+    primary_action: Cut
+    description: Cuts to the rim off 5, clears right
   2:
     primary_action: Spotup
-    description: Weak-side wing/corner spacer
+    description: Spaces the left corner
   3:
     primary_action: Spotup
-    description: Pops out from the stack to receive the pass on the wing
+    description: Catches on the wing and passes to 4
   4:
-    primary_action: Cut
-    description: Cuts to the rim off 5's flat pin screen
+    primary_action: OffScreen
+    description: Comes off 5's screen to the free-throw line
   5:
-    primary_action: PRRollMan
-    description: Sets flat pin screen for 4
+    primary_action: Cut
+    description: Screens for 1 and 4, then dives inside
 shooters:
 - 4
-- 3
 - 1
 frames:
 - frame: 1
-  description: Initial stack alignment; 1 has the ball at top, 3 and 5 stacked in
-    the lane, 2 and 4 in the corners
+  description: 3 cuts to the left wing; 1 passes to 3 at the left wing
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 90.0
-    y: 3.0
-  - role: 3
-    x: 82.0
-    y: 25.0
-  - role: 4
-    x: 90.0
-    y: 47.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 55.8, y: 25.3}
+  - {role: 2, x: 90.8, y: 1.7}
+  - {role: 3, x: 75.3, y: 24.6}
+  - {role: 4, x: 82.2, y: 48.6}
+  - {role: 5, x: 70.6, y: 25.0}
   actions:
-  - actor_role: 3
-    type: cut
-    to_x: 80.0
-    to_y: 8.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 3, type: cut, to_x: 68.2, to_y: 6.1, via: [[70.5, 27.1], [66.7, 24.7]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 67.5, to_y: 8.4}
+  ball: 1
 - frame: 2
-  description: 1 cuts to the elbow as 5 sets a flat pin screen freeing 4 to cut to
-    the rim
+  description: 5 screens for 1 at the top; 1 cuts to the rim
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 90.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 8.0
-  - role: 4
-    x: 92.0
-    y: 25.0
-  - role: 5
-    x: 82.0
-    y: 40.0
+  - {role: 1, x: 55.8, y: 25.3}
+  - {role: 2, x: 90.8, y: 1.7}
+  - {role: 3, x: 68.0, y: 7.8}
+  - {role: 4, x: 82.2, y: 48.6}
+  - {role: 5, x: 72.2, y: 25.7}
   actions:
-  - actor_role: 1
-    type: cut
-    to_x: 78.0
-    to_y: 25.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 68.1, to_y: 25.9}
+  - {actor_role: 1, type: cut, to_x: 88.2, to_y: 25.8, via: [[72.0, 28.6]]}
+  ball: 3
+- frame: 3
+  description: 5 screens for 4 at the right wing; 4 cuts to the free-throw line; 1 cuts to the right corner; 5 cuts
+    to the right block; 3 passes to 4 at the free-throw line
+  players:
+  - {role: 1, x: 86.5, y: 26.2}
+  - {role: 2, x: 90.8, y: 1.7}
+  - {role: 3, x: 68.0, y: 7.8}
+  - {role: 4, x: 82.2, y: 48.6}
+  - {role: 5, x: 67.7, y: 27.9}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 73.5, to_y: 38.2}
+  - {actor_role: 4, type: cut, to_x: 72.6, to_y: 21.4, via: [[75.3, 44.7], [71.2, 38.4], [70.3, 31.8]]}
+  - {actor_role: 1, type: cut, to_x: 88.1, to_y: 48.9, via: [[91.6, 37.7], [91.3, 42.4]]}
+  - {actor_role: 5, type: cut, to_x: 84.9, to_y: 30.5}
+  - {actor_role: 3, type: pass_to_role, target_role: 4, to_x: 72.3, to_y: 21.2}
+  ball: 3

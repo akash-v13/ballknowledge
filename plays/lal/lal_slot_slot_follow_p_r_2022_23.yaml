@@ -1,0 +1,44 @@
+id: lal_slot_slot_follow_p_r_2022_23
+name: 'Slot - > Slot: Follow P&R'
+family: HC
+team: LAL
+season: 2022-23
+source_page: 7
+description: After passing across, 1 runs in front of 2 to set a ball screen, then pops or rolls. 2 drives off it
+  toward the free-throw line.
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Follows the pass, ball screens, pops or rolls
+  2:
+    primary_action: PRBallHandler
+    description: Drives off 1's screen
+  3:
+    primary_action: Spotup
+    description: Spaces in the left corner
+  4:
+    primary_action: Spotup
+    description: Spaces in the right corner
+  5:
+    primary_action: Cut
+    description: Waits in dunker spot to seal help
+shooters:
+- 2
+- 1
+frames:
+- frame: 1
+  description: 1 follows pass to opposite slot running in front of the receiver to set a ball screen. They can roll
+    or pop after setting the screen. If x5 helps on a drive/tag, 5 looks to seal x3 in front or behind them to make
+    kickout read easier for dump off or pass out to corner 3.
+  players:
+  - {role: 1, x: 61.9, y: 13.0}
+  - {role: 2, x: 62.8, y: 35.1}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 89.9, y: 13.6}
+  actions:
+  - {actor_role: 1, type: screen_for, target_role: 2, to_x: 67.3, to_y: 31.9}
+  - {actor_role: 1, type: cut, to_x: 67.2, to_y: 41.1}
+  - {actor_role: 1, type: cut, to_x: 78.6, to_y: 31.1}
+  - {actor_role: 2, type: dribble_to, to_x: 74.2, to_y: 21.8, via: [[64.8, 25.1]]}
+  ball: 2

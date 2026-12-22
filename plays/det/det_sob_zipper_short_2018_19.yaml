@@ -1,0 +1,60 @@
+id: det_sob_zipper_short_2018_19
+name: SOB - Zipper Short
+family: SLOB
+team: DET
+season: 2018-19
+source_page: 254
+description: 2 zippers up off 4's screen for the inbound, then dribbles left off 5's ball screen. 5 rolls while
+  4 runs baseline to the left short corner.
+roles:
+  1:
+    primary_action: Spotup
+    description: Inbounds, then runs to the right corner
+  2:
+    primary_action: PRBallHandler
+    description: Zippers up and drives off 5's screen
+  3:
+    primary_action: Spotup
+    description: Clears to the left corner
+  4:
+    primary_action: Cut
+    description: Screens for 2, then runs to the short corner
+  5:
+    primary_action: PRRollMan
+    description: Screens for 2, then rolls into the paint
+shooters:
+- 2
+- 5
+- 4
+frames:
+- frame: 1
+  description: 4 screens for 2 at the paint; 2 cuts to the right slot; 3 cuts to the left corner; 1 passes to 2
+    at the right slot
+  players:
+  - {role: 1, x: 65.4, y: 53.7}
+  - {role: 2, x: 86.0, y: 35.2}
+  - {role: 3, x: 86.7, y: 14.9}
+  - {role: 4, x: 71.1, y: 33.4}
+  - {role: 5, x: 71.0, y: 16.6}
+  actions:
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 78.7, to_y: 33.8}
+  - {actor_role: 2, type: cut, to_x: 62.8, to_y: 35.4, via: [[74.6, 36.9]]}
+  - {actor_role: 3, type: cut, to_x: 88.3, to_y: 1.2}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 63.0, to_y: 36.3}
+  ball: 1
+- frame: 2
+  description: 5 screens for 2 at the top; 4 cuts to the left short corner; 1 cuts to the right corner; 5 cuts to
+    the paint; 2 dribbles to the left wing
+  players:
+  - {role: 1, x: 65.4, y: 53.7}
+  - {role: 2, x: 64.5, y: 35.8}
+  - {role: 3, x: 88.0, y: 2.9}
+  - {role: 4, x: 82.1, y: 36.5}
+  - {role: 5, x: 71.0, y: 16.6}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 67.3, to_y: 21.9}
+  - {actor_role: 4, type: cut, to_x: 82.2, to_y: 13.4, via: [[90.5, 32.6], [92.0, 24.8], [87.9, 15.1]]}
+  - {actor_role: 1, type: cut, to_x: 88.6, to_y: 47.1}
+  - {actor_role: 5, type: cut, to_x: 80.7, to_y: 27.4, via: [[75.2, 27.1]]}
+  - {actor_role: 2, type: dribble_to, to_x: 69.2, to_y: 8.2, via: [[63.5, 19.6]]}
+  ball: 2

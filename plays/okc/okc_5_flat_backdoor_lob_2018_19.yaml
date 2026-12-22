@@ -4,64 +4,42 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 593
-description: 5 sets a high ballscreen with shoulders flat to half court; after 1 attacks,
-  4 cuts outside and 2 (Roberson) cuts backdoor for a lob.
+description: 1 drives right off 5's flat ball screen as 4 cuts out to the left wing and 2 goes backdoor from the
+  left corner for 1's lob.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Attacks off 5's flat ballscreen
+    description: Drives off the screen and throws lob
   2:
     primary_action: Cut
-    description: Roberson; cuts backdoor from the wing for a lob
+    description: Cuts backdoor to the rim for lob
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the right corner
   4:
-    primary_action: Cut
-    description: Cuts outside to the corner after 1 attacks
+    primary_action: Spotup
+    description: Cuts outside to the left wing
   5:
     primary_action: PRRollMan
-    description: Sets a high flat ballscreen, then becomes the lob passer
+    description: Sets the flat screen and rolls
 shooters:
 - 2
 - 1
-- 4
 frames:
 - frame: 1
-  description: 5 sets flat high ballscreen for 1; 1 attacks; 4 cuts outside; 2 cuts
-    backdoor for the lob from 5
+  description: 5 sets a high ballscreen with his shoulders flat to half court, forcing x1 to make a decision on
+    how to defend it. After 1 attacks, 4 cuts outside and 2 (Roberson) cuts backdoor for a lob.
   players:
-  - role: 1
-    x: 62.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 45.0
-  - role: 3
-    x: 75.0
-    y: 5.0
-  - role: 4
-    x: 80.0
-    y: 30.0
-  - role: 5
-    x: 72.0
-    y: 25.0
+  - {role: 1, x: 56.3, y: 25.0}
+  - {role: 2, x: 91.8, y: 1.4}
+  - {role: 3, x: 91.5, y: 47.7}
+  - {role: 4, x: 84.9, y: 12.6}
+  - {role: 5, x: 72.6, y: 25.0}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 70.0
-    to_y: 20.0
-  - actor_role: 4
-    type: cut
-    to_x: 90.0
-    to_y: 45.0
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 64.4, to_y: 24.5}
+  - {actor_role: 5, type: cut, to_x: 76.1, to_y: 17.2, via: [[69.9, 18.3]]}
+  - {actor_role: 4, type: cut, to_x: 77.8, to_y: 2.2, via: [[86.8, 2.6], [84.3, 1.2]]}
+  - {actor_role: 2, type: cut, to_x: 87.9, to_y: 21.1, via: [[88.2, 9.4], [90.2, 11.9]]}
+  - {actor_role: 1, type: dribble_to, to_x: 77.1, to_y: 33.9, via: [[62.4, 24.6], [64.3, 30.1], [67.9, 33.9]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 87.1, to_y: 22.6}
+  ball: 1

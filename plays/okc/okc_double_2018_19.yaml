@@ -4,97 +4,55 @@ family: ATO
 team: OKC
 season: 2018-19
 source_page: 556
-description: 'ATO: 2 screens for 5, 1 passes to 5; then 5 hands off to 1 while 4 &
-  5 set a stagger screen for 3.'
+description: 2 screens for 5, who catches the inbound up top. 5 hands off to 1, then 4 and 5 set a stagger for 3,
+  who runs to the right wing for 1's pass.
 roles:
   1:
     primary_action: Handoff
-    description: Inbounder/ball-handler; passes to 5 then receives DHO from 5
+    description: Takes 5's handoff and passes to 3
   2:
-    primary_action: PRRollMan
-    description: Sets screen for 5 in the lane, then pops out
+    primary_action: Spotup
+    description: Screens for 5, clears to left corner
   3:
     primary_action: OffScreen
-    description: Comes off stagger screen from 4 & 5 to the wing for a shot
+    description: Runs the stagger to the right wing
   4:
-    primary_action: PRRollMan
-    description: Sets second stagger screen for 3
+    primary_action: Cut
+    description: Sets first stagger screen for 3
   5:
-    primary_action: Handoff
-    description: Receives screen from 2, catches pass, then dribble handoffs to 1
-      and sets stagger for 3
+    primary_action: PRRollMan
+    description: Catches inbound, hands off, screens for 3
 shooters:
 - 3
-- 1
-- 5
 frames:
 - frame: 1
-  description: 2 screens for 5 to flash to the elbow; 1 passes to 5
+  description: 2 screens for 5. 1 passes to 5.
   players:
-  - role: 1
-    x: 80.0
-    y: 42.0
-  - role: 2
-    x: 88.0
-    y: 28.0
-  - role: 3
-    x: 86.0
-    y: 18.0
-  - role: 4
-    x: 86.0
-    y: 32.0
-  - role: 5
-    x: 88.0
-    y: 17.0
+  - {role: 1, x: 67.2, y: 52.5}
+  - {role: 2, x: 73.0, y: 33.7}
+  - {role: 3, x: 88.4, y: 14.8}
+  - {role: 4, x: 86.9, y: 35.4}
+  - {role: 5, x: 72.2, y: 16.8}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 18.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 72.4, to_y: 24.1}
+  - {actor_role: 5, type: cut, to_x: 67.2, to_y: 30.4, via: [[67.0, 24.0]]}
+  - {actor_role: 2, type: cut, to_x: 87.8, to_y: 4.4}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 67.2, to_y: 32.6}
+  ball: 1
 - frame: 2
-  description: 5 hands off to 1; then 4 & 5 set stagger screen for 3 cutting to the
-    wing
+  description: 5 hands off to 1, then 4 & 5 set stagger screen for 3.
   players:
-  - role: 1
-    x: 78.0
-    y: 40.0
-  - role: 2
-    x: 78.0
-    y: 8.0
-  - role: 3
-    x: 85.0
-    y: 22.0
-  - role: 4
-    x: 82.0
-    y: 32.0
-  - role: 5
-    x: 78.0
-    y: 25.0
+  - {role: 1, x: 69.1, y: 46.2}
+  - {role: 2, x: 86.7, y: 5.8}
+  - {role: 3, x: 85.0, y: 14.6}
+  - {role: 4, x: 86.9, y: 35.4}
+  - {role: 5, x: 70.0, y: 31.1}
   actions:
-  - actor_role: 1
-    type: cut
-    to_x: 78.0
-    to_y: 25.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 30.0
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 40.0
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 86.6, to_y: 30.0}
+  - {actor_role: 1, type: cut, to_x: 64.2, to_y: 29.9, via: [[63.7, 40.2]]}
+  - {actor_role: 3, type: cut, to_x: 79.7, to_y: 45.3, via: [[87.9, 24.7], [88.5, 33.9], [86.4, 39.8]]}
+  - {actor_role: 5, type: handoff_to, target_role: 1, to_x: 66.5, to_y: 30.7}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 82.2, to_y: 38.3, via: [[75.9, 40.2]]}
+  - {actor_role: 1, type: dribble_to, to_x: 69.5, to_y: 21.8}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 78.8, to_y: 44.6}
+  ball: 5

@@ -1,0 +1,37 @@
+id: lal_t_back_p58_2022_23
+name: T Back
+family: BOB
+team: LAL
+season: 2022-23
+source_page: 58
+description: 2 lobs the inbound pass to 1 in the lane, who scores on the alley-oop or immediately after the catch.
+roles:
+  1:
+    primary_action: Postup
+    description: Catches the lob in the lane and scores
+  2:
+    primary_action: Spotup
+    description: Lobs the inbound pass to 1
+  3:
+    primary_action: Spotup
+    description: Stays at the top
+  4:
+    primary_action: Spotup
+    description: Spaces in the left corner
+  5:
+    primary_action: Cut
+    description: Stays in the right short corner
+shooters:
+- 1
+frames:
+- frame: 1
+  description: The ball is lobbed into 1, who looks to score on the oop or immediately after
+  players:
+  - {role: 1, x: 84.2, y: 25.1}
+  - {role: 2, x: 96.2, y: 35.1}
+  - {role: 3, x: 64.8, y: 26.1}
+  - {role: 4, x: 85.4, y: 1.6}
+  - {role: 5, x: 84.4, y: 40.5}
+  actions:
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 83.3, to_y: 26.1, via: [[86.3, 30.5]]}
+  ball: 2

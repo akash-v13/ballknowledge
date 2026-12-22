@@ -4,61 +4,40 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 346
-description: 1 dribbles into a ball screen from 5 who rolls to the rim; 2 lifts from
-  the corner while 3 and 4 space the perimeter.
+description: 5 comes up from the right block to ball screen for 1 with the floor spread. 1 attacks right to the
+  free-throw line while 5 rolls to the left block.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler attacking off the ball screen
+    description: Attacks off 5's high screen
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer who lifts up
+    description: Lifts from the corner to the left wing
   3:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Holds the right wing
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets ball screen at the elbow and rolls to the rim
+    description: Sets the screen and rolls left
 shooters:
 - 1
 - 5
-- 2
 frames:
 - frame: 1
-  description: 1 dribbles up off 5's ball screen; 5 rolls to the basket; 2 lifts from
-    corner to wing
+  description: 5 screens for 1 at the top; 5 cuts to the left block; 2 cuts to the left wing; 1 dribbles to the
+    free-throw line
   players:
-  - role: 1
-    x: 68.0
-    y: 22.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 78.0
-    y: 8.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 56.0, y: 13.2}
+  - {role: 2, x: 89.2, y: 1.6}
+  - {role: 3, x: 67.9, y: 45.7}
+  - {role: 4, x: 89.4, y: 48.8}
+  - {role: 5, x: 86.7, y: 35.3}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 76.0
-    to_y: 25.0
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 45.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 65.7, to_y: 22.0, via: [[80.3, 35.6], [74.6, 32.9],
+      [69.3, 28.0]]}
+  - {actor_role: 5, type: cut, to_x: 87.3, to_y: 18.3, via: [[75.2, 16.3], [80.0, 16.1]]}
+  - {actor_role: 2, type: cut, to_x: 75.3, to_y: 1.7}
+  - {actor_role: 1, type: dribble_to, to_x: 76.2, to_y: 28.5, via: [[58.0, 21.1], [63.2, 25.9], [69.9, 28.5]]}

@@ -4,79 +4,51 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 615
-description: 'Half court set: 5 sets a cross screen for 2 cutting across the lane;
-  1 dribbles up and passes to 2 coming off the screen.'
+description: 2 cross screens for 5, who cuts under the rim to the left short corner for 1's post entry. 2 then clears
+  to the right corner.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler dribbles up top and feeds 2 off the cross screen
+    primary_action: Spotup
+    description: Dribbles down the left and feeds 5
   2:
-    primary_action: OffScreen
-    description: Cuts across the lane off 5's cross screen to the opposite wing
+    primary_action: Spotup
+    description: Screens for 5, clears to right corner
   3:
     primary_action: Spotup
-    description: Strong-side wing/corner spacer
+    description: Moves out to the right wing
   4:
     primary_action: Spotup
-    description: Weak-side spacer along the baseline
+    description: Stays in the right slot
   5:
-    primary_action: PRRollMan
-    description: Sets a cross screen for 2 in the lane
+    primary_action: Postup
+    description: Uses 2's cross screen and posts left
 shooters:
-- 2
-- 1
-- 3
+- 5
 frames:
 - frame: 1
-  description: 1 dribbles up; 5 sets cross screen for 2 in the lane; 2 cuts across;
-    1 passes to 2
+  description: 2 screens for 5 at the rim; 5 cuts to the left short corner; 3 cuts to the right wing; 1 dribbles
+    to the left wing; 1 passes to 5 at the left short corner
   players:
-  - role: 1
-    x: 70.0
-    y: 10.0
-  - role: 2
-    x: 85.0
-    y: 22.0
-  - role: 3
-    x: 82.0
-    y: 35.0
-  - role: 4
-    x: 75.0
-    y: 25.0
-  - role: 5
-    x: 85.0
-    y: 28.0
+  - {role: 1, x: 58.9, y: 4.8}
+  - {role: 2, x: 87.9, y: 7.3}
+  - {role: 3, x: 71.8, y: 33.2}
+  - {role: 4, x: 63.4, y: 33.0}
+  - {role: 5, x: 87.1, y: 35.8}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 12.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 83.0
-    to_y: 40.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 85.6, to_y: 25.1}
+  - {actor_role: 5, type: cut, to_x: 84.7, to_y: 13.5, via: [[83.5, 31.7], [87.7, 28.4], [88.7, 21.4]]}
+  - {actor_role: 3, type: cut, to_x: 73.9, to_y: 47.4}
+  - {actor_role: 1, type: dribble_to, to_x: 73.7, to_y: 3.4}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 84.1, to_y: 13.7}
+  ball: 1
 - frame: 2
-  description: 2 has cut to the opposite wing off 5's screen; 5 seals in the lane
+  description: 2 cuts to the right corner
   players:
-  - role: 1
-    x: 75.0
-    y: 10.0
-  - role: 2
-    x: 83.0
-    y: 40.0
-  - role: 3
-    x: 90.0
-    y: 45.0
-  - role: 4
-    x: 90.0
-    y: 35.0
-  - role: 5
-    x: 85.0
-    y: 22.0
-  actions: []
+  - {role: 1, x: 71.9, y: 3.4}
+  - {role: 2, x: 85.5, y: 25.1}
+  - {role: 3, x: 73.6, y: 45.6}
+  - {role: 4, x: 63.4, y: 33.0}
+  - {role: 5, x: 85.8, y: 14.7}
+  actions:
+  - {actor_role: 2, type: cut, to_x: 85.6, to_y: 47.7}
+  ball: 5

@@ -4,83 +4,53 @@ family: HC
 team: WAS
 season: 2018-19
 source_page: 928
-description: 'Counter to top-lock defense on Oklahoma Empty: 5 back-screens for 3
-  who cuts to the rim for a lob from 1.'
+description: After the double ball screen for 1, 5 moves to screen for 3. With the defender top-locking, 3 cuts
+  backdoor to the left block for 1's pass.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball-handler dribbles at the wing and delivers the lob pass to 3
+    description: Dribbles off two screens, feeds 3
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   3:
     primary_action: Cut
-    description: Being top-locked; uses 5's back-screen to cut to the rim for a lob
+    description: Cuts backdoor to the left block
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces on the right wing
   5:
     primary_action: PRRollMan
-    description: Sets a back-screen on 3's defender (x3)
+    description: Ball screens for 1, then screens for 3
 shooters:
 - 3
-- 1
-- 2
 frames:
 - frame: 1
-  description: 1 dribbles at the wing; 5 sets a flare/down screen action with 3 on
-    the strong side
+  description: 3 screens for 1 at the left slot; 5 screens for 1 at the top; 3 cuts to the paint; 1 dribbles to
+    the left wing; 1 dribbles to the top
   players:
-  - role: 1
-    x: 80.0
-    y: 8.0
-  - role: 2
-    x: 78.0
-    y: 47.0
-  - role: 3
-    x: 85.0
-    y: 22.0
-  - role: 4
-    x: 78.0
-    y: 3.0
-  - role: 5
-    x: 85.0
-    y: 28.0
+  - {role: 1, x: 58.9, y: 4.8}
+  - {role: 2, x: 89.0, y: 49.0}
+  - {role: 3, x: 64.6, y: 18.6}
+  - {role: 4, x: 70.0, y: 47.1}
+  - {role: 5, x: 63.0, y: 27.1}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 15.0
-  - actor_role: 3
-    type: cut
-    to_x: 80.0
-    to_y: 25.0
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 67.2, to_y: 12.8}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 64.3, to_y: 22.1}
+  - {actor_role: 3, type: cut, to_x: 78.5, to_y: 13.3}
+  - {actor_role: 1, type: dribble_to, to_x: 73.4, to_y: 3.7}
+  - {actor_role: 1, type: dribble_to, to_x: 60.8, to_y: 25.8, via: [[63.5, 14.5]]}
+  ball: 1
 - frame: 2
-  description: 5 back-screens x3; 3 cuts to the rim and 1 throws the lob
+  description: 5 screens for 3 at the left elbow; 3 cuts to the left block; 1 passes to 3 at the left block
   players:
-  - role: 1
-    x: 78.0
-    y: 15.0
-  - role: 2
-    x: 78.0
-    y: 47.0
-  - role: 3
-    x: 80.0
-    y: 25.0
-  - role: 4
-    x: 78.0
-    y: 3.0
-  - role: 5
-    x: 85.0
-    y: 28.0
+  - {role: 1, x: 59.8, y: 33.4}
+  - {role: 2, x: 89.0, y: 49.0}
+  - {role: 3, x: 78.5, y: 9.8}
+  - {role: 4, x: 71.9, y: 47.5}
+  - {role: 5, x: 69.9, y: 18.7}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 72.9, to_y: 15.4}
+  - {actor_role: 3, type: cut, to_x: 86.4, to_y: 20.4, via: [[74.3, 11.7], [81.4, 13.1]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 85.5, to_y: 20.6}
+  ball: 1

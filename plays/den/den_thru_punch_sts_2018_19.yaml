@@ -4,111 +4,67 @@ family: ATO
 team: DEN
 season: 2018-19
 source_page: 177
-description: 'After Time Out: 1 passes to 5 and cuts to the rim (Thru); ball is entered
-  to 4 in the post (Punch); then 5 sets a screen-the-screener for 3 who screens for
-  4 popping out.'
+description: 1 enters to 5 and cuts through, screens for 4, who is fed in the left short corner. 1 then screens
+  for 3 and comes off 5's screen to the wing.
 roles:
   1:
-    primary_action: Cut
-    description: Initiates with the ball, passes to 5 and Thru cuts to the basket
+    primary_action: OffScreen
+    description: Screens for 3, comes off 5's screen
   2:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces in the right corner
   3:
-    primary_action: PRRollMan
-    description: Screens for 5 (screen-the-screener action)
+    primary_action: Cut
+    description: Cuts to the rim off 1's screen
   4:
     primary_action: Postup
-    description: Posts up; receives the punch entry, then pops off staggered screen
+    description: Posts in short corner, then passes out
   5:
-    primary_action: Handoff
-    description: Receives initial pass; feeds the post; later screens for 4
+    primary_action: Cut
+    description: Feeds 4, then screens for 1
 shooters:
-- 4
 - 1
+- 4
 - 3
 frames:
 - frame: 1
-  description: 1 passes to 5 at the top and Thru cuts hard to the rim while 4 posts
-    up
+  description: 1 passes to 5 at the top; 1 cuts to the rim
   players:
-  - role: 1
-    x: 72.0
-    y: 48.0
-  - role: 2
-    x: 78.0
-    y: 3.0
-  - role: 3
-    x: 78.0
-    y: 35.0
-  - role: 4
-    x: 88.0
-    y: 28.0
-  - role: 5
-    x: 76.0
-    y: 25.0
+  - {role: 1, x: 62.4, y: 6.9}
+  - {role: 2, x: 83.1, y: 47.4}
+  - {role: 3, x: 65.1, y: 37.1}
+  - {role: 4, x: 88.2, y: 35.3}
+  - {role: 5, x: 64.0, y: 24.1}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 1
-    type: cut
-    to_x: 88.0
-    to_y: 22.0
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 64.0, to_y: 22.6}
+  - {actor_role: 1, type: cut, to_x: 84.6, to_y: 25.6, via: [[72.2, 8.0], [78.6, 11.8], [82.2, 16.6]]}
+  ball: 1
 - frame: 2
-  description: 5 enters the ball to 4 in the post (Punch); 1 has cleared through to
-    the weak side
+  description: 1 screens for 4 at the rim; 4 cuts to the left short corner; 5 passes to 4 at the left short corner
   players:
-  - role: 1
-    x: 85.0
-    y: 8.0
-  - role: 2
-    x: 78.0
-    y: 3.0
-  - role: 3
-    x: 78.0
-    y: 35.0
-  - role: 4
-    x: 88.0
-    y: 28.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 84.3, y: 15.8}
+  - {role: 2, x: 83.1, y: 47.4}
+  - {role: 3, x: 62.4, y: 25.4}
+  - {role: 4, x: 88.2, y: 35.3}
+  - {role: 5, x: 65.3, y: 14.5}
   actions:
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 22.0
+  - {actor_role: 1, type: screen_for, target_role: 4, to_x: 84.7, to_y: 25.2}
+  - {actor_role: 4, type: cut, to_x: 87.1, to_y: 11.7, via: [[83.3, 31.6], [87.2, 22.4]]}
+  - {actor_role: 5, type: pass_to_role, target_role: 4, to_x: 86.8, to_y: 11.5, via: [[75.4, 10.6]]}
+  ball: 5
 - frame: 3
-  description: 'STS: 3 screens for 5, then 5 screens for 4 popping to the wing for
-    a pass from 4'
+  description: 1 screens for 3 at the free-throw line; 5 screens for 1 at the left elbow; 3 cuts to the rim; 1 cuts
+    to the left wing; 4 passes to 1 at the left wing
   players:
-  - role: 1
-    x: 86.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 3.0
-  - role: 3
-    x: 82.0
-    y: 25.0
-  - role: 4
-    x: 78.0
-    y: 45.0
-  - role: 5
-    x: 80.0
-    y: 35.0
+  - {role: 1, x: 84.6, y: 25.0}
+  - {role: 2, x: 83.1, y: 47.4}
+  - {role: 3, x: 62.4, y: 25.4}
+  - {role: 4, x: 87.4, y: 13.4}
+  - {role: 5, x: 65.3, y: 14.5}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 78.0
-    to_y: 45.0
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 73.1, to_y: 25.7}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 71.7, to_y: 17.6, via: [[70.2, 15.4]]}
+  - {actor_role: 3, type: cut, to_x: 87.4, to_y: 26.7, via: [[75.3, 28.4]]}
+  - {actor_role: 1, type: cut, to_x: 70.6, to_y: 5.5, via: [[70.3, 17.6]]}
+  - {actor_role: 4, type: pass_to_role, target_role: 1, to_x: 71.3, to_y: 5.7}
+  ball: 4

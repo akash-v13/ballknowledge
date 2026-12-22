@@ -4,53 +4,48 @@ family: HC
 team: POR
 season: 2018-19
 source_page: 767
-description: 'Defensive coverage diagram: weak-side ballscreen defense showing how
-  defenders position against a high ball screen.'
+description: 5 sets a ball screen at the top and 1 dribbles left off it, drawn against weak coverage with the defenders'
+  rotations shown.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler at top of key using ball screen from 5
+    description: Dribbles left off 5's ball screen
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Waits in the left corner
   3:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Waits on the wing
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Waits in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets ball screen for 1 at top of key
+    description: Sets the ball screen at the top
 shooters:
 - 1
-- 2
-- 3
 frames:
 - frame: 1
-  description: 'Defensive setup vs ball screen: x1 on ball, x5 shows on screen, x4
-    in helpside tag, x2 and x3 stunt from weak side'
+  description: 5 screens for 1 at the top; 1 dribbles to the left slot
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 3.0
-  - role: 3
-    x: 75.0
-    y: 47.0
-  - role: 4
-    x: 92.0
-    y: 47.0
-  - role: 5
-    x: 76.0
-    y: 22.0
+  - {role: 1, x: 59.9, y: 26.4}
+  - {role: 2, x: 88.7, y: 1.4}
+  - {role: 3, x: 70.1, y: 47.0}
+  - {role: 4, x: 89.1, y: 48.8}
+  - {role: 5, x: 68.7, y: 22.2}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 74.0
-    to_y: 20.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 65.4, to_y: 25.1}
+  - {actor_role: 1, type: dribble_to, to_x: 69.1, to_y: 18.2, via: [[62.2, 19.2]]}
+  ball: 1
+- frame: 2
+  description: 5 screens for 1 at the top; 1 dribbles to the left slot
+  players:
+  - {role: 1, x: 59.9, y: 26.4}
+  - {role: 2, x: 88.7, y: 1.4}
+  - {role: 3, x: 71.8, y: 3.4}
+  - {role: 4, x: 89.1, y: 48.8}
+  - {role: 5, x: 68.7, y: 22.2}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 65.4, to_y: 25.1}
+  - {actor_role: 1, type: dribble_to, to_x: 69.1, to_y: 18.2, via: [[62.2, 19.2]]}
+  ball: 1

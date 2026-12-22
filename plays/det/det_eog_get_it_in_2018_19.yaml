@@ -4,64 +4,41 @@ family: EOG
 team: DET
 season: 2018-19
 source_page: 209
-description: 'End of game full-court inbound: 3 inbounds from the sideline, 5 screens
-  for 2 cutting to the ball, while 4 sprints the floor as a deep option.'
+description: 4 runs long toward half court and 2 clears to the left corner. 1 comes off 5's screen to the left slot
+  for 3's inbound pass.
 roles:
   1:
-    primary_action: Spotup
-    description: Pops out to receive after screening action
-  2:
     primary_action: OffScreen
-    description: Cuts off 5's screen toward the ball to receive the inbound
+    description: Uses 5's screen to get the inbound
+  2:
+    primary_action: Spotup
+    description: Clears to the left corner
   3:
-    primary_action: Handoff
-    description: Inbounder on the sideline near half court
+    primary_action: Spotup
+    description: Inbounds to 1
   4:
-    primary_action: Transition
-    description: Sprints up the floor to the front court as a deep option
+    primary_action: Spotup
+    description: Runs back toward half court
   5:
-    primary_action: PRRollMan
-    description: Sets a screen for 2 then slips toward the ball
+    primary_action: Spotup
+    description: Screens for 1, then moves to slot
 shooters:
-- 2
 - 1
-- 4
 frames:
 - frame: 1
-  description: 3 inbounds from the sideline; 5 screens for 2 to come meet the ball;
-    4 sprints to the front court
+  description: 5 screens for 1 at the top; 4 cuts to half court; 2 cuts to the left corner; 1 cuts to the left slot;
+    5 cuts to the left slot; 3 passes to 1 at the left slot
   players:
-  - role: 1
-    x: 70.0
-    y: 24.0
-  - role: 2
-    x: 70.0
-    y: 17.0
-  - role: 3
-    x: 68.0
-    y: 2.0
-  - role: 4
-    x: 70.0
-    y: 33.0
-  - role: 5
-    x: 72.0
-    y: 15.0
+  - {role: 1, x: 64.3, y: 36.7}
+  - {role: 2, x: 62.9, y: 25.9}
+  - {role: 3, x: 72.2, y: -2.9}
+  - {role: 4, x: 71.2, y: 45.9}
+  - {role: 5, x: 63.1, y: 13.1}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 58.0
-    to_y: 5.0
-  - actor_role: 5
-    type: cut
-    to_x: 68.0
-    to_y: 10.0
-  - actor_role: 4
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 60.4, to_y: 23.8, via: [[58.2, 18.4]]}
+  - {actor_role: 4, type: cut, to_x: 29.2, to_y: 27.4, via: [[62.0, 46.1], [50.1, 42.2], [39.3, 36.1]]}
+  - {actor_role: 2, type: cut, to_x: 91.5, to_y: 2.8}
+  - {actor_role: 1, type: cut, to_x: 55.2, to_y: 13.2, via: [[68.9, 32.1], [62.3, 30.1], [58.2, 25.9], [55.7, 19.9]]}
+  - {actor_role: 5, type: cut, to_x: 68.7, to_y: 13.0}
+  - {actor_role: 3, type: pass_to_role, target_role: 1, to_x: 55.9, to_y: 12.5}
+  ball: 3

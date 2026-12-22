@@ -4,117 +4,74 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 32
-description: A staggered pin down screen is set for the corner shooter. The shooter
-  might catch at the slot, or curl the screen to the rim. If passed to the shooter
-  without immediate drive/shot, the 2nd screener flips into a ball screen or pops
-  to receive the ball and execute a dribble handoff with the corner player.
+description: 3 and 5 stagger pin down for 2, who catches at the slot or curls to the rim. If nothing is there, 5
+  ball screens for 2 or hands off to 3.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler at the slot; passes to shooter and may receive DHO
+    primary_action: Spotup
+    description: Passes from the left side
   2:
-    primary_action: OffScreen
-    description: Corner shooter who comes off the staggered pin down to the slot or
-      curls to the rim
+    primary_action: PRBallHandler
+    description: Uses the stagger, then 5's ball screen
   3:
-    primary_action: PRRollMan
-    description: First screener in the stagger
+    primary_action: Handoff
+    description: Screens for 2, then takes 5's handoff
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   5:
     primary_action: PRRollMan
-    description: Second screener; flips into ball screen or pops for DHO
+    description: Screens, then ball screens or hands off
 shooters:
 - 2
-- 5
-- 1
+- 3
 frames:
 - frame: 1
-  description: Staggered pin down screen set by 5 and 3 for 2 coming from the corner
+  description: A staggered pin down screen is set for the corner shooter. The shooter might catch at the slot, or
+    curl the screen to the rim.
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 90.0
-    y: 45.0
-  - role: 3
-    x: 78.0
-    y: 35.0
-  - role: 4
-    x: 90.0
-    y: 5.0
-  - role: 5
-    x: 82.0
-    y: 30.0
+  - {role: 1, x: 57.6, y: 10.5}
+  - {role: 2, x: 88.9, y: 48.6}
+  - {role: 3, x: 67.9, y: 40.5}
+  - {role: 4, x: 88.1, y: 1.4}
+  - {role: 5, x: 64.4, y: 27.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 3
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 30.0
+  - {actor_role: 3, type: screen_for, target_role: 2, to_x: 82.8, to_y: 42.5}
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 75.5, to_y: 36.3, via: [[69.9, 34.3]]}
+  - {actor_role: 2, type: cut, to_x: 64.6, to_y: 36.4, via: [[74.3, 44.5]]}
+  - {actor_role: 2, type: cut, to_x: 82.7, to_y: 25.2, via: [[69.9, 30.2]]}
+  ball: 1
 - frame: 2
-  description: Ball is passed to shooter 2; 5 flips into a ball screen for 2
+  description: If the ball is passed to teh shooter and they don't have an immediate drive/shot, the 2nd screener
+    flips into a ball screen.
   players:
-  - role: 1
-    x: 72.0
-    y: 20.0
-  - role: 2
-    x: 75.0
-    y: 30.0
-  - role: 3
-    x: 90.0
-    y: 45.0
-  - role: 4
-    x: 90.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 57.6, y: 10.5}
+  - {role: 2, x: 63.5, y: 31.9}
+  - {role: 3, x: 87.9, y: 48.4}
+  - {role: 4, x: 87.8, y: 1.7}
+  - {role: 5, x: 75.7, y: 36.2}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: dribble_to
-    to_x: 70.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 70.0, to_y: 32.6}
+  - {actor_role: 1, type: cut, to_x: 67.0, to_y: 11.4}
+  - {actor_role: 5, type: cut, to_x: 86.7, to_y: 22.2, via: [[70.6, 28.7], [74.2, 25.6]]}
+  - {actor_role: 2, type: dribble_to, to_x: 81.3, to_y: 37.9, via: [[74.1, 41.0], [80.1, 39.5]]}
+  ball: 2
 - frame: 3
-  description: 2nd screener 5 pops to receive the ball and executes a DHO with corner
-    player 3
+  description: If the ball is passed to teh shooter and they don't have an immediate drive/shot, the 2nd screener
+    pops out to receive the ball, then executes a dribble handoff with the corner player.
   players:
-  - role: 1
-    x: 72.0
-    y: 20.0
-  - role: 2
-    x: 78.0
-    y: 25.0
-  - role: 3
-    x: 88.0
-    y: 42.0
-  - role: 4
-    x: 90.0
-    y: 5.0
-  - role: 5
-    x: 80.0
-    y: 35.0
+  - {role: 1, x: 57.6, y: 10.5}
+  - {role: 2, x: 87.2, y: 24.9}
+  - {role: 3, x: 87.9, y: 48.4}
+  - {role: 4, x: 87.8, y: 1.7}
+  - {role: 5, x: 75.7, y: 36.2}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: dribble_to
-    to_x: 85.0
-    to_y: 40.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 3
+  - {actor_role: 5, type: cut, to_x: 66.9, to_y: 37.6}
+  - {actor_role: 4, type: cut, to_x: 75.6, to_y: 2.1}
+  - {actor_role: 2, type: cut, to_x: 88.4, to_y: 3.3}
+  - {actor_role: 3, type: cut, to_x: 82.2, to_y: 31.6, via: [[80.3, 46.5], [76.6, 43.0], [76.9, 38.9]]}
+  - {actor_role: 1, type: dribble_to, to_x: 62.6, to_y: 21.4}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 66.3, to_y: 37.4}
+  - {actor_role: 5, type: dribble_to, to_x: 80.3, to_y: 43.8}
+  - {actor_role: 5, type: handoff_to, target_role: 3, to_x: 79.3, to_y: 45.3}
+  ball: 1

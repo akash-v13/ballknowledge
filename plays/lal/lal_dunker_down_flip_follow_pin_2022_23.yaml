@@ -4,89 +4,56 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 39
-description: 5 sets a down screen for the dunker (4), who gets the ball swung to them;
-  the passer (2) then follows their pass with a ball screen and roll/pop, while the
-  down screener (5) comes off an exit screen to the corner.
+description: 5 down screens for 4, who takes 2's swing. 2 follows with a ball screen for 4, while 5 runs off 1's
+  exit screen to the right corner.
 roles:
   1:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Sets the exit screen from the corner
   2:
-    primary_action: PRBallHandler
-    description: Receives ball from 2 off the down screen, then uses 2's follow ball
-      screen
+    primary_action: PRRollMan
+    description: Follows the pass, ball screens, rolls or pops
   3:
     primary_action: Spotup
-    description: Weak-side wing; sets exit screen for 5 to the corner
+    description: Spaces in the left corner
   4:
-    primary_action: OffScreen
-    description: Dunker comes off 5's down screen, then attacks off 2's follow ball
-      screen
+    primary_action: PRBallHandler
+    description: Lifts off screen, then drives off 2's
   5:
-    primary_action: PRRollMan
-    description: Sets initial down screen, then exits off 3's screen to the corner
+    primary_action: OffScreen
+    description: Down screens, then exits to right corner
 shooters:
 - 4
-- 2
 - 5
+- 2
 frames:
 - frame: 1
-  description: 5 sets a down screen for 4; ball is swung to 4
+  description: 5 sets a down screen for the dunker, who gets the ball swung to them.
   players:
-  - role: 1
-    x: 75.0
-    y: 45.0
-  - role: 2
-    x: 80.0
-    y: 30.0
-  - role: 3
-    x: 75.0
-    y: 5.0
-  - role: 4
-    x: 78.0
-    y: 25.0
-  - role: 5
-    x: 86.0
-    y: 22.0
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 62.8, y: 35.2}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 89.4, y: 12.8}
+  - {role: 5, x: 62.4, y: 13.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 80.0
-    to_y: 22.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 85.9, to_y: 17.2}
+  - {actor_role: 4, type: cut, to_x: 65.8, to_y: 12.6}
+  - {actor_role: 2, type: pass_to_role, target_role: 4, to_x: 65.3, to_y: 12.9}
+  ball: 2
 - frame: 2
-  description: 2 follows pass with a ball screen for 4 and rolls/pops; 5 comes off
-    exit screen to the corner
+  description: The passer follows their pass with a ball screen and roll/pop. Simultaneously, the down screener
+    comes off an exit screen to the corner.
   players:
-  - role: 1
-    x: 75.0
-    y: 45.0
-  - role: 2
-    x: 78.0
-    y: 25.0
-  - role: 3
-    x: 75.0
-    y: 5.0
-  - role: 4
-    x: 75.0
-    y: 22.0
-  - role: 5
-    x: 92.0
-    y: 45.0
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 62.8, y: 35.2}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 65.7, y: 11.9}
+  - {role: 5, x: 88.0, y: 19.7}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: dribble_to
-    to_x: 70.0
-    to_y: 18.0
-  - actor_role: 5
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
+  - {actor_role: 2, type: screen_for, target_role: 4, to_x: 69.3, to_y: 15.8}
+  - {actor_role: 1, type: screen_for, target_role: 5, to_x: 85.9, to_y: 36.4}
+  - {actor_role: 5, type: cut, to_x: 87.4, to_y: 46.9, via: [[89.5, 32.8]]}
+  - {actor_role: 2, type: cut, to_x: 69.9, to_y: 6.8}
+  - {actor_role: 2, type: cut, to_x: 81.5, to_y: 16.2, via: [[75.6, 13.4]]}
+  - {actor_role: 4, type: dribble_to, to_x: 78.7, to_y: 24.9, via: [[68.6, 20.3]]}
+  ball: 4

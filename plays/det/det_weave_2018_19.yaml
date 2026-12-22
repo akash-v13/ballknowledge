@@ -4,117 +4,72 @@ family: HC
 team: DET
 season: 2018-19
 source_page: 244
-description: 'Weave action: 3 dribbles off 5''s screen at the elbow; 1 cuts off 4''s
-  screen, then 2 dribbles into a handoff/screen at the elbow.'
+description: 3 hands off to 2 and 2 hands off to 1 in a weave across the top, then 1 drives off 5's ball screen
+  into the paint while 5 rolls.
 roles:
   1:
-    primary_action: OffScreen
-    description: Cuts off 4's screen up to the wing, then receives handoff/screen
-      from 5
+    primary_action: PRBallHandler
+    description: Takes 2's handoff and drives off 5's screen
   2:
-    primary_action: PRBallHandler
-    description: Dribbles into screen action with 5 at the elbow
-  3:
-    primary_action: PRBallHandler
-    description: Initiates weave, dribbles off 5's screen
-  4:
     primary_action: PRRollMan
-    description: Sets screen for 1 at the elbow
+    description: Takes 3's handoff, then hands off to 1
+  3:
+    primary_action: PRRollMan
+    description: Hands off to 2, then cuts to the left corner
+  4:
+    primary_action: Spotup
+    description: Screens for 1, then runs to the right corner
   5:
     primary_action: PRRollMan
-    description: Sets repeated ball screens at the elbow for the weave
+    description: Screens for 1, then rolls to the left block
 shooters:
-- 3
-- 2
 - 1
+- 5
 frames:
 - frame: 1
-  description: 1 cuts off 4's screen at the elbow; 3 dribbles up off 5's screen
+  description: 4 screens for 1 at the left wing; 1 cuts to the left wing; 3 dribbles to the right wing; 3 hands
+    off to 2 at the right wing; 2 dribbles to the right slot
   players:
-  - role: 1
-    x: 75.0
-    y: 8.0
-  - role: 2
-    x: 75.0
-    y: 35.0
-  - role: 3
-    x: 80.0
-    y: 40.0
-  - role: 4
-    x: 78.0
-    y: 18.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 78.7, y: 1.6}
+  - {role: 2, x: 71.8, y: 47.8}
+  - {role: 3, x: 56.0, y: 39.7}
+  - {role: 4, x: 65.7, y: 8.8}
+  - {role: 5, x: 86.4, y: 35.2}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 18.0
-  - actor_role: 3
-    type: dribble_to
-    to_x: 75.0
-    to_y: 35.0
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 72.0, to_y: 6.5}
+  - {actor_role: 1, type: cut, to_x: 60.0, to_y: 11.7, via: [[65.5, 4.3]]}
+  - {actor_role: 3, type: dribble_to, to_x: 71.5, to_y: 43.0}
+  - {actor_role: 3, type: handoff_to, target_role: 2, to_x: 71.8, to_y: 44.9}
+  - {actor_role: 2, type: dribble_to, to_x: 62.5, to_y: 33.8, via: [[65.3, 42.0]]}
+  ball: 3
 - frame: 2
-  description: 2 dribbles off 5's screen toward the wing; 3 and 4 space to the corners
+  description: 5 screens for 1 at the top; 3 cuts to the left corner; 4 cuts to the right corner; 1 cuts to the
+    top; 2 dribbles to the top; 2 hands off to 1 at the top
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 35.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 60.7, y: 9.9}
+  - {role: 2, x: 63.0, y: 35.5}
+  - {role: 3, x: 75.7, y: 47.8}
+  - {role: 4, x: 72.9, y: 2.9}
+  - {role: 5, x: 86.4, y: 35.2}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: dribble_to
-    to_x: 75.0
-    to_y: 25.0
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
-  - actor_role: 4
-    type: cut
-    to_x: 92.0
-    to_y: 5.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 69.4, to_y: 30.7, via: [[77.5, 34.8]]}
+  - {actor_role: 3, type: cut, to_x: 89.2, to_y: 1.2, via: [[84.3, 43.5], [90.4, 33.5], [92.2, 20.7]]}
+  - {actor_role: 4, type: cut, to_x: 91.9, to_y: 47.9, via: [[78.9, 10.1], [84.0, 19.6]]}
+  - {actor_role: 1, type: cut, to_x: 57.9, to_y: 22.0}
+  - {actor_role: 2, type: dribble_to, to_x: 61.6, to_y: 21.8}
+  - {actor_role: 2, type: handoff_to, target_role: 1, to_x: 60.2, to_y: 21.6}
+  ball: 2
 - frame: 3
-  description: 1 dribbles off 5's screen at the elbow toward the basket
+  description: 5 screens for 1 at the top; 5 cuts to the left block; 1 dribbles to the paint
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 10.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 58.5, y: 19.1}
+  - {role: 2, x: 65.4, y: 5.8}
+  - {role: 3, x: 89.5, y: 2.9}
+  - {role: 4, x: 91.5, y: 46.1}
+  - {role: 5, x: 69.3, y: 30.7}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 80.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 65.2, to_y: 27.4}
+  - {actor_role: 5, type: cut, to_x: 83.6, to_y: 19.9, via: [[71.6, 20.2]]}
+  - {actor_role: 1, type: dribble_to, to_x: 80.0, to_y: 33.7, via: [[61.6, 27.6], [66.6, 33.1], [73.3, 35.6], [
+        78.5, 35.2]]}
+  ball: 1

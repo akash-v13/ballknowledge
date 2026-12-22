@@ -4,80 +4,47 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 584
-description: In early offense, 2 sets a ballscreen for 1, looking for a switch. If
-  Westbrook at 1 has the advantage, he looks to ISO against him.
+description: In early offense 2 ball screens for 1 to force a switch as 5 runs to the left block. 1 dribbles to
+  the right side and attacks the new defender.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler (Westbrook); attacks off the ballscreen looking for
-      a switch to ISO
+    primary_action: Isolation
+    description: Uses the screen, then attacks the switch
   2:
     primary_action: PRRollMan
-    description: Sets ballscreen for 1, then pops to create the switch
+    description: Screens for 1 to force a switch
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Strong-side wing/corner spacer
+    description: Spaces on the left wing
   5:
-    primary_action: Spotup
-    description: Lifts to clear weak side
+    primary_action: Cut
+    description: Runs to the left block
 shooters:
 - 1
-- 2
 frames:
 - frame: 1
-  description: In early offense, 2 sets a ballscreen for 1, looking for a switch
+  description: In early offense, 2 sets a ballscreen for 1, looking for a switch.
   players:
-  - role: 1
-    x: 70.0
-    y: 42.0
-  - role: 2
-    x: 72.0
-    y: 35.0
-  - role: 3
-    x: 75.0
-    y: 2.0
-  - role: 4
-    x: 80.0
-    y: 8.0
-  - role: 5
-    x: 85.0
-    y: 22.0
+  - {role: 1, x: 57.9, y: 38.1}
+  - {role: 2, x: 80.5, y: 47.1}
+  - {role: 3, x: 90.3, y: 2.1}
+  - {role: 4, x: 68.2, y: 8.3}
+  - {role: 5, x: 60.5, y: 25.4}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 30.0
-  - actor_role: 2
-    type: cut
-    to_x: 82.0
-    to_y: 12.0
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 71.9, to_y: 41.1}
+  - {actor_role: 5, type: cut, to_x: 87.2, to_y: 15.7, via: [[68.7, 29.3], [71.5, 34.2]]}
+  - {actor_role: 1, type: dribble_to, to_x: 83.5, to_y: 39.6, via: [[66.9, 44.8], [72.3, 46.1], [77.3, 44.9]]}
+  ball: 1
 - frame: 2
-  description: If Westbrook at 1 has the advantage after the switch, he looks to ISO
-    against the smaller defender
+  description: If Westbrook at 1 has the advantage, he looks to ISO against him.
   players:
-  - role: 1
-    x: 75.0
-    y: 48.0
-  - role: 2
-    x: 85.0
-    y: 35.0
-  - role: 3
-    x: 75.0
-    y: 2.0
-  - role: 4
-    x: 80.0
-    y: 8.0
-  - role: 5
-    x: 80.0
-    y: 22.0
-  actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 80.0
-    to_y: 40.0
+  - {role: 1, x: 83.9, y: 46.5}
+  - {role: 2, x: 63.2, y: 25.9}
+  - {role: 3, x: 90.3, y: 2.1}
+  - {role: 4, x: 69.7, y: 7.0}
+  - {role: 5, x: 89.1, y: 14.5}
+  actions: []
+  ball: 1

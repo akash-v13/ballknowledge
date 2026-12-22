@@ -4,98 +4,55 @@ family: SLOB
 team: OKC
 season: 2018-19
 source_page: 685
-description: 'Sideline OOB: 3 screens across for 5, 2 passes to 5, then 4 sets pindown
-  for 1 and receives DHO from 5; 5 rolls to the rim, 4 pops.'
+description: 5 comes off 3's screen for 2's inbound and fakes a handoff to 2. 4 pins down for 1, who takes 5's handoff
+  on the right and attacks as 5 rolls.
 roles:
   1:
-    primary_action: OffScreen
-    description: Receives pindown from 4, then receives DHO from 5
+    primary_action: Handoff
+    description: Uses 4's pindown, takes 5's handoff and attacks
   2:
     primary_action: Spotup
-    description: Inbounder; passes to 5 then spaces to weak side
+    description: Inbounds and cuts over to the left slot
   3:
-    primary_action: PRRollMan
-    description: Cross-screens for 5
+    primary_action: Spotup
+    description: Screens for 5, then spaces left
   4:
-    primary_action: PRRollMan
-    description: Sets pindown screen for 1, then receives DHO from 5 and pops
+    primary_action: Cut
+    description: Pins down for 1 near the right block
   5:
-    primary_action: Handoff
-    description: Pops out to receive inbound, hands off to 4 (then 1), and rolls to
-      the rim
+    primary_action: PRRollMan
+    description: Catches, hands off to 1 and rolls
 shooters:
 - 1
-- 4
 - 5
 frames:
 - frame: 1
-  description: 3 screens across for 5; 2 inbounds to 5
+  description: 3 screens across for 5. 2 passes to 5. 5 fakes a dribble hand off for 2.
   players:
-  - role: 1
-    x: 90.0
-    y: 22.0
-  - role: 2
-    x: 94.0
-    y: 40.0
-  - role: 3
-    x: 86.0
-    y: 28.0
-  - role: 4
-    x: 88.0
-    y: 33.0
-  - role: 5
-    x: 86.0
-    y: 18.0
+  - {role: 1, x: 90.5, y: 18.7}
+  - {role: 2, x: 69.5, y: 53.2}
+  - {role: 3, x: 72.2, y: 34.1}
+  - {role: 4, x: 87.8, y: 35.2}
+  - {role: 5, x: 71.3, y: 17.3}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 5.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 45.0
+  - {actor_role: 3, type: screen_for, target_role: 5, to_x: 71.5, to_y: 25.4}
+  - {actor_role: 5, type: cut, to_x: 71.3, to_y: 38.5, via: [[68.5, 31.5]]}
+  - {actor_role: 3, type: cut, to_x: 78.0, to_y: 3.8}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 71.6, to_y: 40.6}
+  - {actor_role: 2, type: cut, to_x: 64.9, to_y: 13.9, via: [[63.4, 34.9]]}
+  ball: 2
 - frame: 2
-  description: 4 pindowns for 1; 5 dribbles up and DHOs to 4 (relayed to 1); 5 rolls,
-    4 pops
+  description: 4 sets pindown screen for 1 and then receives dribble hand off from 5. 5 rolls to the rim, 4 pops.
   players:
-  - role: 1
-    x: 86.0
-    y: 22.0
-  - role: 2
-    x: 82.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 10.0
-  - role: 4
-    x: 88.0
-    y: 33.0
-  - role: 5
-    x: 80.0
-    y: 42.0
+  - {role: 1, x: 90.5, y: 18.7}
+  - {role: 2, x: 64.5, y: 15.6}
+  - {role: 3, x: 77.6, y: 5.5}
+  - {role: 4, x: 87.8, y: 35.2}
+  - {role: 5, x: 73.3, y: 36.8}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 80.0
-    to_y: 35.0
-  - actor_role: 5
-    type: dribble_to
-    to_x: 82.0
-    to_y: 40.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 4
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 89.9, to_y: 31.7}
+  - {actor_role: 1, type: cut, to_x: 84.1, to_y: 43.9, via: [[91.7, 33.0], [89.7, 38.1]]}
+  - {actor_role: 5, type: dribble_to, to_x: 82.7, to_y: 37.3, via: [[75.8, 41.5], [79.1, 41.3]]}
+  - {actor_role: 5, type: handoff_to, target_role: 1, to_x: 84.3, to_y: 40.0}
+  - {actor_role: 1, type: dribble_to, to_x: 82.8, to_y: 25.9, via: [[78.7, 41.2], [77.8, 37.2]]}
+  ball: 5

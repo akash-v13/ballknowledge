@@ -4,96 +4,55 @@ family: SLOB
 team: DET
 season: 2018-19
 source_page: 253
-description: 'Sideline OOB Zipper Get: 4 sets a zipper screen for 2 cutting up to
-  receive the inbound; then 5 dribbles into a handoff with 2 while 3 and 4 space out.'
+description: 2 zippers up off 4's screen for the inbound, then dribbles left off 5's ball screen while 5 rolls to
+  the rim and the others space out.
 roles:
   1:
     primary_action: Spotup
-    description: Inbounder on the sideline; spaces to the wing after inbound
+    description: Inbounds, then runs to the right corner
   2:
-    primary_action: OffScreen
-    description: Cuts up off 4's zipper screen to receive inbound, then takes handoff
-      from 5
+    primary_action: PRBallHandler
+    description: Zippers up and drives off 5's screen
   3:
     primary_action: Spotup
-    description: Weak-side spacer in the corner
+    description: Clears to the left corner
   4:
-    primary_action: PRRollMan
-    description: Sets zipper screen for 2, then pops to the wing
+    primary_action: Spotup
+    description: Screens for 2, then lifts to the right wing
   5:
-    primary_action: Handoff
-    description: Dribbles into a handoff with 2
+    primary_action: PRRollMan
+    description: Screens for 2, then rolls to the rim
 shooters:
 - 2
-- 4
 - 5
 frames:
 - frame: 1
-  description: 1 inbounds from sideline; 4 sets zipper screen for 2 who cuts up to
-    the wing; 5 and 3 set on blocks
+  description: 4 screens for 2 at the paint; 2 cuts to the right slot; 1 passes to 2 at the right slot
   players:
-  - role: 1
-    x: 75.0
-    y: 50.0
-  - role: 2
-    x: 88.0
-    y: 35.0
-  - role: 3
-    x: 88.0
-    y: 15.0
-  - role: 4
-    x: 80.0
-    y: 30.0
-  - role: 5
-    x: 88.0
-    y: 20.0
+  - {role: 1, x: 65.4, y: 53.7}
+  - {role: 2, x: 86.0, y: 35.2}
+  - {role: 3, x: 85.5, y: 13.8}
+  - {role: 4, x: 71.1, y: 33.4}
+  - {role: 5, x: 71.0, y: 16.6}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 40.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 78.7, to_y: 33.8}
+  - {actor_role: 2, type: cut, to_x: 62.8, to_y: 35.4, via: [[74.6, 36.9]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 63.0, to_y: 36.3}
+  ball: 1
 - frame: 2
-  description: 5 dribbles up into a handoff with 2; 4 pops to wing; 3 spaces to weak-side
-    corner; 1 cuts to wing
+  description: 5 screens for 2 at the top; 3 cuts to the left corner; 1 cuts to the right corner; 4 cuts to the
+    right wing; 5 cuts to the rim; 2 dribbles to the left wing
   players:
-  - role: 1
-    x: 75.0
-    y: 50.0
-  - role: 2
-    x: 75.0
-    y: 40.0
-  - role: 3
-    x: 88.0
-    y: 5.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 78.0
-    y: 30.0
+  - {role: 1, x: 65.4, y: 53.7}
+  - {role: 2, x: 64.5, y: 35.8}
+  - {role: 3, x: 86.0, y: 13.7}
+  - {role: 4, x: 85.7, y: 35.2}
+  - {role: 5, x: 71.0, y: 16.6}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 76.0
-    to_y: 35.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 2
-  - actor_role: 3
-    type: cut
-    to_x: 88.0
-    to_y: 5.0
-  - actor_role: 4
-    type: cut
-    to_x: 75.0
-    to_y: 10.0
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 45.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 67.1, to_y: 23.9}
+  - {actor_role: 3, type: cut, to_x: 85.9, to_y: 2.5}
+  - {actor_role: 1, type: cut, to_x: 87.5, to_y: 47.5, via: [[76.4, 47.4]]}
+  - {actor_role: 4, type: cut, to_x: 70.3, to_y: 46.0}
+  - {actor_role: 5, type: cut, to_x: 84.6, to_y: 26.3, via: [[74.9, 27.3]]}
+  - {actor_role: 2, type: dribble_to, to_x: 74.0, to_y: 11.4, via: [[66.1, 18.5], [69.0, 14.3]]}
+  ball: 2

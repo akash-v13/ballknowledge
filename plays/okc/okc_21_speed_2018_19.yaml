@@ -4,57 +4,37 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 585
-description: 1 dribbles up toward 2 on the wing for a dribble handoff; 2 curls toward
-  the basket off the handoff.
+description: 1 dribbles down the left side at 2, who cuts inside and loops up to the left slot, leaving 1 in the
+  left corner.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler dribbles up to 2 and delivers a handoff
+    primary_action: Spotup
+    description: Dribbles down to the left corner
   2:
-    primary_action: Handoff
-    description: Receives the handoff from 1 and attacks toward the basket
+    primary_action: Spotup
+    description: Cuts in and loops to left slot
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the right corner
   4:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces on the right wing
   5:
     primary_action: Spotup
-    description: Strong-side mid-post / dunker spot
+    description: Stays at the top
 shooters:
 - 2
 - 1
-- 5
 frames:
 - frame: 1
-  description: 1 dribbles up the left side toward 2 on the wing; 2 receives a dribble
-    handoff and cuts toward the rim while 3, 4, and 5 space.
+  description: 2 cuts to the left slot; 1 dribbles to the left corner
   players:
-  - role: 1
-    x: 85.0
-    y: 3.0
-  - role: 2
-    x: 75.0
-    y: 5.0
-  - role: 3
-    x: 75.0
-    y: 45.0
-  - role: 4
-    x: 70.0
-    y: 45.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 58.9, y: 4.8}
+  - {role: 2, x: 87.4, y: 1.8}
+  - {role: 3, x: 88.5, y: 48.9}
+  - {role: 4, x: 70.0, y: 46.9}
+  - {role: 5, x: 62.0, y: 23.7}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 7.0
-  - actor_role: 1
-    type: handoff_to
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 85.0
-    to_y: 22.0
+  - {actor_role: 2, type: cut, to_x: 61.0, to_y: 15.2, via: [[75.0, 6.2], [72.8, 10.7], [69.1, 13.8]]}
+  - {actor_role: 1, type: dribble_to, to_x: 80.2, to_y: 4.1, via: [[73.1, 2.5]]}
+  ball: 1

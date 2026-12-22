@@ -4,109 +4,71 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 44
-description: Off-ball slot pin downs for the corner; ball is flipped back to original
-  handler; down screener sets ball screen then flares for slot. 2 looks to drive,
-  hit shooter, or hit screener rolling.
+description: 5 pins down for 3, who catches and flips back to 2. 5 ball screens for 2, then flare screens 3 and
+  rolls; 2 drives, hits 3 or hits 5.
 roles:
   1:
     primary_action: Spotup
-    description: Opposite slot/wing spacer
+    description: Lifts to the right wing
   2:
     primary_action: PRBallHandler
-    description: Corner player who receives pin down, then attacks off ball screen
+    description: Takes the flip, drives off 5's screen
   3:
     primary_action: OffScreen
-    description: Original ball handler in slot; sets pin down for 2, receives flip
-      back, then flares off ball screen
+    description: Uses pin down, later 5's flare screen
   4:
     primary_action: Spotup
-    description: Opposite wing/baseline spacer
+    description: Drifts to the right corner
   5:
     primary_action: PRRollMan
-    description: Down screener who then sets ball screen and rolls
+    description: Ball screens, flares 3, then rolls
 shooters:
 - 2
 - 3
 - 5
 frames:
 - frame: 1
-  description: 3 sets a pin down for 2 in the corner; 5 passes to 2
+  description: The off-ball slot sets a pin down for the corner player on their side, who receives the ball.
   players:
-  - role: 1
-    x: 75.0
-    y: 45.0
-  - role: 2
-    x: 90.0
-    y: 5.0
-  - role: 3
-    x: 78.0
-    y: 8.0
-  - role: 4
-    x: 75.0
-    y: 35.0
-  - role: 5
-    x: 80.0
-    y: 20.0
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 62.8, y: 35.2}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 90.2, y: 37.7}
+  - {role: 5, x: 62.4, y: 13.6}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 80.0
-    to_y: 10.0
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 83.1, to_y: 9.8}
+  - {actor_role: 3, type: cut, to_x: 70.5, to_y: 7.9, via: [[86.5, 7.1], [79.7, 3.3]]}
+  - {actor_role: 2, type: dribble_to, to_x: 63.8, to_y: 21.1}
+  - {actor_role: 2, type: pass_to_role, target_role: 3, to_x: 70.3, to_y: 8.6}
+  ball: 2
 - frame: 2
-  description: 2 flips the ball back to 3, the original ball handler
+  description: The ball is flipped back to the original ball handler.
   players:
-  - role: 1
-    x: 75.0
-    y: 45.0
-  - role: 2
-    x: 80.0
-    y: 12.0
-  - role: 3
-    x: 75.0
-    y: 22.0
-  - role: 4
-    x: 75.0
-    y: 35.0
-  - role: 5
-    x: 80.0
-    y: 28.0
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 63.6, y: 22.8}
+  - {role: 3, x: 73.8, y: 10.0}
+  - {role: 4, x: 90.2, y: 37.7}
+  - {role: 5, x: 83.0, y: 9.8}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 2, type: cut, to_x: 72.4, to_y: 2.6}
+  - {actor_role: 3, type: handoff_to, target_role: 2, to_x: 73.7, to_y: 5.2}
+  - {actor_role: 3, type: cut, to_x: 66.3, to_y: 20.4}
+  ball: 3
 - frame: 3
-  description: 5 sets ball screen for 3, then flares; 2 stays in corner
+  description: The down screener sets a ball screen, then a flare for the player at the slot. 2 looks to drive,
+    hit the shooter, or hit the screener rolling down the middle of the court.
   players:
-  - role: 1
-    x: 75.0
-    y: 45.0
-  - role: 2
-    x: 85.0
-    y: 10.0
-  - role: 3
-    x: 72.0
-    y: 22.0
-  - role: 4
-    x: 75.0
-    y: 35.0
-  - role: 5
-    x: 74.0
-    y: 25.0
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 71.6, y: 4.2}
+  - {role: 3, x: 63.3, y: 18.9}
+  - {role: 4, x: 90.2, y: 37.7}
+  - {role: 5, x: 83.0, y: 9.8}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: dribble_to
-    to_x: 70.0
-    to_y: 18.0
-  - actor_role: 5
-    type: cut
-    to_x: 75.0
-    to_y: 40.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 76.0, to_y: 9.1}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 68.7, to_y: 16.9}
+  - {actor_role: 3, type: cut, to_x: 69.2, to_y: 7.7}
+  - {actor_role: 5, type: cut, to_x: 80.6, to_y: 24.1, via: [[70.5, 21.0]]}
+  - {actor_role: 1, type: cut, to_x: 74.9, to_y: 48.0}
+  - {actor_role: 4, type: cut, to_x: 89.1, to_y: 48.6}
+  - {actor_role: 2, type: dribble_to, to_x: 87.5, to_y: 9.7, via: [[79.4, 2.7], [83.4, 4.1]]}
+  ball: 2

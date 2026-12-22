@@ -4,78 +4,49 @@ family: HC
 team: SAS
 season: 2018-19
 source_page: 795
-description: 5 sets a wedge screen for 3 to flash to the rim/elbow; 1 dribbles and
-  feeds 3 for the post finish.
+description: 3 sets a wedge screen for 5, who dives from the top to the right block and takes 1's entry pass to
+  post up.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler at the wing; dribbles to feed 3
+    primary_action: Spotup
+    description: Dribbles to the wing and feeds 5
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Waits in the left corner
   3:
-    primary_action: Cut
-    description: Cuts off 5's wedge screen to the rim/elbow, then posts up
+    primary_action: Spotup
+    description: Screens for 5 and stays up top
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Waits on the left wing
   5:
-    primary_action: PRRollMan
-    description: Sets wedge screen for 3, then clears to the strong-side block
+    primary_action: Postup
+    description: Uses 3's screen to post the right block
 shooters:
-- 3
-- 1
+- 5
 frames:
 - frame: 1
-  description: 5 sets wedge screen for 3 cutting up to elbow/rim; 1 dribbles to wing
-    and passes to 3
+  description: 3 screens for 5 at the top; 5 cuts to the right block; 1 dribbles to the right wing; 1 passes to
+    5 at the right block
   players:
-  - role: 1
-    x: 85.0
-    y: 42.0
-  - role: 2
-    x: 75.0
-    y: 2.0
-  - role: 3
-    x: 88.0
-    y: 47.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 83.0
-    y: 28.0
+  - {role: 1, x: 54.2, y: 43.6}
+  - {role: 2, x: 88.0, y: 1.9}
+  - {role: 3, x: 83.4, y: 48.0}
+  - {role: 4, x: 68.7, y: 6.7}
+  - {role: 5, x: 62.4, y: 25.2}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 86.0
-    to_y: 25.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 80.0
-    to_y: 45.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 3, type: screen_for, target_role: 5, to_x: 67.2, to_y: 28.9}
+  - {actor_role: 5, type: cut, to_x: 84.7, to_y: 34.5, via: [[65.8, 31.3], [70.9, 35.0], [76.2, 36.0]]}
+  - {actor_role: 1, type: dribble_to, to_x: 68.1, to_y: 45.6}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 84.9, to_y: 35.5, via: [[78.1, 42.8]]}
+  ball: 1
 - frame: 2
-  description: 3 catches and posts up; 5 clears to strong-side block; spacers fill
+  description: The set-up this leads to.
   players:
-  - role: 1
-    x: 78.0
-    y: 48.0
-  - role: 2
-    x: 75.0
-    y: 2.0
-  - role: 3
-    x: 78.0
-    y: 25.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 88.0
-    y: 40.0
+  - {role: 1, x: 66.3, y: 45.2}
+  - {role: 2, x: 88.0, y: 1.9}
+  - {role: 3, x: 62.2, y: 27.1}
+  - {role: 4, x: 68.7, y: 6.7}
+  - {role: 5, x: 83.0, y: 35.0}
   actions: []
+  ball: 5

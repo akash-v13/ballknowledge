@@ -4,61 +4,43 @@ family: ATO
 team: WAS
 season: 2018-19
 source_page: 914
-description: 'ATO: 1 dribbles toward 5''s ball screen; 3 curls off a screen from 5
-  to the elbow while 5 rolls/pops to the weak-side wing.'
+description: 5 screens for 3 crossing the baseline to the left corner, then steps up to ball screen for 1. 1 dribbles
+  to the free-throw line as 5 rolls.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball-handler; dribbles into 5's ball screen at the elbow
+    description: Dribbles off 5's screen to the foul line
   2:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces on the right wing
   3:
     primary_action: OffScreen
-    description: Curls off 5's screen up to the elbow / FT-line area
+    description: Uses 5's screen to the left corner
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets screen for 3, then steps out / rolls to the weak-side wing
+    description: Screens for 3, ball screens for 1, rolls
 shooters:
-- 3
 - 1
 - 5
+- 3
 frames:
 - frame: 1
-  description: 1 dribbles toward the elbow; 5 screens for 3 who curls up; 5 then pops/rolls
-    to weak-side wing
+  description: 5 screens for 3 at the left block; 5 screens for 1 at the left slot; 3 cuts to the left corner; 5
+    cuts to the left block; 1 dribbles to the free-throw line
   players:
-  - role: 1
-    x: 70.0
-    y: 15.0
-  - role: 2
-    x: 78.0
-    y: 42.0
-  - role: 3
-    x: 85.0
-    y: 28.0
-  - role: 4
-    x: 90.0
-    y: 48.0
-  - role: 5
-    x: 85.0
-    y: 22.0
+  - {role: 1, x: 61.2, y: 5.9}
+  - {role: 2, x: 68.5, y: 46.8}
+  - {role: 3, x: 87.0, y: 34.3}
+  - {role: 4, x: 89.1, y: 49.2}
+  - {role: 5, x: 87.0, y: 13.8}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 22.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 24.0
-  - actor_role: 5
-    type: cut
-    to_x: 75.0
-    to_y: 5.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 85.5, to_y: 18.9}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 67.5, to_y: 14.5, via: [[79.3, 21.9], [74.1, 21.6],
+      [69.6, 18.5]]}
+  - {actor_role: 3, type: cut, to_x: 89.0, to_y: 2.1, via: [[83.7, 26.8], [83.2, 19.6], [84.6, 11.8]]}
+  - {actor_role: 5, type: cut, to_x: 81.4, to_y: 19.4, via: [[76.2, 15.2]]}
+  - {actor_role: 1, type: dribble_to, to_x: 72.3, to_y: 23.9, via: [[65.3, 19.9], [68.2, 22.9]]}
+  ball: 1

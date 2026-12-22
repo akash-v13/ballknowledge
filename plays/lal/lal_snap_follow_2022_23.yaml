@@ -4,98 +4,54 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 13
-description: 'Horns set: 4 sets an elbow cross screen for 3 for an entry pass at the
-  wing. After the pass, 1 clears to opposite corner and 5 moves to the dunker spot.
-  4 then follows with a ball screen for 3, who attacks middle as 4 rolls.'
+description: 4 cross screens for 3, who takes 1's pass on the right wing while 1 and 5 clear left. 4 follows with
+  a ball screen; 3 attacks middle with 4 rolling.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiates at top of key, passes to 3, clears to opposite corner
+    primary_action: Spotup
+    description: Enters to 3, clears to the left corner
   2:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces in the right corner
   3:
     primary_action: PRBallHandler
-    description: Comes off elbow cross screen to receive entry pass, then attacks
-      middle off ball screen
+    description: Uses cross screen, then attacks off 4's ball screen
   4:
     primary_action: PRRollMan
-    description: Sets elbow cross screen for 3, then follows with ball screen and
-      rolls
+    description: Cross screens, then ball screens and rolls
   5:
     primary_action: Cut
-    description: Starts at elbow, moves to dunker spot opposite
+    description: Moves to the left dunker spot
 shooters:
 - 3
 - 4
-- 2
 frames:
 - frame: 1
-  description: 4 sets elbow cross screen for 3; 1 passes to 3 at wing; 1 clears to
-    opposite corner; 5 moves to dunker spot
+  description: 4 sets an elbow cross screen for 3 for an entry pass at the wing. After the pass, 1 clears to the
+    opposite corner and 5 moves to the dunker spot opposite.
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 22.0
-  - role: 4
-    x: 80.0
-    y: 28.0
-  - role: 5
-    x: 80.0
-    y: 5.0
+  - {role: 1, x: 62.3, y: 25.6}
+  - {role: 2, x: 87.4, y: 48.5}
+  - {role: 3, x: 74.9, y: 18.2}
+  - {role: 4, x: 75.1, y: 32.6}
+  - {role: 5, x: 87.7, y: 1.7}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 80.0
-    to_y: 40.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 5.0
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 30.0
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 77.0, to_y: 20.3}
+  - {actor_role: 3, type: cut, to_x: 70.2, to_y: 41.3}
+  - {actor_role: 5, type: cut, to_x: 89.5, to_y: 14.2}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 69.4, to_y: 41.2}
+  - {actor_role: 1, type: cut, to_x: 83.2, to_y: 3.0}
+  ball: 1
 - frame: 2
-  description: 4 follows cross screen with ball screen for 3; 3 attacks middle and
-    4 rolls
+  description: 4 follows his cross screen with a ball screen for 3, who looks to attack middle and has 4 rolling.
   players:
-  - role: 1
-    x: 92.0
-    y: 5.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 78.0
-    y: 38.0
-  - role: 4
-    x: 80.0
-    y: 30.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 87.7, y: 1.8}
+  - {role: 2, x: 87.4, y: 48.5}
+  - {role: 3, x: 68.8, y: 40.7}
+  - {role: 4, x: 75.0, y: 24.9}
+  - {role: 5, x: 90.8, y: 12.7}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: dribble_to
-    to_x: 75.0
-    to_y: 25.0
-  - actor_role: 4
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 72.1, to_y: 36.8, via: [[71.9, 31.7]]}
+  - {actor_role: 4, type: cut, to_x: 86.7, to_y: 29.1, via: [[79.1, 35.5]]}
+  - {actor_role: 3, type: dribble_to, to_x: 71.9, to_y: 25.7, via: [[67.6, 31.6]]}
+  ball: 3

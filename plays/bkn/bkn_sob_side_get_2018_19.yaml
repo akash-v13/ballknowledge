@@ -4,85 +4,56 @@ family: SLOB
 team: BKN
 season: 2018-19
 source_page: 105
-description: 'Sideline OOB: 5 screens for 2 cutting to the rim, then 5 pops to set
-  a ball screen for 1 who attacks off the dribble.'
+description: 2 curls off 5's screen as 5 catches the inbound at the top. 5 passes to 1, follows with a ball screen
+  and rolls while 1 drives to the right elbow.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Receives inbound, attacks off ball screen from 5
+    description: Catches on the wing and uses 5's screen
   2:
-    primary_action: Cut
-    description: Cuts off 5's screen to the rim
+    primary_action: OffScreen
+    description: Curls off 5, then moves to left wing
   3:
     primary_action: Spotup
-    description: Inbounder on the sideline
+    description: Inbounds to 5 at the top
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the left corner
   5:
     primary_action: PRRollMan
-    description: Screens for 2, then sets ball screen for 1
+    description: Passes to 1, ball-screens and rolls
 shooters:
 - 1
-- 2
 - 5
 frames:
 - frame: 1
-  description: 3 inbounds; 5 screens for 2 cutting to the basket
+  description: 5 screens for 2 at the top; 2 cuts to the free-throw line; 5 cuts to the top; 3 passes to 5 at the
+    top
   players:
-  - role: 1
-    x: 75.0
-    y: 42.0
-  - role: 2
-    x: 78.0
-    y: 28.0
-  - role: 3
-    x: 75.0
-    y: 2.0
-  - role: 4
-    x: 70.0
-    y: 5.0
-  - role: 5
-    x: 82.0
-    y: 25.0
+  - {role: 1, x: 71.8, y: 47.4}
+  - {role: 2, x: 70.3, y: 31.6}
+  - {role: 3, x: 72.4, y: -2.5}
+  - {role: 4, x: 89.6, y: 1.7}
+  - {role: 5, x: 63.2, y: 23.7}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 66.8, to_y: 27.7}
+  - {actor_role: 2, type: cut, to_x: 77.1, to_y: 22.2, via: [[66.0, 29.0], [66.3, 26.9]]}
+  - {actor_role: 5, type: cut, to_x: 59.8, to_y: 24.3}
+  - {actor_role: 3, type: pass_to_role, target_role: 5, to_x: 59.8, to_y: 24.1}
+  ball: 3
 - frame: 2
-  description: 5 sets ball screen for 1 who attacks the lane; 2 relocates
+  description: 2 cuts to the left wing; 5 passes to 1 at the right wing; 5 screens for 1 at the right wing; 5 cuts
+    to the right block; 1 dribbles to the right elbow
   players:
-  - role: 1
-    x: 75.0
-    y: 42.0
-  - role: 2
-    x: 78.0
-    y: 22.0
-  - role: 3
-    x: 75.0
-    y: 2.0
-  - role: 4
-    x: 70.0
-    y: 5.0
-  - role: 5
-    x: 75.0
-    y: 38.0
+  - {role: 1, x: 72.7, y: 47.0}
+  - {role: 2, x: 76.4, y: 16.1}
+  - {role: 3, x: 72.4, y: -2.5}
+  - {role: 4, x: 89.6, y: 1.7}
+  - {role: 5, x: 61.2, y: 25.2}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 85.0
-    to_y: 30.0
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 15.0
+  - {actor_role: 2, type: cut, to_x: 65.8, to_y: 10.7, via: [[70.7, 10.5]]}
+  - {actor_role: 5, type: pass_to_role, target_role: 1, to_x: 71.2, to_y: 46.2}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 72.9, to_y: 38.0}
+  - {actor_role: 5, type: cut, to_x: 89.8, to_y: 33.3, via: [[83.8, 36.7]]}
+  - {actor_role: 1, type: dribble_to, to_x: 77.0, to_y: 30.4, via: [[71.1, 37.9], [72.6, 33.3]]}
+  ball: 5

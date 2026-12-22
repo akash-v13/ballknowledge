@@ -4,86 +4,56 @@ family: SLOB
 team: BKN
 season: 2018-19
 source_page: 108
-description: 'Sideline OOB: Screen-the-screener action - 5 screens for 1 cutting to
-  the rim, then 5 pops to receive a pass; option for 2 to fade to corner.'
+description: 3 inbounds to 5, who swings to 2. 1 and 5 then set screens for 3, who curls from the left wing to the
+  top for 2's pass.
 roles:
   1:
-    primary_action: OffScreen
-    description: Cuts off 5's screen toward the rim
+    primary_action: Cut
+    description: Cuts to the elbow, then screens for 3
   2:
     primary_action: Spotup
-    description: Inbounder on the sideline; spots up after inbound
+    description: Catches the swing and passes to 3
   3:
-    primary_action: Spotup
-    description: Weak-side wing spacer / inbound option
+    primary_action: OffScreen
+    description: Inbounds, then comes off two screens to the top
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the left corner
   5:
-    primary_action: PRRollMan
-    description: Screens for 1, then pops to receive ball at the elbow
+    primary_action: Cut
+    description: Catches inbound, swings to 2, screens for 3
 shooters:
-- 1
-- 5
 - 3
 frames:
 - frame: 1
-  description: 5 screens for 1 who cuts to the rim; 2 inbounds and can pass to 3 or
-    5
+  description: 5 screens for 1 at the top; 1 cuts to the left elbow; 5 cuts to the top; 2 cuts to the right wing;
+    3 passes to 5 at the top; 5 passes to 2 at the right wing
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 94.0
-    y: 42.0
-  - role: 3
-    x: 80.0
-    y: 3.0
-  - role: 4
-    x: 90.0
-    y: 3.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 69.8, y: 31.0}
+  - {role: 2, x: 90.2, y: 48.5}
+  - {role: 3, x: 72.4, y: -2.5}
+  - {role: 4, x: 89.6, y: 1.7}
+  - {role: 5, x: 63.2, y: 23.7}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 66.8, to_y: 27.7}
+  - {actor_role: 1, type: cut, to_x: 76.2, to_y: 15.1, via: [[66.2, 29.4], [66.3, 26.1]]}
+  - {actor_role: 5, type: cut, to_x: 59.4, to_y: 23.3}
+  - {actor_role: 2, type: cut, to_x: 72.5, to_y: 47.6}
+  - {actor_role: 3, type: pass_to_role, target_role: 5, to_x: 59.8, to_y: 22.4}
+  - {actor_role: 5, type: pass_to_role, target_role: 2, to_x: 72.3, to_y: 47.7}
+  ball: 3
 - frame: 2
-  description: 'Option: 5 receives screen from 1 (screen-the-screener) and pops; 3
-    passes to 5 at the elbow'
+  description: 1 screens for 3 at the left wing; 5 screens for 3 at the left elbow; 3 cuts to the top; 2 passes
+    to 3 at the top
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 47.0
-  - role: 3
-    x: 78.0
-    y: 3.0
-  - role: 4
-    x: 90.0
-    y: 3.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 79.1, y: 13.9}
+  - {role: 2, x: 73.3, y: 47.5}
+  - {role: 3, x: 72.4, y: -2.5}
+  - {role: 4, x: 89.6, y: 1.7}
+  - {role: 5, x: 67.5, y: 23.7}
   actions:
-  - actor_role: 1
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 28.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 75.4, to_y: 10.9}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 70.2, to_y: 19.1}
+  - {actor_role: 3, type: cut, to_x: 63.9, to_y: 26.9, via: [[77.4, 7.1], [68.9, 15.2]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 3, to_x: 64.3, to_y: 27.1}
+  ball: 2

@@ -4,85 +4,51 @@ family: HC
 team: PHI
 season: 2018-19
 source_page: 716
-description: 'Horns set: 1 dribbles off 4''s high ball screen; 5 lifts to the elbow.
-  1 passes to 4 popping, who hits 5 cutting/posting for the high-low.'
+description: 4 ball screens 1 to the right and pops to the top while 5 takes the left block. 1 passes to 4, who
+  throws high-low to 5.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Attacks off 4's high ball screen, then passes to 4 popping
+    description: Dribbles right off 4's screen, passes to 4
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: PRRollMan
-    description: Sets high ball screen for 1, then pops for the high-low feed to 5
+    description: Ball screens, pops and feeds 5
   5:
     primary_action: Postup
-    description: Lifts from the rim to the elbow/post area for the high-low finish
+    description: Posts on the left for the high-low pass
 shooters:
 - 5
 - 4
-- 1
 frames:
 - frame: 1
-  description: 1 dribbles off 4's high ball screen; 5 lifts up the lane
+  description: 4 screens for 1 at the top; 5 cuts to the left block; 1 dribbles to the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 78.0
-    y: 22.0
-  - role: 5
-    x: 88.0
-    y: 25.0
+  - {role: 1, x: 58.9, y: 24.6}
+  - {role: 2, x: 88.5, y: 1.7}
+  - {role: 3, x: 88.9, y: 49.0}
+  - {role: 4, x: 72.4, y: 33.5}
+  - {role: 5, x: 74.3, y: 15.4}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 72.0
-    to_y: 20.0
-  - actor_role: 5
-    type: cut
-    to_x: 80.0
-    to_y: 25.0
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 67.5, to_y: 30.2}
+  - {actor_role: 5, type: cut, to_x: 89.8, to_y: 15.3}
+  - {actor_role: 1, type: dribble_to, to_x: 71.5, to_y: 40.0}
+  ball: 1
 - frame: 2
-  description: 1 passes to 4 popping; 4 feeds 5 on the high-low
+  description: 5 cuts to the left block; 1 passes to 4 at the top; 4 passes to 5 at the paint
   players:
-  - role: 1
-    x: 72.0
-    y: 15.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 75.0
-    y: 22.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 70.4, y: 38.4}
+  - {role: 2, x: 88.5, y: 1.7}
+  - {role: 3, x: 88.9, y: 49.0}
+  - {role: 4, x: 62.0, y: 24.5}
+  - {role: 5, x: 87.9, y: 15.3}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 5, type: cut, to_x: 81.5, to_y: 23.2, via: [[86.7, 23.2]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 62.8, to_y: 25.9}
+  - {actor_role: 4, type: pass_to_role, target_role: 5, to_x: 80.9, to_y: 23.0, via: [[70.3, 20.2]]}
+  ball: 1

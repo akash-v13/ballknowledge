@@ -4,98 +4,57 @@ family: HC
 team: LAC
 season: 2018-19
 source_page: 414
-description: 'Horns Ram Spread: 5 sets a ram screen for 4, 3 and 2 exchange on the
-  weak side, then 1 passes to 4 who attacks off a ball screen from 5 as 1 cuts away.'
+description: 1 enters to 4 and screens for 5, who sprints into a ball screen for 4. 4 drives left to the free-throw
+  line while 5 rolls right.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiates at top, passes to 4 then cuts away off ball screen action
+    primary_action: Spotup
+    description: Ram screens for 5, then pops left
   2:
     primary_action: Spotup
-    description: Wing spacer; exchanges with 3 on weak side
+    description: Lifts to the right wing
   3:
     primary_action: Spotup
-    description: Wing spacer; exchanges down with 2
+    description: Crosses the baseline to the right corner
   4:
     primary_action: PRBallHandler
-    description: Receives pass at elbow/wing and attacks off 5's ball screen
+    description: Drives off 5's ram ball screen
   5:
     primary_action: PRRollMan
-    description: Sets ram screen for 4, then sets ball screen for 4
+    description: Uses 1's screen, ball screens and rolls
 shooters:
 - 4
-- 2
-- 3
+- 5
 frames:
 - frame: 1
-  description: 'Setup: 3 and 2 exchange on weak side; 5 sets ram screen for 4 cutting
-    to wing; 1 passes to 4'
+  description: 3 cuts to the right corner; 1 passes to 4 at the right slot; 1 screens for 5 at the top
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 3.0
-  - role: 3
-    x: 75.0
-    y: 47.0
-  - role: 4
-    x: 80.0
-    y: 22.0
-  - role: 5
-    x: 80.0
-    y: 28.0
+  - {role: 1, x: 57.4, y: 23.8}
+  - {role: 2, x: 89.0, y: 48.3}
+  - {role: 3, x: 88.5, y: 1.7}
+  - {role: 4, x: 71.6, y: 34.0}
+  - {role: 5, x: 72.2, y: 14.5}
   actions:
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 3.0
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 47.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 78.0
-    to_y: 15.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 3, type: cut, to_x: 90.2, to_y: 43.7, via: [[92.6, 23.3]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 68.8, to_y: 31.8}
+  - {actor_role: 1, type: screen_for, target_role: 5, to_x: 69.1, to_y: 19.6}
+  ball: 1
 - frame: 2
-  description: 4 attacks off 5's ball screen; 1 cuts away to weak side
+  description: 1 screens for 5 at the left elbow; 5 screens for 4 at the right slot; 1 cuts to the left wing; 2
+    cuts to the right wing; 3 cuts to the right corner; 5 cuts to the right block; 4 dribbles to the free-throw
+    line
   players:
-  - role: 1
-    x: 78.0
-    y: 30.0
-  - role: 2
-    x: 88.0
-    y: 47.0
-  - role: 3
-    x: 75.0
-    y: 47.0
-  - role: 4
-    x: 82.0
-    y: 10.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 68.8, y: 23.3}
+  - {role: 2, x: 89.0, y: 48.3}
+  - {role: 3, x: 90.6, y: 42.0}
+  - {role: 4, x: 64.3, y: 40.1}
+  - {role: 5, x: 72.2, y: 14.5}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: dribble_to
-    to_x: 75.0
-    to_y: 20.0
-  - actor_role: 1
-    type: cut
-    to_x: 80.0
-    to_y: 40.0
-  - actor_role: 5
-    type: cut
-    to_x: 85.0
-    to_y: 25.0
+  - {actor_role: 1, type: screen_for, target_role: 5, to_x: 71.2, to_y: 17.8}
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 64.3, to_y: 32.6, via: [[65.9, 22.5]]}
+  - {actor_role: 1, type: cut, to_x: 75.3, to_y: 1.5, via: [[76.7, 11.4]]}
+  - {actor_role: 2, type: cut, to_x: 74.7, to_y: 48.4}
+  - {actor_role: 3, type: cut, to_x: 91.2, to_y: 48.6}
+  - {actor_role: 5, type: cut, to_x: 83.7, to_y: 31.4, via: [[73.2, 34.0]]}
+  - {actor_role: 4, type: dribble_to, to_x: 77.4, to_y: 22.9, via: [[62.3, 32.0], [64.7, 27.8]]}
+  ball: 4

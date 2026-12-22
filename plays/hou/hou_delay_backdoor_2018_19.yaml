@@ -4,95 +4,52 @@ family: ATO
 team: HOU
 season: 2018-19
 source_page: 282
-description: 'After Time Out: 1 dribbles up, 5 flashes to set a ball screen but 2
-  backdoors from the wing as 5 slips; 1 hits 5 rolling for the layup.'
+description: 1 enters to 5 and screens for 2 running to the left side, then fakes and back-cuts to the right block
+  for 5's pass.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler dribbles up top, fakes the action then hits 5 on the
-      slip
-  2:
     primary_action: Cut
-    description: Wing player who backdoor cuts to the rim
+    description: Screens for 2, then back-cuts to the block
+  2:
+    primary_action: OffScreen
+    description: Runs off 1's screen to the left side
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Stays in the left corner
   4:
     primary_action: Spotup
-    description: Strong-side wing/corner spacer
+    description: Stays on the left wing
   5:
-    primary_action: PRRollMan
-    description: Flashes up to set ball screen, slips and rolls hard to the rim for
-      the finish
+    primary_action: Spotup
+    description: Dribbles right and passes to 1
 shooters:
-- 5
-- 2
 - 1
 frames:
 - frame: 1
-  description: 1 dribbles up; 5 flashes up from the lane to receive a pass / set screen
-    action; 2 lifts from the corner
+  description: 2 cuts to the left wing; 1 dribbles to the right wing; 1 passes to 5 at the top; 1 screens for 2
+    at the right wing
   players:
-  - role: 1
-    x: 80.0
-    y: 25.0
-  - role: 2
-    x: 85.0
-    y: 48.0
-  - role: 3
-    x: 92.0
-    y: 48.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 80.0
-    y: 35.0
+  - {role: 1, x: 56.4, y: 42.5}
+  - {role: 2, x: 76.4, y: 48.2}
+  - {role: 3, x: 90.2, y: 1.3}
+  - {role: 4, x: 71.3, y: 3.2}
+  - {role: 5, x: 61.7, y: 24.6}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 30.0
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 40.0
-  - actor_role: 5
-    type: cut
-    to_x: 80.0
-    to_y: 18.0
+  - {actor_role: 2, type: cut, to_x: 66.4, to_y: 11.8, via: [[80.0, 44.6], [74.2, 41.7], [69.7, 32.6]]}
+  - {actor_role: 1, type: dribble_to, to_x: 66.3, to_y: 42.4}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 61.2, to_y: 26.1}
+  - {actor_role: 1, type: screen_for, target_role: 2, to_x: 76.8, to_y: 43.6, via: [[71.8, 40.7]]}
+  ball: 1
 - frame: 2
-  description: 2 backdoors to the rim; 1 dribbles middle and passes to 5 slipping
-    for the layup
+  description: 1 cuts to the right block; 5 dribbles to the right slot; 5 passes to 1 at the right block
   players:
-  - role: 1
-    x: 76.0
-    y: 35.0
-  - role: 2
-    x: 78.0
-    y: 30.0
-  - role: 3
-    x: 92.0
-    y: 48.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 82.0
-    y: 25.0
+  - {role: 1, x: 78.6, y: 43.4}
+  - {role: 2, x: 66.5, y: 13.5}
+  - {role: 3, x: 90.2, y: 1.3}
+  - {role: 4, x: 71.3, y: 3.2}
+  - {role: 5, x: 61.7, y: 24.6}
   actions:
-  - actor_role: 2
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 28.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 1, type: cut, to_x: 86.2, to_y: 31.2, via: [[73.1, 46.2]]}
+  - {actor_role: 5, type: dribble_to, to_x: 64.9, to_y: 33.6}
+  - {actor_role: 5, type: pass_to_role, target_role: 1, to_x: 85.7, to_y: 31.0}
+  ball: 5

@@ -263,15 +263,16 @@ Each role's primary_action must be one of:
 - OffScreen     — cuts off a screen (curl, fade, flare)
 - Cut           — backdoor / baseline / basket cut for layup
 - PRBallHandler — ball-handler in a pick-and-roll, attacks off the screen
-- PRRollMan     — the screener in a P&R, then rolls or pops
+- PRRollMan     — screens for the ball handler, then rolls, pops or slips
 - Postup        — posts up on the block
-- Handoff       — gives or receives a dribble handoff
+- Handoff       — receives a dribble handoff and attacks (never the giver)
 - Isolation     — 1-on-1 attack
 - Transition    — fast break / early offense
 - OffRebound    — crashes the offensive glass for putback
 
 Mapping guidance:
-- Player who SETS a screen and dives/pops → PRRollMan (even if it's an off-ball screen)
+- Player who screens FOR THE BALL HANDLER and dives/pops → PRRollMan
+- Player who only screens away from the ball → Spotup if they finish outside the arc, Cut if inside
 - Player who CUTS off a screen for a jumper → OffScreen
 - Player who initiates with the ball, attacks off a ball screen → PRBallHandler
 - Pure baseline / backdoor cut for a layup → Cut
@@ -317,7 +318,7 @@ weak-side corner, and a dashed line runs from 1 to the end of 3's cut.
       description: "3 screens for 4 diving to the rim, then comes off 2's screen to the weak-side corner for the inbound pass and a shot."
       roles:
         - {primary_action: Spotup,     description: "Inbounds from the baseline and hits 3 in the weak-side corner"}
-        - {primary_action: PRRollMan,  description: "Clears to the weak-side block, then screens for 3"}
+        - {primary_action: Cut,        description: "Clears to the weak-side block, then screens for 3"}
         - {primary_action: OffScreen,  description: "Screens for 4, then comes off 2's screen to the weak-side corner"}
         - {primary_action: Cut,        description: "Dives to the rim off 3's screen"}
         - {primary_action: Spotup,     description: "Clears to the strong-side corner"}
@@ -377,7 +378,7 @@ Correct output for this page (one entry in `plays[]`):
         - {primary_action: Cut,          description: "Clears from the elbow to the weak-side wing"}
         - {primary_action: Spotup,      description: "Decoy target of 5's dummy down screen; spaces the strong-side corner"}
         - {primary_action: Spotup,      description: "Weak-side corner spacer"}
-        - {primary_action: PRRollMan,    description: "Sets a dummy down screen for 3 (decoy action)"}
+        - {primary_action: Cut,          description: "Sets a dummy down screen for 3 (decoy action)"}
       shooters: [1, 3, 4]
       frames:
         - frame: 1

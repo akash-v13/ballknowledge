@@ -4,85 +4,52 @@ family: HC
 team: UTA
 season: 2018-19
 source_page: 905
-description: 'Horns set: 5 sets a ball screen for 1, 3 cuts off a screen from 5 to
-  the rim, then 5 rolls and gets the handoff/dribble to attack.'
+description: 3 cuts to the block as 5 lifts to the top for 1's pass. 3 comes back up for 5's handoff and drives
+  to the rim while 5 rolls.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler at top of key, uses 5's ball screen
+    primary_action: Spotup
+    description: Passes to 5 from the right wing
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   3:
-    primary_action: Cut
-    description: Starts at strong-side elbow, cuts off 5's screen to the rim
+    primary_action: Handoff
+    description: Comes up, takes 5's handoff and drives
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets ball screen for 1, then receives ball and attacks the rim
+    description: Catches at the top, hands off and rolls
 shooters:
-- 1
-- 5
 - 3
 frames:
 - frame: 1
-  description: 1 dribbles off 5's ball screen; 3 cuts from elbow off 5 to the basket;
-    5 screens for 1
+  description: 3 cuts to the left block; 5 cuts to the top; 1 dribbles to the right wing; 1 passes to 5 at the top
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 90.0
-    y: 5.0
-  - role: 3
-    x: 75.0
-    y: 28.0
-  - role: 4
-    x: 90.0
-    y: 45.0
-  - role: 5
-    x: 75.0
-    y: 22.0
+  - {role: 1, x: 58.9, y: 25.5}
+  - {role: 2, x: 89.5, y: 1.9}
+  - {role: 3, x: 71.2, y: 34.6}
+  - {role: 4, x: 89.8, y: 48.8}
+  - {role: 5, x: 70.3, y: 16.8}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 28.0
-  - actor_role: 3
-    type: cut
-    to_x: 85.0
-    to_y: 25.0
+  - {actor_role: 3, type: cut, to_x: 84.9, to_y: 21.4, via: [[66.1, 31.4], [72.3, 24.9], [78.2, 21.9]]}
+  - {actor_role: 5, type: cut, to_x: 67.2, to_y: 23.6}
+  - {actor_role: 1, type: dribble_to, to_x: 74.2, to_y: 39.5, via: [[65.3, 35.2]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 67.4, to_y: 23.9, via: [[73.9, 30.6]]}
+  ball: 1
 - frame: 2
-  description: 5 rolls/gets the ball and attacks the rim; 3 continues cut to basket;
-    1 spaces to wing
+  description: 3 cuts to the top; 5 hands off to 3 at the top; 5 cuts to the left block; 3 dribbles to the rim
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 90.0
-    y: 5.0
-  - role: 3
-    x: 85.0
-    y: 25.0
-  - role: 4
-    x: 90.0
-    y: 45.0
-  - role: 5
-    x: 82.0
-    y: 25.0
+  - {role: 1, x: 70.3, y: 43.6}
+  - {role: 2, x: 89.5, y: 1.9}
+  - {role: 3, x: 83.1, y: 21.3}
+  - {role: 4, x: 89.8, y: 48.8}
+  - {role: 5, x: 69.2, y: 22.8}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
+  - {actor_role: 3, type: cut, to_x: 64.2, to_y: 21.4, via: [[74.1, 16.9], [70.1, 17.6]]}
+  - {actor_role: 5, type: handoff_to, target_role: 3, to_x: 65.9, to_y: 22.7}
+  - {actor_role: 5, type: cut, to_x: 82.0, to_y: 24.8, via: [[75.4, 19.3]]}
+  - {actor_role: 3, type: dribble_to, to_x: 88.1, to_y: 28.1, via: [[66.4, 28.1], [71.5, 30.0]]}
+  ball: 5

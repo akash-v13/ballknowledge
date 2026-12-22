@@ -4,91 +4,57 @@ family: ATO
 team: HOU
 season: 2018-19
 source_page: 286
-description: 'ATO: 1 passes to 5 in the post; 2 cuts through and back-screens for
-  5''s defender as 5 attacks; ball-handler 1 lifts to the wing for a Spain-action
-  ball screen.'
+description: 5 hands off to 1 on the right wing and rolls off 2's back screen. 1 drives to the left block and passes
+  to 5 at the rim.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiates from the slot, passes to 5, then receives ball screen from
-      5 on the wing
+    primary_action: Handoff
+    description: Takes 5's handoff and drives left
   2:
-    primary_action: OffScreen
-    description: Cuts through the lane and sets a back-screen for 5's defender, then
-      pops to the wing
+    primary_action: Cut
+    description: Sets the back screen for rolling 5
   3:
     primary_action: Spotup
-    description: Weak-side wing/corner spacer
+    description: Stays in the left corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Stays on the left wing
   5:
     primary_action: PRRollMan
-    description: Receives entry, attacks off the dribble and sets the ball screen
-      for 1 (Spain action)
+    description: Hands off to 1, then rolls off 2's screen
 shooters:
-- 1
 - 5
-- 2
+- 1
 frames:
 - frame: 1
-  description: 1 passes to 5 in the post area; 2 makes a cut through the lane
+  description: 2 cuts to the paint; 1 passes to 5 at the top; 1 screens for 2 at the right wing; 1 cuts to the right
+    wing
   players:
-  - role: 1
-    x: 78.0
-    y: 28.0
-  - role: 2
-    x: 88.0
-    y: 40.0
-  - role: 3
-    x: 80.0
-    y: 3.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 80.0
-    y: 18.0
+  - {role: 1, x: 63.6, y: 42.2}
+  - {role: 2, x: 79.8, y: 48.3}
+  - {role: 3, x: 88.2, y: 2.5}
+  - {role: 4, x: 69.7, y: 4.9}
+  - {role: 5, x: 62.8, y: 25.6}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 2
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 2, type: cut, to_x: 80.7, to_y: 34.8, via: [[76.2, 39.1]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 63.0, to_y: 27.2}
+  - {actor_role: 1, type: screen_for, target_role: 2, to_x: 77.9, to_y: 41.5, via: [[72.0, 38.9]]}
+  - {actor_role: 1, type: cut, to_x: 70.5, to_y: 45.4}
+  ball: 1
 - frame: 2
-  description: 5 attacks off the dribble while 2 back-screens for 5's defender; 1
-    lifts to wing for Spain ball screen from 5
+  description: 2 screens for 5 at the right elbow; 5 dribbles to the right wing; 5 hands off to 1 at the right wing;
+    5 cuts to the right block; 1 dribbles to the left block; 1 passes to 5 at the right block
   players:
-  - role: 1
-    x: 78.0
-    y: 42.0
-  - role: 2
-    x: 86.0
-    y: 30.0
-  - role: 3
-    x: 80.0
-    y: 3.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 82.0
-    y: 30.0
+  - {role: 1, x: 66.3, y: 45.5}
+  - {role: 2, x: 78.7, y: 34.8}
+  - {role: 3, x: 88.2, y: 2.5}
+  - {role: 4, x: 69.7, y: 4.9}
+  - {role: 5, x: 62.5, y: 28.9}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: dribble_to
-    to_x: 80.0
-    to_y: 38.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 42.0
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 72.7, to_y: 35.3}
+  - {actor_role: 5, type: dribble_to, to_x: 70.5, to_y: 39.7}
+  - {actor_role: 5, type: handoff_to, target_role: 1, to_x: 68.1, to_y: 42.0}
+  - {actor_role: 5, type: cut, to_x: 86.5, to_y: 31.4, via: [[79.4, 38.4]]}
+  - {actor_role: 1, type: dribble_to, to_x: 81.3, to_y: 19.2, via: [[67.2, 29.9], [73.1, 23.4]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 86.4, to_y: 30.8}
+  ball: 5

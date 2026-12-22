@@ -4,91 +4,57 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 40
-description: 2 swings to 5 who executes a dribble handoff with the wing; wing passes
-  back to the original ball handler; 4 sprints into a step-up ball screen and rolls
-  middle as the ball handler attacks down the sideline.
+description: 2 swings to 5, who hands off to 3; 3 returns the ball to 2. 4 sprints into a step-up screen and rolls
+  as 2 attacks down the right sideline.
 roles:
   1:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   2:
     primary_action: PRBallHandler
-    description: Original ball handler; swings to 5, receives back and attacks off
-      step-up screen
+    description: Drives the sideline off 4's step-up screen
   3:
     primary_action: Handoff
-    description: Wing receives DHO from 5 and passes back to 2
+    description: Takes 5's handoff and passes back
   4:
     primary_action: PRRollMan
-    description: Sprints into step-up ball screen for 2 and rolls middle
+    description: Step-up screens for 2 and rolls middle
   5:
-    primary_action: Handoff
-    description: Executes dribble handoff with the wing
+    primary_action: PRRollMan
+    description: Catches the swing and hands off to 3
 shooters:
 - 2
-- 3
 - 4
 frames:
 - frame: 1
-  description: 2 swings to 5; 5 dribbles into DHO with 3
+  description: 2 swings to 5, who executes a dribble handoff with the wing. The wing player then passes back to
+    the original ball handler. The dunker player gets to the new ball side location if not already.
   players:
-  - role: 1
-    x: 78.0
-    y: 45.0
-  - role: 2
-    x: 78.0
-    y: 30.0
-  - role: 3
-    x: 78.0
-    y: 5.0
-  - role: 4
-    x: 88.0
-    y: 25.0
-  - role: 5
-    x: 86.0
-    y: 20.0
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 62.8, y: 35.2}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 90.2, y: 12.8}
+  - {role: 5, x: 62.4, y: 13.6}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: dribble_to
-    to_x: 80.0
-    to_y: 10.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 3
+  - {actor_role: 3, type: cut, to_x: 70.5, to_y: 7.9, via: [[86.5, 7.1], [79.7, 3.3]]}
+  - {actor_role: 4, type: cut, to_x: 87.2, to_y: 32.8}
+  - {actor_role: 2, type: dribble_to, to_x: 62.7, to_y: 27.9}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 62.4, to_y: 15.3}
+  - {actor_role: 5, type: dribble_to, to_x: 81.4, to_y: 6.8}
+  - {actor_role: 5, type: handoff_to, target_role: 3, to_x: 79.3, to_y: 5.5}
+  - {actor_role: 3, type: pass_to_role, target_role: 2, to_x: 63.4, to_y: 27.7}
+  ball: 2
 - frame: 2
-  description: 3 passes back to 2; 4 sprints into step-up ball screen and rolls middle
-    while 2 attacks the sideline
+  description: 4 sprints into a step-up ball screen and rolls middle, as the ball handler looks to attack down the
+    sideline.
   players:
-  - role: 1
-    x: 78.0
-    y: 45.0
-  - role: 2
-    x: 75.0
-    y: 35.0
-  - role: 3
-    x: 80.0
-    y: 10.0
-  - role: 4
-    x: 75.0
-    y: 28.0
-  - role: 5
-    x: 80.0
-    y: 15.0
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 62.0, y: 28.6}
+  - {role: 3, x: 71.8, y: 6.7}
+  - {role: 4, x: 87.4, y: 31.1}
+  - {role: 5, x: 86.2, y: 1.6}
   actions:
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: dribble_to
-    to_x: 85.0
-    to_y: 42.0
-  - actor_role: 4
-    type: cut
-    to_x: 85.0
-    to_y: 25.0
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 69.2, to_y: 29.1, via: [[74.9, 32.9]]}
+  - {actor_role: 4, type: cut, to_x: 77.8, to_y: 25.6, via: [[72.0, 25.9]]}
+  - {actor_role: 2, type: dribble_to, to_x: 82.0, to_y: 34.6, via: [[69.3, 35.6]]}
+  ball: 2

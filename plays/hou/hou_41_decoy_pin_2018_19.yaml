@@ -4,136 +4,74 @@ family: ATO
 team: HOU
 season: 2018-19
 source_page: 280
-description: 'After Time Out: 1 dribbles up and passes to 3 coming off a pin-down
-  screen from 5; decoy pin action with 4 also screening on the second variation.'
+description: 3 swings to 5 and screens for 1 running to the left side. 5 returns the ball to 3, then screens for
+  4, who comes to the right slot for 3's pass.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler initiates from the wing, passes to 3 coming off the
-      pin-down
+    primary_action: OffScreen
+    description: Uses 3's screen to cross to the left side
   2:
     primary_action: Spotup
-    description: Weak-side wing/corner spacer
+    description: Stays in the left corner
   3:
-    primary_action: OffScreen
-    description: Cuts off pin-down screen from 5 to the strong-side corner/wing for
-      catch-and-shoot
-  4:
     primary_action: Spotup
-    description: Strong-side elbow/wing spacer; also sets a screen in later action
+    description: Screens for 1, then feeds 4
+  4:
+    primary_action: OffScreen
+    description: Comes off 5's screen to the right slot
   5:
-    primary_action: PRRollMan
-    description: Sets the pin-down screen for 3 then relocates
+    primary_action: Spotup
+    description: Swings to 3, then screens for 4
 shooters:
-- 3
+- 4
 - 1
-- 5
 frames:
 - frame: 1
-  description: 1 has the ball on the wing; 3 starts in the strong-side corner; 5 sets
-    a pin-down screen for 3 who pops up to the wing
+  description: 1 passes to 3 at the right wing; 1 cuts to the right corner
   players:
-  - role: 1
-    x: 88.0
-    y: 35.0
-  - role: 2
-    x: 75.0
-    y: 2.0
-  - role: 3
-    x: 82.0
-    y: 8.0
-  - role: 4
-    x: 75.0
-    y: 18.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 60.8, y: 39.8}
+  - {role: 2, x: 89.1, y: 1.6}
+  - {role: 3, x: 75.2, y: 47.3}
+  - {role: 4, x: 65.6, y: 12.1}
+  - {role: 5, x: 62.7, y: 25.9}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 10.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 73.2, to_y: 46.5}
+  - {actor_role: 1, type: cut, to_x: 86.2, to_y: 48.9, via: [[75.7, 41.4]]}
+  ball: 1
 - frame: 2
-  description: 3 receives the pass on the wing; 1 cuts through to the weak side off
-    the screen
+  description: 1 cuts to the left wing; 3 passes to 5 at the top; 3 screens for 1 at the right wing
   players:
-  - role: 1
-    x: 80.0
-    y: 3.0
-  - role: 2
-    x: 75.0
-    y: 2.0
-  - role: 3
-    x: 78.0
-    y: 8.0
-  - role: 4
-    x: 75.0
-    y: 18.0
-  - role: 5
-    x: 82.0
-    y: 22.0
+  - {role: 1, x: 81.9, y: 48.0}
+  - {role: 2, x: 89.1, y: 1.6}
+  - {role: 3, x: 71.3, y: 47.0}
+  - {role: 4, x: 65.6, y: 12.1}
+  - {role: 5, x: 62.7, y: 25.9}
   actions:
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 1
-    type: cut
-    to_x: 80.0
-    to_y: 35.0
+  - {actor_role: 1, type: cut, to_x: 72.3, to_y: 12.8, via: [[76.6, 44.8], [73.6, 36.7]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 5, to_x: 62.7, to_y: 27.8}
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 77.4, to_y: 44.5, via: [[75.2, 42.4]]}
+  ball: 3
 - frame: 3
-  description: 'Reset: 5 has the ball at the elbow and passes out to 3 in the corner'
+  description: 5 passes to 3 at the right wing
   players:
-  - role: 1
-    x: 78.0
-    y: 22.0
-  - role: 2
-    x: 75.0
-    y: 2.0
-  - role: 3
-    x: 85.0
-    y: 8.0
-  - role: 4
-    x: 75.0
-    y: 18.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 72.2, y: 14.3}
+  - {role: 2, x: 89.1, y: 1.6}
+  - {role: 3, x: 72.4, y: 46.2}
+  - {role: 4, x: 65.6, y: 12.1}
+  - {role: 5, x: 62.7, y: 25.9}
   actions:
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: pass_to_role, target_role: 3, to_x: 70.7, to_y: 45.3}
+  ball: 5
 - frame: 4
-  description: 4 sets a screen and 5 cuts across; 3 receives on the wing
+  description: 5 screens for 4 at the top; 4 cuts to the right slot; 3 passes to 4 at the right slot
   players:
-  - role: 1
-    x: 78.0
-    y: 22.0
-  - role: 2
-    x: 75.0
-    y: 2.0
-  - role: 3
-    x: 82.0
-    y: 8.0
-  - role: 4
-    x: 80.0
-    y: 20.0
-  - role: 5
-    x: 82.0
-    y: 22.0
+  - {role: 1, x: 72.2, y: 14.3}
+  - {role: 2, x: 89.1, y: 1.6}
+  - {role: 3, x: 72.4, y: 46.2}
+  - {role: 4, x: 65.6, y: 12.1}
+  - {role: 5, x: 62.7, y: 25.9}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 84.0
-    to_y: 15.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 67.8, to_y: 22.4}
+  - {actor_role: 4, type: cut, to_x: 64.8, to_y: 34.0, via: [[69.8, 15.5], [66.2, 22.3]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 4, to_x: 65.0, to_y: 34.7}
+  ball: 3

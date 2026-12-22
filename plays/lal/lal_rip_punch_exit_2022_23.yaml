@@ -4,91 +4,58 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 46
-description: Corner player sets a rip back screen for the opposite slot to get post
-  position; ball handler dribbles to wing for post entry, then 1 runs off an exit
-  screen weak side and the post player attacks.
+description: 1 rip screens 5 to the right block for 2's post entry. 1 then runs off 4's exit screen to the left
+  corner while 5 attacks in the post.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball handler; dribbles to wing for post entry, then runs off exit
-      screen to weak side
+    primary_action: OffScreen
+    description: Rip screens, then exits to left corner
   2:
     primary_action: Spotup
-    description: Strong-side corner spacer / dunker spot fill
+    description: Enters the post and clears to top
   3:
     primary_action: Spotup
-    description: Weak-side slot; receives rip back screen and posts up
+    description: Lifts to the left wing
   4:
-    primary_action: Postup
-    description: Post player; receives entry pass and attacks
+    primary_action: Spotup
+    description: Fills corner and sets the exit screen
   5:
-    primary_action: PRRollMan
-    description: Corner player who steps in to set rip back screen for 3
+    primary_action: Postup
+    description: Uses rip screen, catches and attacks
 shooters:
-- 3
-- 4
+- 5
 - 1
 frames:
 - frame: 1
-  description: 5 sets rip back screen for 3 to gain post position; 1 dribbles to wing
-    to make post entry
+  description: The corner player steps in to set a rip back screen for the opposite slot to get post position. The
+    ball handler dribbles to the wing to make a post entry. The dunker spot player fills the corner as the corner
+    player moves up to the wing on the weak side. **This is a play to set up a post up and counter weak side help
+    on the post up**
   players:
-  - role: 1
-    x: 78.0
-    y: 40.0
-  - role: 2
-    x: 85.0
-    y: 25.0
-  - role: 3
-    x: 78.0
-    y: 5.0
-  - role: 4
-    x: 88.0
-    y: 18.0
-  - role: 5
-    x: 85.0
-    y: 20.0
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 62.8, y: 35.2}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 89.3, y: 13.9}
+  - {role: 5, x: 62.4, y: 13.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 86.0
-    to_y: 22.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 82.0
-    to_y: 40.0
+  - {actor_role: 1, type: screen_for, target_role: 5, to_x: 75.6, to_y: 30.0, via: [[82.7, 37.0]]}
+  - {actor_role: 5, type: cut, to_x: 87.2, to_y: 34.8, via: [[65.2, 21.7], [70.6, 28.6], [76.8, 32.4]]}
+  - {actor_role: 3, type: cut, to_x: 73.5, to_y: 2.8}
+  - {actor_role: 4, type: cut, to_x: 89.0, to_y: 2.3}
+  - {actor_role: 2, type: dribble_to, to_x: 72.9, to_y: 45.5}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 87.5, to_y: 35.1}
+  ball: 2
 - frame: 2
-  description: After post entry, 1 runs off exit screen weak side; 2 (passer) clears
-    to slot; post player attacks
+  description: After the rip screen, 1 runs off an exit screen weak side. The player that made the post entry pass
+    clears away to the slot. The post player looks to attack.
   players:
-  - role: 1
-    x: 86.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 40.0
-  - role: 3
-    x: 78.0
-    y: 5.0
-  - role: 4
-    x: 78.0
-    y: 10.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 75.6, y: 29.9}
+  - {role: 2, x: 71.6, y: 44.2}
+  - {role: 3, x: 72.7, y: 4.5}
+  - {role: 4, x: 85.8, y: 1.7}
+  - {role: 5, x: 85.4, y: 34.6}
   actions:
-  - actor_role: 1
-    type: cut
-    to_x: 78.0
-    to_y: 5.0
-  - actor_role: 2
-    type: cut
-    to_x: 70.0
-    to_y: 35.0
-  - actor_role: 3
-    type: postup
-    to_x: 86.0
-    to_y: 25.0
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 86.0, to_y: 10.8}
+  - {actor_role: 1, type: cut, to_x: 89.0, to_y: 2.2, via: [[84.8, 20.5]]}
+  - {actor_role: 2, type: cut, to_x: 63.4, to_y: 30.5}
+  ball: 5

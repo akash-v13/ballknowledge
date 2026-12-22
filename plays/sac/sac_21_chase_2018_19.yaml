@@ -4,90 +4,58 @@ family: HC
 team: SAC
 season: 2018-19
 source_page: 776
-description: 'Half court set: 1 passes to 2 coming off 5''s pin-down screen, then
-  1 chases and receives a handoff from 2 to attack the rim while 5 dives.'
+description: 1 passes to 2, gets a handoff back and dribbles to the short corner. 5 screens for 2 going up top,
+  then for 1 driving to the paint, and rolls.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiates with the ball, passes to 2, then chases to receive a handoff
-      and attack the rim
+    primary_action: PRBallHandler
+    description: Takes the handoff, then drives off 5's screen
   2:
-    primary_action: Handoff
-    description: Comes off 5's pin-down to receive pass, then hands off back to 1
+    primary_action: OffScreen
+    description: Hands off, then uses 5's screen to the top
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Waits in the left corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Waits on the left wing
   5:
     primary_action: PRRollMan
-    description: Sets pin-down for 2, then dives to the rim after the handoff
+    description: Screens for 2 and 1, then rolls
 shooters:
 - 1
-- 2
 - 5
+- 2
 frames:
 - frame: 1
-  description: 1 passes to 2 coming off 5's pin-down screen at the elbow
+  description: 5 screens for 2 at the right slot; 1 passes to 2 at the right wing; 1 cuts to the right wing; 2 hands
+    off to 1 at the right wing; 1 dribbles to the right short corner
   players:
-  - role: 1
-    x: 70.0
-    y: 28.0
-  - role: 2
-    x: 80.0
-    y: 40.0
-  - role: 3
-    x: 92.0
-    y: 48.0
-  - role: 4
-    x: 75.0
-    y: 8.0
-  - role: 5
-    x: 78.0
-    y: 32.0
+  - {role: 1, x: 57.5, y: 42.3}
+  - {role: 2, x: 77.8, y: 43.5}
+  - {role: 3, x: 89.6, y: 1.7}
+  - {role: 4, x: 69.2, y: 6.9}
+  - {role: 5, x: 61.5, y: 26.5}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 35.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 1
-    type: cut
-    to_x: 80.0
-    to_y: 40.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 66.3, to_y: 32.7}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 75.2, to_y: 43.5}
+  - {actor_role: 1, type: cut, to_x: 79.0, to_y: 47.8, via: [[71.5, 48.5]]}
+  - {actor_role: 2, type: handoff_to, target_role: 1, to_x: 76.2, to_y: 45.8}
+  - {actor_role: 1, type: dribble_to, to_x: 88.5, to_y: 37.4}
+  ball: 1
 - frame: 2
-  description: 2 hands off to 1 chasing; 1 attacks the rim while 5 dives
+  description: 5 screens for 2 at the right wing; 5 screens for 1 at the right wing; 2 cuts to the top; 5 cuts to
+    the rim; 1 dribbles to the paint
   players:
-  - role: 1
-    x: 80.0
-    y: 40.0
-  - role: 2
-    x: 80.0
-    y: 36.0
-  - role: 3
-    x: 92.0
-    y: 48.0
-  - role: 4
-    x: 75.0
-    y: 8.0
-  - role: 5
-    x: 80.0
-    y: 32.0
+  - {role: 1, x: 86.8, y: 42.1}
+  - {role: 2, x: 71.8, y: 45.5}
+  - {role: 3, x: 89.6, y: 1.7}
+  - {role: 4, x: 69.2, y: 6.9}
+  - {role: 5, x: 66.2, y: 32.7}
   actions:
-  - actor_role: 2
-    type: handoff_to
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 22.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 69.8, to_y: 40.6}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 80.5, to_y: 40.6}
+  - {actor_role: 2, type: cut, to_x: 60.9, to_y: 21.5, via: [[64.6, 36.3]]}
+  - {actor_role: 5, type: cut, to_x: 88.8, to_y: 27.6, via: [[86.4, 35.8]]}
+  - {actor_role: 1, type: dribble_to, to_x: 78.4, to_y: 31.7, via: [[76.8, 41.8], [76.4, 36.9]]}
+  ball: 1

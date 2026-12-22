@@ -4,76 +4,46 @@ family: BOB
 team: HOU
 season: 2018-19
 source_page: 296
-description: 'Baseline OOB: 3 inbounds to 1 on the wing for an isolation; 4 and 5
-  set up in the paint with 2 spacing the weak-side corner.'
+description: 3 inbounds to 1 on the right side and clears to the left corner, leaving 1 to attack one on one.
 roles:
   1:
     primary_action: Isolation
-    description: Receives the inbound on the strong-side wing and attacks 1v1
+    description: Catches in the short corner and attacks
   2:
     primary_action: Spotup
-    description: Weak-side wing/corner spacer
+    description: Spaces on the left wing
   3:
     primary_action: Spotup
-    description: Inbounder; steps in to the corner after the pass
+    description: Inbounds, then runs to the left corner
   4:
-    primary_action: Postup
-    description: Strong-side block / paint presence
+    primary_action: Cut
+    description: Waits at the left elbow
   5:
-    primary_action: Postup
-    description: Strong-side block / paint presence
+    primary_action: Spotup
+    description: Spaces at the top
 shooters:
 - 1
-- 3
-- 2
 frames:
 - frame: 1
-  description: 3 inbounds to 1 on the wing
+  description: 1 cuts to the right corner; 3 passes to 1 at the right corner
   players:
-  - role: 1
-    x: 85.0
-    y: 40.0
-  - role: 2
-    x: 80.0
-    y: 5.0
-  - role: 3
-    x: 94.0
-    y: 35.0
-  - role: 4
-    x: 86.0
-    y: 20.0
-  - role: 5
-    x: 86.0
-    y: 28.0
+  - {role: 1, x: 85.3, y: 35.5}
+  - {role: 2, x: 76.3, y: 2.7}
+  - {role: 3, x: 97.4, y: 33.9}
+  - {role: 4, x: 70.5, y: 16.8}
+  - {role: 5, x: 68.7, y: 30.5}
   actions:
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 85.0
-    to_y: 40.0
+  - {actor_role: 1, type: cut, to_x: 85.5, to_y: 42.3}
+  - {actor_role: 3, type: pass_to_role, target_role: 1, to_x: 85.0, to_y: 42.5, via: [[93.2, 41.1]]}
+  ball: 3
 - frame: 2
-  description: 3 cuts baseline to the weak-side corner after inbounding; 1 isolates
-    on the wing
+  description: 3 cuts to the left corner
   players:
-  - role: 1
-    x: 85.0
-    y: 40.0
-  - role: 2
-    x: 80.0
-    y: 5.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 86.0
-    y: 20.0
-  - role: 5
-    x: 86.0
-    y: 28.0
+  - {role: 1, x: 85.5, y: 40.4}
+  - {role: 2, x: 75.1, y: 2.7}
+  - {role: 3, x: 97.4, y: 33.9}
+  - {role: 4, x: 70.5, y: 16.8}
+  - {role: 5, x: 68.7, y: 30.5}
   actions:
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 5.0
+  - {actor_role: 3, type: cut, to_x: 85.6, to_y: 2.3, via: [[93.8, 15.4]]}
+  ball: 1

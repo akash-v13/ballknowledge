@@ -4,59 +4,39 @@ family: ATO
 team: UTA
 season: 2018-19
 source_page: 853
-description: 'After Time Out: 1 passes to 5 at the elbow; 3 sets a flare screen for
-  4 who dives to the rim for a pass from 5.'
+description: 3 and 4 cross on the right side, with 4 cutting up and then diving to the rim. 1 reverses to 5 at the
+  top, who feeds 4 on the dive.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiates from the wing, passes to 5 at the elbow
+    primary_action: Spotup
+    description: Passes to 5 at the top
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   3:
-    primary_action: PRRollMan
-    description: Sets a flare screen for 4 then cuts up
+    primary_action: Spotup
+    description: Cuts in, then flares to the right corner
   4:
     primary_action: Cut
-    description: Dives to the rim off 3's flare screen for the layup
+    description: Comes up from corner and dives to the rim
   5:
-    primary_action: Handoff
-    description: Catches at the elbow and delivers the pass to 4 diving to the rim
+    primary_action: Spotup
+    description: Takes the reversal and feeds 4 diving
 shooters:
 - 4
-- 3
-- 2
 frames:
 - frame: 1
-  description: 1 passes to 5 at the elbow; 3 sets a flare screen for 4 who dives to
-    the rim for the finish
+  description: 4 cuts to the right block; 3 cuts to the right corner; 1 passes to 5 at the top; 5 passes to 4 at
+    the right block
   players:
-  - role: 1
-    x: 70.0
-    y: 35.0
-  - role: 2
-    x: 88.0
-    y: 47.0
-  - role: 3
-    x: 85.0
-    y: 15.0
-  - role: 4
-    x: 80.0
-    y: 5.0
-  - role: 5
-    x: 72.0
-    y: 28.0
+  - {role: 1, x: 59.9, y: 9.1}
+  - {role: 2, x: 88.9, y: 1.4}
+  - {role: 3, x: 66.9, y: 45.1}
+  - {role: 4, x: 89.7, y: 48.7}
+  - {role: 5, x: 58.6, y: 27.3}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 3
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 4, type: cut, to_x: 85.0, to_y: 28.0, via: [[84.1, 43.0], [77.4, 43.1]]}
+  - {actor_role: 3, type: cut, to_x: 83.8, to_y: 48.6, via: [[72.4, 40.4], [75.2, 45.4]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 58.8, to_y: 25.7}
+  - {actor_role: 5, type: pass_to_role, target_role: 4, to_x: 84.7, to_y: 28.2}
+  ball: 1

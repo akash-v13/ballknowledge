@@ -4,110 +4,79 @@ family: HC
 team: MIL
 season: 2018-19
 source_page: 502
-description: 'Single Down motion: 5 passes to 4 in corner, then sets a down screen
-  for 1 who curls to the rim while 3 lifts to the wing for a DHO with 5.'
+description: After 1 uses 5's down screen and enters to 5, 1 screens for 3 in the corner, who comes up for 5's handoff
+  and drives to the middle.
 roles:
   1:
     primary_action: OffScreen
-    description: Cuts off 5's down screen to the rim
+    description: Uses 5's screen, later screens for 3
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the left corner
   3:
     primary_action: Handoff
-    description: Lifts from corner and receives DHO from 5
+    description: Takes 5's handoff and drives to the line
   4:
     primary_action: Spotup
-    description: Receives pass in strong-side corner, then spaces
+    description: Holds the left wing
   5:
-    primary_action: Handoff
-    description: Initiates with the ball, sets down screen for 1, then DHOs with 3
+    primary_action: PRRollMan
+    description: Hands off to 3, then dives right
 shooters:
-- 1
 - 3
-- 4
+- 5
 frames:
 - frame: 1
-  description: 5 passes to 1 at the wing who swings to 4 in the corner
+  description: 1 passes to 5 at the top; 5 passes to 4 at the left wing
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 88.0
-    y: 5.0
-  - role: 3
-    x: 88.0
-    y: 45.0
-  - role: 4
-    x: 88.0
-    y: 10.0
-  - role: 5
-    x: 78.0
-    y: 30.0
+  - {role: 1, x: 64.3, y: 44.2}
+  - {role: 2, x: 89.8, y: 2.0}
+  - {role: 3, x: 89.9, y: 49.2}
+  - {role: 4, x: 71.7, y: 4.6}
+  - {role: 5, x: 60.9, y: 24.4}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 61.3, to_y: 26.0}
+  - {actor_role: 5, type: pass_to_role, target_role: 4, to_x: 71.0, to_y: 6.0}
+  ball: 1
 - frame: 2
-  description: 5 sets down screen for 1; 1 curls to the rim; 4 holds in corner
+  description: 5 screens for 1 at the right elbow; 1 cuts to the top; 4 passes to 1 at the top
   players:
-  - role: 1
-    x: 78.0
-    y: 35.0
-  - role: 2
-    x: 88.0
-    y: 5.0
-  - role: 3
-    x: 88.0
-    y: 45.0
-  - role: 4
-    x: 88.0
-    y: 10.0
-  - role: 5
-    x: 82.0
-    y: 25.0
+  - {role: 1, x: 64.3, y: 44.2}
+  - {role: 2, x: 89.8, y: 2.0}
+  - {role: 3, x: 89.9, y: 49.2}
+  - {role: 4, x: 71.7, y: 4.6}
+  - {role: 5, x: 60.9, y: 24.4}
   actions:
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 73.1, to_y: 34.2}
+  - {actor_role: 1, type: cut, to_x: 64.0, to_y: 21.2, via: [[73.9, 39.4], [67.1, 32.6]]}
+  - {actor_role: 4, type: pass_to_role, target_role: 1, to_x: 64.2, to_y: 20.6}
+  ball: 4
 - frame: 3
-  description: 3 lifts and DHOs with 5; 1 finishes at rim; 4 spaces wide
+  description: 1 passes to 5 at the right elbow; 1 cuts to the right short corner
   players:
-  - role: 1
-    x: 90.0
-    y: 25.0
-  - role: 2
-    x: 88.0
-    y: 5.0
-  - role: 3
-    x: 78.0
-    y: 40.0
-  - role: 4
-    x: 78.0
-    y: 10.0
-  - role: 5
-    x: 82.0
-    y: 28.0
+  - {role: 1, x: 61.5, y: 22.4}
+  - {role: 2, x: 89.8, y: 2.0}
+  - {role: 3, x: 89.9, y: 49.2}
+  - {role: 4, x: 71.7, y: 4.6}
+  - {role: 5, x: 73.0, y: 34.2}
   actions:
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 40.0
-  - actor_role: 5
-    type: dribble_to
-    to_x: 80.0
-    to_y: 35.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 3
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 72.0, to_y: 33.1}
+  - {actor_role: 1, type: cut, to_x: 84.5, to_y: 41.2, via: [[70.3, 36.3], [75.6, 39.3]]}
+  ball: 1
+- frame: 4
+  description: 1 screens for 3 at the right corner; 3 cuts to the right slot; 1 cuts to the right wing; 5 hands
+    off to 3 at the right slot; 5 cuts to the right block; 3 dribbles to the free-throw line
+  players:
+  - {role: 1, x: 80.1, y: 40.2}
+  - {role: 2, x: 89.8, y: 2.0}
+  - {role: 3, x: 90.1, y: 48.4}
+  - {role: 4, x: 71.7, y: 4.6}
+  - {role: 5, x: 73.0, y: 34.2}
+  actions:
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 84.9, to_y: 43.6}
+  - {actor_role: 3, type: cut, to_x: 67.8, to_y: 36.1, via: [[76.9, 44.8]]}
+  - {actor_role: 1, type: cut, to_x: 76.6, to_y: 48.5}
+  - {actor_role: 5, type: handoff_to, target_role: 3, to_x: 69.9, to_y: 35.2}
+  - {actor_role: 5, type: cut, to_x: 86.9, to_y: 29.3, via: [[80.5, 35.7]]}
+  - {actor_role: 3, type: dribble_to, to_x: 77.7, to_y: 21.9, via: [[66.7, 29.5], [68.2, 25.4], [71.7, 22.9]]}
+  ball: 5

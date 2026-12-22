@@ -4,116 +4,70 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 308
-description: 'Delay action: 1 passes to 5 and cuts off a pin-down from 2; 4 follows
-  with a DHO from 5 (Chicago action) into a ball screen.'
+description: 2 cuts through and uses 4's screen back to the top, then takes 5's handoff and drives to the rim while
+  5 rolls.
 roles:
   1:
-    primary_action: OffScreen
-    description: Ball-handler passes to 5, then cuts off 2's pin-down to the rim/wing
+    primary_action: Spotup
+    description: Screens for 2, then clears right
   2:
-    primary_action: PRRollMan
-    description: Sets pin-down screen for 1, then spaces
+    primary_action: Handoff
+    description: Comes off 4's screen into 5's handoff
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Stays in the left corner
   4:
-    primary_action: Handoff
-    description: Receives DHO from 5 and attacks off the ball screen
+    primary_action: Spotup
+    description: Screens for 2, then pops left
   5:
-    primary_action: Handoff
-    description: Receives entry pass at top, executes DHO with 4 then ball screens
+    primary_action: PRRollMan
+    description: Hands off to 2, then rolls to block
 shooters:
-- 1
-- 4
 - 2
+- 5
 frames:
 - frame: 1
-  description: 1 passes to 5 at the top, then cuts off 2's pin-down screen toward
-    the basket
+  description: 2 cuts to the free-throw line; 1 passes to 5 at the top; 1 screens for 2 at the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 90.0
-    y: 3.0
-  - role: 4
-    x: 78.0
-    y: 10.0
-  - role: 5
-    x: 78.0
-    y: 18.0
+  - {role: 1, x: 62.8, y: 43.1}
+  - {role: 2, x: 88.3, y: 48.4}
+  - {role: 3, x: 88.6, y: 2.1}
+  - {role: 4, x: 69.0, y: 5.2}
+  - {role: 5, x: 62.3, y: 25.7}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 2
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 2, type: cut, to_x: 75.1, to_y: 22.3, via: [[80.6, 44.5], [75.8, 38.2], [74.1, 32.0]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 62.4, to_y: 27.3}
+  - {actor_role: 1, type: screen_for, target_role: 2, to_x: 80.9, to_y: 40.0, via: [[67.3, 37.7], [71.8, 36.3]]}
+  ball: 1
 - frame: 2
-  description: 5 dribbles toward 4 for a handoff; 2 cuts to corner; 4 receives DHO
+  description: 4 screens for 2 at the left slot; 2 cuts to the top; 5 dribbles to the right wing
   players:
-  - role: 1
-    x: 88.0
-    y: 25.0
-  - role: 2
-    x: 85.0
-    y: 35.0
-  - role: 3
-    x: 90.0
-    y: 3.0
-  - role: 4
-    x: 78.0
-    y: 10.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 80.8, y: 39.8}
+  - {role: 2, x: 74.6, y: 24.0}
+  - {role: 3, x: 88.6, y: 2.1}
+  - {role: 4, x: 66.0, y: 11.3}
+  - {role: 5, x: 62.3, y: 25.7}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 76.0
-    to_y: 15.0
-  - actor_role: 4
-    type: handoff_to
-    target_role: 4
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 67.8, to_y: 16.3, via: [[66.1, 16.1]]}
+  - {actor_role: 2, type: cut, to_x: 60.2, to_y: 19.2, via: [[73.7, 17.5], [70.2, 14.0], [64.3, 14.7]]}
+  - {actor_role: 5, type: dribble_to, to_x: 68.3, to_y: 39.9}
+  ball: 5
 - frame: 3
-  description: 4 attacks off 5's ball screen; 2 has cut to corner; 1 spaces weak-side
-    wing
+  description: 4 screens for 2 at the left slot; 1 cuts to the right wing; 2 cuts to the top; 4 cuts to the left
+    wing; 5 dribbles to the top; 5 hands off to 2 at the top; 5 cuts to the left block; 2 dribbles to the rim
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 90.0
-    y: 3.0
-  - role: 4
-    x: 72.0
-    y: 20.0
-  - role: 5
-    x: 75.0
-    y: 18.0
+  - {role: 1, x: 80.8, y: 39.8}
+  - {role: 2, x: 65.0, y: 11.2}
+  - {role: 3, x: 88.6, y: 2.1}
+  - {role: 4, x: 65.5, y: 20.1}
+  - {role: 5, x: 67.5, y: 38.3}
   actions:
-  - actor_role: 5
-    type: handoff_to
-    target_role: 4
-  - actor_role: 5
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: dribble_to
-    to_x: 80.0
-    to_y: 25.0
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 66.8, to_y: 16.4}
+  - {actor_role: 1, type: cut, to_x: 79.2, to_y: 48.3, via: [[82.4, 46.8]]}
+  - {actor_role: 2, type: cut, to_x: 63.4, to_y: 30.4, via: [[61.7, 23.5]]}
+  - {actor_role: 4, type: cut, to_x: 67.3, to_y: 7.4}
+  - {actor_role: 5, type: dribble_to, to_x: 65.5, to_y: 26.3}
+  - {actor_role: 5, type: handoff_to, target_role: 2, to_x: 64.3, to_y: 28.7}
+  - {actor_role: 5, type: cut, to_x: 85.8, to_y: 19.4, via: [[68.7, 21.1], [73.8, 18.5]]}
+  - {actor_role: 2, type: dribble_to, to_x: 86.8, to_y: 28.4, via: [[73.4, 33.0]]}
+  ball: 5

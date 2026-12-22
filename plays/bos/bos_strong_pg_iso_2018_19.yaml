@@ -4,59 +4,40 @@ family: HC
 team: BOS
 season: 2018-19
 source_page: 59
-description: 'Half court set: 3 and 5 set staggered screens for 2 to clear to the
-  strong-side wing while 1 attacks 1-on-1 from the top.'
+description: 3 and 5 stagger screens to lift 2 from the left corner to the top, clearing the way as 1 drives one
+  on one from the right wing to the rim.
 roles:
   1:
     primary_action: Isolation
-    description: Ball-handler attacks 1v1 from the top of the key
+    description: Drives from the right wing to the rim
   2:
     primary_action: OffScreen
-    description: Cuts off staggered screens from 3 and 5 to clear to strong-side wing
+    description: Runs off the stagger to the top
   3:
-    primary_action: PRRollMan
-    description: Sets first stagger screen for 2
+    primary_action: Spotup
+    description: Screens for 2 near the left corner
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the right corner
   5:
-    primary_action: PRRollMan
-    description: Sets second stagger screen for 2
+    primary_action: Cut
+    description: Sets the second screen for 2
 shooters:
 - 1
 - 2
 frames:
 - frame: 1
-  description: 1 dribbles to the wing for an isolation; 3 and 5 set staggered screens
-    for 2 to clear from the weak-side corner to the strong-side wing
+  description: 3 screens for 2 at the left corner; 5 screens for 2 at the left elbow; 2 cuts to the top; 1 dribbles
+    to the rim
   players:
-  - role: 1
-    x: 80.0
-    y: 40.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 82.0
-    y: 38.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 30.0
+  - {role: 1, x: 60.7, y: 43.2}
+  - {role: 2, x: 90.3, y: 1.8}
+  - {role: 3, x: 76.2, y: 9.4}
+  - {role: 4, x: 89.4, y: 48.8}
+  - {role: 5, x: 67.7, y: 18.6}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 22.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 25.0
+  - {actor_role: 3, type: screen_for, target_role: 2, to_x: 82.6, to_y: 5.5}
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 72.1, to_y: 14.3}
+  - {actor_role: 2, type: cut, to_x: 64.2, to_y: 24.6, via: [[79.7, 2.6], [72.7, 7.1], [67.7, 14.1]]}
+  - {actor_role: 1, type: dribble_to, to_x: 88.3, to_y: 27.2, via: [[74.2, 40.3], [79.8, 37.1]]}
+  ball: 1

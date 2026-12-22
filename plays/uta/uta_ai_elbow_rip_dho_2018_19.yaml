@@ -4,91 +4,58 @@ family: HC
 team: UTA
 season: 2018-19
 source_page: 879
-description: 1 passes to 5 at the elbow; 2 cuts off a rip screen from 4 to the wing
-  while 3 lifts; 5 hands off to the cutter.
+description: 3 runs off 5 and 4's screens to the right wing and 1 enters to 5. 2 rip-screens for 4 cutting to the
+  block, then continues up to take 5's handoff.
 roles:
   1:
-    primary_action: Handoff
-    description: Passes to 5 at the elbow then relocates
-  2:
-    primary_action: OffScreen
-    description: Cuts from strong-side block off 4's rip screen up to the wing/corner
-  3:
     primary_action: Spotup
-    description: Weak-side wing spacer who lifts to the wing
-  4:
-    primary_action: PRRollMan
-    description: Sets rip screen for 2 at the elbow
-  5:
+    description: Enters to 5, then moves to right wing
+  2:
     primary_action: Handoff
-    description: Receives pass at elbow, hands off to incoming cutter
+    description: Screens for 4, then takes 5's handoff
+  3:
+    primary_action: OffScreen
+    description: Runs off elbow screens, then drops to corner
+  4:
+    primary_action: Cut
+    description: Cuts off 2's screen to the right block
+  5:
+    primary_action: PRRollMan
+    description: Catches at the elbow and hands off to 2
 shooters:
 - 2
-- 3
-- 1
+- 4
 frames:
 - frame: 1
-  description: 1 passes to 5 at the elbow; 4 sets a rip screen for 2 who cuts up;
-    3 spaces weak side
+  description: 5 screens for 3 at the left elbow; 4 screens for 3 at the right elbow; 2 cuts to the right block;
+    3 cuts to the right wing; 1 passes to 5 at the left slot
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 88.0
-    y: 30.0
-  - role: 3
-    x: 75.0
-    y: 5.0
-  - role: 4
-    x: 80.0
-    y: 30.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 53.0, y: 24.7}
+  - {role: 2, x: 87.7, y: 49.0}
+  - {role: 3, x: 69.0, y: 3.4}
+  - {role: 4, x: 71.6, y: 34.2}
+  - {role: 5, x: 71.0, y: 17.4}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 40.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 72.1, to_y: 13.7}
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 70.7, to_y: 30.2}
+  - {actor_role: 2, type: cut, to_x: 87.9, to_y: 32.0}
+  - {actor_role: 3, type: cut, to_x: 68.9, to_y: 41.4, via: [[73.3, 7.5], [67.8, 24.1]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 69.2, to_y: 13.1}
+  ball: 1
 - frame: 2
-  description: 2 comes off to receive DHO from 5; 3 lifts to wing; 1 cuts to weak-side
-    wing
+  description: 2 screens for 4 at the paint; 3 cuts to the right corner; 1 cuts to the right wing; 4 cuts to the
+    right block; 2 cuts to the left slot; 5 hands off to 2 at the left slot
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 78.0
-    y: 28.0
-  - role: 3
-    x: 75.0
-    y: 10.0
-  - role: 4
-    x: 80.0
-    y: 28.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 53.0, y: 24.7}
+  - {role: 2, x: 87.8, y: 33.7}
+  - {role: 3, x: 67.9, y: 41.2}
+  - {role: 4, x: 70.7, y: 30.2}
+  - {role: 5, x: 72.0, y: 13.7}
   actions:
-  - actor_role: 5
-    type: handoff_to
-    target_role: 2
-  - actor_role: 2
-    type: dribble_to
-    to_x: 75.0
-    to_y: 35.0
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 10.0
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 40.0
+  - {actor_role: 2, type: screen_for, target_role: 4, to_x: 78.1, to_y: 30.2}
+  - {actor_role: 3, type: cut, to_x: 90.5, to_y: 48.3, via: [[78.0, 47.2]]}
+  - {actor_role: 1, type: cut, to_x: 67.3, to_y: 46.4}
+  - {actor_role: 4, type: cut, to_x: 84.2, to_y: 30.4, via: [[78.8, 33.2]]}
+  - {actor_role: 2, type: cut, to_x: 65.8, to_y: 13.5, via: [[69.6, 22.8]]}
+  - {actor_role: 5, type: handoff_to, target_role: 2, to_x: 68.0, to_y: 13.2}
+  ball: 5

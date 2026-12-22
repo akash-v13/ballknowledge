@@ -1,126 +1,74 @@
 id: den_cob_loop_elevator_2018_19
 name: COB - Loop Elevator
-family: HC
+family: SLOB
 team: DEN
 season: 2018-19
 source_page: 184
-description: 'Center opp box action: 3 loops around an elevator double screen by 4
-  and 5, receives from 2, then 1 cuts through the elevator screen to the opposite
-  corner.'
+description: 3 inbounds to 2, comes off 4 and 5 to the top and drives. Then 5 and 4 set elevator screens for 1,
+  who catches 3's pass on the left wing.
 roles:
   1:
-    primary_action: Cut
-    description: Starts in the lane, cuts through the elevator screen by 4 and 5 to
-      the weak-side corner
-  2:
-    primary_action: Spotup
-    description: Wing entry passer who feeds 3 coming off the loop
-  3:
     primary_action: OffScreen
-    description: Loops from the weak-side wing around the elevator screens to receive
-      at the top and attack
+    description: Loops inside, then runs through elevator screens
+  2:
+    primary_action: Cut
+    description: Catches the inbound, feeds 3, moves middle
+  3:
+    primary_action: Isolation
+    description: Comes off screens, drives, then finds 1
   4:
-    primary_action: PRRollMan
-    description: Sets one half of the elevator double screen at the elbow
+    primary_action: Cut
+    description: Screens for 3 and for 1
   5:
-    primary_action: PRRollMan
-    description: Sets the other half of the elevator double screen at the elbow
+    primary_action: Cut
+    description: Screens for 3 and for 1
 shooters:
-- 3
 - 1
-- 2
+- 3
 frames:
 - frame: 1
-  description: 3 loops from the weak-side wing through the lane around 4 and 5 who
-    form an elevator screen; 1 and 2 set up on the strong side
+  description: 1 cuts to the left block; 2 cuts to the left wing; 3 passes to 2 at the left wing
   players:
-  - role: 1
-    x: 80.0
-    y: 25.0
-  - role: 2
-    x: 82.0
-    y: 28.0
-  - role: 3
-    x: 78.0
-    y: 45.0
-  - role: 4
-    x: 78.0
-    y: 22.0
-  - role: 5
-    x: 80.0
-    y: 24.0
+  - {role: 1, x: 69.6, y: 14.8}
+  - {role: 2, x: 71.7, y: 20.1}
+  - {role: 3, x: 87.8, y: -2.4}
+  - {role: 4, x: 77.8, y: 8.5}
+  - {role: 5, x: 73.4, y: 12.5}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 80.0
-    to_y: 40.0
+  - {actor_role: 1, type: cut, to_x: 90.6, to_y: 18.5, via: [[74.5, 8.7], [80.5, 7.1], [85.1, 9.7]]}
+  - {actor_role: 2, type: cut, to_x: 72.7, to_y: 4.9, via: [[67.8, 13.8]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 2, to_x: 73.2, to_y: 4.7}
+  ball: 3
 - frame: 2
-  description: 2 passes to 3 coming off the elevator; 3 catches and dribbles attacking
-    while 1 cuts to the opposite corner through the elevator
+  description: 4 screens for 3 at the left corner; 5 screens for 3 at the left wing; 3 cuts to the top; 1 cuts to
+    the right corner; 2 passes to 3 at the top; 3 dribbles to the right block
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 82.0
-    y: 40.0
-  - role: 3
-    x: 75.0
-    y: 25.0
-  - role: 4
-    x: 78.0
-    y: 22.0
-  - role: 5
-    x: 80.0
-    y: 24.0
+  - {role: 1, x: 89.8, y: 16.7}
+  - {role: 2, x: 67.0, y: 5.9}
+  - {role: 3, x: 87.0, y: -2.6}
+  - {role: 4, x: 79.0, y: 8.6}
+  - {role: 5, x: 74.7, y: 13.9}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 3
-    type: dribble_to
-    to_x: 78.0
-    to_y: 20.0
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 81.4, to_y: 5.3}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 76.9, to_y: 10.9}
+  - {actor_role: 3, type: cut, to_x: 67.6, to_y: 23.9, via: [[86.5, 2.1], [81.6, 3.5], [75.8, 9.4]]}
+  - {actor_role: 1, type: cut, to_x: 88.8, to_y: 47.1, via: [[91.2, 33.6]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 3, to_x: 67.5, to_y: 22.9}
+  - {actor_role: 3, type: dribble_to, to_x: 84.0, to_y: 27.0, via: [[67.9, 27.4], [72.6, 29.7]]}
+  ball: 2
 - frame: 3
-  description: 'Continuation: 3 passes back to 2 cutting off 4 and 5''s elevator screen
-    to the weak-side wing'
+  description: 5 screens for 1 at the paint; 4 screens for 1 at the left short corner; 2 cuts to the free-throw
+    line; 1 cuts to the left wing; 3 passes to 1 at the left wing
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 40.0
-  - role: 3
-    x: 86.0
-    y: 28.0
-  - role: 4
-    x: 78.0
-    y: 22.0
-  - role: 5
-    x: 80.0
-    y: 24.0
+  - {role: 1, x: 87.2, y: 20.5}
+  - {role: 2, x: 67.0, y: 5.9}
+  - {role: 3, x: 62.8, y: 21.8}
+  - {role: 4, x: 81.1, y: 4.7}
+  - {role: 5, x: 76.8, y: 10.9}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 40.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 80.5, to_y: 14.0}
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 83.5, to_y: 9.8}
+  - {actor_role: 2, type: cut, to_x: 70.8, to_y: 26.0}
+  - {actor_role: 1, type: cut, to_x: 73.3, to_y: 5.0, via: [[81.3, 11.4]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 1, to_x: 72.3, to_y: 5.2}
+  ball: 3

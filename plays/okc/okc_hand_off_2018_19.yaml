@@ -4,60 +4,42 @@ family: SLOB
 team: OKC
 season: 2018-19
 source_page: 687
-description: 'SLOB: 1 inbounds to 5, then receives a dribble handoff back from 5 for
-  a quick attack. 2/3/4 space the floor.'
+description: 1 inbounds to 5 and runs straight into a handoff back, attacking toward the free-throw line while 2,
+  3 and 4 clear to the corners and wing.
 roles:
   1:
     primary_action: Handoff
-    description: Inbounder; receives DHO back from 5 and attacks
+    description: Inbounds, takes 5's handoff and attacks
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Clears to the right corner
   3:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Clears to the left corner
   4:
     primary_action: Spotup
-    description: Weak-side wing/corner spacer
+    description: Clears out to the right wing
   5:
-    primary_action: Handoff
-    description: Receives inbound, hands the ball back to 1 on a DHO
+    primary_action: PRRollMan
+    description: Catches the inbound and hands back to 1
 shooters:
 - 1
-- 5
-- 2
 frames:
 - frame: 1
-  description: 1 inbounds to 5; 5 dribbles toward 1 and hands off; 1 attacks; 2/3/4
-    space
+  description: 1 passes to 5 and quickly hands the ball back to 1 for a quick attack. 2/3/4 space the floor.
   players:
-  - role: 1
-    x: 94.0
-    y: 5.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 10.0
-  - role: 4
-    x: 80.0
-    y: 40.0
-  - role: 5
-    x: 86.0
-    y: 22.0
+  - {role: 1, x: 69.7, y: -3.0}
+  - {role: 2, x: 87.9, y: 35.8}
+  - {role: 3, x: 86.0, y: 14.9}
+  - {role: 4, x: 73.9, y: 35.4}
+  - {role: 5, x: 71.8, y: 16.6}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: dribble_to
-    to_x: 88.0
-    to_y: 10.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 82.0
-    to_y: 15.0
+  - {actor_role: 5, type: cut, to_x: 71.8, to_y: 13.7, via: [[76.6, 15.8]]}
+  - {actor_role: 4, type: cut, to_x: 73.3, to_y: 47.0}
+  - {actor_role: 2, type: cut, to_x: 87.7, to_y: 47.3}
+  - {actor_role: 3, type: cut, to_x: 87.2, to_y: 4.7, via: [[81.6, 15.2]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 71.2, to_y: 11.7}
+  - {actor_role: 1, type: cut, to_x: 66.0, to_y: 15.5, via: [[73.0, 7.2], [67.5, 10.3]]}
+  - {actor_role: 5, type: handoff_to, target_role: 1, to_x: 69.3, to_y: 13.9}
+  - {actor_role: 1, type: dribble_to, to_x: 75.7, to_y: 26.9, via: [[68.3, 25.3]]}
+  ball: 1

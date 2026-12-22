@@ -1,61 +1,42 @@
 id: lal_slot_slot_screen_chicago_away_2022_23
-name: 'Slot -> Slot: Screen Chicago Away'
+name: 'Slot - > Slot: Screen Chicago Away'
 family: HC
 team: LAL
 season: 2022-23
 source_page: 8
-description: 1 down screens away from their pass for the corner player, who then receives
-  a handoff/flip/dribble pitch from the ball handler.
+description: After passing to 2, 1 screens down for 3. 3 comes off the screen into 2's handoff or pitch and can
+  drive, shoot or reset to the open slot.
 roles:
   1:
-    primary_action: PRRollMan
-    description: Down screens away for corner player 3 after passing
+    primary_action: Spotup
+    description: Screens down for 3 in the left corner
   2:
-    primary_action: Handoff
-    description: Receives slot pass, gives handoff/flip/pitch to 3
+    primary_action: PRRollMan
+    description: Dribbles left and hands off to 3
   3:
-    primary_action: OffScreen
-    description: Corner player coming off 1's down screen to receive handoff
+    primary_action: Handoff
+    description: Uses 1's screen, takes handoff and attacks
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
-    primary_action: PRRollMan
-    description: Big at the rim
+    primary_action: Cut
+    description: Holds the dunker spot
 shooters:
 - 3
-- 2
 frames:
 - frame: 1
-  description: 1 passes to 2 then down screens for 3; 3 comes up to receive handoff
-    from 2
+  description: 1 down screens away from their pass for the corner player, who then receives a handoff/flip/dribble
+    pitch from the ball handler. The corner player can drive, shoot, or dribble to fill the open slot to reset.
   players:
-  - role: 1
-    x: 75.0
-    y: 18.0
-  - role: 2
-    x: 72.0
-    y: 30.0
-  - role: 3
-    x: 80.0
-    y: 3.0
-  - role: 4
-    x: 80.0
-    y: 47.0
-  - role: 5
-    x: 88.0
-    y: 20.0
+  - {role: 1, x: 61.9, y: 13.0}
+  - {role: 2, x: 62.8, y: 35.1}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 89.9, y: 13.6}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 1
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 72.0
-    to_y: 15.0
-  - actor_role: 2
-    type: handoff_to
-    target_role: 3
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 78.1, to_y: 7.2}
+  - {actor_role: 3, type: cut, to_x: 65.2, to_y: 14.9, via: [[87.2, 6.2], [78.9, 5.0], [72.0, 6.8]]}
+  - {actor_role: 2, type: dribble_to, to_x: 72.5, to_y: 13.0, via: [[64.5, 22.6]]}
+  - {actor_role: 2, type: handoff_to, target_role: 3, to_x: 68.6, to_y: 13.6}
+  ball: 2

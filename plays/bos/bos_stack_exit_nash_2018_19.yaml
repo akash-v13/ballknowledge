@@ -4,89 +4,53 @@ family: ATO
 team: BOS
 season: 2018-19
 source_page: 32
-description: 'ATO: 5 screens for 3 who exits to the wing; 1 passes to 3 who dribbles
-  into a DHO with 5 cutting to the rim.'
+description: 3 exits the stack off 5's screen and catches on the left side. 1 and 5 both screen for 3, who drives
+  right to the block as 5 rolls to the rim.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler at top, passes to 3 then receives DHO action on weak
-      side
+    primary_action: PRRollMan
+    description: Passes to 3, then screens on the ball
   2:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces the right corner
   3:
-    primary_action: OffScreen
-    description: Stacked at the elbow, exits off 5's screen to the wing, then dribbles
-      into DHO with 5
+    primary_action: PRBallHandler
+    description: Catches, then drives off screens from 1 and 5
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the left corner
   5:
     primary_action: PRRollMan
-    description: Sets exit screen for 3, then executes DHO with 3 and rolls to the
-      rim
+    description: Screens for 3 twice and rolls
 shooters:
 - 3
 - 5
-- 1
 frames:
 - frame: 1
-  description: 3 and 5 stacked at the elbow; 5 screens for 3 who exits to the wing;
-    1 passes to 3
+  description: 5 screens for 3 at the free-throw line; 3 cuts to the left wing; 1 passes to 3 at the left slot
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 25.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 81.0
-    y: 25.0
+  - {role: 1, x: 54.9, y: 25.0}
+  - {role: 2, x: 89.0, y: 48.4}
+  - {role: 3, x: 73.5, y: 25.3}
+  - {role: 4, x: 88.9, y: 1.4}
+  - {role: 5, x: 67.8, y: 25.0}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 15.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 70.7, to_y: 25.1}
+  - {actor_role: 3, type: cut, to_x: 66.5, to_y: 10.2, via: [[68.5, 27.2], [65.5, 24.7], [64.8, 20.1]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 64.5, to_y: 12.4}
+  ball: 1
 - frame: 2
-  description: 3 dribbles into DHO with 5 who cuts to the rim
+  description: 1 screens for 3 at the left slot; 5 screens for 3 at the top; 5 cuts to the rim; 3 dribbles to the
+    right block
   players:
-  - role: 1
-    x: 70.0
-    y: 28.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 75.0
-    y: 22.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 80.0
-    y: 28.0
+  - {role: 1, x: 54.9, y: 25.0}
+  - {role: 2, x: 89.0, y: 48.4}
+  - {role: 3, x: 66.0, y: 11.9}
+  - {role: 4, x: 88.9, y: 1.4}
+  - {role: 5, x: 72.3, y: 29.4}
   actions:
-  - actor_role: 3
-    type: dribble_to
-    to_x: 78.0
-    to_y: 28.0
-  - actor_role: 3
-    type: handoff_to
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 68.2, to_y: 18.9, via: [[66.2, 23.6]]}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 68.9, to_y: 24.8}
+  - {actor_role: 5, type: cut, to_x: 88.2, to_y: 22.0, via: [[77.9, 19.1], [82.0, 19.2]]}
+  - {actor_role: 3, type: dribble_to, to_x: 84.6, to_y: 31.4, via: [[65.4, 22.9], [68.9, 31.1], [74.9, 33.6]]}
+  ball: 3

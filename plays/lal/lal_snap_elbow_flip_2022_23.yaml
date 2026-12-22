@@ -4,91 +4,53 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 17
-description: 4 sets an elbow cross screen for 2, then the elbow player receives an
-  entry pass. 5 flips the ball back to 2, who can attack or receive a ball screen
-  from 5.
+description: After 5 receives the elbow entry, 2 comes up and takes a flip back from 5 to attack or use 5's ball
+  screen, while 1 clears to the left corner and 4 lifts.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiates the action with entry pass; clears through
+    primary_action: Spotup
+    description: Enters to 5, clears to the left corner
   2:
-    primary_action: PRBallHandler
-    description: Cuts off cross screen, receives flip from 5 and attacks off ball
-      screen
+    primary_action: Handoff
+    description: Takes 5's flip and attacks
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the right corner
   4:
-    primary_action: PRRollMan
-    description: Sets elbow cross screen for 2, then clears to corner
+    primary_action: Spotup
+    description: Lifts to the left wing
   5:
-    primary_action: Handoff
-    description: Receives entry, flips ball to 2 and sets ball screen
+    primary_action: PRRollMan
+    description: Catches at elbow, flips to 2, screens
 shooters:
 - 2
 - 5
-- 1
 frames:
 - frame: 1
-  description: 4 sets elbow cross screen for 2; 1 enters to 5 at the elbow
+  description: 4 sets an elbow cross screen for 2, then the elbow player receives an entry pass.
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 22.0
-  - role: 3
-    x: 88.0
-    y: 45.0
-  - role: 4
-    x: 88.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 62.3, y: 25.6}
+  - {role: 2, x: 75.5, y: 18.1}
+  - {role: 3, x: 87.8, y: 48.6}
+  - {role: 4, x: 87.8, y: 1.4}
+  - {role: 5, x: 75.4, y: 33.2}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 80.0
-    to_y: 15.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 77.0, to_y: 20.3}
+  - {actor_role: 2, type: cut, to_x: 70.2, to_y: 41.3}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 76.1, to_y: 20.5}
+  ball: 1
 - frame: 2
-  description: 5 flips the ball back to 2, who can attack or receive a ball screen
-    from 5; 4 clears to the corner
+  description: 5 flips the ball back to 2, who can attack or receive a ball screen from 5.
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 33.0
-  - role: 3
-    x: 88.0
-    y: 45.0
-  - role: 4
-    x: 90.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 25.0
+  - {role: 1, x: 62.3, y: 25.6}
+  - {role: 2, x: 68.3, y: 39.6}
+  - {role: 3, x: 87.8, y: 48.6}
+  - {role: 4, x: 87.8, y: 1.4}
+  - {role: 5, x: 74.7, y: 20.3}
   actions:
-  - actor_role: 4
-    type: cut
-    to_x: 92.0
-    to_y: 5.0
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: dribble_to
-    to_x: 72.0
-    to_y: 30.0
+  - {actor_role: 2, type: cut, to_x: 68.2, to_y: 22.1, via: [[75.1, 40.1], [69.7, 32.7]]}
+  - {actor_role: 1, type: cut, to_x: 88.3, to_y: 3.1}
+  - {actor_role: 4, type: cut, to_x: 74.3, to_y: 2.1}
+  - {actor_role: 5, type: handoff_to, target_role: 2, to_x: 70.0, to_y: 25.5}
+  - {actor_role: 5, type: dribble_to, to_x: 70.2, to_y: 29.6}
+  ball: 5

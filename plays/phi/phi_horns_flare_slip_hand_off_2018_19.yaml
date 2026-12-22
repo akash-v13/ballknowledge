@@ -4,83 +4,48 @@ family: HC
 team: PHI
 season: 2018-19
 source_page: 722
-description: 'Horns set: 1 passes to 5 at the elbow, then 2 sets a flare screen for
-  5 who slips into a dribble handoff with 1.'
+description: 1 enters to 5 at the right elbow and clears to the left wing. 2 cuts across from the left elbow and
+  takes 5's handoff on the right.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler at top of key; passes to 5, then receives DHO from 5
+    primary_action: Spotup
+    description: Enters to 5, then cuts to left wing
   2:
-    primary_action: PRRollMan
-    description: Sets flare screen for 5 at the elbow
+    primary_action: Handoff
+    description: Cuts across and takes 5's handoff
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the left corner
   5:
-    primary_action: Handoff
-    description: Receives pass at elbow, slips the flare screen and hands off to 1
+    primary_action: PRRollMan
+    description: Catches at the elbow and hands off to 2
 shooters:
-- 1
-- 5
 - 2
 frames:
 - frame: 1
-  description: 1 passes to 5 at the right elbow; 2 is at the left elbow; 3 and 4 spot
-    up in the corners
+  description: 1 passes to 5 at the right elbow
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 28.0
-  - role: 5
-    x: 75.0
-    y: 22.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 92.0
-    y: 45.0
+  - {role: 1, x: 55.3, y: 25.6}
+  - {role: 2, x: 71.9, y: 17.5}
+  - {role: 3, x: 90.8, y: 48.9}
+  - {role: 4, x: 89.5, y: 1.9}
+  - {role: 5, x: 71.5, y: 33.9}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 70.2, to_y: 33.2}
+  ball: 1
 - frame: 2
-  description: 2 sets a flare screen for 5; 5 slips the screen and meets 1 for a dribble
-    handoff while 2 pops to the wing
+  description: 1 cuts to the left wing; 2 cuts to the right wing; 5 hands off to 2 at the right wing
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 24.0
-  - role: 5
-    x: 75.0
-    y: 20.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 92.0
-    y: 45.0
+  - {role: 1, x: 55.3, y: 25.6}
+  - {role: 2, x: 71.9, y: 17.5}
+  - {role: 3, x: 90.8, y: 48.9}
+  - {role: 4, x: 89.5, y: 1.9}
+  - {role: 5, x: 71.5, y: 33.9}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 2
-    type: cut
-    to_x: 72.0
-    to_y: 40.0
-  - actor_role: 5
-    type: cut
-    to_x: 72.0
-    to_y: 22.0
-  - actor_role: 1
-    type: handoff_to
-    target_role: 5
+  - {actor_role: 1, type: cut, to_x: 72.4, to_y: 1.6, via: [[65.7, 20.5]]}
+  - {actor_role: 2, type: cut, to_x: 70.2, to_y: 41.7, via: [[67.6, 20.8], [65.7, 30.8], [66.5, 37.2]]}
+  - {actor_role: 5, type: handoff_to, target_role: 2, to_x: 70.5, to_y: 38.4}
+  ball: 5

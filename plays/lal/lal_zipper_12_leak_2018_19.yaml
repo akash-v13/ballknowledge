@@ -4,88 +4,52 @@ family: HC
 team: LAL
 season: 2018-19
 source_page: 474
-description: 1 passes to 3 coming off 5's zipper screen; then 3 dribbles into a DHO
-  with 2 while 1 leaks to the corner.
+description: 3 comes up to the left slot off 5's screen and catches from 1. 1 and 2 clear the sides and 3 drives
+  to the right block.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiates with the ball at the wing, passes to 3, then leaks weak
-      side
+    primary_action: Spotup
+    description: Passes to 3, then drops to the corner
   2:
-    primary_action: Handoff
-    description: Receives DHO from 3 on the wing
+    primary_action: Spotup
+    description: Leaks across to the left wing
   3:
-    primary_action: OffScreen
-    description: Cuts up off 5's zipper screen, catches, then DHOs with 2
+    primary_action: Isolation
+    description: Zippers up, catches and drives to the block
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the right corner
   5:
-    primary_action: PRRollMan
-    description: Sets zipper screen for 3
+    primary_action: Cut
+    description: Sets the zipper screen for 3
 shooters:
-- 2
 - 3
-- 1
 frames:
 - frame: 1
-  description: 1 has ball on the wing; 5 sets a zipper screen for 3 cutting up to
-    the top; 1 passes to 3
+  description: 5 screens for 3 at the left block; 3 cuts to the left slot; 1 dribbles to the left wing; 1 passes
+    to 3 at the left slot
   players:
-  - role: 1
-    x: 80.0
-    y: 8.0
-  - role: 2
-    x: 82.0
-    y: 35.0
-  - role: 3
-    x: 80.0
-    y: 25.0
-  - role: 4
-    x: 92.0
-    y: 47.0
-  - role: 5
-    x: 82.0
-    y: 22.0
+  - {role: 1, x: 60.0, y: 5.9}
+  - {role: 2, x: 74.9, y: 36.9}
+  - {role: 3, x: 87.5, y: 13.8}
+  - {role: 4, x: 89.5, y: 48.9}
+  - {role: 5, x: 76.0, y: 15.0}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 83.5, to_y: 15.1}
+  - {actor_role: 3, type: cut, to_x: 64.3, to_y: 17.1, via: [[75.9, 19.3]]}
+  - {actor_role: 1, type: dribble_to, to_x: 73.8, to_y: 3.9}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 65.0, to_y: 15.8}
+  ball: 1
 - frame: 2
-  description: 3 dribbles into a DHO with 2 on the wing; 1 leaks to the weak-side
-    corner
+  description: 1 cuts to the left corner; 2 cuts to the left wing; 3 dribbles to the right block
   players:
-  - role: 1
-    x: 92.0
-    y: 5.0
-  - role: 2
-    x: 78.0
-    y: 38.0
-  - role: 3
-    x: 76.0
-    y: 32.0
-  - role: 4
-    x: 92.0
-    y: 47.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 72.0, y: 4.0}
+  - {role: 2, x: 74.9, y: 36.9}
+  - {role: 3, x: 61.5, y: 21.2}
+  - {role: 4, x: 89.5, y: 48.9}
+  - {role: 5, x: 83.3, y: 15.0}
   actions:
-  - actor_role: 3
-    type: dribble_to
-    to_x: 78.0
-    to_y: 36.0
-  - actor_role: 3
-    type: handoff_to
-    target_role: 2
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 5.0
+  - {actor_role: 1, type: cut, to_x: 87.8, to_y: 1.4}
+  - {actor_role: 2, type: cut, to_x: 66.0, to_y: 8.4, via: [[68.6, 29.3], [70.1, 19.1]]}
+  - {actor_role: 3, type: dribble_to, to_x: 83.8, to_y: 29.5, via: [[66.8, 30.3], [71.1, 32.5]]}
+  ball: 3

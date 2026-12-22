@@ -4,67 +4,40 @@ family: ATO
 team: BOS
 season: 2018-19
 source_page: 35
-description: 'Screen-the-screener action: 5 screens for 4 cutting to the rim, then
-  3 screens for 5 popping to the wing for a pass from 1.'
+description: 3 cuts in from the left wing and 4 loops to the top off 5's screen, catching 1's pass from the left
+  wing.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler on the wing, dribbles and passes to 5 popping
+    primary_action: Spotup
+    description: Dribbles to the left wing and passes to 4
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the right corner
   3:
-    primary_action: PRRollMan
-    description: Screens for 5 (screen-the-screener) on the weak side
-  4:
     primary_action: Cut
-    description: Cuts off 5's screen to the rim
-  5:
+    description: Cuts from the wing toward the left block
+  4:
     primary_action: OffScreen
-    description: Screens for 4, then uses 3's screen to pop out for a pass
+    description: Comes off 5's screen to the top
+  5:
+    primary_action: Cut
+    description: Screens for 4 at the free-throw line
 shooters:
-- 5
 - 4
-- 1
 frames:
 - frame: 1
-  description: 5 screens for 4 cutting to the rim; 3 then screens for 5 who pops to
-    the wing; 1 dribbles and passes to 5
+  description: 5 screens for 4 at the free-throw line; 3 cuts to the left short corner; 4 cuts to the top; 1 dribbles
+    to the left wing; 1 passes to 4 at the top
   players:
-  - role: 1
-    x: 83.0
-    y: 12.0
-  - role: 2
-    x: 78.0
-    y: 47.0
-  - role: 3
-    x: 80.0
-    y: 3.0
-  - role: 4
-    x: 86.0
-    y: 28.0
-  - role: 5
-    x: 86.0
-    y: 22.0
+  - {role: 1, x: 53.8, y: 8.8}
+  - {role: 2, x: 89.1, y: 48.3}
+  - {role: 3, x: 76.8, y: 1.8}
+  - {role: 4, x: 86.9, y: 35.6}
+  - {role: 5, x: 71.6, y: 24.9}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 3
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 80.0
-    to_y: 15.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 80.0
-    to_y: 18.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 76.7, to_y: 25.3}
+  - {actor_role: 3, type: cut, to_x: 89.4, to_y: 12.3, via: [[85.2, 7.2], [88.2, 17.9]]}
+  - {actor_role: 4, type: cut, to_x: 62.7, to_y: 24.7, via: [[86.1, 26.3], [76.6, 28.3]]}
+  - {actor_role: 1, type: dribble_to, to_x: 66.1, to_y: 4.7}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 62.5, to_y: 24.4}
+  ball: 1

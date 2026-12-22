@@ -4,86 +4,60 @@ family: ATO
 team: DEN
 season: 2018-19
 source_page: 175
-description: 'After Time Out: 3 and 4 set a stagger screen for 1 dribbling baseline,
-  then 4 receives a ram screen from 3 before popping high.'
+description: 4 screens for 3, then both set staggered ball screens for 1. 1 reverses off 3 and 4 again, drives right
+  and hits 4 rolling to the left block.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball-handler dribbles off the stagger screens toward the baseline/wing
+    description: Uses staggered ball screens twice, feeds 4
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   3:
     primary_action: PRRollMan
-    description: First stagger screener; then sets a ram screen for 4
+    description: Screens for 1, then pops left
   4:
     primary_action: PRRollMan
-    description: Second stagger screener; uses ram screen from 3 and pops high for
-      catch
+    description: Screens for 1, rolls to the block
   5:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces on the right wing
 shooters:
-- 1
 - 4
-- 2
+- 1
 frames:
 - frame: 1
-  description: 3 and 4 set a stagger for 1 who dribbles toward the strong-side wing
+  description: 4 screens for 3 at the right block; 3 screens for 1 at the left slot; 4 screens for 1 at the top;
+    1 dribbles to the right slot
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 86.0
-    y: 28.0
-  - role: 4
-    x: 83.0
-    y: 24.0
-  - role: 5
-    x: 92.0
-    y: 5.0
+  - {role: 1, x: 58.2, y: 4.7}
+  - {role: 2, x: 91.2, y: 47.4}
+  - {role: 3, x: 91.0, y: 34.9}
+  - {role: 4, x: 77.7, y: 27.5}
+  - {role: 5, x: 77.2, y: 47.5}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 1
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 85.0
-    to_y: 15.0
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 84.0, to_y: 32.0}
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 69.0, to_y: 15.6, via: [[81.2, 34.0], [74.0, 29.7],
+      [70.3, 24.1]]}
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 67.2, to_y: 24.2, via: [[77.6, 34.2], [72.1, 33.0],
+      [68.9, 29.9]]}
+  - {actor_role: 1, type: dribble_to, to_x: 66.9, to_y: 32.4, via: [[70.6, 5.6], [63.3, 20.3], [63.5, 26.3]]}
+  ball: 1
 - frame: 2
-  description: 3 sets a ram screen for 4, who pops to the elbow and receives a pass
-    from 1
+  description: 3 screens for 1 at the left wing; 4 screens for 1 at the top; 3 cuts to the left wing; 4 cuts to
+    the left block; 1 dribbles to the right elbow; 1 passes to 4 at the left block
   players:
-  - role: 1
-    x: 85.0
-    y: 15.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 83.0
-    y: 24.0
-  - role: 4
-    x: 75.0
-    y: 25.0
-  - role: 5
-    x: 92.0
-    y: 5.0
+  - {role: 1, x: 64.2, y: 4.6}
+  - {role: 2, x: 91.2, y: 47.4}
+  - {role: 3, x: 69.9, y: 15.6}
+  - {role: 4, x: 66.8, y: 24.1}
+  - {role: 5, x: 77.2, y: 47.5}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 75.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 70.7, to_y: 12.9}
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 68.2, to_y: 20.2}
+  - {actor_role: 3, type: cut, to_x: 78.4, to_y: 2.9}
+  - {actor_role: 4, type: cut, to_x: 87.7, to_y: 18.7, via: [[77.3, 17.2]]}
+  - {actor_role: 1, type: dribble_to, to_x: 75.3, to_y: 31.9, via: [[72.7, 5.2], [64.4, 18.4], [64.0, 25.6], [67.0,
+        29.5]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 87.7, to_y: 20.1}
+  ball: 1

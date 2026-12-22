@@ -4,92 +4,55 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 23
-description: 1 passes to the elbow then sets a pin down weak side; 2 cuts to the opposite
-  block; 4 runs off a down screen into a handoff at the nail and attacks as an exit
-  screen occurs weak side.
+description: 1 enters to 5 and down screens for 4, who comes off into 5's handoff at the nail and attacks. Weak
+  side, 2 runs off 3's exit screen to the left corner.
 roles:
   1:
-    primary_action: Handoff
-    description: Passes to elbow, then sets pin down screen weak side
-  2:
     primary_action: Cut
-    description: Cuts to the opposite block
-  3:
+    description: Enters to 5, down screens for 4
+  2:
     primary_action: OffScreen
-    description: Receives 1's pin down weak side as exit screen
+    description: Cuts to block, then exits off 3's screen
+  3:
+    primary_action: Spotup
+    description: Sets the exit screen in the left corner
   4:
-    primary_action: PRBallHandler
-    description: Runs off down screen into DHO at the nail and attacks
-  5:
     primary_action: Handoff
-    description: Receives entry pass at elbow, sets down screen for 4 then hands off
+    description: Uses down screen into handoff and attacks
+  5:
+    primary_action: PRRollMan
+    description: Catches at elbow and hands off to 4
 shooters:
 - 4
-- 3
 - 2
 frames:
 - frame: 1
-  description: 1 passes to 5 at the elbow, then moves to set a pin down weak side;
-    2 cuts to opposite block
+  description: 1 passes to the elbow, then moves to set a pin down screen weak side. 2 cuts to the opposite block.
   players:
-  - role: 1
-    x: 65.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 28.0
-  - role: 3
-    x: 82.0
-    y: 5.0
-  - role: 4
-    x: 82.0
-    y: 45.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 59.2, y: 24.7}
+  - {role: 2, x: 75.9, y: 33.3}
+  - {role: 3, x: 87.2, y: 1.6}
+  - {role: 4, x: 86.7, y: 48.4}
+  - {role: 5, x: 75.1, y: 17.3}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 1
-    type: cut
-    to_x: 80.0
-    to_y: 8.0
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 33.0
+  - {actor_role: 2, type: cut, to_x: 87.2, to_y: 18.8, via: [[84.5, 29.3]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 73.7, to_y: 18.0}
+  - {actor_role: 1, type: screen_for, target_role: 4, to_x: 78.7, to_y: 39.4, via: [[70.1, 34.7]]}
+  ball: 1
 - frame: 2
-  description: 4 runs off down screen into handoff with 5 at the nail; 1 sets exit
-    screen for 3 weak side
+  description: 4 runs off a down screen into a handoff at the nail, and attacks as an exit screen occurs weak side.
   players:
-  - role: 1
-    x: 80.0
-    y: 8.0
-  - role: 2
-    x: 78.0
-    y: 25.0
-  - role: 3
-    x: 82.0
-    y: 5.0
-  - role: 4
-    x: 72.0
-    y: 28.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 75.8, y: 36.4}
+  - {role: 2, x: 88.3, y: 17.9}
+  - {role: 3, x: 87.2, y: 1.6}
+  - {role: 4, x: 86.7, y: 48.4}
+  - {role: 5, x: 75.1, y: 17.3}
   actions:
-  - actor_role: 1
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 5.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 4
-  - actor_role: 4
-    type: dribble_to
-    to_x: 72.0
-    to_y: 22.0
+  - {actor_role: 3, type: screen_for, target_role: 2, to_x: 87.3, to_y: 10.7}
+  - {actor_role: 1, type: screen_for, target_role: 4, to_x: 81.4, to_y: 40.3}
+  - {actor_role: 2, type: cut, to_x: 86.1, to_y: 2.8, via: [[88.6, 7.8]]}
+  - {actor_role: 4, type: cut, to_x: 68.0, to_y: 26.1, via: [[85.9, 41.1], [79.7, 41.4], [74.1, 37.7]]}
+  - {actor_role: 5, type: dribble_to, to_x: 74.7, to_y: 28.9}
+  - {actor_role: 5, type: handoff_to, target_role: 4, to_x: 72.0, to_y: 28.9}
+  - {actor_role: 4, type: dribble_to, to_x: 83.9, to_y: 24.3, via: [[76.8, 23.6]]}
+  ball: 5

@@ -4,78 +4,48 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 299
-description: 'Two defenders on the ball action: 1 dribbles using 5''s ball screen
-  and attacks the rim while 5 rolls; spread floor with 2, 3 in corners and 4 on the
-  wing.'
+description: 1 dribbles right off 5's ball screen and both defenders stay with 1, leaving 5 open rolling into the
+  middle.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball-handler uses 5's ball screen and attacks the rim with two on
-      the ball
+    description: Dribbles off 5's screen and draws two
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Stays in the left corner
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Stays in the right corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces on the left wing
   5:
     primary_action: PRRollMan
-    description: Sets ball screen for 1, then rolls to the rim
+    description: Screens for 1, then rolls to the middle
 shooters:
-- 1
 - 5
-- 3
+- 1
 frames:
 - frame: 1
-  description: 5 sets a ball screen for 1 at the wing; 1 dribbles off and attacks
-    the basket
+  description: 5 screens for 1 at the right slot; 5 cuts to the left block; 1 dribbles to the right wing
   players:
-  - role: 1
-    x: 80.0
-    y: 38.0
-  - role: 2
-    x: 92.0
-    y: 47.0
-  - role: 3
-    x: 92.0
-    y: 3.0
-  - role: 4
-    x: 75.0
-    y: 45.0
-  - role: 5
-    x: 80.0
-    y: 33.0
+  - {role: 1, x: 58.1, y: 28.5}
+  - {role: 2, x: 89.5, y: 2.3}
+  - {role: 3, x: 89.5, y: 48.7}
+  - {role: 4, x: 75.4, y: 3.6}
+  - {role: 5, x: 66.4, y: 39.8}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 63.0, to_y: 33.8}
+  - {actor_role: 5, type: cut, to_x: 82.0, to_y: 24.1}
+  - {actor_role: 1, type: dribble_to, to_x: 64.2, to_y: 38.8, via: [[59.3, 37.2]]}
+  ball: 1
 - frame: 2
-  description: 1 attacks downhill into the paint; 5 rolls to the rim
+  description: The set-up this leads to.
   players:
-  - role: 1
-    x: 85.0
-    y: 40.0
-  - role: 2
-    x: 92.0
-    y: 47.0
-  - role: 3
-    x: 92.0
-    y: 3.0
-  - role: 4
-    x: 75.0
-    y: 45.0
-  - role: 5
-    x: 86.0
-    y: 25.0
-  actions:
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {role: 1, x: 62.4, y: 38.3}
+  - {role: 2, x: 89.5, y: 2.3}
+  - {role: 3, x: 89.5, y: 48.7}
+  - {role: 4, x: 75.4, y: 3.6}
+  - {role: 5, x: 79.2, y: 24.9}
+  actions: []
+  ball: 1

@@ -4,87 +4,52 @@ family: SLOB
 team: LAL
 season: 2022-23
 source_page: 60
-description: 3 sets a down screen for 4. 1 runs around 3 to the strong side corner.
-  5 sets a hammer flare for 3 to go to the weak side corner.
+description: 3 down screens for 4 as 1 runs around to the left corner. 5 then hammer screens for 3, who drifts to
+  the right corner for 2's skip pass.
 roles:
   1:
     primary_action: OffScreen
-    description: Curls around 3's down screen to the strong side corner
+    description: Runs around 3 to the left corner
   2:
     primary_action: Spotup
-    description: Inbounder on the sideline
+    description: Inbounds, throws the skip to 3
   3:
-    primary_action: PRRollMan
-    description: Sets a down screen for 4, then receives a hammer flare from 5 to
-      the weak-side corner
+    primary_action: OffScreen
+    description: Down screens, then uses 5's hammer
   4:
     primary_action: OffScreen
-    description: Comes off 3's down screen toward the ball
+    description: Uses 3's down screen to the top
   5:
-    primary_action: PRRollMan
-    description: Sets a hammer flare screen for 3
+    primary_action: Cut
+    description: Sets the hammer screen for 3
 shooters:
 - 3
-- 1
-- 4
 frames:
 - frame: 1
-  description: 3 sets a down screen for 4; 1 runs around 3 to the strong-side corner
+  description: 3 sets a down screen for 4. 1 runs around 3 to the strong side corner.
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 94.0
-    y: 42.0
-  - role: 3
-    x: 85.0
-    y: 28.0
-  - role: 4
-    x: 88.0
-    y: 22.0
-  - role: 5
-    x: 85.0
-    y: 18.0
+  - {role: 1, x: 83.0, y: 25.1}
+  - {role: 2, x: 63.1, y: -2.5}
+  - {role: 3, x: 63.5, y: 25.5}
+  - {role: 4, x: 72.0, y: 34.8}
+  - {role: 5, x: 71.9, y: 15.3}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 80.0
-    to_y: 20.0
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
+  - {actor_role: 3, type: screen_for, target_role: 4, to_x: 71.0, to_y: 30.2}
+  - {actor_role: 4, type: cut, to_x: 61.9, to_y: 29.4}
+  - {actor_role: 1, type: cut, to_x: 87.3, to_y: 2.0, via: [[71.8, 31.5], [67.8, 29.8], [68.5, 23.4], [75.4, 10.9],
+      [82.1, 4.3]]}
+  ball: 2
 - frame: 2
-  description: 5 sets a hammer flare for 3 to the weak-side corner; 2 inbounds skip
-    pass to 3
+  description: 5 sets a hammer flare for 3 to go to the weak side corner.
   players:
-  - role: 1
-    x: 92.0
-    y: 45.0
-  - role: 2
-    x: 94.0
-    y: 42.0
-  - role: 3
-    x: 80.0
-    y: 18.0
-  - role: 4
-    x: 88.0
-    y: 25.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 87.0, y: 1.6}
+  - {role: 2, x: 63.1, y: -2.5}
+  - {role: 3, x: 70.9, y: 30.2}
+  - {role: 4, x: 63.0, y: 25.6}
+  - {role: 5, x: 71.9, y: 15.3}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 5.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 74.9, to_y: 33.8, via: [[77.2, 32.0], [77.0, 34.6]]}
+  - {actor_role: 3, type: cut, to_x: 86.4, to_y: 47.5, via: [[76.2, 39.7]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 3, to_x: 87.2, to_y: 47.6, via: [[71.8, 5.0], [78.9, 16.6],
+      [83.4, 29.0]]}
+  ball: 2

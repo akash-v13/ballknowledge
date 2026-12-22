@@ -4,57 +4,36 @@ family: HC
 team: POR
 season: 2018-19
 source_page: 764
-description: 'Half-court set: 2 dribbles up to the wing area then makes a backdoor
-  cut to the rim for a layup pass from 4.'
+description: 2 dribbles to the right wing and 1 cuts backdoor to the right block for 2's pass.
 roles:
   1:
-    primary_action: Spotup
-    description: Strong-side wing spacer
-  2:
     primary_action: Cut
-    description: Dribbles up then makes a backdoor cut to the rim
+    description: Cuts backdoor to the right block
+  2:
+    primary_action: Spotup
+    description: Dribbles to the wing and feeds 1
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Waits on the left wing
   4:
-    primary_action: Handoff
-    description: High-post passer who hits 2 on the backdoor cut
+    primary_action: Spotup
+    description: Waits in the left corner
   5:
     primary_action: Spotup
-    description: Free-throw line / top spacer
+    description: Stays at the top
 shooters:
-- 2
-- 4
 - 1
 frames:
 - frame: 1
-  description: 2 dribbles up toward the wing then cuts backdoor; 4 hits 2 with a pass
-    at the rim
+  description: 1 cuts to the right block; 2 dribbles to the right wing; 2 passes to 1 at the right block
   players:
-  - role: 1
-    x: 78.0
-    y: 42.0
-  - role: 2
-    x: 65.0
-    y: 35.0
-  - role: 3
-    x: 75.0
-    y: 5.0
-  - role: 4
-    x: 88.0
-    y: 8.0
-  - role: 5
-    x: 75.0
-    y: 25.0
+  - {role: 1, x: 72.4, y: 47.8}
+  - {role: 2, x: 51.8, y: 39.2}
+  - {role: 3, x: 69.9, y: 3.4}
+  - {role: 4, x: 88.5, y: 2.1}
+  - {role: 5, x: 62.3, y: 27.8}
   actions:
-  - actor_role: 2
-    type: dribble_to
-    to_x: 72.0
-    to_y: 30.0
-  - actor_role: 2
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 1, type: cut, to_x: 87.4, to_y: 29.8, via: [[87.3, 47.8]]}
+  - {actor_role: 2, type: dribble_to, to_x: 67.7, to_y: 43.7}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 86.7, to_y: 29.8}
+  ball: 2

@@ -1,0 +1,39 @@
+id: lal_slot_slot_entries_2022_23
+name: Slot - > Slot Entries
+family: HC
+team: LAL
+season: 2022-23
+source_page: 7
+description: 'Entry: 1 dribbles up into the left slot and passes across to 2 in the right slot to start the offense.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Fills the left slot and passes across
+  2:
+    primary_action: Spotup
+    description: Receives the pass in the right slot
+  3:
+    primary_action: Spotup
+    description: Spaces in the left corner
+  4:
+    primary_action: Spotup
+    description: Spaces in the right corner
+  5:
+    primary_action: Cut
+    description: Holds the dunker spot
+shooters:
+- 2
+frames:
+- frame: 1
+  description: These entries begin with the ball handler dribbling up to fill one slot area and passing to the opposite
+    slot
+  players:
+  - {role: 1, x: 56.0, y: 11.6}
+  - {role: 2, x: 62.8, y: 35.2}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 89.9, y: 13.6}
+  actions:
+  - {actor_role: 1, type: dribble_to, to_x: 63.6, to_y: 13.8}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 62.6, to_y: 33.1}
+  ball: 1

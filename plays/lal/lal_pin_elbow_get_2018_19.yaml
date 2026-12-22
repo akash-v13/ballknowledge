@@ -1,0 +1,59 @@
+id: lal_pin_elbow_get_2018_19
+name: Pin Elbow Get
+family: HC
+team: LAL
+season: 2018-19
+source_page: 475
+description: 4 pins down for 3, who catches from 1 at the left elbow. 5 then screens for 3, who drives to the rim
+  as 5 rolls.
+roles:
+  1:
+    primary_action: Spotup
+    description: Passes to 3, then clears to the right wing
+  2:
+    primary_action: Spotup
+    description: Spaces the right corner
+  3:
+    primary_action: PRBallHandler
+    description: Uses the pin-down, then drives off 5's screen
+  4:
+    primary_action: Spotup
+    description: Screens for 3, then lifts left side
+  5:
+    primary_action: PRRollMan
+    description: Screens for 3, then rolls to the rim
+shooters:
+- 3
+- 5
+frames:
+- frame: 1
+  description: 4 screens for 3 at the left short corner; 3 cuts to the left elbow; 5 cuts to the right block; 1
+    passes to 3 at the left elbow; 1 cuts to the right wing
+  players:
+  - {role: 1, x: 58.1, y: 25.5}
+  - {role: 2, x: 91.3, y: 48.0}
+  - {role: 3, x: 91.2, y: 3.1}
+  - {role: 4, x: 73.6, y: 15.7}
+  - {role: 5, x: 72.8, y: 34.2}
+  actions:
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 86.1, to_y: 9.8}
+  - {actor_role: 3, type: cut, to_x: 71.0, to_y: 18.0, via: [[91.0, 9.0], [82.4, 7.9], [75.9, 9.8]]}
+  - {actor_role: 5, type: cut, to_x: 83.6, to_y: 34.4}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 70.8, to_y: 18.1}
+  - {actor_role: 1, type: cut, to_x: 78.6, to_y: 48.0, via: [[67.3, 39.5]]}
+  ball: 1
+- frame: 2
+  description: 5 screens for 3 at the free-throw line; 5 cuts to the rim; 4 cuts to the left wing; 3 dribbles to
+    the rim
+  players:
+  - {role: 1, x: 77.0, y: 47.0}
+  - {role: 2, x: 91.3, y: 48.0}
+  - {role: 3, x: 71.4, y: 16.3}
+  - {role: 4, x: 89.7, y: 3.0}
+  - {role: 5, x: 81.8, y: 34.3}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 72.7, to_y: 23.9, via: [[75.0, 31.5]]}
+  - {actor_role: 5, type: cut, to_x: 88.8, to_y: 21.9, via: [[80.0, 20.1]]}
+  - {actor_role: 4, type: cut, to_x: 78.7, to_y: 2.6}
+  - {actor_role: 3, type: dribble_to, to_x: 86.6, to_y: 28.8, via: [[70.9, 26.7], [74.0, 30.4], [78.9, 30.9]]}
+  ball: 3

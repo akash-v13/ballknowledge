@@ -4,92 +4,56 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 35
-description: 5 down screens away from their pass for the corner player, who then receives
-  a handoff/flip/dribble pitch from the ball handler. The ball handler passes to the
-  wing, who feeds the post then clears to the opposite wing.
+description: 5 down screens for 3, who takes 2's handoff. 3 passes to 2 on the wing, who feeds 5 in the left post
+  and clears to the other side.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler; receives DHO from 5, passes to wing
-  2:
-    primary_action: Handoff
-    description: Receives down screen from 5, gets DHO/flip from ball handler, attacks
-  3:
     primary_action: Spotup
-    description: Weak-side wing spacer who lifts
+    description: Lifts to the right slot
+  2:
+    primary_action: PRRollMan
+    description: Hands off to 3, feeds the post
+  3:
+    primary_action: Handoff
+    description: Comes off down screen into the handoff
   4:
     primary_action: Spotup
-    description: Opposite wing/corner spacer
+    description: Drops to the right corner
   5:
-    primary_action: Handoff
-    description: Sets down screen away then comes up to handoff/flip with ball handler;
-      posts up
+    primary_action: Postup
+    description: Down screens for 3, then posts up
 shooters:
-- 2
-- 1
 - 5
+- 3
 frames:
 - frame: 1
-  description: 5 down screens for 2 in the corner, then receives ball from 1 and DHOs/flips
-    to 2
+  description: 5 down screens away from their pass for the corner player, who then receives a handoff/flip/dribble
+    pitch from the ball handler.
   players:
-  - role: 1
-    x: 80.0
-    y: 40.0
-  - role: 2
-    x: 88.0
-    y: 35.0
-  - role: 3
-    x: 80.0
-    y: 10.0
-  - role: 4
-    x: 85.0
-    y: 25.0
-  - role: 5
-    x: 85.0
-    y: 20.0
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 62.8, y: 35.2}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 90.2, y: 36.1}
+  - {role: 5, x: 62.4, y: 13.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 80.0
-    to_y: 30.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 82.0
-    to_y: 30.0
-  - actor_role: 1
-    type: handoff_to
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 78.1, to_y: 7.2}
+  - {actor_role: 3, type: cut, to_x: 65.2, to_y: 14.9, via: [[87.2, 6.2], [78.9, 5.0], [72.0, 6.8]]}
+  - {actor_role: 5, type: cut, to_x: 87.0, to_y: 15.8}
+  - {actor_role: 1, type: cut, to_x: 66.4, to_y: 37.1}
+  - {actor_role: 4, type: cut, to_x: 85.4, to_y: 47.2}
+  - {actor_role: 2, type: dribble_to, to_x: 72.5, to_y: 13.0, via: [[64.5, 22.6]]}
+  - {actor_role: 2, type: handoff_to, target_role: 3, to_x: 68.6, to_y: 13.6}
+  ball: 2
 - frame: 2
-  description: Ball handler passes to wing, who feeds 5 in the post, then clears to
-    opposite wing
+  description: The ball handler passes to the wing, who feeds the post then clears to the opposite wing.
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 10.0
-  - role: 3
-    x: 85.0
-    y: 25.0
-  - role: 4
-    x: 75.0
-    y: 40.0
-  - role: 5
-    x: 85.0
-    y: 22.0
+  - {role: 1, x: 65.0, y: 35.8}
+  - {role: 2, x: 73.0, y: 3.6}
+  - {role: 3, x: 63.8, y: 17.1}
+  - {role: 4, x: 87.2, y: 48.5}
+  - {role: 5, x: 85.7, y: 14.6}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 40.0
+  - {actor_role: 2, type: cut, to_x: 74.3, to_y: 44.5}
+  - {actor_role: 3, type: pass_to_role, target_role: 2, to_x: 72.2, to_y: 4.9}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 84.1, to_y: 13.4}
+  ball: 3

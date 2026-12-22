@@ -1,0 +1,42 @@
+id: lal_offensive_spacing_principles_2022_23
+name: Offensive Spacing Principles
+family: HC
+team: LAL
+season: 2022-23
+source_page: 7
+description: 'Spacing template with no scripted action: two slot players, two corner players and 5 in the dunker
+  spot, moving short corner to short corner. Positions are interchangeable.'
+roles:
+  1:
+    primary_action: Spotup
+    description: Fills the left slot spot
+  2:
+    primary_action: Spotup
+    description: Fills the right slot spot
+  3:
+    primary_action: Spotup
+    description: Fills the left corner
+  4:
+    primary_action: Spotup
+    description: Fills the right corner
+  5:
+    primary_action: Cut
+    description: Moves short corner to short corner as dunker
+shooters:
+- 1
+frames:
+- frame: 1
+  description: 'For offensive spacing purposes, the team tries to stay within the designated blue box areas on the
+    court. Player positioning is interchangeable, but the players must fill the following spots on the court: -
+    2 slot players outside the lane line extended. - 2 corner players, below the break but high enough that they
+    can drive baseline on a catch. - 1 dunker spot player that can run short corner to short corner.'
+  players:
+  - {role: 1, x: 61.8, y: 10.0}
+  - {role: 2, x: 61.8, y: 38.1}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 91.4, y: 13.0}
+  actions:
+  - {actor_role: 5, type: cut, to_x: 91.6, to_y: 35.6}
+  - {actor_role: 5, type: cut, to_x: 91.6, to_y: 14.2}
+  ball: 1

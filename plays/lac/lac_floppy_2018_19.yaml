@@ -4,60 +4,41 @@ family: HC
 team: LAC
 season: 2018-19
 source_page: 403
-description: 'Floppy action: 2 reads two screens (4 and 5) on either side of the lane
-  and chooses a side to come off for a catch-and-shoot.'
+description: 'Floppy from under the basket: 2 comes off 5''s screen to the right wing and 3 off 4''s screen to the
+  left wing. 1 passes to 2.'
 roles:
   1:
     primary_action: Spotup
-    description: Ball-handler at the top of the key; passes to 2 coming off the floppy
-      screens
+    description: Reads both sides and passes to 2
   2:
     primary_action: OffScreen
-    description: Starts under the basket, reads two screens (4 left, 5 right) and
-      curls off one to a wing for a catch-and-shoot
+    description: Comes off 5's screen to the right wing
   3:
-    primary_action: Cut
-    description: Starts near the basket; clears space for 2 to read the screens
+    primary_action: OffScreen
+    description: Comes off 4's screen to the left wing
   4:
-    primary_action: PRRollMan
-    description: Sets the left-side floppy screen for 2
+    primary_action: Cut
+    description: Screens on the left block
   5:
-    primary_action: PRRollMan
-    description: Sets the right-side floppy screen for 2
+    primary_action: Cut
+    description: Screens on the right block
 shooters:
 - 2
-- 4
-- 5
+- 3
 frames:
 - frame: 1
-  description: 2 reads floppy screens from 4 and 5; 1 passes to 2 coming off screen
+  description: 5 screens for 2 at the right block; 4 screens for 3 at the left block; 2 cuts to the right wing;
+    3 cuts to the left wing; 1 passes to 2 at the right wing
   players:
-  - role: 1
-    x: 62.0
-    y: 25.0
-  - role: 2
-    x: 91.0
-    y: 25.0
-  - role: 3
-    x: 88.0
-    y: 25.0
-  - role: 4
-    x: 86.0
-    y: 17.0
-  - role: 5
-    x: 86.0
-    y: 33.0
+  - {role: 1, x: 58.5, y: 25.8}
+  - {role: 2, x: 89.3, y: 27.3}
+  - {role: 3, x: 84.7, y: 24.2}
+  - {role: 4, x: 84.2, y: 14.2}
+  - {role: 5, x: 85.5, y: 36.5}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 42.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 85.3, to_y: 34.4}
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 85.5, to_y: 18.5}
+  - {actor_role: 2, type: cut, to_x: 71.5, to_y: 45.2, via: [[85.0, 20.2], [82.5, 25.7], [88.4, 35.8], [87.5, 39.2]]}
+  - {actor_role: 3, type: cut, to_x: 72.2, to_y: 4.3, via: [[88.8, 18.8], [85.8, 12.6], [79.1, 6.5]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 70.1, to_y: 43.2}
+  ball: 1

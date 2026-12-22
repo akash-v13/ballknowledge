@@ -4,87 +4,51 @@ family: HC
 team: NYK
 season: 2018-19
 source_page: 544
-description: 'Horns Inverted Get: 1 passes to 4 at the elbow, 5 sets a flare/back
-  screen for 3 to clear weak side, then 4 hands off to 1 attacking the rim.'
+description: 4 clears to the left corner and 3 lifts. 1 passes to 5 at the left elbow, then sets a ball screen for
+  5, who dribbles off it to the rim.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiator at top; passes to 4, receives DHO from 4 and attacks the
-      rim
+    primary_action: PRRollMan
+    description: Passes to 5 and sets the ball screen
   2:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   3:
     primary_action: Spotup
-    description: Cuts/clears to the weak-side corner off 5's screen
+    description: Lifts to the left wing
   4:
-    primary_action: Handoff
-    description: Elbow big; receives pass from 1 and delivers DHO back to 1
+    primary_action: Spotup
+    description: Clears to the left corner
   5:
-    primary_action: PRRollMan
-    description: Sets back/flare screen for 3, then sets ball screen for 1 on the
-      DHO
+    primary_action: PRBallHandler
+    description: Dribbles off 1's screen to the rim
 shooters:
-- 1
-- 3
-- 2
+- 5
 frames:
 - frame: 1
-  description: 1 passes to 4 at the elbow; 5 screens for 3 who clears to the weak-side
-    corner
+  description: 4 cuts to the left corner; 3 cuts to the left wing; 1 passes to 5 at the left elbow; 1 cuts to the
+    right slot
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 88.0
-    y: 3.0
-  - role: 4
-    x: 80.0
-    y: 28.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 57.1, y: 27.3}
+  - {role: 2, x: 89.7, y: 49.1}
+  - {role: 3, x: 89.1, y: 1.4}
+  - {role: 4, x: 72.2, y: 33.6}
+  - {role: 5, x: 72.4, y: 16.5}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 3.0
+  - {actor_role: 4, type: cut, to_x: 89.9, to_y: 3.0, via: [[80.5, 29.9], [85.9, 23.1], [89.6, 13.1]]}
+  - {actor_role: 3, type: cut, to_x: 75.1, to_y: 1.8}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 71.2, to_y: 17.4}
+  - {actor_role: 1, type: cut, to_x: 69.8, to_y: 32.0}
+  ball: 1
 - frame: 2
-  description: 4 hands off to 1; 5 sets ball screen and 1 attacks the rim
+  description: 1 screens for 5 at the free-throw line; 5 dribbles to the right block
   players:
-  - role: 1
-    x: 76.0
-    y: 28.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 3.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 68.1, y: 31.2}
+  - {role: 2, x: 89.7, y: 49.1}
+  - {role: 3, x: 76.8, y: 1.7}
+  - {role: 4, x: 90.0, y: 4.8}
+  - {role: 5, x: 72.4, y: 16.5}
   actions:
-  - actor_role: 4
-    type: handoff_to
-    target_role: 1
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 1, type: screen_for, target_role: 5, to_x: 71.4, to_y: 23.0, via: [[72.2, 27.3]]}
+  - {actor_role: 5, type: dribble_to, to_x: 85.3, to_y: 29.3, via: [[68.9, 22.9], [71.6, 26.7], [77.3, 28.9]]}
+  ball: 5

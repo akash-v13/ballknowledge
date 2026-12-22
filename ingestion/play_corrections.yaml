@@ -1,0 +1,281 @@
+# Arrows the parser gives to the wrong player, checked by eye against the page.
+#
+# Only for drawings no rule can settle, such as a page that swaps two players
+# between frames. Claude readers flagged most of them while writing the play meanings,
+# and each one was then checked against the page before it went in here.
+#
+# `was` is the sentence build_library writes for the arrow today; give the right actor
+# or target. The build stops if a sentence no longer exists, so an entry that is out of
+# date cannot be missed.
+#
+# play_id:
+#   frame number:
+#     - {was: "4 cuts to the rim", actor: 2, why: "short reason"}
+#
+# Add `which: 2` when the same sentence appears more than once in the frame.
+
+bkn_21_chase_vs_ice_2018_19:
+  1:
+    - {was: "2 dribbles to the right short corner", actor: 1, why: "1 receives the handoff and starts frame 2 with the ball"}
+bkn_strong_2018_19:
+  1:
+    - {was: "5 screens for 1 at the left elbow", target: 3, why: "first half of the stagger for 3, who uses it in frame 2; 1 is on the way to set the other half"}
+bkn_strong_elbow_chicago_2018_19:
+  1:
+    - {was: "5 screens for 1 at the left elbow", target: 3, why: "first half of the stagger for 3, who uses it in frame 2; 1 is on the way to set the other half"}
+  3:
+    - {was: "3 screens for 5 at the right elbow", target: 4, why: "3 is moving to the screen for 4; 5 is holding the ball"}
+bkn_strong_elbow_flare_2018_19:
+  1:
+    - {was: "5 screens for 1 at the left elbow", target: 3, why: "first half of the stagger for 3, who uses it in frame 2; 1 is on the way to set the other half"}
+bkn_strong_elbow_hand_off_2018_19:
+  1:
+    - {was: "5 screens for 1 at the left elbow", target: 3, why: "first half of the stagger for 3, who uses it in frame 2; 1 is on the way to set the other half"}
+dal_ai_chicago_2018_19:
+  2:
+    - {was: "5 cuts to the left wing", actor: 4, why: "arrow continues from 4's handoff; 5's path goes to the rim"}
+dal_flex_2018_19:
+  3:
+    - {was: "2 screens for 3 at the right short corner", target: 4, why: "4 screens for 3, then curls off 2's screen to the elbow"}
+den_hand_off_p_r_pin_2018_19:
+  1:
+    - {was: "5 screens for 1 at the right slot", target: 2, why: "2 takes the handoff and uses this ball screen in frame 2"}
+den_pistol_strong_2018_19:
+  2:
+    - {was: "5 screens for 3 at the right wing", target: 2, why: "bar is on 2's path to the top after screening for 3"}
+den_sob_chicago_2018_19:
+  2:
+    - {was: "4 cuts to the right block", actor: 5, why: "path to the rim leaves the handoff; 4 pops to the wing"}
+det_45_ballscreen_2018_19:
+  1:
+    - {was: "4 screens for 5 at the top", target: 1, why: "both bars sit together on 1's dribble path"}
+det_wedge_duck_2018_19:
+  1:
+    - {was: "2 screens for 1 at the left slot", target: 4, why: "bar is on 4's path to the ball screen"}
+    - {was: "1 passes to 2 at the left short corner", target: 4, why: "same drawing as Wedge - Roll, where 4 rolls to this spot; the roll arrow is left out here"}
+det_wedge_roll_2018_19:
+  1:
+    - {was: "2 screens for 1 at the left slot", target: 4, why: "bar is on 4's path to the ball screen"}
+gsw_21_chase_2018_19:
+  2:
+    - {was: "4 screens for 2 at the right wing", target: 1, why: "bar is on 1's dribble; 2 does not move"}
+hou_21_chase_2018_19:
+  2:
+    - {was: "4 screens for 2 at the right wing", target: 1, why: "bar is on 1's dribble; 2 does not move"}
+hou_21_nash_2018_19:
+  1:
+    - {was: "5 screens for 1 at the left slot", target: 2, why: "Nash is a double screen by 1 and 5 for the player who catches; frame 2 draws both bars for them"}
+    - {was: "1 screens for 5 at the left wing", target: 2, why: "Nash is a double screen by 1 and 5 for the player who catches; frame 2 draws both bars for them"}
+hou_3_down_spain_2018_19:
+  2:
+    - {was: "3 screens for 1 at the right elbow", target: 5, why: "Spain back screen on the roller's path"}
+hou_bob_floppy_2018_19:
+  1:
+    - {was: "5 screens for 3 at the right elbow", target: 2, why: "bar is on 2's run to the wing"}
+    - {was: "3 cuts to the right wing", actor: 2, why: "3 goes to the block; 2 runs right"}
+    - {was: "1 passes to 3 at the right wing", target: 2, why: "2 is the player arriving there"}
+hou_delay_twist_chicago_2018_19:
+  2:
+    - {was: "5 screens for 4 at the right wing", target: 1, why: "pin-down for 1 coming to the handoff"}
+hou_point_2_spain_2018_19:
+  2:
+    - {was: "2 screens for 1 at the free-throw line", target: 5, why: "2's bar is on 5's roll path, the Spain back screen"}
+hou_sob_chicago_2018_19:
+  1:
+    - {was: "3 screens for 5 at the right wing", target: 2, why: "3 moves to screen 2 on the right side, away from 5"}
+  2:
+    - {was: "3 screens for 5 at the right short corner", target: 2, why: "bar is on 2's path to the handoff"}
+hou_spain_pick_roll_2018_19:
+  1:
+    - {was: "2 screens for 1 at the free-throw line", target: 5, why: "2's bar is on 5's roll path, the Spain back screen"}
+hou_thru_reverse_chicago_2018_19:
+  3:
+    - {was: "4 screens for 5 at the left block", target: 1, why: "bar is on 1's loop up to the handoff"}
+ind_elbow_sts_2018_19:
+  3:
+    - {was: "4 screens for 3 at the left wing", target: 1, why: "4's bar is on 1's path to the wing"}
+ind_floppy_exit_2018_19:
+  1:
+    - {was: "5 screens for 4 at the left block", target: 3, why: "5's bar is beside 3's start; 4 is across the lane"}
+lac_floppy_2018_19:
+  1:
+    - {was: "4 screens for 2 at the left block", target: 3, why: "3 exits left past 4; 2 exits right off 5"}
+lac_floppy_cross_2018_19:
+  1:
+    - {was: "4 screens for 2 at the left block", target: 3, why: "3 exits left past 4; 2 exits right off 5"}
+lac_floppy_horns_2018_19:
+  1:
+    - {was: "4 screens for 2 at the left block", target: 3, why: "3 exits left past 4; 2 exits right off 5"}
+lac_floppy_punch_2018_19:
+  1:
+    - {was: "4 screens for 2 at the left block", target: 3, why: "3 exits left past 4; 2 exits right off 5"}
+lac_spain_2018_19:
+  1:
+    - {was: "5 screens for 2 at the top", target: 1, why: "bar is on 1's dribble path; 2 only comes up there afterwards"}
+    - {was: "2 screens for 1 at the free-throw line", target: 5, why: "bar is across 5's roll to the rim, not 1's dribble"}
+lal_elbow_flip_rip_sts_2022_23:
+  2:
+    - {was: "2 screens for 5 at the free-throw line", target: 3, why: "2's last bar frees 3 rising to the top, as the caption says, while 5 is already cutting to the block"}
+lal_eog_slob_2022_23:
+  1:
+    - {was: "5 screens for 1 at the left short corner", actor: 1, target: 5, why: "the bar ends 1's loop around 5, and 5 then pops to the corner, as the caption says"}
+lal_flat_pin_shake_2022_23:
+  1:
+    - {was: "3 screens for 1 at the right short corner", actor: 2, target: 3, why: "the bar is on the line from 2 on the wing, pinning down for 3, who lifts from the corner"}
+lal_ghost_flip_exit_2022_23:
+  1:
+    - {was: "1 cuts to the top", actor: 2, why: "2 screens, then pops to the top for the pass; frame 2 prints 1 and 2 swapped"}
+lal_horns_elbow_chicago_exit_2022_23:
+  2:
+    - {was: "2 screens for 3 at the left short corner", actor: 3, target: 2, why: "the bar is drawn out from 3 and 2's arrow runs past it to the corner: 3 sets the exit screen for 2"}
+lal_horns_stack_down_2022_23:
+  2:
+    - {was: "5 cuts to the left wing", actor: 2, why: "the arrow to the left wing starts at 2 coming off the down screen; 5's path goes to the rim"}
+lal_rip_punch_45_lift_2022_23:
+  2:
+    - {was: "2 cuts to the right wing", actor: 1, why: "the arrow to the right wing starts at 1, who is coming off 2's screen"}
+lal_snap_flip_exit_shake_2022_23:
+  1:
+    - {was: "2 screens for 4 at the right elbow", target: 5, why: "bar is on 5, who starts at the right elbow and cuts to the left wing; 4 is in the left corner"}
+lal_snap_stack_up_2022_23:
+  2:
+    - {was: "1 screens for 3 at the right elbow", target: 4, why: "1's bar is on the defender of rolling 4, as the caption says, not on 3's dribble"}
+lal_wedge_exit_hammer_2022_23:
+  1:
+    - {was: "1 screens for 2 at the right elbow", target: 5, why: "1's wedge is on 5 coming across to ball screen, as the caption says; 2 is the dribbler on the wing"}
+lal_wide_curl_2022_23:
+  1:
+    - {was: "3 screens for 5 at the left wing", actor: 5, target: 3, why: "the bar is drawn down from 5 in the slot and 3 is the player coming up to catch"}
+lal_zipper_sts_2022_23:
+  2:
+    - {was: "2 screens for 4 at the right elbow", which: 2, actor: 5, target: 2, why: "the second bar is drawn down from 5 at the top, for 2; the caption says so"}
+mia_21_hammer_p483_2018_19:
+  1:
+    - {was: "2 dribbles to the right corner", actor: 1, why: "1 receives the handoff and dribbles on; 2 ends up at the top"}
+mia_21_twist_nash_2018_19:
+  1:
+    - {was: "2 dribbles to the right corner", actor: 1, why: "1 receives the handoff and dribbles on; 2 stays on the wing"}
+mia_ai_spain_2018_19:
+  2:
+    - {was: "3 screens for 2 at the free-throw line", target: 5, why: "bar is across 5's roll, not 2's dribble"}
+mia_flips_ato_2018_19:
+  3:
+    - {was: "5 dribbles to the right block", actor: 2, why: "wavy line starts at the handoff 2 receives; 5 cuts to the left block"}
+mia_ram_spain_2018_19:
+  1:
+    - {was: "5 screens for 2 at the top", target: 1, why: "5 runs up to set the ball screen on 1"}
+  2:
+    - {was: "5 screens for 2 at the top", target: 1, why: "bar is beside 1's dribble path"}
+mil_peel_2_man_sting_2018_19:
+  1:
+    - {was: "5 screens for 3 at the right elbow", target: 2, why: "5 and 3 form a double screen on 2's loop to the right wing"}
+mil_single_down_elbow_strong_2018_19:
+  3:
+    - {was: "1 screens for 4 at the paint", target: 5, why: "1 and 4 are setting the stagger that 5 uses next"}
+mil_wedge_roll_2018_19:
+  1:
+    - {was: "2 screens for 1 at the left slot", target: 4, why: "bar meets 4's path to the ball screen, not 1's dribble"}
+nyk_ato_chicago_2018_19:
+  1:
+    - {was: "1 cuts to the left short corner", actor: 2, why: "2 ends in the left corner while 1 keeps the ball"}
+nyk_ato_special_2018_19:
+  4:
+    - {was: "4 screens for 3 at the right short corner", target: 2, why: "2 curls from the rim past 4 to the right wing"}
+nyk_chin_spain_2018_19:
+  2:
+    - {was: "5 screens for 1 at the top", target: 2, why: "the bar is on 2's dribble path"}
+    - {was: "1 cuts to the left block", actor: 5, why: "the roll line starts at 5's screen"}
+nyk_delay_chicago_2018_19:
+  1:
+    - {was: "1 screens for 5 at the right short corner", target: 3, why: "1 is moving to pin down for 3, far from 5"}
+nyk_sob_chicago_2018_19:
+  2:
+    - {was: "4 screens for 5 at the left wing", target: 3, why: "the bar is on 3's path up from the corner"}
+okc_45_pick_roll_2018_19:
+  1:
+    - {was: "4 screens for 5 at the top", target: 1, why: "both bars sit on 1, the ball handler"}
+    - {was: "5 screens for 4 at the top", target: 1, why: "both bars sit on 1, the ball handler"}
+okc_ato_flare_2018_19:
+  1:
+    - {was: "5 screens for 3 at the top", target: 1, why: "3 slips away; 1 dribbles off 5's screen"}
+okc_curl_step_2018_19:
+  1:
+    - {was: "5 cuts to the left corner", actor: 2, why: "2's line continues past 5 along the baseline"}
+okc_dive_double_2018_19:
+  1:
+    - {was: "4 screens for 3 at the left elbow", target: 1, why: "4 is half of the double screen on 1's path"}
+okc_eog_double_throwback_2018_19:
+  2:
+    - {was: "5 screens for 2 at the top", target: 4, why: "the bar is on 4's path back to the top"}
+    - {was: "2 cuts to the top", actor: 4, why: "the loop to the top starts at 4"}
+    - {was: "1 passes to 2 at the top", target: 4, why: "4 ends the loop where the pass goes"}
+okc_horns_2018_19:
+  1:
+    - {was: "4 screens for 5 at the right slot", target: 1, why: "4's bar is set toward the ball handler, not toward 5"}
+okc_horns_nash_2018_19:
+  1:
+    - {was: "5 screens for 1 at the right elbow", target: 2, why: "Nash is a double screen by 1 and 5 for the player who catches; frame 2 draws both bars for them"}
+    - {was: "1 screens for 5 at the top", target: 2, why: "Nash is a double screen by 1 and 5 for the player who catches; frame 2 draws both bars for them"}
+okc_horns_out_miami_2018_19:
+  2:
+    - {was: "4 cuts to the right block", actor: 5, why: "arrow to the block continues from 5's screen; 4 has the ball and dribbles to the wing"}
+okc_horns_pnr_chest_entry_2018_19:
+  1:
+    - {was: "5 screens for 2 at the top", target: 1, why: "5 steps up to the ball as a horns ball screen after 2 has passed"}
+okc_ram_12_2018_19:
+  1:
+    - {was: "2 screens for 5 at the top", target: 1, why: "2 comes off 5's screen up to set the ball screen on 1"}
+okc_ram_14_2018_19:
+  1:
+    - {was: "4 screens for 5 at the top", target: 1, why: "4 comes off 5's screen up to set the ball screen on 1"}
+okc_ram_5_2018_19:
+  1:
+    - {was: "5 screens for 2 at the top", target: 1, why: "5 comes off 2's screen up to set the ball screen on 1"}
+orl_punch_sts_2018_19:
+  1:
+    - {was: "3 screens for 2 at the right block", actor: 2, target: 3, why: "the bar is on the line leaving 2; 3 ends at the left block"}
+    - {was: "3 cuts to the right corner", actor: 2, why: "the line to the right corner starts at 2, and 2 is there next frame"}
+phx_pitch_center_strong_2018_19:
+  3:
+    - {was: "5 screens for 2 at the top", target: 1, why: "the first bar on 5's path sits on 1's dribble"}
+phx_pitch_knicks_empty_spain_2018_19:
+  3:
+    - {was: "3 screens for 2 at the paint", target: 5, why: "3's bar is on 5's roll path, not on 2's dribble"}
+phx_pitch_spain_2018_19:
+  3:
+    - {was: "5 screens for 3 at the top", target: 2, why: "the bar is in front of 2's dribble"}
+tor_21_nash_2018_19:
+  1:
+    - {was: "5 screens for 1 at the left slot", target: 3, why: "Nash is a double screen by 1 and 5 for the player who catches; frame 2 draws both bars for them"}
+    - {was: "1 screens for 5 at the left wing", target: 3, why: "Nash is a double screen by 1 and 5 for the player who catches; frame 2 draws both bars for them"}
+uta_1_out_p877_2018_19:
+  1:
+    - {was: "5 screens for 4 at the left short corner", target: 2, why: "the bar faces 2's path to the corner; 4 has already left upward"}
+uta_35_gut_2018_19:
+  2:
+    - {was: "3 hands off to 5 at the top", actor: 5, target: 3, why: "5 holds the ball and 3 comes up to receive it"}
+    - {was: "5 dribbles to the rim", actor: 3, why: "the dribble after the handoff is 3's; 5 rolls"}
+uta_horns_35_exit_2018_19:
+  2:
+    - {was: "2 hands off to 5 at the top", actor: 5, target: 2, why: "5 holds the ball and 2 runs up to it"}
+    - {was: "5 dribbles to the right block", actor: 2, why: "the dribble after the handoff is 2's; 5 rolls"}
+uta_quad_get_replace_2018_19:
+  1:
+    - {was: "5 screens for 3 at the right slot", target: 1, why: "3 only clears to the corner; 1 uses the bar in frame 2"}
+uta_quad_get_spain_2018_19:
+  1:
+    - {was: "5 screens for 3 at the right slot", target: 1, why: "3 only clears to the corner; 1 uses the bar in frame 2"}
+uta_sob_spain_2018_19:
+  2:
+    - {was: "3 screens for 1 at the free-throw line", target: 5, why: "Spain back screen: the bar is on 5's roll, not on 1's dribble"}
+uta_stack_ram_entry_2018_19:
+  1:
+    - {was: "3 screens for 1 at the paint", target: 5, why: "the bar in the paint is set on 5's path up to the ball screen"}
+    - {was: "3 cuts to the right block", actor: 5, why: "the arrow leaves 5's ball-screen bar, so it is 5's roll"}
+was_21_keep_knicks_2018_19:
+  1:
+    - {was: "5 screens for 1 at the right wing", target: 2, why: "the bar sits inside 2 for a ball screen; 1 cuts outside 2"}
+was_horns_nash_2018_19:
+  1:
+    - {was: "1 screens for 5 at the top", target: 2, why: "the bar faces 2 and sets up the ball screen; 5 does not move"}
+    - {was: "5 screens for 1 at the right elbow", target: 2, why: "Nash is a double screen by 1 and 5 for the player who catches; frame 2 draws both bars for them"}

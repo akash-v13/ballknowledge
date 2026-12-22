@@ -1,0 +1,44 @@
+id: nyk_13_runner_2018_19
+name: 13 Runner
+family: HC
+team: NYK
+season: 2018-19
+source_page: 528
+description: 2 runs the baseline from the right corner off screens by 4 and 5 to the left wing, where 1 dribbles
+  over and passes for the shot. 3 lifts to the right wing.
+roles:
+  1:
+    primary_action: Spotup
+    description: Dribbles left and passes to 2
+  2:
+    primary_action: OffScreen
+    description: Runs baseline off 4 and 5 to left wing
+  3:
+    primary_action: Spotup
+    description: Moves out to the right wing
+  4:
+    primary_action: Cut
+    description: Screens for 2 on the right
+  5:
+    primary_action: Cut
+    description: Screens for 2 on the left
+shooters:
+- 2
+frames:
+- frame: 1
+  description: 4 screens for 2 at the right short corner; 5 screens for 2 at the left block; 3 cuts to the right
+    wing; 2 cuts to the left wing; 1 dribbles to the left wing; 1 passes to 2 at the left wing
+  players:
+  - {role: 1, x: 60.5, y: 36.8}
+  - {role: 2, x: 86.5, y: 48.5}
+  - {role: 3, x: 71.6, y: 19.3}
+  - {role: 4, x: 84.6, y: 35.3}
+  - {role: 5, x: 85.5, y: 12.8}
+  actions:
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 86.5, to_y: 38.8}
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 85.4, to_y: 16.7}
+  - {actor_role: 3, type: cut, to_x: 65.3, to_y: 46.4, via: [[64.2, 26.2], [68.3, 35.6]]}
+  - {actor_role: 2, type: cut, to_x: 80.0, to_y: 0.3, via: [[90.8, 33.5], [90.9, 21.7], [87.3, 10.8]]}
+  - {actor_role: 1, type: dribble_to, to_x: 64.8, to_y: 11.0, via: [[59.9, 20.0]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 79.7, to_y: 1.6}
+  ball: 1

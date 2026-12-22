@@ -4,82 +4,53 @@ family: BOB
 team: ATL
 season: 2018-19
 source_page: 4
-description: 'Baseline OOB: 3 sets a cross-screen for 4 cutting up to the elbow; 2
-  cuts off 5 to the weak-side wing; 1 inbounds to 2.'
+description: 3 screens for 4, who dives to the right block, as 2 and 5 clear to opposite sides. 2 then screens at
+  the elbow for 3, who runs to the left corner for the inbound pass and shot.
 roles:
   1:
     primary_action: Spotup
-    description: Inbounder on the baseline
+    description: Inbounds, then hits 3 in the left corner
   2:
-    primary_action: OffScreen
-    description: Cuts off 5's screen to the weak-side wing; primary inbound target
+    primary_action: Cut
+    description: Clears left, then screens at the elbow for 3
   3:
-    primary_action: PRRollMan
-    description: Sets cross-screen for 4 in the lane
-  4:
     primary_action: OffScreen
-    description: Cuts off 3's screen up to the elbow / FT-line area
+    description: Screens for 4, then uses 2's screen to reach the corner
+  4:
+    primary_action: Cut
+    description: Dives to the right block off 3's screen
   5:
-    primary_action: PRRollMan
-    description: Sets screen for 2 cutting to the weak-side wing
+    primary_action: Spotup
+    description: Clears to the right corner
 shooters:
-- 2
-- 4
 - 3
+- 4
 frames:
 - frame: 1
-  description: 3 screens for 4 cutting up to the elbow; 5 screens for 2 cutting to
-    the weak-side wing
+  description: 3 screens for 4 at the top; 2 cuts to the left short corner; 5 cuts to the right corner; 4 cuts to
+    the right block
   players:
-  - role: 1
-    x: 94.0
-    y: 25.0
-  - role: 2
-    x: 88.0
-    y: 28.0
-  - role: 3
-    x: 85.0
-    y: 25.0
-  - role: 4
-    x: 89.0
-    y: 22.0
-  - role: 5
-    x: 88.0
-    y: 22.0
+  - {role: 1, x: 96.7, y: 35.1}
+  - {role: 2, x: 86.2, y: 34.7}
+  - {role: 3, x: 72.4, y: 25.0}
+  - {role: 4, x: 62.3, y: 25.0}
+  - {role: 5, x: 82.2, y: 34.9}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 80.0
-    to_y: 25.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 80.0
-    to_y: 8.0
+  - {actor_role: 3, type: screen_for, target_role: 4, to_x: 69.5, to_y: 29.4, via: [[71.8, 29.8]]}
+  - {actor_role: 2, type: cut, to_x: 88.7, to_y: 11.6}
+  - {actor_role: 5, type: cut, to_x: 86.0, to_y: 49.2}
+  - {actor_role: 4, type: cut, to_x: 82.6, to_y: 29.8, via: [[70.8, 32.1], [75.3, 32.3]]}
+  ball: 1
 - frame: 2
-  description: 1 inbounds to 2 on the weak-side wing; 3 has slipped to the corner
+  description: 2 screens for 3 at the left elbow; 3 cuts to the left corner; 1 passes to 3 at the left corner
   players:
-  - role: 1
-    x: 94.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 8.0
-  - role: 3
-    x: 88.0
-    y: 40.0
-  - role: 4
-    x: 80.0
-    y: 25.0
-  - role: 5
-    x: 80.0
-    y: 45.0
+  - {role: 1, x: 96.7, y: 35.1}
+  - {role: 2, x: 88.5, y: 13.3}
+  - {role: 3, x: 69.4, y: 29.4}
+  - {role: 4, x: 86.1, y: 30.9}
+  - {role: 5, x: 85.5, y: 47.5}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 2, type: screen_for, target_role: 3, to_x: 76.1, to_y: 17.0, via: [[80.6, 12.7]]}
+  - {actor_role: 3, type: cut, to_x: 88.1, to_y: 5.8, via: [[75.3, 14.6], [80.0, 10.1]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 88.5, to_y: 6.2}
+  ball: 1

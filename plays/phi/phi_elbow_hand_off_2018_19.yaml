@@ -4,83 +4,53 @@ family: HC
 team: PHI
 season: 2018-19
 source_page: 709
-description: 1 passes to 5 at the elbow then cuts off a screen from 3; 5 dribble-handoffs
-  to 2 coming up from the corner.
+description: The ball goes through 4 to 5 at the elbow. 5 dribbles left and hands off to 2, while 1 screens for
+  4 cutting to the right corner.
 roles:
   1:
-    primary_action: Handoff
-    description: Passes to 5 at elbow, then cuts off 3's screen to the weak-side wing
+    primary_action: Spotup
+    description: Enters to 4, then screens for 4
   2:
     primary_action: Handoff
-    description: Receives dribble handoff from 5 coming from the corner
+    description: Takes 5's handoff and attacks from the left
   3:
-    primary_action: PRRollMan
-    description: Sets a screen for 1 cutting to the wing
-  4:
     primary_action: Spotup
-    description: Spaces opposite corner / wing
+    description: Spaces in the right corner
+  4:
+    primary_action: OffScreen
+    description: Passes to 5, then uses 1's screen to corner
   5:
-    primary_action: Handoff
-    description: Catches at elbow, dribbles toward 2 and delivers handoff
+    primary_action: PRRollMan
+    description: Dribbles over and hands off to 2
 shooters:
 - 2
-- 1
-- 3
+- 4
 frames:
 - frame: 1
-  description: 'Setup: 1 passes to 5 at the elbow; 2 in corner, 3 in opposite corner,
-    4 spaces wing'
+  description: 1 passes to 4 at the top; 4 passes to 5 at the left elbow
   players:
-  - role: 1
-    x: 75.0
-    y: 30.0
-  - role: 2
-    x: 92.0
-    y: 5.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 78.0
-    y: 35.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 62.6, y: 42.0}
+  - {role: 2, x: 89.2, y: 2.0}
+  - {role: 3, x: 88.2, y: 48.7}
+  - {role: 4, x: 58.8, y: 24.2}
+  - {role: 5, x: 72.0, y: 17.2}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 59.0, to_y: 25.1}
+  - {actor_role: 4, type: pass_to_role, target_role: 5, to_x: 70.8, to_y: 17.9}
+  ball: 1
 - frame: 2
-  description: 5 dribbles toward 2 for a handoff; 3 sets screen for 1 who cuts to
-    the weak-side wing
+  description: 1 screens for 4 at the right corner; 2 cuts to the left wing; 4 cuts to the right corner; 5 dribbles
+    to the left corner; 5 hands off to 2 at the left wing
   players:
-  - role: 1
-    x: 78.0
-    y: 40.0
-  - role: 2
-    x: 85.0
-    y: 10.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 78.0
-    y: 30.0
-  - role: 5
-    x: 85.0
-    y: 15.0
+  - {role: 1, x: 62.6, y: 42.0}
+  - {role: 2, x: 89.2, y: 2.0}
+  - {role: 3, x: 88.2, y: 48.7}
+  - {role: 4, x: 60.6, y: 30.0}
+  - {role: 5, x: 72.0, y: 17.2}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 85.0
-    to_y: 12.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 2
-  - actor_role: 3
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 72.0
-    to_y: 42.0
+  - {actor_role: 1, type: screen_for, target_role: 4, to_x: 80.6, to_y: 43.3}
+  - {actor_role: 2, type: cut, to_x: 76.3, to_y: 5.4, via: [[80.2, 2.9]]}
+  - {actor_role: 4, type: cut, to_x: 91.8, to_y: 42.9, via: [[79.6, 33.6], [85.7, 36.8]]}
+  - {actor_role: 5, type: dribble_to, to_x: 80.0, to_y: 7.7, via: [[74.6, 9.7]]}
+  - {actor_role: 5, type: handoff_to, target_role: 2, to_x: 78.5, to_y: 6.1}
+  ball: 5

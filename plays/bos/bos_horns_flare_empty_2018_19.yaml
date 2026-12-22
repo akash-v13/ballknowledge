@@ -1,0 +1,41 @@
+id: bos_horns_flare_empty_2018_19
+name: Horns - Flare - Empty
+family: HC
+team: BOS
+season: 2018-19
+source_page: 66
+description: 1 passes to 3 at the elbow and runs off 5's flare screen to the right wing for 3's return pass.
+roles:
+  1:
+    primary_action: OffScreen
+    description: Passes to 3, then flares off 5's screen
+  2:
+    primary_action: Spotup
+    description: Spaces the left wing
+  3:
+    primary_action: Cut
+    description: Holds at the elbow and passes to 1
+  4:
+    primary_action: Spotup
+    description: Spaces the left corner
+  5:
+    primary_action: Spotup
+    description: Sets the flare screen for 1
+shooters:
+- 1
+frames:
+- frame: 1
+  description: 5 screens for 1 at the top; 1 passes to 3 at the left elbow; 1 cuts to the right wing; 3 passes to
+    1 at the right wing
+  players:
+  - {role: 1, x: 58.3, y: 24.5}
+  - {role: 2, x: 73.6, y: 3.0}
+  - {role: 3, x: 72.4, y: 17.0}
+  - {role: 4, x: 90.3, y: 1.5}
+  - {role: 5, x: 72.7, y: 32.6}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 66.8, to_y: 30.7, via: [[68.2, 33.4]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 70.4, to_y: 17.6}
+  - {actor_role: 1, type: cut, to_x: 72.1, to_y: 45.4, via: [[66.0, 25.1], [65.8, 35.3]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 1, to_x: 72.3, to_y: 45.1, via: [[75.1, 30.3]]}
+  ball: 1

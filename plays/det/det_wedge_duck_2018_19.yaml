@@ -4,86 +4,57 @@ family: HC
 team: DET
 season: 2018-19
 source_page: 246
-description: 'Half court set: 4 sets a wedge screen for 2 to pop to the wing; 1 dribbles
-  over and feeds 5 ducking in for a post-up.'
+description: 2 wedge-screens for 4, who ball-screens for 1. 4 then re-screens and rolls to the left short corner
+  as 5 ducks into the lane for 1's pass.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler at the top, dribbles to the wing
+    description: Dribbles off 4's screens and feeds 5
   2:
-    primary_action: OffScreen
-    description: Pops off 4's wedge screen to the wing
+    primary_action: Spotup
+    description: Screens for 4, then pops to the right slot
   3:
     primary_action: Spotup
-    description: Weak-side wing/corner spacer
+    description: Spaces on the right side
   4:
     primary_action: PRRollMan
-    description: Sets a wedge screen for 2 then relocates
+    description: Screens for 1, then rolls to the short corner
   5:
     primary_action: Postup
-    description: Ducks in to the strong-side block to receive the entry pass
+    description: Ducks into the lane for the pass
 shooters:
 - 5
-- 2
 - 1
 frames:
 - frame: 1
-  description: 4 sets a wedge screen for 2 to pop to the wing; 1 dribbles to the wing
+  description: 2 screens for 4 at the left slot; 4 screens for 1 at the left wing; 2 cuts to the right slot; 1 dribbles
+    to the left slot; 1 passes to 4 at the left short corner
   players:
-  - role: 1
-    x: 70.0
-    y: 22.0
-  - role: 2
-    x: 85.0
-    y: 5.0
-  - role: 3
-    x: 75.0
-    y: 45.0
-  - role: 4
-    x: 82.0
-    y: 18.0
-  - role: 5
-    x: 88.0
-    y: 33.0
+  - {role: 1, x: 53.1, y: 6.6}
+  - {role: 2, x: 87.4, y: 2.0}
+  - {role: 3, x: 72.1, y: 48.0}
+  - {role: 4, x: 62.3, y: 23.4}
+  - {role: 5, x: 87.1, y: 35.0}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 8.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 15.0
-  - actor_role: 4
-    type: cut
-    to_x: 85.0
-    to_y: 30.0
+  - {actor_role: 2, type: screen_for, target_role: 4, to_x: 69.5, to_y: 17.6}
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 71.3, to_y: 9.0, via: [[68.7, 22.4], [68.2, 15.6]]}
+  - {actor_role: 2, type: cut, to_x: 63.8, to_y: 37.2, via: [[70.2, 29.9], [68.5, 33.6]]}
+  - {actor_role: 1, type: dribble_to, to_x: 62.7, to_y: 19.0, via: [[70.2, 4.3]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 85.7, to_y: 11.9, via: [[74.5, 20.1], [79.4, 17.8]]}
+  ball: 1
 - frame: 2
-  description: 5 ducks in to the strong-side block; 1 passes to 5 for a post-up
+  description: 4 screens for 1 at the left slot; 4 cuts to the left short corner; 5 cuts to the paint; 1 dribbles
+    to the left slot; 1 passes to 5 at the paint
   players:
-  - role: 1
-    x: 75.0
-    y: 15.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 78.0
-    y: 48.0
-  - role: 4
-    x: 80.0
-    y: 25.0
-  - role: 5
-    x: 88.0
-    y: 28.0
+  - {role: 1, x: 68.5, y: 4.2}
+  - {role: 2, x: 64.3, y: 40.4}
+  - {role: 3, x: 90.0, y: 48.0}
+  - {role: 4, x: 69.1, y: 19.4}
+  - {role: 5, x: 87.1, y: 35.0}
   actions:
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 28.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 68.6, to_y: 12.9}
+  - {actor_role: 4, type: cut, to_x: 87.1, to_y: 13.4, via: [[77.4, 10.8]]}
+  - {actor_role: 5, type: cut, to_x: 80.1, to_y: 27.0, via: [[85.6, 26.4]]}
+  - {actor_role: 1, type: dribble_to, to_x: 61.8, to_y: 16.5}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 80.2, to_y: 26.6, via: [[69.6, 25.0]]}
+  ball: 1

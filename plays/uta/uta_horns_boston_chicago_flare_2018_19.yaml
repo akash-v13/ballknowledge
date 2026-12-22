@@ -4,129 +4,75 @@ family: HC
 team: UTA
 season: 2018-19
 source_page: 888
-description: 'Horns set: 1 passes to 4 on the wing while 5 sets a flare screen for
-  1 cutting to the weak-side, then 5 sets a down screen for 3 (Boston action) and
-  a DHO with 4 leads into Chicago/Flare action.'
+description: 1 enters to 4 and cuts off 5, then screens for 3 and comes off 5's screen for 4's handoff. 5 then flare
+  screens for 4, who catches 1's skip pass on the right.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiates from top, passes to 4, cuts off flare screen, then receives
-      DHO from 4
+    primary_action: Handoff
+    description: Takes 4's handoff, dribbles and hits 4
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer; receives down screen action
+    description: Spaces on the left side
   3:
-    primary_action: OffScreen
-    description: Starts at right elbow/wing, comes off down screen from 5 to weak-side
-      wing
+    primary_action: Cut
+    description: Cuts off 1's screen, then clears to corner
   4:
-    primary_action: Handoff
-    description: Right-side high post; receives pass from 1 then delivers DHO back
-      to 1
+    primary_action: OffScreen
+    description: Hands off, then uses 5's flare screen
   5:
-    primary_action: PRRollMan
-    description: Left elbow; sets flare screen for 1 then down screen for 3
+    primary_action: Cut
+    description: Screens for 1 twice, then flare screens for 4
 shooters:
+- 4
 - 1
-- 3
-- 2
 frames:
 - frame: 1
-  description: 'Setup: 1 at top with ball, 2 and 3 in corners, 4 and 5 at elbows.
-    1 passes to 4 popping out; 5 lifts toward action.'
+  description: 5 screens for 1 at the right slot; 4 cuts to the left wing; 1 passes to 4 at the left wing; 1 cuts
+    to the right short corner
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 90.0
-    y: 47.0
-  - role: 3
-    x: 90.0
-    y: 3.0
-  - role: 4
-    x: 78.0
-    y: 35.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 57.0, y: 25.7}
+  - {role: 2, x: 89.4, y: 1.7}
+  - {role: 3, x: 90.6, y: 48.7}
+  - {role: 4, x: 71.4, y: 16.4}
+  - {role: 5, x: 71.4, y: 33.7}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 1
-    type: cut
-    to_x: 85.0
-    to_y: 45.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 67.1, to_y: 31.6}
+  - {actor_role: 4, type: cut, to_x: 70.6, to_y: 5.0}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 68.8, to_y: 7.1}
+  - {actor_role: 1, type: cut, to_x: 87.2, to_y: 37.0, via: [[70.9, 36.5], [77.2, 37.7]]}
+  ball: 1
 - frame: 2
-  description: 4 dribbles toward middle; 5 sets flare screen for 1 cutting to weak-side;
-    3 cuts off down screen to wing; ball swings to 3.
+  description: 1 screens for 3 at the right short corner; 5 screens for 1 at the right elbow; 3 cuts to the left
+    block; 1 cuts to the top; 4 dribbles to the top; 4 hands off to 1 at the top
   players:
-  - role: 1
-    x: 85.0
-    y: 47.0
-  - role: 2
-    x: 90.0
-    y: 47.0
-  - role: 3
-    x: 75.0
-    y: 10.0
-  - role: 4
-    x: 75.0
-    y: 28.0
-  - role: 5
-    x: 78.0
-    y: 20.0
+  - {role: 1, x: 86.0, y: 34.6}
+  - {role: 2, x: 89.4, y: 1.7}
+  - {role: 3, x: 90.6, y: 48.7}
+  - {role: 4, x: 70.7, y: 6.8}
+  - {role: 5, x: 72.6, y: 34.0}
   actions:
-  - actor_role: 4
-    type: dribble_to
-    to_x: 75.0
-    to_y: 28.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 85.0
-    to_y: 47.0
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 86.8, to_y: 38.6}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 76.7, to_y: 36.0}
+  - {actor_role: 3, type: cut, to_x: 86.9, to_y: 14.1, via: [[86.3, 43.7], [84.4, 35.6]]}
+  - {actor_role: 1, type: cut, to_x: 62.1, to_y: 27.9, via: [[73.4, 36.9]]}
+  - {actor_role: 4, type: dribble_to, to_x: 67.8, to_y: 23.1}
+  - {actor_role: 4, type: handoff_to, target_role: 1, to_x: 65.5, to_y: 25.5}
+  ball: 4
 - frame: 3
-  description: 'Flare/Chicago finish: 3 cuts up off 5''s screen to weak-side wing;
-    5 then sets ball screen / DHO with 4 for 1 receiving handoff.'
+  description: 5 screens for 4 at the right elbow; 4 cuts to the right wing; 2 cuts to the left wing; 3 cuts to
+    the left corner; 1 dribbles to the left slot; 1 passes to 4 at the right wing
   players:
-  - role: 1
-    x: 72.0
-    y: 22.0
-  - role: 2
-    x: 75.0
-    y: 47.0
-  - role: 3
-    x: 72.0
-    y: 40.0
-  - role: 4
-    x: 75.0
-    y: 30.0
-  - role: 5
-    x: 78.0
-    y: 25.0
+  - {role: 1, x: 62.1, y: 25.6}
+  - {role: 2, x: 89.4, y: 1.7}
+  - {role: 3, x: 89.3, y: 15.7}
+  - {role: 4, x: 67.5, y: 30.9}
+  - {role: 5, x: 78.4, y: 36.5}
   actions:
-  - actor_role: 3
-    type: cut
-    to_x: 72.0
-    to_y: 40.0
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 47.0
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 72.0
-    to_y: 22.0
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 71.0, to_y: 35.6, via: [[74.0, 37.7]]}
+  - {actor_role: 4, type: cut, to_x: 79.0, to_y: 49.0, via: [[71.5, 41.1]]}
+  - {actor_role: 2, type: cut, to_x: 74.7, to_y: 1.6}
+  - {actor_role: 3, type: cut, to_x: 89.4, to_y: 3.0}
+  - {actor_role: 1, type: dribble_to, to_x: 66.7, to_y: 14.8}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 79.5, to_y: 48.8, via: [[73.6, 20.7], [79.0, 29.1],
+      [80.6, 37.1]]}
+  ball: 1

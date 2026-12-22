@@ -1,0 +1,57 @@
+id: den_triple_punch_2018_19
+name: Triple Punch
+family: HC
+team: DEN
+season: 2018-19
+source_page: 205
+description: 2 runs off three screens from 3, 5 and 4 to the left wing. 3 then ducks in at the right short corner
+  and 1 feeds 3 from the wing.
+roles:
+  1:
+    primary_action: Spotup
+    description: Dribbles right and feeds 3
+  2:
+    primary_action: OffScreen
+    description: Runs off three screens to left wing
+  3:
+    primary_action: Postup
+    description: Screens for 2, then ducks in
+  4:
+    primary_action: Spotup
+    description: Screens for 2 at the elbow
+  5:
+    primary_action: Cut
+    description: Screens for 2 near the block
+shooters:
+- 3
+- 2
+frames:
+- frame: 1
+  description: 3 screens for 2 at the right short corner; 5 screens for 2 at the left block; 4 screens for 2 at
+    the left elbow; 2 cuts to the left wing; 3 cuts to the right short corner; 1 dribbles to the right wing; 1 passes
+    to 3 at the right wing
+  players:
+  - {role: 1, x: 58.3, y: 26.1}
+  - {role: 2, x: 87.8, y: 47.2}
+  - {role: 3, x: 87.3, y: 34.5}
+  - {role: 4, x: 74.3, y: 14.6}
+  - {role: 5, x: 80.6, y: 14.6}
+  actions:
+  - {actor_role: 3, type: screen_for, target_role: 2, to_x: 87.2, to_y: 37.8}
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 83.2, to_y: 17.1}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 77.5, to_y: 15.0}
+  - {actor_role: 2, type: cut, to_x: 69.4, to_y: 10.1, via: [[88.7, 32.2], [86.1, 19.4], [80.7, 12.8]]}
+  - {actor_role: 3, type: cut, to_x: 81.6, to_y: 37.0, via: [[84.7, 31.8]]}
+  - {actor_role: 1, type: dribble_to, to_x: 68.5, to_y: 44.2}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 80.0, to_y: 38.4}
+  ball: 1
+- frame: 2
+  description: The set-up this leads to.
+  players:
+  - {role: 1, x: 67.5, y: 42.5}
+  - {role: 2, x: 65.0, y: 13.0}
+  - {role: 3, x: 82.4, y: 35.5}
+  - {role: 4, x: 82.2, y: 3.0}
+  - {role: 5, x: 88.5, y: 14.6}
+  actions: []
+  ball: 3

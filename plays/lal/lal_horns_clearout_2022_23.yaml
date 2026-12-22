@@ -4,56 +4,37 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 20
-description: 2 clears to the weak side wing. 5 sets a dummy down screen for 3. 1 looks
-  to attack 1v1.
+description: 2 clears to the right wing and 5 sets a dummy down screen for 3, emptying the lane side while 1 attacks
+  the rim one on one.
 roles:
   1:
     primary_action: Isolation
-    description: Attacks 1v1 from the top of the key
+    description: Drives from the left slot to the rim
   2:
-    primary_action: Cut
-    description: Clears from the elbow to the weak-side wing
+    primary_action: Spotup
+    description: Clears to the right wing
   3:
     primary_action: Spotup
-    description: Receives dummy down screen from 5; spaces strong-side
+    description: Stays in the right corner
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   5:
-    primary_action: PRRollMan
-    description: Sets a dummy down screen for 3
+    primary_action: Cut
+    description: Sets a dummy down screen toward 3
 shooters:
 - 1
-- 3
-- 4
 frames:
 - frame: 1
-  description: 1 attacks 1v1; 2 clears weak side; 5 dummy down-screens for 3
+  description: 2 clears to the weak side wing. 5 sets a dummy down screen for 3. 1 looks to attack 1v1.
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 22.0
-  - role: 3
-    x: 90.0
-    y: 45.0
-  - role: 4
-    x: 90.0
-    y: 5.0
-  - role: 5
-    x: 75.0
-    y: 28.0
+  - {role: 1, x: 62.4, y: 15.1}
+  - {role: 2, x: 75.5, y: 18.1}
+  - {role: 3, x: 87.8, y: 48.6}
+  - {role: 4, x: 87.8, y: 1.4}
+  - {role: 5, x: 75.4, y: 33.2}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 25.0
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 40.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 84.7, to_y: 41.0, via: [[80.0, 39.3]]}
+  - {actor_role: 2, type: cut, to_x: 77.1, to_y: 48.3, via: [[72.7, 34.4]]}
+  - {actor_role: 1, type: dribble_to, to_x: 85.7, to_y: 23.2}
+  ball: 1

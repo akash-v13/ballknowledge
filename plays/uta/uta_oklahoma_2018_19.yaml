@@ -4,86 +4,51 @@ family: HC
 team: UTA
 season: 2018-19
 source_page: 891
-description: 1 dribbles toward double stagger from 4 and 5; 5 slips to the rim while
-  4 pops to receive a pass from 1.
+description: 1 dribbles right off a double drag from 4 and 5. 5 then screens for 4, who comes up to the top for
+  1's pass.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball-handler dribbles off double stagger screens from 4 and 5
+    description: Dribbles right off two screens, passes to 4
   2:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   4:
-    primary_action: PRRollMan
-    description: Sets first stagger screen, then pops to receive pass
+    primary_action: OffScreen
+    description: Uses 5's screen to catch at the top
   5:
     primary_action: PRRollMan
-    description: Sets second stagger screen, then slips to the rim
+    description: Ball screens for 1, then screens for 4
 shooters:
-- 1
 - 4
-- 5
+- 1
 frames:
 - frame: 1
-  description: 1 dribbles across the top off staggered screens from 4 and 5 at the
-    elbows
+  description: 4 screens for 1 at the left slot; 5 screens for 1 at the top; 1 dribbles to the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 3.0
-  - role: 2
-    x: 75.0
-    y: 47.0
-  - role: 3
-    x: 75.0
-    y: 3.0
-  - role: 4
-    x: 75.0
-    y: 22.0
-  - role: 5
-    x: 75.0
-    y: 28.0
+  - {role: 1, x: 64.9, y: 5.1}
+  - {role: 2, x: 89.5, y: 48.5}
+  - {role: 3, x: 89.6, y: 1.6}
+  - {role: 4, x: 63.9, y: 21.9}
+  - {role: 5, x: 64.2, y: 32.5}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 35.0
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 64.2, to_y: 18.4}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 63.4, to_y: 27.9}
+  - {actor_role: 1, type: dribble_to, to_x: 65.4, to_y: 39.6, via: [[60.5, 21.8], [60.2, 30.7], [61.4, 35.1]]}
+  ball: 1
 - frame: 2
-  description: 5 slips to the rim, 4 pops out, 1 passes to 4
+  description: 5 screens for 4 at the top; 4 cuts to the top; 1 passes to 4 at the top
   players:
-  - role: 1
-    x: 75.0
-    y: 42.0
-  - role: 2
-    x: 75.0
-    y: 47.0
-  - role: 3
-    x: 75.0
-    y: 3.0
-  - role: 4
-    x: 80.0
-    y: 22.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 67.9, y: 42.6}
+  - {role: 2, x: 89.5, y: 48.5}
+  - {role: 3, x: 89.6, y: 1.6}
+  - {role: 4, x: 70.7, y: 16.7}
+  - {role: 5, x: 66.5, y: 26.2}
   actions:
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 4
-    type: cut
-    to_x: 78.0
-    to_y: 28.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 69.1, to_y: 21.5}
+  - {actor_role: 4, type: cut, to_x: 62.1, to_y: 29.5, via: [[63.7, 23.1]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 62.4, to_y: 30.6}
+  ball: 1

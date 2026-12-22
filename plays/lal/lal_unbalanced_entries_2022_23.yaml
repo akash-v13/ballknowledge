@@ -4,46 +4,36 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 10
-description: The offense can be initiated from an unbalanced look, with an extra perimeter
-  player on the weak side. The dunker spot player can be on either end of the court.
-  The ball handler can dribble into a perimeter/post isolation, or initiate the offense.
+description: Unbalanced formation with three perimeter players on the ball's weak side and 5 in the dunker spot.
+  No movement is drawn; 1 can dribble into an isolation or start another entry.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler at top in unbalanced setup
+    primary_action: Isolation
+    description: Holds ball at left slot, can attack one on one
   2:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces on the right wing
   3:
     primary_action: Spotup
-    description: Strong-side slot/wing spacer
+    description: Spaces in the right slot
   4:
     primary_action: Spotup
-    description: Weak-side wing
+    description: Spaces in the right corner
   5:
-    primary_action: Spotup
-    description: Weak-side slot
+    primary_action: Cut
+    description: Waits in the left dunker spot
 shooters:
 - 1
-- 3
-- 2
 frames:
 - frame: 1
-  description: Unbalanced 4-out alignment with extra weak-side perimeter player
+  description: The offense can also be initiated from an unbalanced look, with an extra perimeter player on the
+    weak side. The dunker spot player can be on either end of the court. The ball handler can dribble into a perimeter/post
+    isolation, or can initiate the offense in the following ways.
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 10.0
-  - role: 3
-    x: 75.0
-    y: 30.0
-  - role: 4
-    x: 80.0
-    y: 42.0
-  - role: 5
-    x: 75.0
-    y: 42.0
+  - {role: 1, x: 62.1, y: 14.9}
+  - {role: 2, x: 71.3, y: 44.0}
+  - {role: 3, x: 61.1, y: 34.7}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 87.8, y: 15.9}
   actions: []
+  ball: 1

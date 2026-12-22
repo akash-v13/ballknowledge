@@ -1,0 +1,54 @@
+id: uta_out_get_2018_19
+name: Out - Get
+family: HC
+team: UTA
+season: 2018-19
+source_page: 908
+description: 4 comes off 5's screen to the left wing. 5 then steps up to ball screen for 1 and rolls to the left
+  block as 1 drives into the paint.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Drives into the paint off 5's screen
+  2:
+    primary_action: Spotup
+    description: Spaces in the left corner
+  3:
+    primary_action: Spotup
+    description: Spaces in the right corner
+  4:
+    primary_action: OffScreen
+    description: Uses 5's screen to the left wing
+  5:
+    primary_action: PRRollMan
+    description: Screens for 4, ball screens for 1, rolls
+shooters:
+- 1
+- 5
+frames:
+- frame: 1
+  description: 5 screens for 4 at the left elbow; 4 cuts to the left wing; 1 dribbles to the left slot
+  players:
+  - {role: 1, x: 57.8, y: 24.1}
+  - {role: 2, x: 88.8, y: 1.9}
+  - {role: 3, x: 88.2, y: 48.8}
+  - {role: 4, x: 72.1, y: 33.2}
+  - {role: 5, x: 71.5, y: 16.5}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 70.6, to_y: 19.9}
+  - {actor_role: 4, type: cut, to_x: 73.7, to_y: 5.2, via: [[68.6, 19.7]]}
+  - {actor_role: 1, type: dribble_to, to_x: 63.9, to_y: 15.1}
+  ball: 1
+- frame: 2
+  description: 5 screens for 1 at the top; 5 cuts to the left block; 1 dribbles to the paint
+  players:
+  - {role: 1, x: 62.9, y: 16.4}
+  - {role: 2, x: 88.8, y: 1.9}
+  - {role: 3, x: 88.2, y: 48.8}
+  - {role: 4, x: 69.5, y: 5.1}
+  - {role: 5, x: 73.0, y: 25.1}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 67.8, to_y: 21.8}
+  - {actor_role: 5, type: cut, to_x: 84.6, to_y: 18.6, via: [[75.3, 16.0], [79.0, 15.9]]}
+  - {actor_role: 1, type: dribble_to, to_x: 80.9, to_y: 30.5, via: [[66.0, 25.9], [70.5, 30.1]]}
+  ball: 1

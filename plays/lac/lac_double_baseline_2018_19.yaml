@@ -4,89 +4,53 @@ family: HC
 team: LAC
 season: 2018-19
 source_page: 385
-description: 'Half court set: 5 sets a baseline screen for 3 who curls to the wing
-  for the pass from 1; on the second action 4 sets a second screen and 3 continues
-  across to the opposite wing for a catch from 1.'
+description: 3 comes off 5's screen to the right wing and catches. 2 then runs the baseline behind screens from
+  4 and 5 to the right wing for 3's pass.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler at the top, delivers the pass to 3 coming off the screens
-  2:
     primary_action: Spotup
-    description: Weak-side spacer in the corner/wing
+    description: Passes to 3, then spaces left
+  2:
+    primary_action: OffScreen
+    description: Runs baseline off 4 and 5 to shoot
   3:
     primary_action: OffScreen
-    description: Cutter coming off baseline double screen for a catch-and-shoot
+    description: Comes off 5's screen, then passes to 2
   4:
-    primary_action: PRRollMan
-    description: Second baseline screener in the double
+    primary_action: Cut
+    description: Sets the first baseline screen
   5:
-    primary_action: PRRollMan
-    description: First baseline screener for 3
+    primary_action: Cut
+    description: Screens for 3, then for 2
 shooters:
+- 2
 - 3
-- 1
 frames:
 - frame: 1
-  description: 5 sets a baseline screen for 3 who curls up to the strong-side wing;
-    1 passes to 3
+  description: 5 screens for 3 at the right wing; 3 cuts to the right wing; 1 passes to 3 at the right wing
   players:
-  - role: 1
-    x: 78.0
-    y: 28.0
-  - role: 2
-    x: 88.0
-    y: 3.0
-  - role: 3
-    x: 86.0
-    y: 42.0
-  - role: 4
-    x: 90.0
-    y: 20.0
-  - role: 5
-    x: 88.0
-    y: 35.0
+  - {role: 1, x: 53.9, y: 21.3}
+  - {role: 2, x: 86.5, y: 2.3}
+  - {role: 3, x: 84.0, y: 40.3}
+  - {role: 4, x: 84.5, y: 14.5}
+  - {role: 5, x: 71.8, y: 38.2}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 40.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 76.6, to_y: 39.4}
+  - {actor_role: 3, type: cut, to_x: 64.0, to_y: 39.9, via: [[74.0, 41.8]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 63.9, to_y: 40.0}
+  ball: 1
 - frame: 2
-  description: 4 sets a second baseline screen and 3 continues across the lane to
-    the opposite wing for the pass
+  description: 5 screens for 2 at the right short corner; 4 screens for 2 at the left short corner; 2 cuts to the
+    right wing; 3 passes to 2 at the right wing
   players:
-  - role: 1
-    x: 80.0
-    y: 18.0
-  - role: 2
-    x: 78.0
-    y: 3.0
-  - role: 3
-    x: 78.0
-    y: 42.0
-  - role: 4
-    x: 90.0
-    y: 22.0
-  - role: 5
-    x: 90.0
-    y: 33.0
+  - {role: 1, x: 60.3, y: 14.2}
+  - {role: 2, x: 86.5, y: 2.3}
+  - {role: 3, x: 60.7, y: 35.9}
+  - {role: 4, x: 84.5, y: 14.5}
+  - {role: 5, x: 76.5, y: 39.4}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 42.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 85.9, to_y: 36.9, via: [[82.6, 40.9]]}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 85.4, to_y: 10.0}
+  - {actor_role: 2, type: cut, to_x: 71.6, to_y: 45.6, via: [[88.6, 19.0], [87.5, 34.1], [82.8, 42.0], [78.8, 44.4]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 2, to_x: 71.3, to_y: 46.2}
+  ball: 3

@@ -1,0 +1,57 @@
+id: was_oklahoma_empty_p927_2018_19
+name: Oklahoma Empty
+family: HC
+team: WAS
+season: 2018-19
+source_page: 927
+description: 3 and 5 set a double ball screen for 1, and 3 dives. 5 then screens for 3, who comes back up to the
+  left slot for 1's pass.
+roles:
+  1:
+    primary_action: PRBallHandler
+    description: Dribbles off two screens, passes to 3
+  2:
+    primary_action: Spotup
+    description: Spaces in the right corner
+  3:
+    primary_action: OffScreen
+    description: Screens for 1, then uses 5's screen up
+  4:
+    primary_action: Spotup
+    description: Spaces on the right wing
+  5:
+    primary_action: PRRollMan
+    description: Ball screens for 1, then screens for 3
+shooters:
+- 3
+- 1
+frames:
+- frame: 1
+  description: 3 screens for 1 at the left slot; 5 screens for 1 at the top; 3 cuts to the paint; 1 dribbles to
+    the left wing; 1 dribbles to the top
+  players:
+  - {role: 1, x: 58.9, y: 4.8}
+  - {role: 2, x: 89.0, y: 49.0}
+  - {role: 3, x: 64.6, y: 18.6}
+  - {role: 4, x: 70.0, y: 47.1}
+  - {role: 5, x: 63.0, y: 27.1}
+  actions:
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 67.2, to_y: 12.8}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 64.3, to_y: 22.1}
+  - {actor_role: 3, type: cut, to_x: 78.5, to_y: 13.3}
+  - {actor_role: 1, type: dribble_to, to_x: 73.4, to_y: 3.7}
+  - {actor_role: 1, type: dribble_to, to_x: 60.8, to_y: 25.8, via: [[63.5, 14.5]]}
+  ball: 1
+- frame: 2
+  description: 5 screens for 3 at the left elbow; 3 cuts to the left slot; 1 passes to 3 at the left slot
+  players:
+  - {role: 1, x: 59.8, y: 33.4}
+  - {role: 2, x: 89.0, y: 49.0}
+  - {role: 3, x: 78.5, y: 9.8}
+  - {role: 4, x: 71.9, y: 47.5}
+  - {role: 5, x: 69.9, y: 18.7}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 74.4, to_y: 13.2}
+  - {actor_role: 3, type: cut, to_x: 63.0, to_y: 18.1, via: [[68.9, 11.7]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 62.8, to_y: 18.9}
+  ball: 1

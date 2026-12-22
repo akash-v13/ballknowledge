@@ -1,0 +1,69 @@
+id: lal_ram_flip_step_veer_2022_23
+name: Ram Flip Step Veer
+family: HC
+team: LAL
+season: 2022-23
+source_page: 44
+description: 5 down screens 4, who catches up top and flips back to 2. 5 step-up screens for 2, then down screens
+  away for 1 lifting from the right corner.
+roles:
+  1:
+    primary_action: OffScreen
+    description: Lifts to the slot off 5's down screen
+  2:
+    primary_action: PRBallHandler
+    description: Takes the flip, drives off 5's screen
+  3:
+    primary_action: Spotup
+    description: Spaces in the left corner
+  4:
+    primary_action: PRRollMan
+    description: Flips to 2 and dives
+  5:
+    primary_action: PRRollMan
+    description: Step-up screens for 2, then screens for 1
+shooters:
+- 2
+- 1
+frames:
+- frame: 1
+  description: The off-ball slot sets a pin down for the corner player on their side, who receives the ball.
+  players:
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 62.8, y: 35.2}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 89.3, y: 13.9}
+  - {role: 5, x: 62.4, y: 13.6}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 86.2, to_y: 17.6, via: [[75.2, 14.1]]}
+  - {actor_role: 4, type: cut, to_x: 65.2, to_y: 21.8, via: [[88.7, 17.6], [81.6, 14.6], [74.5, 15.0]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 4, to_x: 65.4, to_y: 22.4}
+  ball: 2
+- frame: 2
+  description: The ball is flipped back to the original ball handler.
+  players:
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 63.9, y: 34.2}
+  - {role: 3, x: 87.6, y: 1.7}
+  - {role: 4, x: 68.8, y: 23.3}
+  - {role: 5, x: 89.4, y: 17.6}
+  actions:
+  - {actor_role: 2, type: cut, to_x: 70.4, to_y: 14.6, via: [[64.3, 22.9]]}
+  - {actor_role: 5, type: cut, to_x: 75.7, to_y: 17.2}
+  - {actor_role: 4, type: handoff_to, target_role: 2, to_x: 66.8, to_y: 20.2}
+  ball: 4
+- frame: 3
+  description: 5 sets a step-up screen, then a down screen away for the opposite corner shooter.
+  players:
+  - {role: 1, x: 85.7, y: 48.4}
+  - {role: 2, x: 62.9, y: 17.7}
+  - {role: 3, x: 87.6, y: 1.7}
+  - {role: 4, x: 72.1, y: 26.7}
+  - {role: 5, x: 77.3, y: 17.2}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 69.5, to_y: 17.5}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 74.8, to_y: 40.9, via: [[68.7, 30.5]]}
+  - {actor_role: 4, type: cut, to_x: 84.2, to_y: 28.4}
+  - {actor_role: 1, type: cut, to_x: 64.8, to_y: 34.3, via: [[73.6, 44.2]]}
+  - {actor_role: 2, type: dribble_to, to_x: 86.4, to_y: 18.6, via: [[79.6, 14.2]]}
+  ball: 2

@@ -1,89 +1,57 @@
 id: lac_horns_wing_duck_2018_19
-name: Horns Wing Duck
+name: Horns - Wing Duck
 family: HC
 team: LAC
 season: 2018-19
-source_page: 418
-description: 'Horns set: 1 passes to 5 at the elbow, 3 cuts off a 4 screen to the
-  rim while 5 hits 4 popping for a shot.'
+source_page: 417
+description: 1 enters to 5 at the elbow while 4 ducks in from the corner. 4 then loops off 5's screen to the left
+  wing and catches from 3 for a shot.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiates from top, passes to 5 at the elbow, then cuts to the wing
+    primary_action: Spotup
+    description: Enters to 5, then spaces to the right wing
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Runs the baseline to the right corner
   3:
     primary_action: Cut
-    description: Cuts off 4's screen to the rim
+    description: Holds the right elbow and relays the ball to 4
   4:
-    primary_action: PRRollMan
-    description: Sets screen for 3, then pops for a shot
+    primary_action: OffScreen
+    description: Ducks in, then comes off 5's screen to the wing
   5:
-    primary_action: Handoff
-    description: Receives entry pass at elbow, hits 4 popping
+    primary_action: Cut
+    description: Looks for 4 inside, passes to 3, screens for 4
 shooters:
 - 4
-- 3
-- 1
 frames:
 - frame: 1
-  description: 1 passes to 5 at the elbow; 3 cuts off 4's screen to the rim; 1 cuts
-    to the wing
+  description: 4 cuts to the right block; 1 passes to 5 at the left elbow; 5 passes to 4 at the right block
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 47.0
-  - role: 4
-    x: 78.0
-    y: 28.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 57.1, y: 25.6}
+  - {role: 2, x: 89.4, y: 1.8}
+  - {role: 3, x: 70.5, y: 33.5}
+  - {role: 4, x: 89.5, y: 48.8}
+  - {role: 5, x: 71.4, y: 16.2}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 1
-    type: cut
-    to_x: 80.0
-    to_y: 45.0
+  - {actor_role: 4, type: cut, to_x: 83.2, to_y: 25.7, via: [[85.0, 38.0], [86.7, 29.4]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 70.2, to_y: 17.1}
+  - {actor_role: 5, type: pass_to_role, target_role: 4, to_x: 82.6, to_y: 26.1, via: [[76.1, 24.8]]}
+  ball: 1
 - frame: 2
-  description: 5 passes to 4 popping; 3 continues through to opposite wing
+  description: 2 cuts to the right corner; 1 cuts to the right wing; 4 cuts to the left wing; 5 passes to 3 at the
+    right elbow; 5 screens for 4 at the left short corner; 3 passes to 4 at the left wing
   players:
-  - role: 1
-    x: 80.0
-    y: 45.0
-  - role: 2
-    x: 80.0
-    y: 3.0
-  - role: 3
-    x: 75.0
-    y: 30.0
-  - role: 4
-    x: 75.0
-    y: 30.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 57.1, y: 25.6}
+  - {role: 2, x: 89.4, y: 1.8}
+  - {role: 3, x: 70.5, y: 33.5}
+  - {role: 4, x: 84.3, y: 27.0}
+  - {role: 5, x: 70.7, y: 15.9}
   actions:
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 3
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 2, type: cut, to_x: 87.0, to_y: 49.6, via: [[91.1, 31.8], [90.3, 41.1]]}
+  - {actor_role: 1, type: cut, to_x: 73.6, to_y: 47.3, via: [[63.0, 39.8], [66.8, 43.8]]}
+  - {actor_role: 4, type: cut, to_x: 66.9, to_y: 9.3, via: [[86.4, 14.2], [84.2, 11.0], [75.5, 7.9]]}
+  - {actor_role: 5, type: pass_to_role, target_role: 3, to_x: 71.3, to_y: 32.4}
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 81.0, to_y: 12.3, via: [[77.0, 10.4]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 4, to_x: 66.8, to_y: 9.8}
+  ball: 5

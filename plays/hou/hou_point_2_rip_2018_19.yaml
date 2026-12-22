@@ -4,59 +4,42 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 335
-description: 'Half court set: 3 and 5 set a stagger/double screen for 2 cutting to
-  the rim; 1 hits 2 with a lob/pass at the basket.'
+description: 2 comes off staggered screens to the top, drawing the defence, then 3 back-screens for 5, who dives
+  to the rim for 1's lob from the right wing.
 roles:
   1:
     primary_action: Spotup
-    description: Ball-handler at top; delivers pass to cutter
+    description: Throws to 5 from the right wing
   2:
-    primary_action: Cut
-    description: Cuts off staggered screens from 3 and 5 to the rim
+    primary_action: OffScreen
+    description: Runs off the stagger to the top
   3:
-    primary_action: PRRollMan
-    description: First screener in the stagger for 2
+    primary_action: Cut
+    description: Back-screens for 5 in the paint
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   5:
-    primary_action: PRRollMan
-    description: Second screener in the stagger for 2
+    primary_action: Cut
+    description: Screens for 2, then rips to the rim
 shooters:
-- 2
 - 5
-- 3
+- 2
 frames:
 - frame: 1
-  description: 3 and 5 set a stagger screen for 2 cutting from the wing to the basket;
-    1 passes to 2 at the rim
+  description: 3 screens for 2 at the left corner; 5 screens for 2 at the left elbow; 3 screens for 5 at the paint;
+    2 cuts to the top; 5 cuts to the rim; 1 passes to 5 at the rim
   players:
-  - role: 1
-    x: 70.0
-    y: 30.0
-  - role: 2
-    x: 80.0
-    y: 5.0
-  - role: 3
-    x: 85.0
-    y: 18.0
-  - role: 4
-    x: 85.0
-    y: 45.0
-  - role: 5
-    x: 88.0
-    y: 22.0
+  - {role: 1, x: 58.5, y: 40.2}
+  - {role: 2, x: 90.0, y: 1.7}
+  - {role: 3, x: 77.1, y: 10.0}
+  - {role: 4, x: 90.1, y: 48.6}
+  - {role: 5, x: 69.0, y: 17.1}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 3, type: screen_for, target_role: 2, to_x: 82.4, to_y: 7.0}
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 73.4, to_y: 13.5}
+  - {actor_role: 3, type: screen_for, target_role: 5, to_x: 79.2, to_y: 13.8, via: [[83.3, 12.3]]}
+  - {actor_role: 2, type: cut, to_x: 65.2, to_y: 20.5, via: [[85.4, 1.6], [76.7, 6.9]]}
+  - {actor_role: 5, type: cut, to_x: 87.2, to_y: 21.6, via: [[81.4, 13.1]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 86.9, to_y: 22.2}
+  ball: 1

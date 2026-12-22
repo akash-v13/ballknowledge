@@ -4,124 +4,71 @@ family: ATO
 team: DEN
 season: 2018-19
 source_page: 169
-description: 'Horns ATO: 1 enters to 2 off elevator screens from 4 and 5; ball reverses
-  and 5 sets a back screen for 3 cutting to the rim, then 4 punches to the post.'
+description: 5 comes off 4's screen to the wing and feeds 3 after 2 screens for 3. Then 5 and 4 set elevator screens
+  for 2, who catches 3's pass on the left wing.
 roles:
   1:
-    primary_action: Handoff
-    description: Inbounder/point guard who initiates and passes to 2 off elevator
-      doors
+    primary_action: Cut
+    description: Passes to 5, cuts to right short corner
   2:
     primary_action: OffScreen
-    description: Cuts through elevator screens set by 4 and 5 to receive at the top
+    description: Screens for 3, then runs through elevator screens
   3:
-    primary_action: Cut
-    description: Starts at opposite elbow, cuts to the rim off 5's back screen
+    primary_action: Postup
+    description: Uses 2's screen, posts, passes to 2
   4:
-    primary_action: PRRollMan
-    description: Sets one side of the elevator screen, then punches to the post
+    primary_action: Cut
+    description: Screens for 5 and for 2
   5:
-    primary_action: PRRollMan
-    description: Sets other side of elevator, then back-screens for 3
+    primary_action: OffScreen
+    description: Pops off 4's screen, feeds 3, screens
 shooters:
 - 2
 - 3
-- 4
 frames:
 - frame: 1
-  description: 'Frame 1: 2 cuts up through elevator screens set by 4 and 5; 1 holds
-    the ball at the top'
+  description: 4 screens for 5 at the free-throw line; 2 cuts to the rim; 5 cuts to the left wing; 3 cuts to the
+    right block; 1 passes to 5 at the left wing
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 10.0
-  - role: 3
-    x: 80.0
-    y: 40.0
-  - role: 4
-    x: 82.0
-    y: 22.0
-  - role: 5
-    x: 82.0
-    y: 28.0
+  - {role: 1, x: 61.1, y: 25.4}
+  - {role: 2, x: 88.2, y: 4.2}
+  - {role: 3, x: 89.0, y: 47.2}
+  - {role: 4, x: 72.3, y: 18.9}
+  - {role: 5, x: 72.5, y: 31.9}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 80.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 4, type: screen_for, target_role: 5, to_x: 71.5, to_y: 26.3}
+  - {actor_role: 2, type: cut, to_x: 86.7, to_y: 21.3}
+  - {actor_role: 5, type: cut, to_x: 71.2, to_y: 11.5, via: [[69.2, 22.2]]}
+  - {actor_role: 3, type: cut, to_x: 87.2, to_y: 31.1}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 70.6, to_y: 12.3}
+  ball: 1
 - frame: 2
-  description: 'Frame 2: 2 has the ball at the top; 5 sets a back screen for 3 who
-    cuts to the rim; 1 fills weak-side wing'
+  description: 2 screens for 3 at the rim; 3 cuts to the left short corner; 1 cuts to the right short corner; 5
+    passes to 3 at the left short corner
   players:
-  - role: 1
-    x: 80.0
-    y: 40.0
-  - role: 2
-    x: 78.0
-    y: 25.0
-  - role: 3
-    x: 80.0
-    y: 40.0
-  - role: 4
-    x: 82.0
-    y: 28.0
-  - role: 5
-    x: 82.0
-    y: 18.0
+  - {role: 1, x: 62.6, y: 24.5}
+  - {role: 2, x: 86.8, y: 19.5}
+  - {role: 3, x: 87.3, y: 32.8}
+  - {role: 4, x: 71.4, y: 26.2}
+  - {role: 5, x: 70.5, y: 13.1}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 18.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 2, type: screen_for, target_role: 3, to_x: 85.6, to_y: 24.6}
+  - {actor_role: 3, type: cut, to_x: 89.4, to_y: 10.8, via: [[83.8, 28.6], [87.7, 22.0]]}
+  - {actor_role: 1, type: cut, to_x: 82.3, to_y: 36.9, via: [[70.4, 33.1]]}
+  - {actor_role: 5, type: pass_to_role, target_role: 3, to_x: 89.6, to_y: 11.3, via: [[82.8, 9.5]]}
+  ball: 5
 - frame: 3
-  description: 'Frame 3: 2 reverses ball to 1 on the wing; 5 sets a flare/back screen
-    for 3 cutting to the corner; 4 punches to the post'
+  description: 5 screens for 2 at the left elbow; 4 screens for 2 at the free-throw line; 2 cuts to the left wing;
+    3 passes to 2 at the left wing
   players:
-  - role: 1
-    x: 78.0
-    y: 40.0
-  - role: 2
-    x: 78.0
-    y: 22.0
-  - role: 3
-    x: 80.0
-    y: 10.0
-  - role: 4
-    x: 86.0
-    y: 28.0
-  - role: 5
-    x: 85.0
-    y: 15.0
+  - {role: 1, x: 80.5, y: 36.5}
+  - {role: 2, x: 85.5, y: 24.6}
+  - {role: 3, x: 89.3, y: 12.6}
+  - {role: 4, x: 71.4, y: 26.2}
+  - {role: 5, x: 72.3, y: 12.8}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 5.0
-  - actor_role: 4
-    type: cut
-    to_x: 88.0
-    to_y: 28.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 76.2, to_y: 16.6}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 73.7, to_y: 21.1, via: [[71.0, 21.0]]}
+  - {actor_role: 2, type: cut, to_x: 69.2, to_y: 8.3, via: [[74.5, 18.3]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 2, to_x: 69.7, to_y: 8.6}
+  ball: 3

@@ -1,59 +1,44 @@
 id: lal_slot_slot_follow_dho_2022_23
-name: 'Slot -> Slot: Follow DHO'
+name: 'Slot - > Slot: Follow DHO'
 family: HC
 team: LAL
 season: 2022-23
 source_page: 8
-description: 1 follows pass to opposite slot running behind the receiver to receive
-  a dribble handoff or flip. They can drive, shoot, hit the screener, or flip into
-  a ball screen.
+description: After passing across, 1 loops behind 2, who dribbles to the top and hands off to them. 1 can drive,
+  shoot, hit the screener or flip into a ball screen.
 roles:
   1:
     primary_action: Handoff
-    description: Passes to 2, follows behind to receive dribble handoff or flip
+    description: Loops behind 2 and takes the handoff
   2:
-    primary_action: Handoff
-    description: Receives slot pass, gives DHO/flip to 1
+    primary_action: PRRollMan
+    description: Dribbles to the top and hands off
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
-    primary_action: PRRollMan
-    description: Big at the rim; can help on drive/tag and seal x3
+    primary_action: Cut
+    description: Waits in dunker spot to seal help
 shooters:
 - 1
 - 2
-- 5
 frames:
 - frame: 1
-  description: 1 passes to 2, follows behind for DHO
+  description: 1 follows pass to opposite slot running behind the receiver to receive a dribble handoff or flip.
+    They can then drive (vs over coverage), shoot (vs an under), hit the screener (vs hedge), or flip into a ball
+    screen with the handoff player. If x5 helps on a drive/tag, 5 looks to seal x3 in front or behind them to make
+    kickout read easier for dump off or pass out to corner 3.
   players:
-  - role: 1
-    x: 75.0
-    y: 18.0
-  - role: 2
-    x: 72.0
-    y: 30.0
-  - role: 3
-    x: 80.0
-    y: 3.0
-  - role: 4
-    x: 80.0
-    y: 47.0
-  - role: 5
-    x: 88.0
-    y: 20.0
+  - {role: 1, x: 61.9, y: 13.0}
+  - {role: 2, x: 62.8, y: 35.1}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 89.9, y: 13.6}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 1
-    type: cut
-    to_x: 72.0
-    to_y: 28.0
-  - actor_role: 2
-    type: handoff_to
-    target_role: 1
+  - {actor_role: 1, type: cut, to_x: 62.5, to_y: 30.8, via: [[68.1, 14.0], [63.2, 21.1]]}
+  - {actor_role: 2, type: dribble_to, to_x: 66.2, to_y: 21.6}
+  - {actor_role: 2, type: handoff_to, target_role: 1, to_x: 63.8, to_y: 24.3}
+  ball: 2

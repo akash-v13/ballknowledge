@@ -4,84 +4,51 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 23
-description: 5 v-cuts/starts at the block to rise up to the elbow and get the entry
-  pass; 1 back screens for 3 to cut to the rim — if no switch, 5 looks to hit 3 for
-  a layup; if switch, 3 posts up x1 and 5 feeds him; if advantage negated, 5 can flow
-  into a handoff with 1. Pressure release.
+description: 5 lifts to the elbow for 3's entry. 1 back screens for 3, who cuts to the rim for 5's feed or posts
+  up 1's defender after a switch.
 roles:
   1:
-    primary_action: PRRollMan
-    description: Sets back screen for 3, then can flow into handoff with 5
+    primary_action: Spotup
+    description: Back screens for 3 near the top
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   3:
-    primary_action: Cut
-    description: Cuts off 1's back screen to the rim or posts up on switch
+    primary_action: Postup
+    description: Uses back screen to the block for the feed
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   5:
-    primary_action: Handoff
-    description: V-cuts from block up to elbow to receive entry pass and feed 3 or
-      DHO with 1
+    primary_action: Cut
+    description: Lifts to the elbow and feeds 3
 shooters:
 - 3
-- 5
-- 1
 frames:
 - frame: 1
-  description: 5 v-cuts from block up to the elbow and receives entry pass from 3
+  description: 5 v-cuts or starts at the block to rise up to the elbow and get the entry pass **This play is a pressure
+    release**
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 85.0
-    y: 25.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 76.0, y: 17.5}
+  - {role: 2, x: 87.8, y: 48.5}
+  - {role: 3, x: 62.8, y: 25.3}
+  - {role: 4, x: 87.8, y: 1.4}
+  - {role: 5, x: 76.1, y: 33.8}
   actions:
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 28.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 5, type: cut, to_x: 73.8, to_y: 32.4, via: [[80.1, 30.9]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 5, to_x: 73.4, to_y: 32.5}
+  ball: 3
 - frame: 2
-  description: 1 back screens for 3 to cut to the rim; 5 looks to hit 3 for a layup
+  description: 1 back screens for 3 to cut to the rim. If no switch, 5 looks to hit 3 for a layup. If there is a
+    switch, 3 posts up x1 and 5 feeds him. If the advantage is negated, 5 can flow into a handoff with 1.
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 85.0
-    y: 25.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 76.0, y: 17.5}
+  - {role: 2, x: 87.8, y: 48.5}
+  - {role: 3, x: 62.1, y: 25.4}
+  - {role: 4, x: 87.8, y: 1.4}
+  - {role: 5, x: 75.4, y: 32.0}
   actions:
-  - actor_role: 1
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 68.4, to_y: 23.8}
+  - {actor_role: 3, type: cut, to_x: 85.0, to_y: 23.2, via: [[73.3, 21.5]]}
+  - {actor_role: 5, type: pass_to_role, target_role: 3, to_x: 84.0, to_y: 24.2}
+  ball: 5

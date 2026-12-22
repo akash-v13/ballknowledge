@@ -4,108 +4,66 @@ family: HC
 team: SAC
 season: 2018-19
 source_page: 780
-description: 'Horns set: 1 dribbles off 5''s ball screen while 2 cuts off 5 to the
-  rim; ball reverses through 5 to 4 for a punch / post entry as 3 fills behind.'
+description: 1 dribbles left off 5's screen. The ball swings from 1 to 5 to 2 on the right wing, who feeds 4 posting
+  at the right short corner.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler; uses 5's ball screen and reverses to 5
+    description: Dribbles left off 5's screen and passes to 5
   2:
-    primary_action: Cut
-    description: Cuts from elbow off 5 toward the rim/strong-side
+    primary_action: Spotup
+    description: Pops to the right wing and feeds 4
   3:
     primary_action: Spotup
-    description: Starts at opposite elbow; lifts/relocates to weak-side wing
+    description: Cuts across and clears to the left corner
   4:
     primary_action: Postup
-    description: Big who flashes/posts up to receive the punch entry
+    description: Ducks to the right block and takes the entry
   5:
     primary_action: PRRollMan
-    description: Sets ball screen for 1, then acts as relay passer to 4
+    description: Ball screens for 1, then swings to 2
 shooters:
 - 4
-- 1
-- 2
 frames:
 - frame: 1
-  description: 'Horns alignment: 2 and 3 at the elbows, 4 and 5 in the high post area,
-    1 with the ball at the top. 5 steps up to screen for 1; 2 cuts hard from the elbow
-    to the rim.'
+  description: 5 screens for 1 at the top; 2 cuts to the right block; 3 cuts to the left block; 1 dribbles to the
+    left wing
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 22.0
-  - role: 3
-    x: 75.0
-    y: 28.0
-  - role: 4
-    x: 80.0
-    y: 28.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 55.9, y: 27.2}
+  - {role: 2, x: 90.0, y: 1.5}
+  - {role: 3, x: 90.0, y: 48.7}
+  - {role: 4, x: 71.7, y: 33.5}
+  - {role: 5, x: 72.6, y: 16.5}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 80.0
-    to_y: 20.0
-  - actor_role: 2
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 66.1, to_y: 22.7}
+  - {actor_role: 2, type: cut, to_x: 83.5, to_y: 29.4}
+  - {actor_role: 3, type: cut, to_x: 89.6, to_y: 15.8, via: [[93.1, 30.8], [92.5, 24.0]]}
+  - {actor_role: 1, type: dribble_to, to_x: 70.8, to_y: 10.5, via: [[64.9, 15.0]]}
+  ball: 1
 - frame: 2
-  description: 1 passes back to 5 who has popped; 5 swings to 4 flashing to the strong-side
-    block for a post-up. 3 lifts to the weak-side wing.
+  description: 4 cuts to the right block; 2 cuts to the right wing; 3 cuts to the left corner; 1 passes to 5 at
+    the top; 5 passes to 2 at the right wing; 2 passes to 4 at the right short corner
   players:
-  - role: 1
-    x: 78.0
-    y: 15.0
-  - role: 2
-    x: 85.0
-    y: 35.0
-  - role: 3
-    x: 72.0
-    y: 45.0
-  - role: 4
-    x: 86.0
-    y: 33.0
-  - role: 5
-    x: 75.0
-    y: 25.0
+  - {role: 1, x: 67.7, y: 6.6}
+  - {role: 2, x: 83.9, y: 27.6}
+  - {role: 3, x: 89.2, y: 15.0}
+  - {role: 4, x: 72.7, y: 35.4}
+  - {role: 5, x: 61.2, y: 24.0}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 3
-    type: cut
-    to_x: 72.0
-    to_y: 45.0
+  - {actor_role: 4, type: cut, to_x: 83.5, to_y: 35.8, via: [[86.2, 29.4]]}
+  - {actor_role: 2, type: cut, to_x: 71.9, to_y: 45.1, via: [[76.8, 29.6], [72.2, 33.3], [70.6, 37.5]]}
+  - {actor_role: 3, type: cut, to_x: 87.4, to_y: 1.4}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 61.9, to_y: 22.6}
+  - {actor_role: 5, type: pass_to_role, target_role: 2, to_x: 70.0, to_y: 43.8}
+  - {actor_role: 2, type: pass_to_role, target_role: 4, to_x: 83.6, to_y: 36.6, via: [[79.3, 42.3]]}
+  ball: 1
 - frame: 3
-  description: 'Final spacing: 4 posts up, 5 at the top, 3 on the weak-side wing,
-    1 strong-side corner, 2 weak-side corner.'
+  description: The set-up this leads to.
   players:
-  - role: 1
-    x: 90.0
-    y: 10.0
-  - role: 2
-    x: 90.0
-    y: 40.0
-  - role: 3
-    x: 75.0
-    y: 45.0
-  - role: 4
-    x: 85.0
-    y: 33.0
-  - role: 5
-    x: 78.0
-    y: 25.0
+  - {role: 1, x: 67.7, y: 6.6}
+  - {role: 2, x: 69.5, y: 45.0}
+  - {role: 3, x: 87.6, y: 3.1}
+  - {role: 4, x: 85.3, y: 35.8}
+  - {role: 5, x: 61.2, y: 24.0}
   actions: []
+  ball: 4

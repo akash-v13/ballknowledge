@@ -4,78 +4,47 @@ family: SLOB
 team: OKC
 season: 2018-19
 source_page: 691
-description: 'SLOB: 1 fakes the zipper screen and sets an upscreen for 5; 2 inbounds
-  to 5, then 5 posts up.'
+description: 1 fakes the zipper and sets an up screen for 5, who cuts to the left short corner for 2's inbound and
+  posts up.
 roles:
   1:
-    primary_action: OffScreen
-    description: Fakes zipper cut, then sets upscreen for 5
+    primary_action: Spotup
+    description: Screens for 5, then lifts to left slot
   2:
     primary_action: Spotup
-    description: Inbounder; passes to 5 then spaces
+    description: Inbounds to 5 and steps in
   3:
-    primary_action: Spotup
-    description: Weak-side wing/corner spacer
+    primary_action: Cut
+    description: Holds near the right side
   4:
-    primary_action: Spotup
-    description: Strong-side corner spacer
+    primary_action: Cut
+    description: Holds at the right elbow
   5:
     primary_action: Postup
-    description: Receives upscreen from 1, catches inbound and posts up
+    description: Uses 1's screen and posts on the left
 shooters:
 - 5
-- 3
-- 4
 frames:
 - frame: 1
-  description: 1 fakes the zipper screen, sets upscreen for 5; 2 passes to 5
+  description: 1 fakes the zipper screen, sets upscreen for 5. 2 passes to 5.
   players:
-  - role: 1
-    x: 78.0
-    y: 22.0
-  - role: 2
-    x: 75.0
-    y: 0.0
-  - role: 3
-    x: 80.0
-    y: 42.0
-  - role: 4
-    x: 85.0
-    y: 33.0
-  - role: 5
-    x: 82.0
-    y: 20.0
+  - {role: 1, x: 86.4, y: 14.5}
+  - {role: 2, x: 71.9, y: -3.0}
+  - {role: 3, x: 86.9, y: 35.4}
+  - {role: 4, x: 73.4, y: 34.2}
+  - {role: 5, x: 73.5, y: 15.3}
   actions:
-  - actor_role: 1
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 22.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 1, type: screen_for, target_role: 5, to_x: 79.1, to_y: 14.9}
+  - {actor_role: 5, type: cut, to_x: 86.8, to_y: 11.8, via: [[75.6, 19.1], [76.7, 14.6], [79.5, 11.9]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 83.7, to_y: 10.2}
+  ball: 2
 - frame: 2
-  description: 5 posts up after catching the inbound
+  description: Post up for 5.
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 10.0
-  - role: 3
-    x: 80.0
-    y: 42.0
-  - role: 4
-    x: 85.0
-    y: 33.0
-  - role: 5
-    x: 85.0
-    y: 22.0
-  actions:
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 22.0
+  - {role: 1, x: 63.1, y: 17.2}
+  - {role: 2, x: 72.5, y: 3.1}
+  - {role: 3, x: 89.3, y: 37.2}
+  - {role: 4, x: 73.2, y: 35.4}
+  - {role: 5, x: 85.0, y: 11.5}
+  actions: []
+  ball: 5

@@ -4,65 +4,42 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 610
-description: Kevin Durant at the 4. 3 sets cross screen for 4 and then comes off 2
-  & 5 stagger.
+description: 3 cross screens for 4, who goes to the left short corner for 1's post entry. 3 then comes off screens
+  from 2 and 5 to the right slot.
 roles:
   1:
     primary_action: Spotup
-    description: Ball handler at the wing
+    description: Dribbles left and feeds 4
   2:
-    primary_action: PRRollMan
-    description: Lower stagger screener for 3
+    primary_action: Cut
+    description: Sets a stagger screen for 3
   3:
     primary_action: OffScreen
-    description: Sets cross screen for 4, then comes off double stagger from 2 & 5
+    description: Cross screens, then runs the stagger up
   4:
-    primary_action: Cut
-    description: Kevin Durant; receives cross screen from 3 and cuts to the rim
+    primary_action: Postup
+    description: Uses 3's cross screen and posts left
   5:
-    primary_action: PRRollMan
-    description: Upper stagger screener for 3
+    primary_action: Cut
+    description: Sets a stagger screen for 3
 shooters:
-- 3
 - 4
+- 3
 frames:
 - frame: 1
-  description: 3 sets cross screen for 4 who cuts to the rim; 2 and 5 set staggered
-    screens for 3 to come off to the wing
+  description: Kevin Durant at the 4. 3 sets cross screen for 4 and then comes off 2 & 5.
   players:
-  - role: 1
-    x: 70.0
-    y: 8.0
-  - role: 2
-    x: 85.0
-    y: 22.0
-  - role: 3
-    x: 86.0
-    y: 32.0
-  - role: 4
-    x: 86.0
-    y: 18.0
-  - role: 5
-    x: 88.0
-    y: 25.0
+  - {role: 1, x: 65.9, y: 4.8}
+  - {role: 2, x: 73.4, y: 16.1}
+  - {role: 3, x: 85.0, y: 14.8}
+  - {role: 4, x: 84.7, y: 35.9}
+  - {role: 5, x: 72.2, y: 34.8}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 92.0
-    to_y: 40.0
-  - actor_role: 2
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 10.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 3, type: screen_for, target_role: 4, to_x: 85.1, to_y: 24.8}
+  - {actor_role: 2, type: screen_for, target_role: 3, to_x: 77.9, to_y: 28.3, via: [[73.0, 26.5], [74.8, 28.2]]}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 77.3, to_y: 32.6}
+  - {actor_role: 4, type: cut, to_x: 85.3, to_y: 10.8, via: [[88.0, 22.2]]}
+  - {actor_role: 3, type: cut, to_x: 65.0, to_y: 36.3, via: [[81.5, 30.2], [77.4, 35.0], [72.9, 36.9]]}
+  - {actor_role: 1, type: dribble_to, to_x: 74.7, to_y: 2.3}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 83.6, to_y: 9.4}
+  ball: 1

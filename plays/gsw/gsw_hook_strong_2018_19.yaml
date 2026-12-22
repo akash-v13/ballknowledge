@@ -4,93 +4,56 @@ family: HC
 team: GSW
 season: 2018-19
 source_page: 273
-description: 'Half court set: 4 sets a screen for 2 cutting to the rim, then 3 cuts
-  off a screen from 5; ball reverses to 3 who feeds 4 rolling to the basket.'
+description: 2 uses 4's screen to cut to the rim while 4 catches at the right elbow. 2 then loops off screens from
+  3 and 5 to the left corner for 4's pass.
 roles:
   1:
     primary_action: Spotup
-    description: Initiates with the pass, then spaces
+    description: Enters to 4, then runs to the right corner
   2:
-    primary_action: Cut
-    description: Cuts off 4's screen to the rim
-  3:
     primary_action: OffScreen
-    description: Cuts off 5's screen to the wing to receive the ball
+    description: Cuts off 4, then uses screens to the corner
+  3:
+    primary_action: Cut
+    description: Drops to the short corner and screens for 2
   4:
-    primary_action: PRRollMan
-    description: Screens for 2, then flashes/rolls to the rim for the finish
+    primary_action: Cut
+    description: Screens for 2, catches at the elbow, passes
   5:
-    primary_action: PRRollMan
-    description: Sets a screen for 3 to free him at the wing
+    primary_action: Cut
+    description: Screens for 2 in the left short corner
 shooters:
-- 4
 - 2
-- 3
 frames:
 - frame: 1
-  description: 1 has the ball at the top; 4 screens for 2 cutting to the rim; 3 prepares
-    to come off 5's screen
+  description: 4 screens for 2 at the right wing; 2 cuts to the rim; 3 cuts to the left short corner; 4 cuts to
+    the right elbow; 1 passes to 4 at the right elbow
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 40.0
-  - role: 3
-    x: 80.0
-    y: 12.0
-  - role: 4
-    x: 85.0
-    y: 30.0
-  - role: 5
-    x: 85.0
-    y: 15.0
+  - {role: 1, x: 60.4, y: 13.1}
+  - {role: 2, x: 76.2, y: 48.8}
+  - {role: 3, x: 77.1, y: 2.3}
+  - {role: 4, x: 64.0, y: 32.9}
+  - {role: 5, x: 86.9, y: 10.1}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 75.1, to_y: 40.7}
+  - {actor_role: 2, type: cut, to_x: 87.0, to_y: 24.4, via: [[73.2, 42.6], [74.8, 35.8], [78.6, 30.5]]}
+  - {actor_role: 3, type: cut, to_x: 82.6, to_y: 9.9}
+  - {actor_role: 4, type: cut, to_x: 72.8, to_y: 31.1}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 72.2, to_y: 31.1, via: [[66.9, 25.8]]}
+  ball: 1
 - frame: 2
-  description: 3 cuts off 5's screen to the wing, receives pass from 1, and feeds
-    4 cutting to the rim
+  description: 5 screens for 2 at the left short corner; 3 screens for 2 at the left short corner; 2 cuts to the
+    left corner; 1 cuts to the right corner; 4 passes to 2 at the left corner
   players:
-  - role: 1
-    x: 75.0
-    y: 15.0
-  - role: 2
-    x: 80.0
-    y: 40.0
-  - role: 3
-    x: 78.0
-    y: 28.0
-  - role: 4
-    x: 85.0
-    y: 35.0
-  - role: 5
-    x: 86.0
-    y: 27.0
+  - {role: 1, x: 60.4, y: 13.1}
+  - {role: 2, x: 85.4, y: 25.2}
+  - {role: 3, x: 81.5, y: 8.5}
+  - {role: 4, x: 73.1, y: 32.8}
+  - {role: 5, x: 86.9, y: 10.2}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 28.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 4
-    type: cut
-    to_x: 92.0
-    to_y: 22.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 87.2, to_y: 13.2}
+  - {actor_role: 3, type: screen_for, target_role: 2, to_x: 83.1, to_y: 10.1}
+  - {actor_role: 2, type: cut, to_x: 81.4, to_y: 1.4, via: [[88.6, 16.6], [88.5, 9.9], [86.1, 4.2]]}
+  - {actor_role: 1, type: cut, to_x: 86.1, to_y: 45.3, via: [[63.5, 23.4], [69.4, 33.2], [75.8, 39.6]]}
+  - {actor_role: 4, type: pass_to_role, target_role: 2, to_x: 81.1, to_y: 1.8}
+  ball: 4

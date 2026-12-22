@@ -4,64 +4,41 @@ family: EOG
 team: ORL
 season: 2018-19
 source_page: 733
-description: 'End of game get-it-in: full court action with 5 screening for 1 at half
-  court, 3 cutting to the rim off action, and 2 popping out as outlet.'
+description: 'Inbound play: 5 screens for 1 near half court and 1 breaks to the right side. 2 comes up to the right
+  wing, 3 crosses to the left block, and 5 moves up top.'
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler at half court, uses screen from 5 to attack
+    primary_action: OffScreen
+    description: Uses 5's screen near half court to get open
   2:
     primary_action: Spotup
-    description: Starts on weak-side block, pops out high to receive
+    description: Comes up from the left corner to the right wing
   3:
     primary_action: Cut
-    description: Cuts across to the rim, primary scoring option
+    description: Crosses to the left block
   4:
     primary_action: Spotup
-    description: Inbounder on the sideline near half court
+    description: Inbounds from the right sideline
   5:
-    primary_action: PRRollMan
-    description: Sets ball screen for 1 at half court
+    primary_action: Spotup
+    description: Screens for 1, then moves to the top
 shooters:
-- 3
 - 1
 - 2
 frames:
 - frame: 1
-  description: 4 inbounds from sideline; 5 screens for 1 at half court; 3 cuts from
-    strong-side block toward 2's spot, 2 pops up
+  description: 5 screens for 1 at half court; 3 cuts to the left block; 2 cuts to the right wing; 1 cuts to half
+    court; 5 cuts to the top
   players:
-  - role: 1
-    x: 70.0
-    y: 24.0
-  - role: 2
-    x: 85.0
-    y: 8.0
-  - role: 3
-    x: 85.0
-    y: 20.0
-  - role: 4
-    x: 70.0
-    y: 48.0
-  - role: 5
-    x: 70.0
-    y: 25.0
+  - {role: 1, x: 35.1, y: 25.6}
+  - {role: 2, x: 86.0, y: 1.7}
+  - {role: 3, x: 86.0, y: 35.4}
+  - {role: 4, x: 66.9, y: 53.2}
+  - {role: 5, x: 55.6, y: 29.1}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 70.0
-    to_y: 35.0
-  - actor_role: 3
-    type: cut
-    to_x: 82.0
-    to_y: 12.0
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 22.0
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 50.8, to_y: 22.3}
+  - {actor_role: 3, type: cut, to_x: 85.6, to_y: 15.1}
+  - {actor_role: 2, type: cut, to_x: 58.1, to_y: 42.8, via: [[80.0, 16.3], [79.4, 26.8], [67.4, 32.3]]}
+  - {actor_role: 1, type: cut, to_x: 46.5, to_y: 40.1, via: [[47.8, 17.6]]}
+  - {actor_role: 5, type: cut, to_x: 65.1, to_y: 23.3}
+  ball: 4

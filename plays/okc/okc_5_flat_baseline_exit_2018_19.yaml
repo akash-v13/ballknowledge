@@ -4,63 +4,42 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 594
-description: 5 sets a high ballscreen with shoulders flat to half court; 2 sets a
-  baseline screen for 4 (Ibaka) to exit for a shot.
+description: 1 drives left off 5's flat ball screen while 2 sets a baseline screen for 4, who exits to the left
+  corner for 1's pass.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler attacking off 5's high ballscreen
+    description: Drives left off the screen and passes
   2:
-    primary_action: PRRollMan
-    description: Sets baseline screen for 4 to exit to the wing
+    primary_action: Cut
+    description: Sets the baseline screen for 4
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: OffScreen
-    description: Ibaka cuts off 2's baseline screen up to the wing for a shot
+    description: Exits off 2's screen to the corner
   5:
     primary_action: PRRollMan
-    description: Sets a flat high ballscreen for 1, then rolls
+    description: Sets the flat screen and rolls
 shooters:
 - 4
 - 1
-- 3
 frames:
 - frame: 1
-  description: 5 sets flat high ballscreen for 1; 2 sets baseline screen for 4 who
-    exits to the wing
+  description: 5 sets a high ballscreen with his shoulders flat to half court, forcing x1 to make a decision on
+    how to defend it. 2 sets a baseline screen for 4 (Ibaka) to look to get a shot off.
   players:
-  - role: 1
-    x: 92.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 78.0
-    y: 3.0
-  - role: 4
-    x: 80.0
-    y: 40.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 56.1, y: 24.6}
+  - {role: 2, x: 89.0, y: 1.4}
+  - {role: 3, x: 91.5, y: 47.7}
+  - {role: 4, x: 91.0, y: 14.6}
+  - {role: 5, x: 72.6, y: 25.0}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 80.0
-    to_y: 30.0
-  - actor_role: 2
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 78.0
-    to_y: 47.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 64.4, to_y: 24.5}
+  - {actor_role: 2, type: screen_for, target_role: 4, to_x: 89.7, to_y: 10.9}
+  - {actor_role: 5, type: cut, to_x: 80.3, to_y: 31.7, via: [[70.5, 30.6]]}
+  - {actor_role: 4, type: cut, to_x: 83.5, to_y: 1.2, via: [[91.0, 7.5]]}
+  - {actor_role: 1, type: dribble_to, to_x: 73.0, to_y: 14.2, via: [[63.2, 24.7], [63.3, 19.7], [65.2, 17.4]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 81.7, to_y: 1.9}
+  ball: 1

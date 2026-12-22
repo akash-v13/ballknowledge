@@ -4,89 +4,54 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 312
-description: 'Delay action: 1 passes to 2 cutting baseline to the rim, then 4 and
-  5 form an elevator screen for 2 to come back up through to the elbow.'
+description: 2 cuts under off 1's screen, then sprints to the top between 5 and 4's elevator screens for 1's pass.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler at the wing; passes to 2 then feeds 2 again off the
-      elevator screen
+    primary_action: Spotup
+    description: Screens for 2, catches, then passes to 2
   2:
     primary_action: OffScreen
-    description: Cuts baseline to the rim, then comes back up through the elevator
-      screen for a shot
+    description: Cuts under, then runs through the elevator
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Stays in the left corner
   4:
-    primary_action: PRRollMan
-    description: One side of the elevator (double) screen at the elbow
+    primary_action: Spotup
+    description: Closes the elevator screen on 2
   5:
-    primary_action: PRRollMan
-    description: Other side of the elevator (double) screen at the elbow; doors close
-      behind 2
+    primary_action: Cut
+    description: Enters to 1, then forms the elevator screen
 shooters:
 - 2
-- 1
-- 3
 frames:
 - frame: 1
-  description: 1 passes to 2 cutting along the baseline to the rim from the strong-side
-    corner
+  description: 2 cuts to the rim; 1 passes to 5 at the top; 1 screens for 2 at the right wing; 1 cuts to the right
+    wing; 5 passes to 1 at the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 30.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 88.0
-    y: 2.0
-  - role: 4
-    x: 80.0
-    y: 8.0
-  - role: 5
-    x: 80.0
-    y: 28.0
+  - {role: 1, x: 62.8, y: 43.1}
+  - {role: 2, x: 88.3, y: 48.4}
+  - {role: 3, x: 88.6, y: 2.1}
+  - {role: 4, x: 69.0, y: 5.2}
+  - {role: 5, x: 62.3, y: 25.7}
   actions:
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 2, type: cut, to_x: 85.9, to_y: 25.0, via: [[80.9, 43.3], [78.2, 36.9], [79.3, 31.7]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 62.4, to_y: 27.3}
+  - {actor_role: 1, type: screen_for, target_role: 2, to_x: 80.9, to_y: 40.0, via: [[67.3, 37.7], [71.8, 36.3]]}
+  - {actor_role: 1, type: cut, to_x: 72.8, to_y: 47.4}
+  - {actor_role: 5, type: pass_to_role, target_role: 1, to_x: 72.6, to_y: 47.2}
+  ball: 1
 - frame: 2
-  description: 4 and 5 form an elevator screen at the elbow; 2 cuts up through the
-    screen and 1 passes to 2
+  description: 5 screens for 2 at the free-throw line; 4 screens for 2 at the top; 2 cuts to the top; 1 passes to
+    2 at the top
   players:
-  - role: 1
-    x: 80.0
-    y: 45.0
-  - role: 2
-    x: 78.0
-    y: 25.0
-  - role: 3
-    x: 80.0
-    y: 2.0
-  - role: 4
-    x: 76.0
-    y: 22.0
-  - role: 5
-    x: 76.0
-    y: 28.0
+  - {role: 1, x: 74.1, y: 46.0}
+  - {role: 2, x: 84.5, y: 26.0}
+  - {role: 3, x: 88.6, y: 2.1}
+  - {role: 4, x: 65.5, y: 10.5}
+  - {role: 5, x: 65.9, y: 28.9}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 76.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 70.1, to_y: 26.7}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 68.6, to_y: 21.5, via: [[64.4, 19.0]]}
+  - {actor_role: 2, type: cut, to_x: 61.4, to_y: 26.6, via: [[72.4, 23.5]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 61.5, to_y: 27.3}
+  ball: 1

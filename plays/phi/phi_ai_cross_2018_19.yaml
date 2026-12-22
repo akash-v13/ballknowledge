@@ -4,93 +4,56 @@ family: HC
 team: PHI
 season: 2018-19
 source_page: 700
-description: 'AI Cross: 1 passes to 3 cutting off staggered screens from 4 and 5;
-  3 catches on the wing and attacks via dribble while 2 cuts across the lane to the
-  rim off a screen from 5.'
+description: 3 comes off 5 and 4's stagger to the left wing for 1's pass. 2 cross screens for 5, who cuts to the
+  left block to receive 3's entry.
 roles:
   1:
     primary_action: Spotup
-    description: Initiates from the top with the pass, then spaces
+    description: Passes to 3 and stays up top
   2:
     primary_action: Cut
-    description: Cuts across the lane off 5's screen to the rim
+    description: Cross screens for 5 under the rim
   3:
     primary_action: OffScreen
-    description: Cuts off staggered screens from 4 and 5 to the wing, then attacks
-      off the dribble
+    description: Uses the stagger, catches and feeds 5
   4:
-    primary_action: PRRollMan
-    description: Sets first stagger screen for 3
+    primary_action: Cut
+    description: Sets the second stagger screen
   5:
-    primary_action: PRRollMan
-    description: Sets second stagger screen for 3, then cross-screens for 2
+    primary_action: Postup
+    description: Uses 2's cross screen and posts left
 shooters:
-- 3
-- 2
 - 5
+- 3
 frames:
 - frame: 1
-  description: 1 passes to 3 coming off staggered screens from 4 and 5 to the wing
+  description: 5 screens for 3 at the right wing; 4 screens for 3 at the right elbow; 2 screens for 5 at the right
+    block; 3 cuts to the left wing; 1 passes to 3 at the left wing
   players:
-  - role: 1
-    x: 70.0
-    y: 15.0
-  - role: 2
-    x: 86.0
-    y: 22.0
-  - role: 3
-    x: 75.0
-    y: 42.0
-  - role: 4
-    x: 83.0
-    y: 35.0
-  - role: 5
-    x: 81.0
-    y: 38.0
+  - {role: 1, x: 54.3, y: 26.2}
+  - {role: 2, x: 87.4, y: 13.2}
+  - {role: 3, x: 91.5, y: 45.0}
+  - {role: 4, x: 72.7, y: 33.5}
+  - {role: 5, x: 77.8, y: 38.3}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 80.0
-    to_y: 10.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 80.8, to_y: 40.9}
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 73.9, to_y: 35.5}
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 84.1, to_y: 26.8}
+  - {actor_role: 3, type: cut, to_x: 68.1, to_y: 9.7, via: [[79.5, 41.9], [70.8, 33.7], [67.3, 24.5]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 66.5, to_y: 11.6}
+  ball: 1
 - frame: 2
-  description: 3 attacks off the dribble while 5 screens for 2 cutting to the rim
+  description: 2 screens for 5 at the right block; 5 cuts to the left block; 3 dribbles to the left wing; 3 passes
+    to 5 at the left block
   players:
-  - role: 1
-    x: 85.0
-    y: 25.0
-  - role: 2
-    x: 88.0
-    y: 25.0
-  - role: 3
-    x: 82.0
-    y: 8.0
-  - role: 4
-    x: 85.0
-    y: 32.0
-  - role: 5
-    x: 83.0
-    y: 38.0
+  - {role: 1, x: 60.5, y: 26.2}
+  - {role: 2, x: 84.1, y: 26.8}
+  - {role: 3, x: 67.7, y: 11.4}
+  - {role: 4, x: 73.9, y: 35.4}
+  - {role: 5, x: 79.6, y: 40.7}
   actions:
-  - actor_role: 3
-    type: dribble_to
-    to_x: 78.0
-    to_y: 15.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 82.7, to_y: 33.4}
+  - {actor_role: 5, type: cut, to_x: 87.2, to_y: 20.0, via: [[85.3, 33.0]]}
+  - {actor_role: 3, type: dribble_to, to_x: 76.8, to_y: 2.7}
+  - {actor_role: 3, type: pass_to_role, target_role: 5, to_x: 86.8, to_y: 19.1}
+  ball: 3

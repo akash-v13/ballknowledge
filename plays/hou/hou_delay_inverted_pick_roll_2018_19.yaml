@@ -4,57 +4,37 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 309
-description: 'Inverted PnR: 5 passes to 1, then 5 sets a ball screen for 1 who attacks
-  to the rim.'
+description: 1 passes to 5 at the top and ball-screens for 5, who drives off it to the right block.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Receives pass from 5 and attacks off the inverted ball screen to
-      the rim
+    primary_action: PRRollMan
+    description: Passes to 5, then screens for 5
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Stays in the right corner
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Stays in the left corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Stays on the left wing
   5:
-    primary_action: PRRollMan
-    description: Passes to 1, then sets the inverted ball screen (big-on-guard inverted
-      PnR)
+    primary_action: PRBallHandler
+    description: Drives off 1's screen to the block
 shooters:
-- 1
 - 5
+- 1
 frames:
 - frame: 1
-  description: 5 passes back to 1, then sets a ball screen; 1 dribbles off the screen
-    and attacks the rim
+  description: 1 passes to 5 at the top; 1 screens for 5 at the top; 5 dribbles to the right block
   players:
-  - role: 1
-    x: 75.0
-    y: 33.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 78.0
-    y: 10.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 62.8, y: 43.1}
+  - {role: 2, x: 88.3, y: 48.4}
+  - {role: 3, x: 88.6, y: 2.1}
+  - {role: 4, x: 69.0, y: 5.2}
+  - {role: 5, x: 62.3, y: 25.7}
   actions:
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 1
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 92.0
-    to_y: 25.0
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 62.4, to_y: 27.3}
+  - {actor_role: 1, type: screen_for, target_role: 5, to_x: 68.1, to_y: 29.9, via: [[71.2, 36.4], [71.0, 33.6]]}
+  - {actor_role: 5, type: dribble_to, to_x: 86.4, to_y: 29.8, via: [[69.2, 34.6], [74.4, 35.9], [81.3, 33.5]]}
+  ball: 1

@@ -4,65 +4,41 @@ family: HC
 team: TOR
 season: 2018-19
 source_page: 839
-description: 1 dribbles off 5's ball screen; 3 flashes from the weak side and receives
-  a throwback pass for a drive to the rim while 5 pops.
+description: 1 dribbles to the right wing as 5 screens across for 3. 1 throws back to 3 at the free-throw line,
+  who drives straight to the rim.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler uses 5's ball screen at the wing
+    primary_action: Spotup
+    description: Dribbles right and throws back to 3
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   3:
-    primary_action: Cut
-    description: Flashes from the weak side, receives throwback pass and attacks the
-      rim
+    primary_action: PRBallHandler
+    description: Cuts off 5's screen, catches, and drives to the rim
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets ball screen for 1, then pops to receive the throwback option
+    description: Screens across the top for 3
 shooters:
 - 3
-- 1
 - 5
 frames:
 - frame: 1
-  description: 1 dribbles off 5's ball screen; 5 pops; 3 flashes to the middle and
-    gets a throwback pass to attack the rim
+  description: 5 screens for 3 at the top; 3 cuts to the top; 1 dribbles to the right wing; 1 passes to 3 at the
+    free-throw line; 3 dribbles to the rim
   players:
-  - role: 1
-    x: 72.0
-    y: 32.0
-  - role: 2
-    x: 90.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 35.0
-  - role: 4
-    x: 90.0
-    y: 5.0
-  - role: 5
-    x: 76.0
-    y: 28.0
+  - {role: 1, x: 57.4, y: 36.0}
+  - {role: 2, x: 89.3, y: 1.5}
+  - {role: 3, x: 61.6, y: 8.9}
+  - {role: 4, x: 89.6, y: 48.6}
+  - {role: 5, x: 75.1, y: 39.1}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 25.0
-  - actor_role: 3
-    type: cut
-    to_x: 85.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 68.7, to_y: 21.1, via: [[67.5, 39.3]]}
+  - {actor_role: 3, type: cut, to_x: 69.9, to_y: 26.4, via: [[72.9, 14.4], [67.0, 18.8], [66.9, 21.6]]}
+  - {actor_role: 1, type: dribble_to, to_x: 72.2, to_y: 43.5, via: [[65.4, 42.9]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 70.1, to_y: 26.9}
+  - {actor_role: 3, type: dribble_to, to_x: 87.1, to_y: 27.8}
+  ball: 1

@@ -4,57 +4,37 @@ family: HC
 team: MIL
 season: 2018-19
 source_page: 499
-description: 4 dribbles up to the wing and executes an early dribble handoff with
-  3 coming up from the corner.
+description: 4 brings the ball at 3 early, dribbling toward the left corner, and gives it to 3 coming up to the
+  left wing.
 roles:
   1:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces the right wing
   2:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces the right corner
   3:
     primary_action: Handoff
-    description: Comes up from weak-side corner to receive dribble handoff from 4
+    description: Lifts from the corner and takes 4's handoff
   4:
-    primary_action: Handoff
-    description: Dribbles up the floor and hands off to 3 on the wing
+    primary_action: PRRollMan
+    description: Dribbles at 3 and hands off
   5:
     primary_action: Spotup
-    description: Spaces along the baseline / short corner
+    description: Trails at the top
 shooters:
 - 3
-- 4
-- 1
 frames:
 - frame: 1
-  description: 4 dribbles up to the left wing; 3 comes up from the corner; 4 hands
-    off to 3
+  description: 3 cuts to the left wing; 4 dribbles to the left corner; 4 passes to 3 at the left wing
   players:
-  - role: 1
-    x: 75.0
-    y: 42.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 3.0
-  - role: 4
-    x: 83.0
-    y: 12.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 72.4, y: 47.5}
+  - {role: 2, x: 89.3, y: 48.5}
+  - {role: 3, x: 89.1, y: 0.9}
+  - {role: 4, x: 53.1, y: 10.8}
+  - {role: 5, x: 62.4, y: 27.5}
   actions:
-  - actor_role: 4
-    type: dribble_to
-    to_x: 78.0
-    to_y: 8.0
-  - actor_role: 3
-    type: cut
-    to_x: 88.0
-    to_y: 3.0
-  - actor_role: 4
-    type: handoff_to
-    target_role: 3
+  - {actor_role: 3, type: cut, to_x: 79.1, to_y: 1.2}
+  - {actor_role: 4, type: dribble_to, to_x: 82.5, to_y: 5.2, via: [[64.5, 14.8], [72.2, 13.6]]}
+  - {actor_role: 4, type: pass_to_role, target_role: 3, to_x: 79.7, to_y: 1.9}
+  ball: 4
