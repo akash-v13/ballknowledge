@@ -6,7 +6,7 @@ An NBA play library, a stats warehouse, and a whiteboard that suggests plays for
 - **Stats.** A SQLite database of possessions, shots, lineups and play-type efficiency, filled from public NBA data.
 - **App.** A FastAPI server and a one-page whiteboard. Pick five players, see which play types suit them, and step through named plays.
 
-> **Status, December 2026:** the project is being revived. The app and stats pipeline work. The play files in `plays/` were extracted by an older model and are often wrong, and rebuilding them is the next job. See [docs/roadmap.md](docs/roadmap.md).
+> **Status, December 2026:** the project is being revived. The app and stats pipeline work, and the play library has been rebuilt from the PDFs (1,039 plays). The points-per-possession estimates are still rough. See [docs/roadmap.md](docs/roadmap.md).
 
 ## Run it
 
