@@ -4,83 +4,52 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 631
-description: 'Horns set: 1 passes to 3 at the elbow and cuts; 2 cuts to the rim while
-  5 sets a ball screen for 3 attacking off the dribble.'
+description: 1 passes to 3 at the left elbow and clears right. 5 sets a ball screen for 3 and rolls to the left
+  block as 3 dribbles into the paint.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiator at top; passes to 3 at the elbow then cuts through, ends
-      in the corner
+    primary_action: Spotup
+    description: Enters to the elbow and clears to right wing
   2:
-    primary_action: Cut
-    description: Starts in left corner, cuts to the basket
+    primary_action: Spotup
+    description: Lifts from the corner to the left wing
   3:
     primary_action: PRBallHandler
-    description: Receives pass at elbow, attacks off 5's ball screen
+    description: Drives into the paint off 5's ball screen
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets ball screen at the elbow for 3, then rolls
+    description: Ball screens for 3, then rolls to left block
 shooters:
 - 3
-- 2
 - 5
 frames:
 - frame: 1
-  description: 1 passes to 3 at the left elbow and makes a cut toward the wing
+  description: 1 passes to 3 at the left elbow; 1 cuts to the right wing
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 75.0
-    y: 28.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 80.0
-    y: 20.0
+  - {role: 1, x: 53.7, y: 25.9}
+  - {role: 2, x: 89.6, y: 1.5}
+  - {role: 3, x: 71.6, y: 16.9}
+  - {role: 4, x: 88.6, y: 48.6}
+  - {role: 5, x: 70.8, y: 34.1}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 1
-    type: cut
-    to_x: 80.0
-    to_y: 10.0
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 70.3, to_y: 17.6}
+  - {actor_role: 1, type: cut, to_x: 74.0, to_y: 46.1, via: [[64.6, 39.8]]}
+  ball: 1
 - frame: 2
-  description: 2 cuts to the rim; 5 sets a ball screen for 3 who attacks off the dribble
+  description: 5 screens for 3 at the free-throw line; 5 cuts to the left block; 2 cuts to the left wing; 3 dribbles
+    to the paint
   players:
-  - role: 1
-    x: 80.0
-    y: 10.0
-  - role: 2
-    x: 85.0
-    y: 40.0
-  - role: 3
-    x: 75.0
-    y: 28.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 24.0
+  - {role: 1, x: 72.2, y: 45.5}
+  - {role: 2, x: 89.6, y: 1.5}
+  - {role: 3, x: 70.9, y: 15.9}
+  - {role: 4, x: 88.6, y: 48.6}
+  - {role: 5, x: 70.8, y: 34.1}
   actions:
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: dribble_to
-    to_x: 80.0
-    to_y: 24.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 70.7, to_y: 23.2}
+  - {actor_role: 5, type: cut, to_x: 86.1, to_y: 19.1, via: [[77.0, 17.3], [80.4, 16.9]]}
+  - {actor_role: 2, type: cut, to_x: 76.3, to_y: 2.0}
+  - {actor_role: 3, type: dribble_to, to_x: 80.5, to_y: 29.0, via: [[68.0, 24.1], [69.9, 27.8], [73.7, 29.6]]}
+  ball: 3

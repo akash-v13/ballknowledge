@@ -27,7 +27,7 @@ primitives:
       (block / short corner / corner).
     primary_actions:
       cutter: OffScreen
-      screener: PRRollMan
+      screener: Spotup if they finish outside the arc, Cut if inside
     actions:
       - "{screener, screen_for, cutter}"
       - "{cutter, cut, to wing/slot}"
@@ -40,7 +40,7 @@ primitives:
       wing.
     primary_actions:
       cutter: OffScreen
-      both_screeners: PRRollMan
+      both_screeners: Spotup if they finish outside the arc, Cut if inside
     actions:
       - "{screener_1, screen_for, cutter}"
       - "{screener_2, screen_for, cutter}"
@@ -56,7 +56,7 @@ primitives:
       corner to receive the inbound.
     primary_actions:
       cutter: OffScreen
-      screener: PRRollMan
+      screener: Spotup if they finish outside the arc, Cut if inside
     actions:
       - "{elbow_screener, screen_for, low_cutter}"
       - "{low_cutter, cut, to slot/top}"
@@ -79,9 +79,9 @@ primitives:
     description: |
       Ball-handler dribbles TOWARD a stationary teammate and hands the ball
       off, using their own body as a screen on the new ball-handler's
-      defender. Both participants get primary_action = Handoff.
+      defender. Synergy counts only the receiver as a Handoff.
     primary_actions:
-      dribbler: Handoff
+      dribbler: PRRollMan if they then roll or pop, otherwise Spotup
       receiver: Handoff
     actions:
       - "{dribbler, dribble_to, near receiver}"
@@ -106,7 +106,7 @@ primitives:
       Wing player cuts straight to the rim off a screen from the big at the
       ELBOW / high post. Classic UCLA cut.
     primary_actions:
-      big: PRRollMan
+      big: Spotup if they finish outside the arc, Cut if inside
       wing: Cut
     actions:
       - "{elbow_big, screen_for, wing}"

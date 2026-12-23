@@ -4,91 +4,54 @@ family: ATO
 team: ATL
 season: 2018-19
 source_page: 10
-description: 'After timeout: 5 screens for 3 who curls to the rim; 2 cuts baseline;
-  1 dribbles into a handoff with 5 while 5 pops.'
+description: 3 comes off 5's screen to the left slot and catches from 1. 5 follows with a ball screen; 3 drives
+  to the free-throw line as 5 rolls to the left block.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler at top, dribbles into DHO with 5
+    primary_action: Spotup
+    description: Passes to 3, then moves to the right wing
   2:
-    primary_action: Cut
-    description: Cuts baseline from weak-side wing
+    primary_action: Spotup
+    description: Lifts from the left corner to the wing
   3:
-    primary_action: OffScreen
-    description: Curls off 5's screen toward the rim
+    primary_action: PRBallHandler
+    description: Comes off 5's screen, catches, then uses a ball screen
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces the right corner
   5:
-    primary_action: Handoff
-    description: Sets screen for 3, then steps out for DHO with 1 and pops
+    primary_action: PRRollMan
+    description: Screens for 3 twice and rolls to the block
 shooters:
-- 1
 - 3
 - 5
 frames:
 - frame: 1
-  description: 5 screens for 3 who pops out near elbow; 1 has the ball at the top
+  description: 5 screens for 3 at the free-throw line; 3 cuts to the left slot; 1 passes to 3 at the left slot
   players:
-  - role: 1
-    x: 72.0
-    y: 28.0
-  - role: 2
-    x: 75.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 25.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 57.1, y: 28.4}
+  - {role: 2, x: 89.6, y: 2.0}
+  - {role: 3, x: 78.7, y: 26.8}
+  - {role: 4, x: 88.9, y: 48.0}
+  - {role: 5, x: 69.7, y: 21.2}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 80.0
-    to_y: 30.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 75.1, to_y: 24.6}
+  - {actor_role: 3, type: cut, to_x: 62.6, to_y: 12.0, via: [[72.3, 15.4], [68.8, 12.9]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 62.5, to_y: 13.3}
+  ball: 1
 - frame: 2
-  description: 3 curls to the rim; 2 cuts baseline; 1 dribbles into DHO with 5 who
-    pops
+  description: 5 screens for 3 at the left slot; 1 cuts to the right wing; 5 cuts to the left block; 2 cuts to the
+    left wing; 3 dribbles to the free-throw line
   players:
-  - role: 1
-    x: 70.0
-    y: 20.0
-  - role: 2
-    x: 90.0
-    y: 45.0
-  - role: 3
-    x: 88.0
-    y: 25.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 57.1, y: 28.4}
+  - {role: 2, x: 89.6, y: 2.0}
+  - {role: 3, x: 64.2, y: 12.0}
+  - {role: 4, x: 88.9, y: 48.0}
+  - {role: 5, x: 75.0, y: 24.6}
   actions:
-  - actor_role: 3
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 40.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 72.0
-    to_y: 25.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 1
-  - actor_role: 5
-    type: cut
-    to_x: 75.0
-    to_y: 15.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 66.7, to_y: 17.0, via: [[68.0, 21.7]]}
+  - {actor_role: 1, type: cut, to_x: 71.2, to_y: 46.2}
+  - {actor_role: 5, type: cut, to_x: 85.8, to_y: 20.0, via: [[70.9, 13.9], [77.1, 13.3], [81.9, 15.7]]}
+  - {actor_role: 2, type: cut, to_x: 72.2, to_y: 2.4}
+  - {actor_role: 3, type: dribble_to, to_x: 77.5, to_y: 27.3, via: [[64.1, 20.7], [67.4, 25.2], [72.8, 27.5]]}
+  ball: 3

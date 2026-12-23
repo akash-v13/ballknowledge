@@ -4,55 +4,40 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 9
-description: The ball handler drives behind the opposite slot to execute a spread
-  ball screen with the screener popping/rolling toward the middle of the floor.
+description: 1 dribbles toward the right slot and 2 sets a spread ball screen. 1 drives behind it while 2 rolls
+  or pops toward the middle of the floor.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Drives behind opposite slot 2 to use spread ball screen
+    description: Drives off 2's spread ball screen
   2:
     primary_action: PRRollMan
-    description: Sets spread ball screen for 1, then pops/rolls toward middle
+    description: Ball screens for 1, then rolls or pops
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces in the right corner
   5:
-    primary_action: Spotup
-    description: Big spaces to weak-side wing/slot
+    primary_action: Cut
+    description: Holds the dunker spot
 shooters:
 - 1
 - 2
 frames:
 - frame: 1
-  description: 1 dribbles behind 2; 2 sets spread ball screen and pops to middle
+  description: The ball handler drives behind the opposite slot to execute a spread ball screen with the screener
+    popping/rolling towards the middle of the floor.
   players:
-  - role: 1
-    x: 70.0
-    y: 10.0
-  - role: 2
-    x: 75.0
-    y: 35.0
-  - role: 3
-    x: 80.0
-    y: 5.0
-  - role: 4
-    x: 80.0
-    y: 45.0
-  - role: 5
-    x: 85.0
-    y: 22.0
+  - {role: 1, x: 56.0, y: 11.6}
+  - {role: 2, x: 65.1, y: 35.4}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 89.9, y: 13.6}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 72.0
-    to_y: 28.0
-  - actor_role: 2
-    type: screen_for
-    target_role: 1
-  - actor_role: 2
-    type: cut
-    to_x: 72.0
-    to_y: 22.0
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 63.7, to_y: 30.2}
+  - {actor_role: 2, type: cut, to_x: 73.5, to_y: 28.9}
+  - {actor_role: 2, type: cut, to_x: 64.0, to_y: 21.6}
+  - {actor_role: 1, type: dribble_to, to_x: 61.2, to_y: 32.8}
+  ball: 1

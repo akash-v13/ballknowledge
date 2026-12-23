@@ -4,59 +4,41 @@ family: BOB
 team: MIA
 season: 2018-19
 source_page: 481
-description: 'Baseline OOB: 3 cuts up through an elevator screen set by 4 and 5; 2
-  inbounds to 3 popping to the corner.'
+description: Out of bounds, 1 cuts to the rim as 3 runs to the left wing through elevator screens from 5 and 4 and
+  catches 2's inbound pass.
 roles:
   1:
-    primary_action: Spotup
-    description: Strong-side corner spacer / safety
+    primary_action: Cut
+    description: Cuts from the right side to the rim
   2:
     primary_action: Spotup
-    description: Inbounder on the baseline
+    description: Inbounds to 3 on the left wing
   3:
     primary_action: OffScreen
-    description: Cuts up through the elevator screen, then pops to the corner for
-      the catch
+    description: Runs through the elevator screens for three
   4:
-    primary_action: PRRollMan
-    description: Sets one side of the elevator screen at the elbow
+    primary_action: Cut
+    description: Closes the elevator from the left block
   5:
-    primary_action: PRRollMan
-    description: Sets the other side of the elevator screen at the elbow
+    primary_action: Cut
+    description: Closes the elevator from above
 shooters:
 - 3
 - 1
 frames:
 - frame: 1
-  description: 3 cuts up through elevator set by 4 and 5, then pops to the corner;
-    2 inbounds to 3
+  description: 5 screens for 3 at the left elbow; 4 screens for 3 at the left block; 3 cuts to the left wing; 1
+    cuts to the rim; 2 passes to 3 at the left wing
   players:
-  - role: 1
-    x: 80.0
-    y: 25.0
-  - role: 2
-    x: 94.0
-    y: 35.0
-  - role: 3
-    x: 88.0
-    y: 25.0
-  - role: 4
-    x: 78.0
-    y: 22.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 69.9, y: 34.9}
+  - {role: 2, x: 97.1, y: 16.5}
+  - {role: 3, x: 83.9, y: 26.5}
+  - {role: 4, x: 81.7, y: 13.2}
+  - {role: 5, x: 76.3, y: 12.9}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 76.8, to_y: 16.4}
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 82.1, to_y: 16.4}
+  - {actor_role: 3, type: cut, to_x: 76.3, to_y: 2.3, via: [[78.3, 28.6], [79.4, 16.2]]}
+  - {actor_role: 1, type: cut, to_x: 88.5, to_y: 28.3, via: [[73.5, 29.4], [79.9, 32.0]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 3, to_x: 77.4, to_y: 4.0}
+  ball: 2

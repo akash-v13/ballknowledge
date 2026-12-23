@@ -4,66 +4,44 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 43
-description: 1 dribbles at 2, who loops behind him into a down screen for the corner
-  shooter. Simultaneously, 3 sets an exit screen for the dunker spot player to go
-  to the corner. 1 looks to drive (with the defense occupied) or hit one of the off-screen
-  shooters.
+description: 1 dribbles right as 2 loops behind to pin down for 4, and 3 exit screens 5 to the right corner. 1 drives
+  or hits either shooter.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Dribbles at 2, then looks to drive or hit an off-screen shooter
+    primary_action: Isolation
+    description: Dribbles to the slot, drives or passes
   2:
-    primary_action: OffScreen
-    description: Loops behind 1 into a down screen for the corner shooter
-  3:
-    primary_action: PRRollMan
-    description: Sets an exit screen for 4 (dunker) to go to the corner
-  4:
-    primary_action: Cut
-    description: Dunker spot player; uses 3's exit screen to go to the corner
-  5:
     primary_action: Spotup
-    description: Corner shooter who comes off 2's down screen
+    description: Loops and pins down for 4
+  3:
+    primary_action: Spotup
+    description: Sets the exit screen for 5
+  4:
+    primary_action: OffScreen
+    description: Comes to the left slot off 2's screen
+  5:
+    primary_action: OffScreen
+    description: Runs to the corner off 3's exit
 shooters:
-- 1
-- 5
 - 4
+- 5
+- 1
 frames:
 - frame: 1
-  description: 1 dribbles at 2; 2 loops into a down screen for 5; 3 sets an exit screen
-    for 4 to the corner
+  description: 1 dribbles at 2, who loops behind him into a down screen for the corner shooter. Simultaneously,
+    3 sets an exit screen for the dunker spot player to go to the corner. 1 looks to drive (with the defense occupied)
+    or hit one of the off-screen shooters.
   players:
-  - role: 1
-    x: 75.0
-    y: 22.0
-  - role: 2
-    x: 75.0
-    y: 30.0
-  - role: 3
-    x: 80.0
-    y: 40.0
-  - role: 4
-    x: 88.0
-    y: 40.0
-  - role: 5
-    x: 92.0
-    y: 5.0
+  - {role: 1, x: 61.7, y: 12.8}
+  - {role: 2, x: 61.3, y: 38.1}
+  - {role: 3, x: 83.7, y: 48.5}
+  - {role: 4, x: 85.1, y: 1.7}
+  - {role: 5, x: 88.6, y: 34.1}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 28.0
-  - actor_role: 2
-    type: cut
-    to_x: 85.0
-    to_y: 10.0
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 3
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
+  - {actor_role: 3, type: screen_for, target_role: 5, to_x: 85.8, to_y: 37.7}
+  - {actor_role: 2, type: screen_for, target_role: 4, to_x: 74.3, to_y: 7.5, via: [[66.1, 17.6], [69.5, 11.7]]}
+  - {actor_role: 5, type: cut, to_x: 87.1, to_y: 47.6}
+  - {actor_role: 4, type: cut, to_x: 64.8, to_y: 13.6, via: [[85.3, 7.1], [81.0, 5.3], [75.3, 5.4], [70.7, 7.5]]}
+  - {actor_role: 2, type: cut, to_x: 82.1, to_y: 5.6}
+  - {actor_role: 1, type: dribble_to, to_x: 69.1, to_y: 37.0, via: [[63.5, 27.2]]}
+  ball: 1

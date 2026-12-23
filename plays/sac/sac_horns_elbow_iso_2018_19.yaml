@@ -4,84 +4,50 @@ family: HC
 team: SAC
 season: 2018-19
 source_page: 779
-description: 'Horns set: 5 sets a ball screen for 1 while 4 lifts to the wing for
-  an isolation opportunity.'
+description: 4 comes off 5's screen to the right slot for 1's pass, then drives one on one to the left block as
+  5 cuts to the right block and 1 clears.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiates from top, uses 5's screen and attacks
+    primary_action: Spotup
+    description: Passes to 4 and clears to the wing
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Waits in the left corner
   3:
-    primary_action: Isolation
-    description: Strong-side corner spacer / iso option
+    primary_action: Spotup
+    description: Waits in the right corner
   4:
     primary_action: Isolation
-    description: Lifts from elbow to wing for isolation
+    description: Catches, then drives alone to the left block
   5:
-    primary_action: PRRollMan
-    description: Sets ball screen at the elbow then rolls to the rim
+    primary_action: Cut
+    description: Screens for 4, then dives right
 shooters:
-- 1
 - 4
-- 5
 frames:
 - frame: 1
-  description: 1 has the ball up top; 4 and 5 are at the elbows; 5 steps up to screen
-    for 1 and 1 passes to 5 area
+  description: 5 screens for 4 at the free-throw line; 4 cuts to the right wing; 1 passes to 4 at the right slot
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 75.0
-    y: 30.0
-  - role: 5
-    x: 75.0
-    y: 22.0
+  - {role: 1, x: 55.9, y: 27.2}
+  - {role: 2, x: 90.0, y: 1.5}
+  - {role: 3, x: 90.0, y: 48.7}
+  - {role: 4, x: 72.7, y: 17.2}
+  - {role: 5, x: 71.3, y: 33.3}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 71.8, to_y: 24.6}
+  - {actor_role: 4, type: cut, to_x: 70.4, to_y: 37.4, via: [[68.5, 27.5]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 69.6, to_y: 36.8}
+  ball: 1
 - frame: 2
-  description: 5 attacks off the dribble toward the rim while 4 lifts to the wing
-    for iso; 1 cuts to the corner
+  description: 5 cuts to the right block; 1 cuts to the right wing; 4 dribbles to the left block
   players:
-  - role: 1
-    x: 85.0
-    y: 20.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 75.0
-    y: 12.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 55.9, y: 27.2}
+  - {role: 2, x: 90.0, y: 1.5}
+  - {role: 3, x: 90.0, y: 48.7}
+  - {role: 4, x: 69.7, y: 35.8}
+  - {role: 5, x: 71.9, y: 22.4}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 85.0
-    to_y: 28.0
-  - actor_role: 4
-    type: cut
-    to_x: 75.0
-    to_y: 12.0
-  - actor_role: 1
-    type: cut
-    to_x: 88.0
-    to_y: 15.0
+  - {actor_role: 5, type: cut, to_x: 89.1, to_y: 32.2, via: [[82.5, 24.1]]}
+  - {actor_role: 1, type: cut, to_x: 72.9, to_y: 47.0, via: [[62.7, 38.3]]}
+  - {actor_role: 4, type: dribble_to, to_x: 84.3, to_y: 16.7, via: [[65.7, 26.9], [69.4, 19.2], [74.9, 16.1]]}
+  ball: 4

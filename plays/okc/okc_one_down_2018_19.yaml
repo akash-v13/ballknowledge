@@ -4,76 +4,47 @@ family: SLOB
 team: OKC
 season: 2018-19
 source_page: 689
-description: 'SLOB: 1 fakes a zipper cut and posts up; 5 screens, 4 lifts; 2 inbounds
-  to 1 in the post.'
+description: 1 fakes the zipper cut and posts up on the left, taking 2's inbound, while 5 clears across to the right
+  block.
 roles:
   1:
     primary_action: Postup
-    description: Fakes zipper cut and posts up to receive the inbound pass
+    description: Fakes the zipper and posts on the left
   2:
     primary_action: Spotup
-    description: Inbounder on the sideline
+    description: Inbounds to 1, then steps to the slot
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
-    primary_action: Spotup
-    description: Strong-side block, lifts to short corner/wing
+    primary_action: Cut
+    description: Holds at the right elbow
   5:
-    primary_action: PRRollMan
-    description: Sets down screen for 1's zipper action; 1 fakes off it to post
+    primary_action: Cut
+    description: Cuts from the elbow to the right block
 shooters:
 - 1
-- 3
-- 4
 frames:
 - frame: 1
-  description: 'Setup: 2 inbounds from sideline; 5 and 4 on the blocks; 3 in weak-side
-    corner; 1 fakes zipper cut off 5 and posts up'
+  description: Post up for 1 faking off the zipper cut.
   players:
-  - role: 1
-    x: 85.0
-    y: 22.0
-  - role: 2
-    x: 80.0
-    y: 2.0
-  - role: 3
-    x: 92.0
-    y: 48.0
-  - role: 4
-    x: 88.0
-    y: 30.0
-  - role: 5
-    x: 88.0
-    y: 20.0
+  - {role: 1, x: 86.7, y: 14.8}
+  - {role: 2, x: 72.1, y: -3.4}
+  - {role: 3, x: 90.2, y: 47.3}
+  - {role: 4, x: 71.9, y: 33.9}
+  - {role: 5, x: 72.0, y: 17.3}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 88.0
-    to_y: 22.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 1, type: cut, to_x: 85.6, to_y: 10.9, via: [[83.3, 16.4]]}
+  - {actor_role: 5, type: cut, to_x: 88.9, to_y: 31.3, via: [[77.0, 28.1], [81.1, 30.3]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 85.3, to_y: 8.9, via: [[80.2, 2.0]]}
+  ball: 2
 - frame: 2
-  description: 'After action: 1 has posted up at the elbow area; 5 lifts high; 4 stays
-    at block; 3 in weak-side corner; 2 spaces baseline'
+  description: The set-up this leads to.
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 90.0
-    y: 25.0
-  - role: 3
-    x: 92.0
-    y: 48.0
-  - role: 4
-    x: 88.0
-    y: 30.0
-  - role: 5
-    x: 78.0
-    y: 40.0
+  - {role: 1, x: 85.2, y: 10.5}
+  - {role: 2, x: 64.1, y: 15.3}
+  - {role: 3, x: 90.2, y: 47.3}
+  - {role: 4, x: 71.5, y: 33.3}
+  - {role: 5, x: 89.5, y: 35.7}
   actions: []
+  ball: 1

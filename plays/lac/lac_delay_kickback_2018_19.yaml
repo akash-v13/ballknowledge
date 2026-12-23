@@ -4,82 +4,51 @@ family: HC
 team: LAC
 season: 2018-19
 source_page: 382
-description: 1 passes to 5 at the elbow and cuts off 5; 5 dribbles at 1's defender
-  and 1 attacks the basket off the handoff/screen.
+description: 1 passes to 5 and takes it straight back on a handoff. 5 then ball screens for 1, who drives left to
+  the elbow while 5 rolls to the rim.
 roles:
   1:
-    primary_action: Handoff
-    description: Passes to 5, cuts off the handoff and attacks the rim
+    primary_action: PRBallHandler
+    description: Takes the kickback and drives off 5
   2:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Holds the right wing
   5:
-    primary_action: Handoff
-    description: Receives pass at elbow, dribbles into handoff with 1
+    primary_action: PRRollMan
+    description: Hands off, ball screens and rolls
 shooters:
 - 1
 - 5
 frames:
 - frame: 1
-  description: 1 passes to 5 at the elbow/free-throw area and cuts toward 5
+  description: 1 passes to 5 at the top; 1 cuts to the top; 5 hands off to 1 at the top
   players:
-  - role: 1
-    x: 70.0
-    y: 18.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 75.0
-    y: 40.0
-  - role: 5
-    x: 75.0
-    y: 25.0
+  - {role: 1, x: 58.9, y: 7.0}
+  - {role: 2, x: 89.4, y: 47.7}
+  - {role: 3, x: 89.7, y: 1.7}
+  - {role: 4, x: 69.0, y: 44.8}
+  - {role: 5, x: 59.5, y: 25.5}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 25.0
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 58.8, to_y: 24.1}
+  - {actor_role: 1, type: cut, to_x: 55.9, to_y: 30.5, via: [[53.7, 20.9]]}
+  - {actor_role: 5, type: handoff_to, target_role: 1, to_x: 57.1, to_y: 27.4}
+  ball: 1
 - frame: 2
-  description: 5 dribbles toward 1 for handoff; 1 takes handoff and drives to the
-    rim
+  description: 5 screens for 1 at the top; 5 cuts to the rim; 1 dribbles to the left elbow
   players:
-  - role: 1
-    x: 78.0
-    y: 28.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 75.0
-    y: 40.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 56.8, y: 31.9}
+  - {role: 2, x: 89.4, y: 47.7}
+  - {role: 3, x: 89.7, y: 1.7}
+  - {role: 4, x: 69.0, y: 44.8}
+  - {role: 5, x: 63.2, y: 20.9}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 80.0
-    to_y: 25.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 61.6, to_y: 25.3}
+  - {actor_role: 5, type: cut, to_x: 88.1, to_y: 27.3, via: [[75.2, 30.7], [80.9, 30.6]]}
+  - {actor_role: 1, type: dribble_to, to_x: 77.1, to_y: 14.5, via: [[60.3, 21.0], [64.5, 17.5]]}
+  ball: 1

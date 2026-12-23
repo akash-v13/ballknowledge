@@ -4,73 +4,45 @@ family: HC
 team: PHI
 season: 2018-19
 source_page: 721
-description: 'Zipper action: 5 sets a zipper screen for 2 to come up to the wing;
-  1 dribbles toward the elbow and gets a ball screen from 4 (or DHO action) attacking
-  the lane.'
+description: 2 zippers up off 5's screen for 1's pass. 4 then ball screens for 2 and rolls to the left as 2 drives
+  to the right.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler at the wing; passes to 2 off the zipper and dribbles
-      into ball screen from 4
+    primary_action: Spotup
+    description: Passes to 2 on the left side
   2:
-    primary_action: OffScreen
-    description: Cuts up off 5's zipper screen from the block to the wing for a catch
+    primary_action: PRBallHandler
+    description: Zippers up, then drives off 4's screen
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: PRRollMan
-    description: Steps up to set a ball screen for 1, then rolls toward the rim
+    description: Ball screens for 2 and rolls
   5:
-    primary_action: PRRollMan
-    description: Sets zipper screen for 2 along the lane line, then dives to the rim
+    primary_action: Spotup
+    description: Screens for 2, then pops to left corner
 shooters:
 - 2
-- 1
 - 4
 frames:
 - frame: 1
-  description: 5 sets a zipper screen for 2 cutting up to the wing; 1 dribbles toward
-    the elbow as 4 sets a ball screen and rolls; 5 also dives to the rim
+  description: 5 screens for 2 at the left block; 4 screens for 2 at the top; 2 cuts to the left slot; 4 cuts to
+    the left block; 5 cuts to the left corner; 1 dribbles to the left wing; 1 passes to 2 at the left slot; 2 dribbles
+    to the right wing
   players:
-  - role: 1
-    x: 80.0
-    y: 8.0
-  - role: 2
-    x: 80.0
-    y: 2.0
-  - role: 3
-    x: 80.0
-    y: 48.0
-  - role: 4
-    x: 80.0
-    y: 30.0
-  - role: 5
-    x: 86.0
-    y: 18.0
+  - {role: 1, x: 58.9, y: 4.8}
+  - {role: 2, x: 89.4, y: 1.7}
+  - {role: 3, x: 89.4, y: 48.7}
+  - {role: 4, x: 72.7, y: 35.1}
+  - {role: 5, x: 80.3, y: 13.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 2.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 20.0
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 4
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 85.7, to_y: 14.3}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 67.4, to_y: 26.5}
+  - {actor_role: 2, type: cut, to_x: 65.4, to_y: 15.2, via: [[88.8, 10.0], [84.4, 15.5], [77.8, 17.2]]}
+  - {actor_role: 4, type: cut, to_x: 84.0, to_y: 24.0, via: [[77.2, 22.6]]}
+  - {actor_role: 5, type: cut, to_x: 85.5, to_y: -0.0}
+  - {actor_role: 1, type: dribble_to, to_x: 73.0, to_y: 4.1}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 65.9, to_y: 14.4}
+  - {actor_role: 2, type: dribble_to, to_x: 80.4, to_y: 37.1, via: [[63.6, 27.9], [66.3, 33.5], [73.1, 37.8]]}
+  ball: 1

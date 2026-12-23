@@ -3,48 +3,37 @@ name: T Back
 family: BOB
 team: LAL
 season: 2022-23
-source_page: 58
-description: The ball is lobbed into 1, who looks to score on the oop or immediately
-  after.
+source_page: 56
+description: 5 back screens for 3, who comes from the top to the right corner, catches 2's inbound pass and attacks.
 roles:
   1:
     primary_action: Cut
-    description: Starts in the lane, receives the lob from 2 for an alley-oop or immediate
-      score
+    description: Waits in the lane
   2:
     primary_action: Spotup
-    description: Inbounder on the baseline; lobs the ball to 1
+    description: Inbounds to 3
   3:
-    primary_action: Spotup
-    description: Weak-side spacer near the strong-side wing/corner
+    primary_action: OffScreen
+    description: Uses back screen to the corner and attacks
   4:
     primary_action: Spotup
-    description: Strong-side block spacer
+    description: Spaces in the left corner
   5:
-    primary_action: Spotup
-    description: Weak-side block spacer
+    primary_action: Cut
+    description: Back screens for 3
 shooters:
-- 1
+- 3
 frames:
 - frame: 1
-  description: 2 lobs the ball into 1 in the lane for an alley-oop or quick score
+  description: 5 sets a back screen for 3, who catches and looks to attack
   players:
-  - role: 1
-    x: 88.0
-    y: 25.0
-  - role: 2
-    x: 94.0
-    y: 25.0
-  - role: 3
-    x: 80.0
-    y: 25.0
-  - role: 4
-    x: 88.0
-    y: 8.0
-  - role: 5
-    x: 88.0
-    y: 42.0
+  - {role: 1, x: 84.2, y: 25.1}
+  - {role: 2, x: 96.2, y: 35.1}
+  - {role: 3, x: 64.8, y: 26.1}
+  - {role: 4, x: 85.4, y: 1.6}
+  - {role: 5, x: 84.4, y: 40.5}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 73.2, to_y: 32.5}
+  - {actor_role: 3, type: cut, to_x: 84.1, to_y: 43.3, via: [[69.9, 26.6], [70.4, 32.2], [74.0, 37.4]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 3, to_x: 84.6, to_y: 43.4}
+  ball: 2

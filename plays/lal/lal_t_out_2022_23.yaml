@@ -4,56 +4,38 @@ family: BOB
 team: LAL
 season: 2022-23
 source_page: 57
-description: 1 runs to the corner off a screen from 3, who then releases out to the
-  3-point line.
+description: 1 runs off 3's screen from the lane to the right corner, and 3 then releases out to the three-point
+  line.
 roles:
   1:
     primary_action: OffScreen
-    description: Cuts off 3's screen to the corner
+    description: Runs off 3's screen to the corner
   2:
     primary_action: Spotup
-    description: Inbounder on the baseline
+    description: Inbounds the ball
   3:
-    primary_action: PRRollMan
-    description: Sets screen for 1, then releases out to the 3-point line
+    primary_action: Spotup
+    description: Screens for 1, releases to the wing
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the left corner
   5:
     primary_action: Spotup
-    description: Strong-side spacer at the FT line
+    description: Stays at the top
 shooters:
 - 1
 - 3
-- 5
 frames:
 - frame: 1
-  description: 1 runs off 3's screen to the corner; 3 releases to the 3-point line
+  description: 1 runs to the corner off a screen from 3, who then releases out to the 3-point line.
   players:
-  - role: 1
-    x: 88.0
-    y: 25.0
-  - role: 2
-    x: 94.0
-    y: 28.0
-  - role: 3
-    x: 84.0
-    y: 32.0
-  - role: 4
-    x: 80.0
-    y: 3.0
-  - role: 5
-    x: 75.0
-    y: 25.0
+  - {role: 1, x: 84.2, y: 25.1}
+  - {role: 2, x: 96.2, y: 35.1}
+  - {role: 3, x: 84.9, y: 40.1}
+  - {role: 4, x: 85.4, y: 1.6}
+  - {role: 5, x: 65.2, y: 26.0}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
-  - actor_role: 3
-    type: cut
-    to_x: 76.0
-    to_y: 35.0
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 82.3, to_y: 31.0}
+  - {actor_role: 1, type: cut, to_x: 86.8, to_y: 48.5, via: [[79.1, 25.6], [79.6, 29.3]]}
+  - {actor_role: 3, type: cut, to_x: 70.2, to_y: 39.6}
+  ball: 2

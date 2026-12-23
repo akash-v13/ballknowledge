@@ -4,83 +4,55 @@ family: HC
 team: POR
 season: 2018-19
 source_page: 763
-description: 'Half-court set: 2 sets a pin-down for 5 to flash to the elbow; then
-  1 dribbles toward 2 for a handoff while 5 continues into a ball screen action.'
+description: 5 pins down for 2 to the left wing, then 2 and 5 set two ball screens for 1, who drives to the left
+  short corner as 5 rolls and 2 pops.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball-handler at top; dribbles into handoff/ball-screen action
+    description: Drives off the double ball screen
   2:
-    primary_action: Handoff
-    description: Sets pin-down for 5, then receives DHO from 1 on the wing
+    primary_action: PRRollMan
+    description: Screens for 1 and pops to the top
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Waits in the right corner
   4:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Waits on the right wing
   5:
     primary_action: PRRollMan
-    description: Cuts off 2's pin-down to the elbow, then sets ball screen for 1
+    description: Screens for 1 and rolls to the rim
 shooters:
 - 1
-- 2
 - 5
+- 2
 frames:
 - frame: 1
-  description: 2 sets a pin-down screen for 5; 5 cuts up to the elbow
+  description: 5 screens for 2 at the left corner; 2 cuts to the left wing
   players:
-  - role: 1
-    x: 65.0
-    y: 25.0
-  - role: 2
-    x: 85.0
-    y: 7.0
-  - role: 3
-    x: 80.0
-    y: 47.0
-  - role: 4
-    x: 78.0
-    y: 42.0
-  - role: 5
-    x: 88.0
-    y: 15.0
+  - {role: 1, x: 59.3, y: 15.2}
+  - {role: 2, x: 85.0, y: 2.0}
+  - {role: 3, x: 89.9, y: 49.1}
+  - {role: 4, x: 77.8, y: 48.0}
+  - {role: 5, x: 72.3, y: 8.9}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 15.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 81.5, to_y: 6.2}
+  - {actor_role: 2, type: cut, to_x: 70.5, to_y: 7.2, via: [[84.9, 5.7], [78.7, 3.7]]}
+  ball: 1
 - frame: 2
-  description: 1 dribbles to the wing for DHO; 5 flashes up to set ball screen; 1
-    attacks off the screen
+  description: 2 screens for 1 at the left wing; 5 screens for 1 at the left wing; 5 cuts to the rim; 2 cuts to
+    the top; 1 dribbles to the left short corner
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 15.0
-  - role: 3
-    x: 80.0
-    y: 47.0
-  - role: 4
-    x: 78.0
-    y: 42.0
-  - role: 5
-    x: 72.0
-    y: 22.0
+  - {role: 1, x: 59.3, y: 15.2}
+  - {role: 2, x: 72.7, y: 9.5}
+  - {role: 3, x: 89.9, y: 49.1}
+  - {role: 4, x: 77.8, y: 48.0}
+  - {role: 5, x: 81.4, y: 6.2}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 18.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 80.0
-    to_y: 30.0
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 67.3, to_y: 11.9}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 76.0, to_y: 8.5}
+  - {actor_role: 5, type: cut, to_x: 84.8, to_y: 23.9, via: [[79.8, 18.9]]}
+  - {actor_role: 2, type: cut, to_x: 62.5, to_y: 20.7}
+  - {actor_role: 1, type: dribble_to, to_x: 88.7, to_y: 13.7, via: [[67.8, 7.5], [77.2, 4.5], [84.1, 6.6], [87.9,
+        11.9], [88.2, 10.8]]}
+  ball: 1

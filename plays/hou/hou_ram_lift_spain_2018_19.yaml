@@ -4,90 +4,56 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 340
-description: Ram screen by 2 for 5, who then sets a ball screen for 1; 2 lifts to
-  the top while 5 rolls (Spain pick-and-roll action).
+description: 2 ram screens for 5, who ball screens for 1. 5 then re-screens while 2 back-screens for 5; 1 drives
+  right, 5 rolls and 2 pops left.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball-handler attacking off 5's ball screen
+    description: Uses 5's re-screen and drives right
   2:
-    primary_action: PRRollMan
-    description: Sets ram screen (down screen) for 5, then lifts to the top as the
-      back-screen/popper
+    primary_action: Spotup
+    description: Back-screens for 5, then pops to the slot
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the left corner
   5:
     primary_action: PRRollMan
-    description: Receives ram screen from 2, then sets ball screen for 1 and rolls
-      to the rim
+    description: Ball screens twice and rolls to the rim
 shooters:
 - 1
-- 2
 - 5
+- 2
 frames:
 - frame: 1
-  description: 2 sets a ram (down) screen for 5; 5 cuts up to set a ball screen for
-    1, who dribbles to attack
+  description: 2 screens for 5 at the free-throw line; 5 screens for 1 at the top; 1 dribbles to the paint
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 83.0
-    y: 25.0
-  - role: 3
-    x: 92.0
-    y: 47.0
-  - role: 4
-    x: 92.0
-    y: 3.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 54.5, y: 25.2}
+  - {role: 2, x: 68.3, y: 26.0}
+  - {role: 3, x: 89.7, y: 48.8}
+  - {role: 4, x: 88.4, y: 2.0}
+  - {role: 5, x: 81.1, y: 21.6}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 76.0
-    to_y: 22.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 80.0
-    to_y: 22.0
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 76.2, to_y: 23.5}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 63.0, to_y: 27.8, via: [[76.5, 25.9], [72.1, 28.5],
+      [67.2, 29.2]]}
+  - {actor_role: 1, type: dribble_to, to_x: 78.1, to_y: 32.5, via: [[59.1, 30.1], [64.8, 32.6]]}
+  ball: 1
 - frame: 2
-  description: 5 rolls to the rim; 2 lifts to the top of the key for the Spain action
-    kick-out
+  description: 5 screens for 1 at the top; 2 screens for 5 at the top; 2 cuts to the left slot; 5 cuts to the rim;
+    1 dribbles to the right block
   players:
-  - role: 1
-    x: 78.0
-    y: 22.0
-  - role: 2
-    x: 74.0
-    y: 25.0
-  - role: 3
-    x: 92.0
-    y: 47.0
-  - role: 4
-    x: 92.0
-    y: 3.0
-  - role: 5
-    x: 82.0
-    y: 25.0
+  - {role: 1, x: 55.9, y: 23.5}
+  - {role: 2, x: 76.1, y: 23.4}
+  - {role: 3, x: 89.7, y: 48.8}
+  - {role: 4, x: 88.4, y: 2.0}
+  - {role: 5, x: 65.7, y: 30.8}
   actions:
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 2
-    type: cut
-    to_x: 70.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 62.5, to_y: 27.8}
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 69.8, to_y: 24.6}
+  - {actor_role: 2, type: cut, to_x: 63.1, to_y: 16.4}
+  - {actor_role: 5, type: cut, to_x: 87.7, to_y: 21.5, via: [[73.7, 18.9]]}
+  - {actor_role: 1, type: dribble_to, to_x: 84.4, to_y: 31.0, via: [[63.9, 33.0], [69.8, 35.1], [78.0, 34.8]]}
+  ball: 1

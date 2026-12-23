@@ -4,86 +4,53 @@ family: SLOB
 team: OKC
 season: 2018-19
 source_page: 690
-description: 2 passes to 5 who enters the ball to 1; 2 dives, 5 sets ballscreen out
-  of the post for 1.
+description: 2 inbounds to 5, who enters to 1 on the left block. 2 dives through to the right, and 5 sets a ball
+  screen out of the post for 1.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Pops to receive from 5 then attacks off 5's ballscreen
+    description: Posts, then drives off 5's ball screen
   2:
     primary_action: Cut
-    description: Inbounder; passes to 5 then dives to the basket
+    description: Inbounds, then dives through toward the right
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
-    primary_action: Spotup
-    description: Strong-side corner spacer
+    primary_action: Cut
+    description: Holds at the right elbow
   5:
     primary_action: PRRollMan
-    description: Receives inbound in the post, hands to 1, then sets ballscreen out
-      of the post
+    description: Feeds 1, then ball screens in the post
 shooters:
 - 1
-- 2
 - 5
 frames:
 - frame: 1
-  description: 2 inbounds to 5 in the post, 5 enters ball to 1 popping out
+  description: 2 passes to 5 who enters the ball to 1.
   players:
-  - role: 1
-    x: 86.0
-    y: 28.0
-  - role: 2
-    x: 94.0
-    y: 15.0
-  - role: 3
-    x: 92.0
-    y: 47.0
-  - role: 4
-    x: 86.0
-    y: 40.0
-  - role: 5
-    x: 88.0
-    y: 22.0
+  - {role: 1, x: 86.7, y: 14.8}
+  - {role: 2, x: 72.1, y: -3.4}
+  - {role: 3, x: 90.2, y: 47.3}
+  - {role: 4, x: 71.9, y: 33.9}
+  - {role: 5, x: 72.0, y: 17.3}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 80.0
-    to_y: 25.0
+  - {actor_role: 5, type: cut, to_x: 67.1, to_y: 13.9}
+  - {actor_role: 1, type: cut, to_x: 83.5, to_y: 9.5}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 67.0, to_y: 11.7}
+  - {actor_role: 5, type: pass_to_role, target_role: 1, to_x: 81.2, to_y: 9.3}
+  ball: 2
 - frame: 2
-  description: 2 dives to the rim, 5 sets ballscreen out of the post for 1
+  description: 2 dives, 5 sets ballscreen out of the post for 1.
   players:
-  - role: 1
-    x: 78.0
-    y: 22.0
-  - role: 2
-    x: 82.0
-    y: 15.0
-  - role: 3
-    x: 92.0
-    y: 47.0
-  - role: 4
-    x: 86.0
-    y: 40.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 83.7, y: 8.6}
+  - {role: 2, x: 75.1, y: 2.5}
+  - {role: 3, x: 90.2, y: 47.3}
+  - {role: 4, x: 71.9, y: 33.9}
+  - {role: 5, x: 70.3, y: 15.1}
   actions:
-  - actor_role: 2
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 82.0
-    to_y: 32.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 80.5, to_y: 13.8, via: [[75.5, 16.8]]}
+  - {actor_role: 2, type: cut, to_x: 90.6, to_y: 34.7, via: [[75.5, 12.8], [78.5, 22.5], [82.6, 28.8]]}
+  - {actor_role: 5, type: cut, to_x: 87.6, to_y: 19.4}
+  - {actor_role: 1, type: dribble_to, to_x: 81.2, to_y: 23.1, via: [[77.1, 13.5], [77.0, 16.6]]}
+  ball: 1

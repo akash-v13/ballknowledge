@@ -4,87 +4,58 @@ family: HC
 team: TOR
 season: 2018-19
 source_page: 841
-description: 'Weak side action: 5 down-screens for 3 cutting to weak-side wing while
-  2 lifts; 1 passes to 4 who reverses to 5 popping out, then enters to post.'
+description: 2 cross-screens for 3, who posts after a ball reversal. After 1 feeds 3, 1 and 5 screen for 2, who
+  comes up to the left slot for 3's kick-out.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiator at top of key, makes entry pass
+    primary_action: Cut
+    description: Feeds 3, then screens for 2
   2:
-    primary_action: Spotup
-    description: Lifts from weak-side corner/wing area
-  3:
     primary_action: OffScreen
-    description: Cuts off 5's down screen to the weak-side wing
+    description: Cross-screens for 3, then comes off screens for the kick-out
+  3:
+    primary_action: Postup
+    description: Posts on left block and passes out to 2
   4:
     primary_action: Spotup
-    description: Strong-side wing relay/spacer
+    description: Relays the ball from the right wing
   5:
-    primary_action: Postup
-    description: Sets down screen for 3, then pops to receive and posts up
+    primary_action: Cut
+    description: Reverses the ball, then screens for 2
 shooters:
-- 3
 - 2
-- 5
+- 3
 frames:
 - frame: 1
-  description: 5 sets down screen for 3 cutting to weak-side wing; 2 lifts; 1 passes
-    to 4 who swings to 5 popping out
+  description: 2 screens for 3 at the rim; 3 cuts to the left block; 1 passes to 4 at the right wing; 1 cuts to
+    the left wing; 4 passes to 5 at the top; 5 passes to 1 at the left wing
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 48.0
-  - role: 3
-    x: 90.0
-    y: 30.0
-  - role: 4
-    x: 75.0
-    y: 8.0
-  - role: 5
-    x: 85.0
-    y: 22.0
+  - {role: 1, x: 60.1, y: 41.9}
+  - {role: 2, x: 69.8, y: 5.2}
+  - {role: 3, x: 86.8, y: 37.5}
+  - {role: 4, x: 74.5, y: 47.6}
+  - {role: 5, x: 59.4, y: 25.9}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 45.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 80.0
-    to_y: 42.0
+  - {actor_role: 2, type: screen_for, target_role: 3, to_x: 85.2, to_y: 27.4, via: [[75.0, 8.8], [80.5, 14.0]]}
+  - {actor_role: 3, type: cut, to_x: 84.3, to_y: 14.3, via: [[87.7, 25.3]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 72.5, to_y: 47.8}
+  - {actor_role: 1, type: cut, to_x: 65.5, to_y: 6.4, via: [[68.6, 34.8], [71.7, 25.3], [70.9, 17.1]]}
+  - {actor_role: 4, type: pass_to_role, target_role: 5, to_x: 60.5, to_y: 28.5}
+  - {actor_role: 5, type: pass_to_role, target_role: 1, to_x: 64.5, to_y: 7.4}
+  ball: 1
 - frame: 2
-  description: 'Strong side punch: 5 receives and posts up, 3 spaces opposite, 2 in
-    corner, 4 wide'
+  description: 5 screens for 2 at the right elbow; 2 cuts to the left slot; 1 passes to 3 at the left block; 1 screens
+    for 2 at the free-throw line; 3 passes to 2 at the left slot
   players:
-  - role: 1
-    x: 80.0
-    y: 15.0
-  - role: 2
-    x: 75.0
-    y: 42.0
-  - role: 3
-    x: 80.0
-    y: 40.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 85.0
-    y: 33.0
+  - {role: 1, x: 66.4, y: 7.7}
+  - {role: 2, x: 85.1, y: 27.4}
+  - {role: 3, x: 84.9, y: 15.9}
+  - {role: 4, x: 74.5, y: 47.6}
+  - {role: 5, x: 62.0, y: 25.4}
   actions:
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 33.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 70.7, to_y: 29.9}
+  - {actor_role: 2, type: cut, to_x: 63.2, to_y: 14.8, via: [[76.2, 32.2], [71.5, 32.4], [67.4, 30.6], [63.6, 23.8]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 84.1, to_y: 14.6, via: [[76.5, 8.1]]}
+  - {actor_role: 1, type: screen_for, target_role: 2, to_x: 70.7, to_y: 23.2, via: [[67.3, 19.0]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 2, to_x: 63.2, to_y: 14.9}
+  ball: 1

@@ -4,52 +4,36 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 8
-description: These entries begin with the ball handler dribbling towards the player
-  in the strong side corner. 5 clears to the weak side dunker spot.
+description: 'Entry: 1 dribbles toward the left corner player while 5 clears across to the weak-side dunker spot.'
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Dribbles toward strong-side corner player to initiate entry
+    primary_action: Spotup
+    description: Dribbles at the left corner to start offense
   2:
     primary_action: Spotup
-    description: Strong-side corner entry target
+    description: Spaces in the right slot
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Waits in left corner as 1 approaches
   4:
     primary_action: Spotup
-    description: Slot spacer
+    description: Spaces in the right corner
   5:
-    primary_action: PRRollMan
-    description: Clears to weak-side dunker spot
+    primary_action: Cut
+    description: Clears to the weak-side dunker spot
 shooters:
 - 1
-- 2
 frames:
 - frame: 1
-  description: 1 dribbles at 2 in corner; 5 clears to weak-side dunker
+  description: These entries begin with the ball handler dribbling towards the player in the strong side corner.
+    5 clears to the weak side dunker spot.
   players:
-  - role: 1
-    x: 80.0
-    y: 20.0
-  - role: 2
-    x: 80.0
-    y: 40.0
-  - role: 3
-    x: 80.0
-    y: 3.0
-  - role: 4
-    x: 75.0
-    y: 47.0
-  - role: 5
-    x: 88.0
-    y: 25.0
+  - {role: 1, x: 56.0, y: 11.6}
+  - {role: 2, x: 62.8, y: 35.1}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 89.9, y: 13.6}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 35.0
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 40.0
+  - {actor_role: 5, type: cut, to_x: 89.7, to_y: 34.6}
+  - {actor_role: 1, type: dribble_to, to_x: 76.4, to_y: 8.2}
+  ball: 1

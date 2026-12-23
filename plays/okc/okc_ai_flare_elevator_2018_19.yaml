@@ -4,125 +4,68 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 601
-description: 3 Iverson cuts off 4 & 5 looking to sit in the post; 1 passes to 5. 4
-  sets flare for 1, 5 passes over the top. 3 comes through elevator doors for a shot;
-  1 passes to 3.
+description: 3 Iverson cuts to the post, 5 catches, and 4's flare frees 1 for 5's pass. 3 then comes up through
+  elevator doors by 4 and 5 for 1's pass.
 roles:
   1:
-    primary_action: Spotup
-    description: Ball-handler at top; passes to 5, receives flare from 4, then passes
-      to 3 off elevator
+    primary_action: OffScreen
+    description: Uses 4's flare, then passes to 3
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer; receives flare pass from 1 over the top
+    description: Clears to the right corner
   3:
     primary_action: OffScreen
-    description: Iverson cuts across elbows off 4 & 5, then comes back through elevator
-      doors for a shot
+    description: Comes through the elevator doors up top
   4:
-    primary_action: PRRollMan
-    description: Sets Iverson screen at elbow; sets flare for 1; becomes elevator
-      door
+    primary_action: Cut
+    description: Flares for 1, then closes elevator
   5:
-    primary_action: PRRollMan
-    description: Sets Iverson screen at elbow; receives entry pass; becomes elevator
-      door
+    primary_action: Cut
+    description: Passes to 1, then closes elevator
 shooters:
 - 3
 - 1
-- 2
 frames:
 - frame: 1
-  description: 3 Iverson cuts off 4 & 5 across the elbows looking to post; 1 passes
-    to 5
+  description: 3 Iverson cuts off 4 & 5 looking to sit in the post. 1 passes to 5.
   players:
-  - role: 1
-    x: 76.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 15.0
-  - role: 4
-    x: 81.0
-    y: 22.0
-  - role: 5
-    x: 81.0
-    y: 28.0
+  - {role: 1, x: 59.5, y: 25.7}
+  - {role: 2, x: 89.2, y: 14.4}
+  - {role: 3, x: 78.2, y: 47.2}
+  - {role: 4, x: 71.8, y: 18.5}
+  - {role: 5, x: 72.4, y: 32.1}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 86.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 73.2, to_y: 35.3}
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 71.1, to_y: 27.2}
+  - {actor_role: 3, type: cut, to_x: 86.2, to_y: 14.0, via: [[71.1, 34.3], [68.8, 22.8], [73.0, 16.8]]}
+  - {actor_role: 2, type: cut, to_x: 87.7, to_y: 47.8, via: [[92.6, 30.9], [91.6, 38.2]]}
+  - {actor_role: 5, type: cut, to_x: 66.5, to_y: 34.3}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 65.1, to_y: 33.3}
+  ball: 1
 - frame: 2
-  description: 4 sets flare for 1; 5 passes over the top to 1
+  description: 4 sets flare for 1, 5 passes over the top.
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 81.0
-    y: 28.0
-  - role: 4
-    x: 81.0
-    y: 22.0
-  - role: 5
-    x: 82.0
-    y: 30.0
+  - {role: 1, x: 60.6, y: 23.7}
+  - {role: 2, x: 88.5, y: 46.3}
+  - {role: 3, x: 86.0, y: 14.2}
+  - {role: 4, x: 70.9, y: 17.3}
+  - {role: 5, x: 71.2, y: 33.1}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 10.0
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 65.8, to_y: 18.4, via: [[67.7, 15.4]]}
+  - {actor_role: 1, type: cut, to_x: 74.9, to_y: 4.5, via: [[64.7, 23.8], [64.5, 17.9], [67.0, 12.1]]}
+  - {actor_role: 5, type: pass_to_role, target_role: 1, to_x: 75.8, to_y: 5.3, via: [[76.6, 20.0]]}
+  ball: 5
 - frame: 3
-  description: 3 comes through elevator doors (4 & 5) for a shot; 1 passes to 3
+  description: 3 comes through elevator doors for a shot. 1 passes to 3.
   players:
-  - role: 1
-    x: 75.0
-    y: 8.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 25.0
-  - role: 4
-    x: 83.0
-    y: 22.0
-  - role: 5
-    x: 83.0
-    y: 28.0
+  - {role: 1, x: 71.8, y: 3.9}
+  - {role: 2, x: 88.5, y: 46.3}
+  - {role: 3, x: 86.0, y: 14.2}
+  - {role: 4, x: 69.9, y: 17.5}
+  - {role: 5, x: 71.2, y: 33.1}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 73.8, to_y: 21.9, via: [[69.6, 21.6]]}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 73.7, to_y: 27.4, via: [[69.8, 27.3]]}
+  - {actor_role: 3, type: cut, to_x: 62.8, to_y: 24.2, via: [[83.2, 19.8], [78.0, 23.5], [72.3, 24.9]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 62.6, to_y: 23.0}
+  ball: 1

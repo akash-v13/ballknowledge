@@ -4,97 +4,54 @@ family: EOG
 team: OKC
 season: 2018-19
 source_page: 577
-description: 'End of game hammer set: 1 cuts up, 3 cuts back, 2 steps in. Then 5 sets
-  ballscreen, 1 rejects it driving baseline, 3 sets hammer screen for 4 in the weak-side
-  corner.'
+description: 1 catches the inbound, rejects 5's ball screen and drives left. 3 sets a hammer screen for 4, who goes
+  to the right corner for 1's pass.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler; rejects the ballscreen and drives baseline to look
-      for the hammer pass
+    description: Rejects the ball screen, drives and passes
   2:
     primary_action: Spotup
-    description: Steps in from the weak-side wing area
+    description: Inbounds, then fills the left corner
   3:
-    primary_action: PRRollMan
-    description: Cuts back from the elbow and sets the hammer (back) screen for 4
-  4:
     primary_action: Spotup
-    description: Receives the hammer screen from 3 and lifts to the strong-side corner/wing
-      for the hammer pass
+    description: Cuts back and screens for 4
+  4:
+    primary_action: OffScreen
+    description: Uses 3's hammer screen to right corner
   5:
     primary_action: PRRollMan
-    description: Steps up to set the ballscreen for 1
+    description: Steps up to screen for 1
 shooters:
 - 4
 - 1
-- 2
 frames:
 - frame: 1
-  description: 1 cuts up, 3 cuts back to the elbow, 2 steps in from the wing
+  description: 1 cuts up, 3 cuts back and 2 steps in.
   players:
-  - role: 1
-    x: 80.0
-    y: 28.0
-  - role: 2
-    x: 85.0
-    y: 48.0
-  - role: 3
-    x: 89.0
-    y: 25.0
-  - role: 4
-    x: 89.0
-    y: 18.0
-  - role: 5
-    x: 86.0
-    y: 28.0
+  - {role: 1, x: 79.3, y: 16.1}
+  - {role: 2, x: 71.2, y: -2.3}
+  - {role: 3, x: 73.3, y: 25.0}
+  - {role: 4, x: 73.5, y: 34.2}
+  - {role: 5, x: 69.8, y: 18.4}
   actions:
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 28.0
-  - actor_role: 3
-    type: cut
-    to_x: 89.0
-    to_y: 25.0
-  - actor_role: 2
-    type: cut
-    to_x: 82.0
-    to_y: 40.0
+  - {actor_role: 1, type: cut, to_x: 60.8, to_y: 17.0, via: [[70.1, 14.9]]}
+  - {actor_role: 3, type: cut, to_x: 85.1, to_y: 33.8, via: [[82.7, 26.2]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 60.6, to_y: 15.3}
+  - {actor_role: 2, type: cut, to_x: 89.5, to_y: 2.0, via: [[78.3, 4.2]]}
+  ball: 2
 - frame: 2
-  description: 5 steps up for ballscreen; 1 rejects it driving baseline; 3 sets hammer
-    screen for 4 who lifts to the corner
+  description: 5 steps up for ballscreen, 1 intentionally rejects it. 3 sets hammer screen for 4 (Ibaka).
   players:
-  - role: 1
-    x: 80.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 48.0
-  - role: 3
-    x: 85.0
-    y: 30.0
-  - role: 4
-    x: 89.0
-    y: 10.0
-  - role: 5
-    x: 82.0
-    y: 28.0
+  - {role: 1, x: 60.7, y: 9.5}
+  - {role: 2, x: 87.9, y: 2.6}
+  - {role: 3, x: 85.0, y: 32.0}
+  - {role: 4, x: 72.2, y: 33.9}
+  - {role: 5, x: 72.6, y: 17.9}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 90.0
-    to_y: 35.0
-  - actor_role: 3
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 90.0
-    to_y: 5.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 65.1, to_y: 17.2, via: [[68.3, 20.2]]}
+  - {actor_role: 3, type: screen_for, target_role: 4, to_x: 79.9, to_y: 39.3, via: [[84.6, 40.3]]}
+  - {actor_role: 4, type: cut, to_x: 90.2, to_y: 45.9, via: [[79.7, 42.6]]}
+  - {actor_role: 1, type: dribble_to, to_x: 83.7, to_y: 15.2, via: [[62.0, 16.0], [71.0, 11.4], [77.0, 12.1]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 90.6, to_y: 44.7}
+  ball: 1

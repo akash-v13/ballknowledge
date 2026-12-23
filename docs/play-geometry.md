@@ -10,36 +10,54 @@ It then works out who does what. A line belongs to the player it starts beside, 
 
 **Ask Claude to look at the page** (`ingestion/extract_plays.py`). This is needed for things that aren't drawn, such as who the main shooter is or a one-line description. It is also the only option for a playbook that exists only as photos or scans.
 
-## How accurate is each one?
+## How the library is built
 
-Measured on 2026-12-22 with `python -m ingestion.audit_plays`, using the direct PDF reading as the answer key.
+`ingestion/build_library.py` joins the two (built 2026-12-22, 1,039 plays from 29 teams; the Grizzlies' section of the book is empty):
 
-| | Typical position error | Mirrored left-right | Actions found |
-|---|---|---|---|
-| Play files in `plays/` now (Opus 4.7, original prompt) | 13.1 ft | 23% of plays | 52% |
+1. **Code reads the page.** Titles, positions, arrows, who holds the ball, and who does what. It also uses the next diagram and the caption to settle arrows that one diagram leaves open. If 4 has the ball in frame 2, 4 caught the pass at the end of frame 1.
+2. **Claude adds the meaning.** One or two sentences, a role for each player (such as `Handoff`: "Takes 5's handoff and drives"), and who the play is for. Claude sees the picture and the arrows as text, but cannot change a coordinate. The brief is `ingestion/play_meaning_guide.md`.
+3. **Claude reports doubts.** When the picture and the text disagree about who an arrow belongs to, the reader says so instead of quietly working around it. We checked every report against the page. The confirmed ones are in `ingestion/play_corrections.yaml`, with a reason for each.
 
-Then a blind test on 12 random pages (19 diagrams, 76 actions). Fresh Opus 5.6 agents saw only the page images.
+Nobody edits the files in `plays/` by hand. A fix goes in the parser if it is a rule, or in the corrections file if it is one drawing. Then rebuild, and every other play stays the same:
 
-| Same 12 pages | Typical position error | Mirrored | Actions found |
-|---|---|---|---|
-| Opus 4.7, original prompt (the files in `plays/`) | 14.1 ft | 8 of 19 | 33 of 76 |
-| Opus 5.6, original prompt | 0.1 ft | 0 of 19 | 73 of 76 |
-| Opus 5.6, corrected prompt | 0.1 ft | 0 of 19 | 74 of 76 |
+```bash
+uv run python -m ingestion.build_library build      # keeps the meaning, refreshes the geometry
+uv run python -m ingestion.load_plays --strict
+```
 
-Because those results looked too good, we ran a control with eight invented diagrams at random positions, tilted, blurred and heavily compressed. Opus 5.6 placed players within 0.3 ft (typical) and got 24 of 24 actions right.
+Step 2 ran inside Claude Code, on the owner's subscription, so it cost no API money. To do it again for a new book, `build_library export --out DIR` writes the pages in batches of 20 plays, readers write one JSON file per batch, and `build --answers DIR` checks and joins them. It writes nothing if any play fails a check.
 
-**What this means.** The model upgrade explains almost all of the gain, and the prompt fix adds little on top. Every remaining disagreement is about which teammate a screen is meant for, and there the answer key is sometimes the one that is wrong.
+## How accurate is it?
 
-**Limits of the test.** It is small. It ran through Claude Code agents, not through `extract_plays.py` and the API, so check a few pages with the audit before a full run.
+**Independent test (2026-12-22).** A Claude Opus 5.6 agent read 16 random pages (35 diagrams) that played no part in tuning the rules. It saw only the pictures.
 
-**How good is the answer key?** Positions, arrow types and who owns each arrow matched on every page we compared by eye. Screen targets are the weak spot, because the page never says who a screen is for. Where a caption does say it ("4 sets a flare screen for 2"), the parser agrees 101 times out of 110. Treat about one screen target in twelve as uncertain.
+| | Agreed with the library |
+|---|---|
+| Player positions within 3 ft | 175 of 175 |
+| Actions (who, what, to whom, where) | 150 of 153 |
 
-## Why the old files are wrong
+All three differences were about who a screen is for, and the reader had marked each one as unsure. One was our mistake and is now fixed. The page leaves the other two open.
+
+**Other checks**
+
+- The ball ends each diagram with the player who holds it in the next one 96% of the time. Most of the rest are passes the book draws as an option.
+- Players finish a median of 1.4 ft from where the next diagram starts them.
+- Readers reported 86 doubts and 84 were right. Searching for the same patterns elsewhere found 15 more that they had missed, so **some wrong screen targets surely remain**. Expect about one action in fifty to be wrong, and nearly all of those to be screen targets.
+
+**What is softer.** Roles are a judgement. Two readers given the same 40 plays chose the same role 94% of the time and the same first shooter 38 times out of 40. They mostly differ on close calls, such as `Cut` or `Spotup` for a screener who then stands still.
+
+**A warning about `audit_plays`.** It compares the files with the same parser that wrote them, so a high score is no longer proof. It still catches damage: hand edits, or a parser change that forgot a rebuild. It shows about 91% of plays fully matching, because it does not know about the corrections or the evidence from neighbouring diagrams.
+
+## What the old files were like
+
+The first library was read by Opus 4.7 from page images. Its typical position error was 13.1 ft, 23% of plays were mirrored, and 52% of the drawn actions were found. Four causes, worth remembering if a model ever has to read a scanned book:
 
 1. The prompt put the "top of the key" at x=78, inside the lane, so players were pulled about 5 ft toward the basket.
 2. It let the model choose left or right, so about a quarter of plays came out mirrored.
 3. Its main worked example described the wrong play. "BOB - 3 Weak" frees player 3 in the weak-side corner. The example said the pass goes to 2.
 4. It told the model to swap screener and cutter when its reading disagreed with a theory about play names. That turned correct readings into wrong ones.
+
+Most of the gain comes from the newer model. On 12 random pages (19 diagrams), Opus 4.7 with the original prompt found 33 of 76 actions with a typical error of 14.1 ft. Opus 5.6 found 73 of 76 with the same prompt, and 74 with the corrected one, with a typical error of 0.1 ft. It scored as well on eight invented diagrams, tilted and blurred, so it was reading and not remembering.
 
 ## Try it
 

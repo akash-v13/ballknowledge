@@ -1,0 +1,38 @@
+id: cle_1_2018_19
+name: '1'
+family: HC
+team: CLE
+season: 2018-19
+source_page: 120
+description: 1 passes to 3 at the top while 2 moves in from the left corner to the left block.
+roles:
+  1:
+    primary_action: Spotup
+    description: Passes to 3 at the top
+  2:
+    primary_action: Cut
+    description: Moves from the left corner to the block
+  3:
+    primary_action: Spotup
+    description: Receives the pass at the top
+  4:
+    primary_action: Spotup
+    description: Spaces on the right wing
+  5:
+    primary_action: Spotup
+    description: Spaces in the right corner
+shooters:
+- 2
+frames:
+- frame: 1
+  description: 2 cuts to the left block; 1 passes to 3 at the top
+  players:
+  - {role: 1, x: 63.0, y: 7.8}
+  - {role: 2, x: 89.2, y: 1.5}
+  - {role: 3, x: 62.2, y: 26.0}
+  - {role: 4, x: 74.9, y: 47.8}
+  - {role: 5, x: 89.6, y: 48.7}
+  actions:
+  - {actor_role: 2, type: cut, to_x: 86.1, to_y: 17.2}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 62.0, to_y: 24.4}
+  ball: 1

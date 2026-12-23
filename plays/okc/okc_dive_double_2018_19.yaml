@@ -4,64 +4,39 @@ family: BOB
 team: OKC
 season: 2018-19
 source_page: 566
-description: 3 dives to the rim off 1, then 1 comes off double screen from 4 and 5.
+description: 3 dives from the top to the rim, then 1 comes off a double screen from 4 and 5 to the left corner for
+  the inbound.
 roles:
   1:
-    primary_action: PRRollMan
-    description: Sets inner screen on the double screen for 1
+    primary_action: OffScreen
+    description: Uses the double screen to the left corner
   2:
     primary_action: Spotup
-    description: Inbounder on the baseline
+    description: Inbounds from under the basket
   3:
     primary_action: Cut
-    description: Dives to the rim off 1's screen
+    description: Dives from the top to the rim
   4:
-    primary_action: PRRollMan
-    description: Sets part of double screen for 1
+    primary_action: Cut
+    description: Sets the first screen for 1
   5:
-    primary_action: PRRollMan
-    description: Sets outer part of double screen for 1
+    primary_action: Spotup
+    description: Sets the second screen for 1
 shooters:
 - 1
 - 3
 frames:
 - frame: 1
-  description: 3 dives to rim off 1; then 1 comes off double screen from 4 and 5 to
-    the wing
+  description: 3 dives to the rim off 1, then 1 comes off double screen.
   players:
-  - role: 1
-    x: 86.0
-    y: 28.0
-  - role: 2
-    x: 94.0
-    y: 22.0
-  - role: 3
-    x: 84.0
-    y: 33.0
-  - role: 4
-    x: 86.0
-    y: 22.0
-  - role: 5
-    x: 84.0
-    y: 18.0
+  - {role: 1, x: 72.5, y: 25.2}
+  - {role: 2, x: 96.5, y: 15.7}
+  - {role: 3, x: 64.8, y: 25.5}
+  - {role: 4, x: 72.7, y: 15.9}
+  - {role: 5, x: 77.0, y: 12.2}
   actions:
-  - actor_role: 1
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 10.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 72.2, to_y: 19.0}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 73.3, to_y: 12.9, via: [[74.9, 10.6]]}
+  - {actor_role: 3, type: cut, to_x: 87.7, to_y: 23.3, via: [[76.8, 19.6], [81.6, 20.0]]}
+  - {actor_role: 1, type: cut, to_x: 84.7, to_y: 4.0, via: [[70.5, 18.7], [72.7, 11.7], [76.6, 7.5]]}
+  ball: 2

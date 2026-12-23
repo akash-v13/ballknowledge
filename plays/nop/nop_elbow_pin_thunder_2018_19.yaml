@@ -4,77 +4,49 @@ family: HC
 team: NOP
 season: 2018-19
 source_page: 523
-description: 'Elbow set: 1 passes to 2 at the elbow, then cuts off a pin screen from
-  5 to the basket; 2 hits 1 cutting.'
+description: 1 enters to 2 at the left elbow, cuts to the left short corner and pins down for 5, who comes to the
+  left block for 2's pass.
 roles:
   1:
-    primary_action: Cut
-    description: Passes to 2 at the elbow, then cuts off 5's pin screen to the rim
+    primary_action: Spotup
+    description: Passes to 2, cuts left and screens for 5
   2:
-    primary_action: Handoff
-    description: Catches at the elbow and delivers the pass to 1 cutting off the screen
+    primary_action: Cut
+    description: Catches at the elbow and feeds 5
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces on the right wing
   5:
-    primary_action: PRRollMan
-    description: Sets a pin/back screen for 1 cutting to the rim
+    primary_action: Postup
+    description: Uses 1's screen to the block and catches
 shooters:
-- 1
-- 2
-- 3
+- 5
 frames:
 - frame: 1
-  description: 1 passes to 2 at the elbow and cuts off 5's pin screen to the basket
+  description: 1 passes to 2 at the left elbow; 1 cuts to the left short corner
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 22.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 80.0
-    y: 40.0
-  - role: 5
-    x: 92.0
-    y: 5.0
+  - {role: 1, x: 55.1, y: 25.6}
+  - {role: 2, x: 73.0, y: 15.6}
+  - {role: 3, x: 88.5, y: 48.8}
+  - {role: 4, x: 69.3, y: 44.4}
+  - {role: 5, x: 89.7, y: 1.6}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 90.0
-    to_y: 10.0
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 71.6, to_y: 16.4}
+  - {actor_role: 1, type: cut, to_x: 85.7, to_y: 8.2, via: [[68.8, 13.4]]}
+  ball: 1
 - frame: 2
-  description: 2 passes to 1 cutting to the rim off 5's screen
+  description: 1 screens for 5 at the left corner; 5 cuts to the left block; 2 passes to 5 at the left block
   players:
-  - role: 1
-    x: 88.0
-    y: 18.0
-  - role: 2
-    x: 78.0
-    y: 22.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 80.0
-    y: 40.0
-  - role: 5
-    x: 92.0
-    y: 5.0
+  - {role: 1, x: 81.3, y: 9.2}
+  - {role: 2, x: 71.0, y: 16.4}
+  - {role: 3, x: 88.5, y: 48.8}
+  - {role: 4, x: 69.3, y: 44.4}
+  - {role: 5, x: 89.7, y: 1.6}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 1, type: screen_for, target_role: 5, to_x: 86.7, to_y: 6.4}
+  - {actor_role: 5, type: cut, to_x: 87.4, to_y: 17.5, via: [[86.6, 3.0], [85.4, 5.8]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 86.4, to_y: 17.4}
+  ball: 2

@@ -4,60 +4,38 @@ family: HC
 team: MIL
 season: 2018-19
 source_page: 503
-description: 1 dribbles up; 5 sets a pin-down/flare screen for 2 who curls to the
-  elbow for a pass from 1.
+description: 1 dribbles up the left wing while 2 comes off 5's screen to the top and catches 1's pass for a jumper.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler; dribbles up the wing and delivers pass to 2
+    primary_action: Spotup
+    description: Dribbles left and passes to 2
   2:
     primary_action: OffScreen
-    description: Cuts off 5's screen up to the elbow and receives pass
+    description: Comes off 5's screen to the top
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the left corner
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces the right corner
   5:
-    primary_action: PRRollMan
-    description: Sets screen for 2 at the elbow
+    primary_action: Spotup
+    description: Screens for 2 at the slot
 shooters:
 - 2
-- 1
-- 4
 frames:
 - frame: 1
-  description: 1 dribbles up the left wing; 5 sets a screen for 2 who cuts to the
-    elbow; 1 passes to 2
+  description: 5 screens for 2 at the right slot; 2 cuts to the top; 1 dribbles to the left wing; 1 passes to 2
+    at the top
   players:
-  - role: 1
-    x: 85.0
-    y: 8.0
-  - role: 2
-    x: 75.0
-    y: 38.0
-  - role: 3
-    x: 75.0
-    y: 2.0
-  - role: 4
-    x: 75.0
-    y: 48.0
-  - role: 5
-    x: 80.0
-    y: 28.0
+  - {role: 1, x: 52.3, y: 6.4}
+  - {role: 2, x: 69.0, y: 45.2}
+  - {role: 3, x: 88.7, y: 2.0}
+  - {role: 4, x: 89.7, y: 48.4}
+  - {role: 5, x: 54.7, y: 26.2}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 10.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 76.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 63.9, to_y: 33.6, via: [[61.7, 27.2]]}
+  - {actor_role: 2, type: cut, to_x: 63.2, to_y: 23.4, via: [[61.9, 34.9], [61.4, 30.1]]}
+  - {actor_role: 1, type: dribble_to, to_x: 71.9, to_y: 8.1}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 63.7, to_y: 23.1}
+  ball: 1

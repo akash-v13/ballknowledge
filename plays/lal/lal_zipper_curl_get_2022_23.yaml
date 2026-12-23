@@ -4,119 +4,68 @@ family: SLOB
 team: LAL
 season: 2022-23
 source_page: 62
-description: 1 zipper cuts off 4 for inbound; 3 curls off 5's pindown and screener
-  pops to wing; cutter fakes a back screen for 1, then sprints around the ball handler
-  to receive a handoff and shoot.
+description: 1 zippers for the inbound pass, then 3 curls 5's pindown as 5 pops and receives. 3 fakes a back screen
+  for 1 and sprints into 5's handoff to shoot.
 roles:
   1:
-    primary_action: Handoff
-    description: Receives inbound at top of key, then gives handoff to 3 sprinting
-      around
+    primary_action: OffScreen
+    description: Zippers to the top, passes to 5
   2:
     primary_action: Spotup
-    description: Inbounder; fills opposite wing/corner
+    description: Inbounds, moves to the left wing
   3:
-    primary_action: OffScreen
-    description: Curls off 5's pindown, then fakes back screen and sprints into handoff
-      with 1
+    primary_action: Handoff
+    description: Curls, fakes screen, takes 5's handoff
   4:
     primary_action: Spotup
-    description: Sets initial zipper screen for 1; fills opposite wing/corner
+    description: Screens for 1, fills the left corner
   5:
-    primary_action: Spotup
-    description: Sets pindown for 3, then pops to the wing to receive ball
+    primary_action: PRRollMan
+    description: Pins down, pops and hands off
 shooters:
 - 3
-- 5
-- 1
 frames:
 - frame: 1
-  description: 1 zipper cuts off 4 for the inbound pass at the top of the key
+  description: 1 zipper cuts off of 4 for the inbound pass at the top of the key.
   players:
-  - role: 1
-    x: 80.0
-    y: 22.0
-  - role: 2
-    x: 94.0
-    y: 40.0
-  - role: 3
-    x: 78.0
-    y: 5.0
-  - role: 4
-    x: 85.0
-    y: 22.0
-  - role: 5
-    x: 86.0
-    y: 15.0
+  - {role: 1, x: 87.8, y: 15.2}
+  - {role: 2, x: 71.5, y: -2.6}
+  - {role: 3, x: 87.8, y: 48.5}
+  - {role: 4, x: 76.9, y: 15.8}
+  - {role: 5, x: 71.7, y: 35.4}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 25.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 85.0, to_y: 17.1}
+  - {actor_role: 1, type: cut, to_x: 64.6, to_y: 22.5, via: [[75.1, 15.4]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 63.8, to_y: 21.7}
+  ball: 2
 - frame: 2
-  description: 3 curls off pindown from 5; screener 5 pops to wing to receive the
-    ball; 4 and 2 fill opposite wing and corner
+  description: 3 curls off a pindown screen from 5, and catches on the curl. The screener pops to the wing to receive
+    the ball. 4 and 2 fill the opposite wing and corner.
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 78.0
-    y: 15.0
-  - role: 4
-    x: 75.0
-    y: 40.0
-  - role: 5
-    x: 78.0
-    y: 18.0
+  - {role: 1, x: 63.0, y: 24.2}
+  - {role: 2, x: 71.5, y: -2.6}
+  - {role: 3, x: 87.8, y: 48.5}
+  - {role: 4, x: 85.0, y: 17.1}
+  - {role: 5, x: 71.7, y: 35.4}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 82.0
-    to_y: 22.0
-  - actor_role: 5
-    type: cut
-    to_x: 75.0
-    to_y: 12.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 82.2, to_y: 41.1}
+  - {actor_role: 3, type: cut, to_x: 83.1, to_y: 29.0, via: [[85.7, 41.8], [81.8, 42.6], [79.4, 40.9]]}
+  - {actor_role: 4, type: cut, to_x: 87.4, to_y: 2.9}
+  - {actor_role: 2, type: cut, to_x: 71.9, to_y: 6.1}
+  - {actor_role: 5, type: cut, to_x: 71.8, to_y: 44.1}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 71.2, to_y: 43.7}
+  ball: 1
 - frame: 3
-  description: 3 fakes back screen for 1, then sprints around ball handler for handoff
-    and shot
+  description: The cutter fakes a back screen for the player at the top of the key, then sprints around the ball
+    handler to receive the ball and look to shoot.
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 18.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 10.0
+  - {role: 1, x: 63.0, y: 24.2}
+  - {role: 2, x: 71.9, y: 4.3}
+  - {role: 3, x: 82.2, y: 30.5}
+  - {role: 4, x: 87.0, y: 4.6}
+  - {role: 5, x: 73.2, y: 41.0}
   actions:
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 12.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 3
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 70.0, to_y: 27.7}
+  - {actor_role: 3, type: cut, to_x: 72.8, to_y: 46.9, via: [[67.2, 37.1], [68.4, 41.3]]}
+  - {actor_role: 5, type: handoff_to, target_role: 3, to_x: 70.0, to_y: 41.9}
+  ball: 5

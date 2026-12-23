@@ -299,21 +299,30 @@ def _assign_roles(d: Diagram) -> None:
     trail: dict[int, list[Point]] = {role: [p] for role, p in d.players.items()}
     # Defenders get negative ids so their arrows are claimed here and dropped below.
     trail |= {-1 - i: [p] for i, p in enumerate(d.defenders)}
+    # A defender only ever runs, so a pass drawn beside "x4" is not x4's. A defender's
+    # second arrow is less likely to be theirs when an attacker stands just as close.
     todo = [m for m in d.marks if m.kind != "handoff"]
+    moved: set[int] = set()
 
     while todo:
         best = None
         for m in todo:
             for role, spots in trail.items():
+                if role < 0 and m.kind != "cut":
+                    continue
                 for k, spot in enumerate(spots):
                     gap = dist(m.start, spot)
                     # Prefer a tight chain onto an earlier arrow over a loose
                     # match to somebody else's number.
                     score = gap if k == 0 else gap + (0 if gap <= CHAIN_FT else 3.0)
+                    if k == 0 and role in moved:
+                        score += 1.0
                     if best is None or score < best[0]:
                         best = (score, gap, m, role)
         _, gap, m, role = best
         m.actor, m.actor_gap_ft = role, round(gap, 2)
+        if role < 0:
+            moved.add(role)
         if m.kind in ("cut", "dribble", "screen"):
             trail[role].append(m.end)
         todo.remove(m)
@@ -333,8 +342,15 @@ def _assign_roles(d: Diagram) -> None:
             m.target_gap_ft = round(gap, 2)
         elif m.kind == "handoff":
             centre = ((m.start[0] + m.end[0]) / 2, (m.start[1] + m.end[1]) / 2)
-            giver, g1 = nearest(centre, None, trail.get)
-            taker, g2 = nearest(centre, giver, trail.get)
+            # The taker is often drawn running straight past the spot, so measure to
+            # the whole path. Standing or stopping there is slightly stronger evidence.
+            reach = {
+                r: min([dist(centre, s) for s in trail[r]]
+                       + [distance_to_path(centre, o.points) + 1.0 for o in d.marks if o.actor == r and o.kind in ("cut", "dribble")])
+                for r in d.players
+            }
+            giver, taker = sorted(reach, key=reach.get)[:2]
+            g1, g2 = reach[giver], reach[taker]
             if _had_ball_first(d, taker, centre) > _had_ball_first(d, giver, centre):
                 giver, taker, g1, g2 = taker, giver, g2, g1
             m.actor, m.target = giver, taker
@@ -346,12 +362,12 @@ def _screened_player(d: Diagram, screen: Mark) -> tuple[Optional[int], float]:
 
     Distance alone picks the wrong player when bodies are close together, so it
     is nudged by what screens are for. They free somebody who is moving, most
-    often the dribbler. A player standing still, or popping out of their own
-    screen, is a less likely target.
+    often the dribbler. A player standing still, setting a screen of their own, or
+    popping out of one, is a less likely target.
 
     The nudges (in feet) were fitted against captions that name both players,
-    such as "4 sets a flare screen for 2". They agree on 101 of 110, so treat
-    roughly one screen target in twelve as uncertain.
+    such as "4 sets a flare screen for 2". They agree on 103 of 110, so treat
+    roughly one screen target in fifteen as uncertain.
     """
     options = []
     for role, spot in d.players.items():
@@ -359,12 +375,13 @@ def _screened_player(d: Diagram, screen: Mark) -> tuple[Optional[int], float]:
             continue
         own_bars = [o.end for o in d.marks if o.actor == role and o.kind == "screen"]
         gap = dist(screen.end, spot)
-        cost = gap + 1.0                                     # standing still
+        # Standing still, or part of the same stagger.
+        cost = gap + (3.0 if own_bars else 1.0)
         for o in d.marks:
             if o.actor == role and o.kind in ("cut", "dribble", "screen"):
                 near = distance_to_path(screen.end, o.points)
                 popping = any(dist(o.start, bar) <= CHAIN_FT for bar in own_bars)
-                adjusted = near - (1.0 if o.kind == "dribble" else 0) + (2.0 if popping else 0)
+                adjusted = near + {"dribble": -1.0, "screen": 3.0}.get(o.kind, 0.0) + (2.0 if popping else 0)
                 if adjusted < cost:
                     gap, cost = near, adjusted
         options.append((cost, gap, role))
@@ -428,8 +445,17 @@ def parse_page(page) -> list[Diagram]:
         # centred lines above (play title, then family or set name) and the
         # caption below, running down to the next row's titles.
         cx0, cx1, cell_top = _cell(shapes, (x0, y0, x1, y1))
-        rows = _row_heights([c for c in chars if cx0 <= c[1] <= cx1 and cell_top - 4 < c[2] < cell_top + 30])
-        lines = [_clean(text.get_text_bounded(cx0, y - 3, cx1, y + 3)) for y in rows]
+        numbers = _player_numbers(chars, (x0, y0, x1, y1), frames)
+        above = [c for c in chars if cx0 <= c[1] <= cx1 and cell_top - 4 < c[2] < cell_top + 30]
+        rows = _row_heights([c for c in above if c not in numbers])
+        lines = []
+        for y in rows:
+            line = text.get_text_bounded(cx0, y - 3, cx1, y + 3)
+            # An inbounder is sometimes printed on top of the title.
+            for ch, cx, cy, h in numbers:
+                if cx0 <= cx <= cx1 and abs(cy - y) < 3 + h / 2:
+                    line = re.sub(rf"(?<!\S){ch}(?!\S)", " ", line, count=1)
+            lines.append(_clean(line))
         lower = [
             _cell(shapes, b)[2] for b in frames
             if b[3] < y0 and b[0] < x1 and b[2] > x0
@@ -446,25 +472,17 @@ def parse_page(page) -> list[Diagram]:
             caption=caption,
         )
 
-        # Numbers printed inside the frame (allow a little overhang: inbounders
-        # and corner players are drawn on or just over the line).
-        pad = 14
-        inside = [c for c in chars if x0 - pad <= c[1] <= x1 + pad and y0 - pad <= c[2] <= y1 + pad]
-        digits = [c for c in inside if c[0] in "12345"]
-        if digits:
-            tallest = max(c[3] for c in digits)
-            for ch, cx, cy, h in digits:
-                defender = any(o[0] in "xX" and 0 < cx - o[1] < 9 and abs(cy - o[2]) < 5 for o in inside)
-                if defender:
-                    d.defenders.append(to_court((cx - 3, cy)))
-                elif h >= 0.75 * tallest and int(ch) not in d.players:
-                    d.players[int(ch)] = to_court((cx, cy))
+        for ch, cx, cy, _ in numbers:
+            if any(o[0] in "xX" and 0 < cx - o[1] < 9 and abs(cy - o[2]) < 5 for o in chars):
+                d.defenders.append(to_court((cx - 3, cy)))
+            elif int(ch) not in d.players:
+                d.players[int(ch)] = to_court((cx, cy))
 
         own = [
             s for s in shapes
             if not s.court_line and not _is_frame(s)
-            and x0 - pad <= sum(p[0] for p in s.points) / len(s.points) <= x1 + pad
-            and y0 - pad <= sum(p[1] for p in s.points) / len(s.points) <= y1 + pad
+            and _belongs((sum(p[0] for p in s.points) / len(s.points),
+                          sum(p[1] for p in s.points) / len(s.points)), (x0, y0, x1, y1), frames)
         ]
         for s in own:
             if _is_ball_circle(s) and d.players:
@@ -478,6 +496,47 @@ def parse_page(page) -> list[Diagram]:
         _assign_roles(d)
         diagrams.append(d)
     return diagrams
+
+
+Box = tuple[float, float, float, float]
+
+# How far outside the frame a player can be drawn, in page points. Inbounders
+# stand well out of bounds: up to 17 points at the side and 21 above the baseline.
+SIDE_PAD, TOP_PAD, BOTTOM_PAD = 22, 26, 14
+
+
+def _gap_to_box(p: Point, box: Box) -> float:
+    x0, y0, x1, y1 = box
+    return math.hypot(max(x0 - p[0], 0, p[0] - x1), max(y0 - p[1], 0, p[1] - y1))
+
+
+def _belongs(p: Point, frame: Box, frames: list[Box]) -> bool:
+    """True when `p` is in or just around `frame` and no other frame is nearer."""
+    x0, y0, x1, y1 = frame
+    if not (x0 - SIDE_PAD <= p[0] <= x1 + SIDE_PAD and y0 - BOTTOM_PAD <= p[1] <= y1 + TOP_PAD):
+        return False
+    return _gap_to_box(p, frame) <= min(_gap_to_box(p, f) for f in frames)
+
+
+def _player_numbers(chars: list[tuple], frame: Box, frames: list[Box]) -> list[tuple]:
+    """Digits 1-5 that are players or defenders, not part of a title or caption.
+
+    Player numbers are printed large and stand alone. The "2" in a title such as
+    "Zipper Fist (1/2)" is large enough too, but has other characters beside it.
+    """
+    digits = [c for c in chars if c[0] in "12345" and _belongs((c[1], c[2]), frame, frames)]
+    in_court = [c[3] for c in digits if _gap_to_box((c[1], c[2]), frame) == 0]
+    if not in_court:
+        return []
+    x0, y0, x1, y1 = frame
+    out = []
+    for c in digits:
+        inside = _gap_to_box((c[1], c[2]), frame) == 0
+        defender = any(o[0] in "xX" and 0 < c[1] - o[1] < 9 and abs(c[2] - o[2]) < 5 for o in chars)
+        in_a_word = any(o is not c and abs(o[1] - c[1]) < 7 and abs(o[2] - c[2]) < 1.5 for o in chars)
+        if (c[3] >= 0.75 * max(in_court) and (inside or not in_a_word)) or (defender and inside):
+            out.append(c)
+    return out
 
 
 def _cell(shapes: list[_Shape], frame: tuple[float, float, float, float]) -> tuple[float, float, float]:

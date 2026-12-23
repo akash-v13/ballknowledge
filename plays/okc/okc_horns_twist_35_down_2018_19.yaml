@@ -4,95 +4,52 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 683
-description: 'Horns set: 1 dribbles off ballscreen from 3 who slips it; 1 turns and
-  dribbles off ballscreen from 5, who then sets a pindown for 3. 1 passes to 3 for
-  a shot.'
+description: 3 slips a ball screen to the block, then 1 comes back left off 5's screen. 5 turns to pin down for
+  3, who comes to the right slot for 1's pass.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Dribbles off ballscreen from 3, then off ballscreen from 5; passes
-      to 3 for shot
+    description: Dribbles off both screens and passes to 3
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   3:
     primary_action: OffScreen
-    description: Sets initial ballscreen and slips, then comes off pindown from 5
-      for the shot
+    description: Slips, then uses 5's pindown for the shot
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the left corner
   5:
-    primary_action: PRRollMan
-    description: Sets second ballscreen for 1, then sets pindown for 3
+    primary_action: Cut
+    description: Ball screens for 1, then pins down 3
 shooters:
 - 3
-- 1
 frames:
 - frame: 1
-  description: 1 dribbles off ballscreen from 3 who slips it
+  description: 1 dribbles off ballscreen from 3 who slips it.
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 78.0
-    y: 28.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 85.0
-    y: 18.0
+  - {role: 1, x: 60.4, y: 24.5}
+  - {role: 2, x: 90.5, y: 47.7}
+  - {role: 3, x: 72.2, y: 33.5}
+  - {role: 4, x: 90.1, y: 2.3}
+  - {role: 5, x: 71.3, y: 17.7}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 1
-  - actor_role: 3
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 72.0
-    to_y: 35.0
+  - {actor_role: 3, type: cut, to_x: 85.8, to_y: 29.0, via: [[66.5, 29.7]]}
+  - {actor_role: 1, type: dribble_to, to_x: 73.2, to_y: 42.1, via: [[65.7, 37.4]]}
+  ball: 1
 - frame: 2
-  description: 1 turns and dribbles off ballscreen from 5; 5 then sets pindown for
-    3; 1 passes to 3 for a shot
+  description: 1 turns and dribbles off ballscreen from 5, who then sets a pindown screen for 3. 1 passes to 3 for
+    a shot.
   players:
-  - role: 1
-    x: 72.0
-    y: 38.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 35.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 30.0
+  - {role: 1, x: 65.9, y: 39.8}
+  - {role: 2, x: 90.5, y: 47.7}
+  - {role: 3, x: 83.9, y: 29.0}
+  - {role: 4, x: 90.1, y: 2.3}
+  - {role: 5, x: 71.1, y: 17.3}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 72.0
-    to_y: 30.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 72.0
-    to_y: 40.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 68.4, to_y: 27.9, via: [[67.9, 21.1]]}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 76.6, to_y: 32.2, via: [[71.4, 33.3]]}
+  - {actor_role: 3, type: cut, to_x: 69.1, to_y: 36.8, via: [[78.2, 35.8]]}
+  - {actor_role: 1, type: dribble_to, to_x: 62.7, to_y: 16.3, via: [[61.7, 33.2], [60.3, 28.5]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 67.9, to_y: 35.8}
+  ball: 1

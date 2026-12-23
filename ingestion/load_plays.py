@@ -138,10 +138,16 @@ def load_directory(
     conn: sqlite3.Connection,
     root: pathlib.Path,
     strict: bool = False,
+    prune: bool = False,
 ) -> dict:
     """
     Load every plays/**/*.yaml under `root` into the DB. Returns a summary dict
     with counts and a list of files that failed validation.
+
+    `prune` also removes plays that no longer have a file, so a play that was
+    renamed or dropped does not live on in the app. Only right for a load of the
+    whole library, and skipped if any file failed, because a broken file is not
+    a deleted play.
     """
     if not root.exists():
         logger.warning("Plays directory %s does not exist — skipping", root)
@@ -196,12 +202,17 @@ def load_directory(
         upsert_play(conn, _to_db_row(play))
         loaded += 1
 
+    removed = 0
+    if prune and loaded and not error_log:
+        gone = [(i,) for (i,) in conn.execute("SELECT play_id FROM plays") if i not in seen_ids]
+        conn.executemany("DELETE FROM plays WHERE play_id = ?", gone)
+        removed = len(gone)
     conn.commit()
 
-    summary = {"loaded": loaded, "skipped": skipped, "errors": error_log}
+    summary = {"loaded": loaded, "removed": removed, "skipped": skipped, "errors": error_log}
     logger.info(
-        "Plays loaded: %d (skipped %d, errors %d)",
-        loaded, len(skipped), len(error_log),
+        "Plays loaded: %d (removed %d without a file, skipped %d, errors %d)",
+        loaded, removed, len(skipped), len(error_log),
     )
     return summary
 
@@ -225,6 +236,7 @@ if __name__ == "__main__":
     init_db()
     conn = get_connection()
     try:
-        load_directory(conn, pathlib.Path(args.path), strict=args.strict)
+        root = pathlib.Path(args.path).resolve()
+        load_directory(conn, root, strict=args.strict, prune=root == PLAYS_DIR.resolve())
     finally:
         conn.close()

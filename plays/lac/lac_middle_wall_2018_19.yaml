@@ -4,56 +4,39 @@ family: BOB
 team: LAC
 season: 2018-19
 source_page: 422
-description: 'Baseline OOB: 5 sets a screen for 3 who curls out to the weak-side wing
-  for the inbound pass.'
+description: Out of bounds, 3 runs across the lane off the wall of screens set by 5 and 2 to the left wing, catching
+  1's inbound pass for a shot.
 roles:
   1:
     primary_action: Spotup
-    description: Inbounder on the baseline
+    description: Inbounds to 3 on the left wing
   2:
-    primary_action: Spotup
-    description: Strong-side elbow spacer
+    primary_action: Cut
+    description: Screens for 3 in the middle of the lane
   3:
     primary_action: OffScreen
-    description: Cuts off 5's screen out to the weak-side wing for the inbound
+    description: Comes off the screens to the left wing and shoots
   4:
-    primary_action: Spotup
-    description: Weak-side elbow spacer
+    primary_action: Cut
+    description: Holds the left block
   5:
-    primary_action: PRRollMan
-    description: Sets screen for 3 inside the lane
+    primary_action: Cut
+    description: Screens for 3 at the free-throw line
 shooters:
 - 3
-- 4
-- 2
 frames:
 - frame: 1
-  description: 5 screens for 3 who curls out to the weak-side wing; 1 inbounds to
-    3
+  description: 5 screens for 3 at the free-throw line; 2 screens for 3 at the right block; 3 cuts to the left wing;
+    1 passes to 3 at the left wing
   players:
-  - role: 1
-    x: 94.0
-    y: 29.0
-  - role: 2
-    x: 80.0
-    y: 25.0
-  - role: 3
-    x: 82.0
-    y: 30.0
-  - role: 4
-    x: 82.0
-    y: 20.0
-  - role: 5
-    x: 80.0
-    y: 27.0
+  - {role: 1, x: 96.5, y: 15.8}
+  - {role: 2, x: 79.2, y: 23.7}
+  - {role: 3, x: 84.5, y: 31.7}
+  - {role: 4, x: 85.5, y: 19.8}
+  - {role: 5, x: 77.7, y: 25.9}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 7.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 79.9, to_y: 27.7}
+  - {actor_role: 2, type: screen_for, target_role: 3, to_x: 82.0, to_y: 25.4}
+  - {actor_role: 3, type: cut, to_x: 72.1, to_y: 2.7, via: [[78.2, 29.1], [74.1, 22.8], [72.3, 15.3]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 73.1, to_y: 3.0}
+  ball: 1

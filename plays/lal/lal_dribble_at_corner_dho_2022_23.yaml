@@ -4,56 +4,40 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 9
-description: '3 runs behind the driving ball handler to receive a handoff. Options:
-  shoot, drive, pocket pass to roller, baseline drive, flip into ball screen, or reset.'
+description: 1 dribbles at the left corner and 3 runs behind them to take a handoff, then shoots, drives or hits
+  the roller. 1 can also keep and drive baseline.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball handler dribbles at corner 3 to execute a DHO
+    primary_action: PRRollMan
+    description: Dribbles at 3 and hands off
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the right slot
   3:
     primary_action: Handoff
-    description: Corner player runs behind the driving ball handler to receive the
-      handoff
+    description: Runs behind 1, takes handoff and attacks
   4:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces in the right corner
   5:
-    primary_action: PRRollMan
-    description: Big at the rim, available for ball screen flip action
+    primary_action: Cut
+    description: Holds the weak-side dunker spot
 shooters:
 - 3
 - 1
-- 5
 frames:
 - frame: 1
-  description: 1 dribbles at 3 in the corner; 3 runs behind for the DHO
+  description: '3 runs behind the driving ball handler to receive a handoff Options: 1. Shoot (vs under) 2. Drive
+    (vs over w/o hedge) 3. Pocket pass to roller (vs over w/hedge) 4. Initial ball handler keeps and drives baseline
+    5. Flip into ball screen 6. Reset offense'
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 40.0
-  - role: 3
-    x: 88.0
-    y: 3.0
-  - role: 4
-    x: 80.0
-    y: 47.0
-  - role: 5
-    x: 90.0
-    y: 22.0
+  - {role: 1, x: 56.0, y: 11.6}
+  - {role: 2, x: 62.8, y: 35.1}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 89.7, y: 35.3}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 85.0
-    to_y: 8.0
-  - actor_role: 3
-    type: handoff_to
-    target_role: 1
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
+  - {actor_role: 3, type: cut, to_x: 66.3, to_y: 8.9, via: [[76.8, 3.4]]}
+  - {actor_role: 1, type: dribble_to, to_x: 76.4, to_y: 8.2}
+  - {actor_role: 1, type: handoff_to, target_role: 3, to_x: 73.4, to_y: 6.6}
+  ball: 1

@@ -4,81 +4,52 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 322
-description: 1 passes to 2 on the wing and cuts off 5's down screen to the rim; 5
-  then rolls after screening.
+description: 1 passes to 2, cuts to the right short corner and gets it back. 2 then runs off 5's screen at the free-throw
+  line and returns to the right slot for 1's pass.
 roles:
   1:
-    primary_action: Cut
-    description: Ball-handler passes to 2 then cuts off 5's down screen to the rim
+    primary_action: Postup
+    description: Posts on the right side and passes out to 2
   2:
-    primary_action: Spotup
-    description: Wing receiver; catches pass and looks to feed cutter or roller
+    primary_action: OffScreen
+    description: Runs off 5's screen to the right slot
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Holds the left wing
   5:
-    primary_action: PRRollMan
-    description: Sets down screen for 1 then rolls to the basket
+    primary_action: Cut
+    description: Screens for 2 at the free-throw line
 shooters:
-- 1
 - 2
-- 5
+- 1
 frames:
 - frame: 1
-  description: 1 passes to 2 on the wing and cuts off 5's down screen toward the rim
+  description: 1 passes to 2 at the right wing; 1 cuts to the right short corner; 2 passes to 1 at the right short
+    corner
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 42.0
-  - role: 3
-    x: 78.0
-    y: 2.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 82.0
-    y: 28.0
+  - {role: 1, x: 54.9, y: 35.0}
+  - {role: 2, x: 69.9, y: 47.2}
+  - {role: 3, x: 89.0, y: 1.3}
+  - {role: 4, x: 66.8, y: 6.5}
+  - {role: 5, x: 60.1, y: 23.1}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 68.7, to_y: 46.2}
+  - {actor_role: 1, type: cut, to_x: 83.1, to_y: 36.3, via: [[78.3, 30.9], [86.7, 33.2]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 83.2, to_y: 36.9, via: [[78.3, 44.4]]}
+  ball: 1
 - frame: 2
-  description: 2 looks to pass to cutter; 5 rolls to the rim after the screen
+  description: 5 screens for 2 at the free-throw line; 2 cuts to the right slot; 1 passes to 2 at the right slot
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 78.0
-    y: 42.0
-  - role: 3
-    x: 78.0
-    y: 2.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 88.0
-    y: 25.0
+  - {role: 1, x: 84.3, y: 35.0}
+  - {role: 2, x: 69.9, y: 47.2}
+  - {role: 3, x: 89.0, y: 1.3}
+  - {role: 4, x: 66.8, y: 6.5}
+  - {role: 5, x: 60.1, y: 23.1}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 71.5, to_y: 26.5}
+  - {actor_role: 2, type: cut, to_x: 62.7, to_y: 31.4, via: [[79.8, 22.5], [67.5, 25.5]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 63.2, to_y: 31.6}
+  ball: 1

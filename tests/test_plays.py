@@ -134,6 +134,41 @@ class TestLoadDirectory(unittest.TestCase):
             conn.close()
             db_path.unlink(missing_ok=True)
 
+    def _load_two_then_delete_one(self, **kwargs):
+        """Load two plays, delete one file, load again. Returns the ids left and the summary."""
+        import tempfile
+
+        import yaml
+
+        db_path, conn = make_test_db()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                folder = pathlib.Path(tmp)
+                for name in ("kept", "renamed"):
+                    (folder / f"{name}.yaml").write_text(yaml.safe_dump({**SAMPLE_PLAY, "id": name}))
+                load_directory(conn, folder)
+                (folder / "renamed.yaml").unlink()
+                if kwargs.pop("break_a_file", False):
+                    (folder / "broken.yaml").write_text("id: broken\n")
+                summary = load_directory(conn, folder, **kwargs)
+            return {r[0] for r in conn.execute("SELECT play_id FROM plays")}, summary
+        finally:
+            conn.close()
+            db_path.unlink(missing_ok=True)
+
+    def test_a_full_load_drops_plays_whose_file_is_gone(self):
+        ids, summary = self._load_two_then_delete_one(prune=True)
+        self.assertEqual(ids, {"kept"})
+        self.assertEqual(summary["removed"], 1)
+
+    def test_a_partial_load_drops_nothing(self):
+        ids, _ = self._load_two_then_delete_one()
+        self.assertEqual(ids, {"kept", "renamed"})
+
+    def test_nothing_is_dropped_when_a_file_is_broken(self):
+        ids, _ = self._load_two_then_delete_one(prune=True, break_a_file=True)
+        self.assertEqual(ids, {"kept", "renamed"})
+
     def test_each_loaded_play_round_trips(self):
         db_path, conn = make_test_db()
         try:

@@ -4,84 +4,51 @@ family: HC
 team: NYK
 season: 2018-19
 source_page: 532
-description: 5 sets a brush screen for 2 cutting to the rim; 1 dribbles and passes
-  to 2; 5 then ducks into the post for the punch action.
+description: 5 screens for 2 cutting across to the right block, then steps to the ball as 1 dribbles left and feeds
+  5 for a post-up. 2 spaces out to the right wing.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler at the top; dribbles and feeds 2 cutting off the brush
-      screen
+    primary_action: Spotup
+    description: Dribbles left and feeds 5
   2:
-    primary_action: OffScreen
-    description: Cuts off 5's brush screen toward the rim for the catch and finish
+    primary_action: Cut
+    description: Cuts off 5's screen, then spaces right wing
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: Spotup
-    description: Weak-side wing/corner spacer
+    description: Spaces on the right wing
   5:
     primary_action: Postup
-    description: Sets a brush screen for 2, then ducks into the post
+    description: Screens for 2, then catches on the left side
 shooters:
-- 2
 - 5
-- 3
 frames:
 - frame: 1
-  description: 5 sets a brush screen for 2 cutting across to the rim; 1 dribbles to
-    the wing and passes to 2
+  description: 5 screens for 2 at the left short corner; 2 cuts to the right block; 5 cuts to the left wing; 1 dribbles
+    to the left wing; 1 passes to 5 at the left wing
   players:
-  - role: 1
-    x: 80.0
-    y: 22.0
-  - role: 2
-    x: 78.0
-    y: 42.0
-  - role: 3
-    x: 90.0
-    y: 5.0
-  - role: 4
-    x: 75.0
-    y: 15.0
-  - role: 5
-    x: 80.0
-    y: 28.0
+  - {role: 1, x: 55.3, y: 21.2}
+  - {role: 2, x: 88.2, y: 2.6}
+  - {role: 3, x: 88.9, y: 49.0}
+  - {role: 4, x: 65.9, y: 40.6}
+  - {role: 5, x: 85.7, y: 15.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 86.0
-    to_y: 22.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 35.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 85.1, to_y: 12.0}
+  - {actor_role: 2, type: cut, to_x: 84.8, to_y: 33.9, via: [[82.7, 17.0]]}
+  - {actor_role: 5, type: cut, to_x: 80.8, to_y: 9.4}
+  - {actor_role: 1, type: dribble_to, to_x: 67.9, to_y: 6.9}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 80.6, to_y: 9.9}
+  ball: 1
 - frame: 2
-  description: 5 ducks into the post for the punch; 2 spaces to the wing
+  description: 2 cuts to the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 35.0
-  - role: 2
-    x: 78.0
-    y: 42.0
-  - role: 3
-    x: 90.0
-    y: 5.0
-  - role: 4
-    x: 75.0
-    y: 15.0
-  - role: 5
-    x: 86.0
-    y: 28.0
+  - {role: 1, x: 66.7, y: 8.0}
+  - {role: 2, x: 83.9, y: 35.4}
+  - {role: 3, x: 88.9, y: 49.0}
+  - {role: 4, x: 65.9, y: 40.6}
+  - {role: 5, x: 82.2, y: 10.2}
   actions:
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 22.0
+  - {actor_role: 2, type: cut, to_x: 71.9, to_y: 47.6}
+  ball: 5

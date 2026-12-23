@@ -4,56 +4,36 @@ family: HC
 team: ORL
 season: 2018-19
 source_page: 748
-description: 5 sets a wide pin-down screen for 2 who pops out to the wing to receive
-  a pass from 1.
+description: 2 comes down to screen for 5, who fans out to the left wing and takes 1's pass.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler at top, passes to 2 coming off the pin-down
+    primary_action: Spotup
+    description: Passes to 5 on the left wing
   2:
-    primary_action: OffScreen
-    description: Starts on weak-side block, comes off 5's wide pin-down screen out
-      to the wing
+    primary_action: Spotup
+    description: Screens for 5 near the left short corner
   3:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Waits on the right wing
   4:
     primary_action: Spotup
-    description: Strong-side corner / wing spacer
+    description: Waits in the right corner
   5:
-    primary_action: PRRollMan
-    description: Sets wide pin-down screen for 2
+    primary_action: OffScreen
+    description: Fans off 2's screen to the left wing
 shooters:
-- 2
-- 1
-- 4
+- 5
 frames:
 - frame: 1
-  description: 5 sets wide pin-down for 2; 2 pops to wing; 1 passes to 2
+  description: 2 screens for 5 at the left wing; 5 cuts to the left wing; 1 passes to 5 at the left wing
   players:
-  - role: 1
-    x: 70.0
-    y: 30.0
-  - role: 2
-    x: 88.0
-    y: 5.0
-  - role: 3
-    x: 82.0
-    y: 45.0
-  - role: 4
-    x: 88.0
-    y: 45.0
-  - role: 5
-    x: 85.0
-    y: 15.0
+  - {role: 1, x: 55.1, y: 33.6}
+  - {role: 2, x: 89.4, y: 1.4}
+  - {role: 3, x: 73.8, y: 48.4}
+  - {role: 4, x: 90.2, y: 48.3}
+  - {role: 5, x: 72.2, y: 12.1}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 82.0
-    to_y: 8.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 79.5, to_y: 11.3, via: [[89.1, 6.7], [77.5, 7.5]]}
+  - {actor_role: 5, type: cut, to_x: 71.9, to_y: 4.1, via: [[80.1, 8.9]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 71.0, to_y: 4.4}
+  ball: 1

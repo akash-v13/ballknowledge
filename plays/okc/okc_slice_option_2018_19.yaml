@@ -4,89 +4,55 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 654
-description: 'Two options off Slice action: (1) 1 DHOs to 2, 2 passes to 5 who reverses
-  to 3; (2) if 2''s man sags or goes under 4''s screen, 2 cuts off down screen from
-  5.'
+description: After 1's handoff and reversal through 5 to 3, 2 declines 4's screen and comes off 5's screen to the
+  top for 3's pass and shot.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler executes dribble handoff to 2
+    primary_action: PRRollMan
+    description: Hands off to 2, then clears to right corner
   2:
     primary_action: OffScreen
-    description: Receives DHO from 1; in option 2, cuts off down screen from 5
+    description: Fakes off 4, uses 5's screen to the top
   3:
     primary_action: Spotup
-    description: Weak-side wing; receives reversal pass
+    description: Lifts to the left wing and passes to 2
   4:
-    primary_action: PRRollMan
-    description: Sets screen for 2 on the wing
+    primary_action: Cut
+    description: Sets the first screen for 2
   5:
-    primary_action: PRRollMan
-    description: Reversal hub at elbow; sets down screen for 2 in option
+    primary_action: Cut
+    description: Reverses to 3, then screens down for 2
 shooters:
 - 2
-- 3
-- 5
 frames:
 - frame: 1
-  description: 'Option 1: 1 dribble handoff to 2; 2 passes to 5 who reverses to 3'
+  description: 1 dribble hand off to 2. 2 passes to 5 who reverses to 3.
   players:
-  - role: 1
-    x: 90.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 5.0
-  - role: 3
-    x: 80.0
-    y: 45.0
-  - role: 4
-    x: 85.0
-    y: 20.0
-  - role: 5
-    x: 78.0
-    y: 30.0
+  - {role: 1, x: 59.4, y: 40.7}
+  - {role: 2, x: 90.1, y: 47.9}
+  - {role: 3, x: 88.8, y: 2.7}
+  - {role: 4, x: 73.0, y: 15.7}
+  - {role: 5, x: 61.4, y: 25.1}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 82.0
-    to_y: 10.0
-  - actor_role: 1
-    type: handoff_to
-    target_role: 2
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 2, type: cut, to_x: 74.0, to_y: 48.1}
+  - {actor_role: 4, type: cut, to_x: 79.2, to_y: 35.2, via: [[81.0, 16.6], [85.2, 21.2], [84.9, 26.5]]}
+  - {actor_role: 3, type: cut, to_x: 71.2, to_y: 2.9}
+  - {actor_role: 1, type: dribble_to, to_x: 75.9, to_y: 42.3}
+  - {actor_role: 1, type: handoff_to, target_role: 2, to_x: 75.4, to_y: 45.9}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 62.3, to_y: 28.4}
+  - {actor_role: 5, type: pass_to_role, target_role: 3, to_x: 69.4, to_y: 4.2}
+  ball: 1
 - frame: 2
-  description: 'Option 2: 2 sees defender sagging/going under 4''s screen, so cuts
-    off down screen from 5; 3 reverses ball'
+  description: 2 sees his man sagging off or going under the screen from 4 so he cuts off down screen from 5.
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 80.0
-    y: 5.0
-  - role: 3
-    x: 78.0
-    y: 40.0
-  - role: 4
-    x: 83.0
-    y: 28.0
-  - role: 5
-    x: 86.0
-    y: 25.0
+  - {role: 1, x: 90.4, y: 47.6}
+  - {role: 2, x: 72.2, y: 46.6}
+  - {role: 3, x: 72.9, y: 2.9}
+  - {role: 4, x: 80.2, y: 33.9}
+  - {role: 5, x: 67.2, y: 25.1}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 86.0
-    to_y: 25.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 77.5, to_y: 37.0}
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 73.5, to_y: 29.4}
+  - {actor_role: 2, type: cut, to_x: 62.5, to_y: 24.2, via: [[79.9, 39.5], [70.4, 35.5]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 2, to_x: 62.7, to_y: 22.4}
+  ball: 3

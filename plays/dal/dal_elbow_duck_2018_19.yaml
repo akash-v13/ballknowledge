@@ -4,84 +4,54 @@ family: HC
 team: DAL
 season: 2018-19
 source_page: 132
-description: 'Half court set: 2 sets a down screen for 5 popping to the elbow for
-  the entry pass; then 5 looks to feed 3 ducking in across the lane as 2 cuts off
-  5.'
+description: 2 comes off 5's screen to the left elbow for 1's pass. 5 then screens for 3 cutting across and ducks
+  in at the right block for 2's entry.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Point guard initiates and enters the ball to 5 at the elbow
+    primary_action: Spotup
+    description: Enters to 2, stays at the top
   2:
-    primary_action: PRRollMan
-    description: Sets a down screen for 5, then cuts off 5 to the basket
+    primary_action: OffScreen
+    description: Uses 5's screen to the elbow and feeds 5
   3:
-    primary_action: Postup
-    description: Ducks in across the lane to seal for a post entry from 5
+    primary_action: Cut
+    description: Cuts to the left block off 5
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   5:
-    primary_action: Handoff
-    description: Pops off 2's down screen to the elbow to receive the entry, then
-      looks to feed 3 ducking in
+    primary_action: Postup
+    description: Screens for 3, then ducks in for entry
 shooters:
-- 3
 - 5
 - 2
 frames:
 - frame: 1
-  description: 2 sets a down screen for 5 who pops to the elbow; 1 enters to 5
+  description: 5 screens for 2 at the paint; 2 cuts to the left elbow; 1 passes to 2 at the left elbow
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 22.0
-  - role: 3
-    x: 80.0
-    y: 33.0
-  - role: 4
-    x: 92.0
-    y: 3.0
-  - role: 5
-    x: 83.0
-    y: 22.0
+  - {role: 1, x: 56.9, y: 24.7}
+  - {role: 2, x: 86.2, y: 13.6}
+  - {role: 3, x: 85.4, y: 36.3}
+  - {role: 4, x: 90.0, y: 49.1}
+  - {role: 5, x: 74.7, y: 15.3}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 22.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 80.7, to_y: 14.9}
+  - {actor_role: 2, type: cut, to_x: 71.1, to_y: 15.7, via: [[79.1, 12.3]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 70.3, to_y: 15.8}
+  ball: 1
 - frame: 2
-  description: 3 ducks in across the lane; 2 cuts off 5; 5 looks to feed 3 in the
-    post
+  description: 5 screens for 3 at the rim; 5 cuts to the right block; 3 cuts to the left block; 2 passes to 5 at
+    the right block
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 86.0
-    y: 25.0
-  - role: 3
-    x: 85.0
-    y: 22.0
-  - role: 4
-    x: 92.0
-    y: 3.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 56.9, y: 24.7}
+  - {role: 2, x: 72.5, y: 14.7}
+  - {role: 3, x: 85.4, y: 36.3}
+  - {role: 4, x: 90.0, y: 49.1}
+  - {role: 5, x: 84.6, y: 14.6}
   actions:
-  - actor_role: 3
-    type: cut
-    to_x: 85.0
-    to_y: 22.0
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 84.5, to_y: 26.2}
+  - {actor_role: 5, type: cut, to_x: 85.2, to_y: 29.4, via: [[81.8, 27.9]]}
+  - {actor_role: 3, type: cut, to_x: 81.7, to_y: 14.7, via: [[80.6, 27.7]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 85.5, to_y: 30.0, via: [[74.2, 23.0], [77.4, 27.8],
+      [82.4, 31.3]]}
+  ball: 2

@@ -4,91 +4,56 @@ family: HC
 team: DEN
 season: 2018-19
 source_page: 197
-description: 'Half-court set: 1 dribbles off a screen from 5 and hits 2 cutting baseline;
-  then 4 sets a pin screen for 3 while 5 hands off to 2 for a P&R action.'
+description: 1 hands off to 2 on the right wing, and 2 drives off 5's ball screen. 4 pins down for 3, who comes
+  toward the lane for 2's pass.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiator; dribbles off 5's ball screen, then receives pin action
-  2:
-    primary_action: OffScreen
-    description: Cuts baseline off 5's pin, receives DHO from 5 and attacks in P&R
-  3:
-    primary_action: Spotup
-    description: Weak-side wing; receives pin screen from 4 and pops to wing
-  4:
     primary_action: PRRollMan
-    description: Sets pin-down screen for 3 on the weak side
+    description: Hands off to 2, clears to corner
+  2:
+    primary_action: PRBallHandler
+    description: Takes handoff, drives off 5's screen, passes
+  3:
+    primary_action: OffScreen
+    description: Uses 4's pindown toward the paint
+  4:
+    primary_action: Cut
+    description: Pins down for 3
   5:
-    primary_action: Handoff
-    description: Sets ball screen for 1, then dribble-handoffs to 2 in P&R
+    primary_action: PRRollMan
+    description: Ball screens for 2
 shooters:
-- 2
-- 1
 - 3
+- 2
 frames:
 - frame: 1
-  description: 1 dribbles off 5's ball screen at the elbow; 2 cuts baseline from the
-    strong-side corner; 3 and 4 spaced on weak side
+  description: 5 screens for 2 at the right slot; 2 cuts to the right wing; 1 dribbles to the right wing; 1 hands
+    off to 2 at the right wing
   players:
-  - role: 1
-    x: 78.0
-    y: 28.0
-  - role: 2
-    x: 88.0
-    y: 5.0
-  - role: 3
-    x: 80.0
-    y: 48.0
-  - role: 4
-    x: 78.0
-    y: 40.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 59.2, y: 41.1}
+  - {role: 2, x: 89.7, y: 47.3}
+  - {role: 3, x: 88.1, y: 2.7}
+  - {role: 4, x: 71.0, y: 4.7}
+  - {role: 5, x: 60.4, y: 25.5}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 25.0
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 69.5, to_y: 37.6, via: [[67.6, 29.6]]}
+  - {actor_role: 2, type: cut, to_x: 72.2, to_y: 46.5, via: [[81.3, 48.0]]}
+  - {actor_role: 1, type: dribble_to, to_x: 74.6, to_y: 41.4}
+  - {actor_role: 1, type: handoff_to, target_role: 2, to_x: 74.2, to_y: 44.2}
+  ball: 1
 - frame: 2
-  description: 4 sets a pin-down screen for 3 to pop to the wing; 5 dribble-handoffs
-    to 2 coming off baseline into a P&R
+  description: 5 screens for 2 at the right wing; 4 screens for 3 at the left short corner; 3 cuts to the paint;
+    2 dribbles to the right elbow; 2 passes to 3 at the paint
   players:
-  - role: 1
-    x: 75.0
-    y: 48.0
-  - role: 2
-    x: 82.0
-    y: 35.0
-  - role: 3
-    x: 78.0
-    y: 48.0
-  - role: 4
-    x: 78.0
-    y: 40.0
-  - role: 5
-    x: 82.0
-    y: 28.0
+  - {role: 1, x: 89.9, y: 47.6}
+  - {role: 2, x: 73.9, y: 46.4}
+  - {role: 3, x: 88.1, y: 2.7}
+  - {role: 4, x: 68.4, y: 7.8}
+  - {role: 5, x: 68.6, y: 34.3}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 25.0
-  - actor_role: 5
-    type: dribble_to
-    to_x: 82.0
-    to_y: 33.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 69.5, to_y: 38.2}
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 83.0, to_y: 10.0, via: [[69.6, 11.8], [73.1, 13.2]]}
+  - {actor_role: 3, type: cut, to_x: 79.4, to_y: 16.8, via: [[88.1, 8.5], [83.7, 7.8], [80.7, 9.6]]}
+  - {actor_role: 2, type: dribble_to, to_x: 70.3, to_y: 29.3, via: [[67.5, 40.6], [65.5, 36.0]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 3, to_x: 78.8, to_y: 18.6}
+  ball: 2

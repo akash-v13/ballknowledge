@@ -4,91 +4,57 @@ family: HC
 team: PHI
 season: 2018-19
 source_page: 699
-description: 'AI Chase action: 2 cuts off staggered screens from 4 and 5 to the wing,
-  receives pass from 1, then 5 sets a ball screen for a DHO/PnR with 2.'
+description: 2 runs an Iverson cut over 4 and 5 and takes 1's pass on the right. 5 follows into a ball screen; 2
+  dribbles off it as 5 rolls.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Point guard with the ball at the top, passes to 2 then spaces
+    primary_action: Spotup
+    description: Enters to 2, then stays up top
   2:
-    primary_action: OffScreen
-    description: Cuts off staggered screens from 4 and 5 from the weak-side block
-      to the wing, then attacks off DHO with 5
+    primary_action: PRBallHandler
+    description: Iverson cuts, then drives off 5's ball screen
   3:
     primary_action: Spotup
-    description: Strong-side wing/corner spacer
+    description: Clears to the left corner
   4:
-    primary_action: PRRollMan
-    description: First screener in the stagger for 2
+    primary_action: Spotup
+    description: Screens at the elbow, then spaces left
   5:
     primary_action: PRRollMan
-    description: Second screener in the stagger; later sets ball screen / DHO for
-      2
+    description: Screens, then chases into a ball screen
 shooters:
 - 2
-- 1
-- 3
+- 5
 frames:
 - frame: 1
-  description: 2 cuts from weak-side block off staggered screens from 4 and 5 to the
-    wing; 1 passes to 2
+  description: 5 screens for 2 at the free-throw line; 4 screens for 2 at the left elbow; 2 cuts to the right wing;
+    3 cuts to the left corner; 1 passes to 2 at the right wing
   players:
-  - role: 1
-    x: 68.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 88.0
-    y: 3.0
-  - role: 4
-    x: 82.0
-    y: 22.0
-  - role: 5
-    x: 82.0
-    y: 28.0
+  - {role: 1, x: 55.4, y: 26.1}
+  - {role: 2, x: 73.6, y: 3.9}
+  - {role: 3, x: 89.8, y: 48.0}
+  - {role: 4, x: 71.8, y: 17.6}
+  - {role: 5, x: 71.0, y: 31.8}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 7.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 71.3, to_y: 25.1}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 72.1, to_y: 13.0}
+  - {actor_role: 2, type: cut, to_x: 72.5, to_y: 45.6, via: [[74.5, 7.8], [71.8, 8.8], [69.8, 13.1], [68.4, 23.7],
+      [69.4, 36.2]]}
+  - {actor_role: 3, type: cut, to_x: 85.4, to_y: 1.1, via: [[91.1, 22.6], [89.5, 12.7]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 70.5, to_y: 43.5}
+  ball: 1
 - frame: 2
-  description: 5 comes up to set ball screen / DHO for 2 who attacks middle; 1 relocates
+  description: 5 screens for 2 at the right wing; 1 cuts to the top; 5 cuts to the right block; 2 dribbles to the
+    left block
   players:
-  - role: 1
-    x: 80.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 7.0
-  - role: 3
-    x: 75.0
-    y: 47.0
-  - role: 4
-    x: 75.0
-    y: 3.0
-  - role: 5
-    x: 78.0
-    y: 18.0
+  - {role: 1, x: 55.4, y: 26.1}
+  - {role: 2, x: 72.2, y: 46.2}
+  - {role: 3, x: 87.1, y: 1.1}
+  - {role: 4, x: 69.0, y: 4.8}
+  - {role: 5, x: 71.2, y: 25.0}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: dribble_to
-    to_x: 70.0
-    to_y: 22.0
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 72.4, to_y: 40.1, via: [[69.2, 32.4]]}
+  - {actor_role: 1, type: cut, to_x: 62.3, to_y: 22.2}
+  - {actor_role: 5, type: cut, to_x: 87.2, to_y: 32.5, via: [[80.9, 38.7]]}
+  - {actor_role: 2, type: dribble_to, to_x: 82.9, to_y: 24.6, via: [[69.4, 37.9], [71.3, 32.9]]}
+  ball: 2

@@ -4,62 +4,41 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 641
-description: Simultaneous pindowns for 2 & 3.
+description: 5 pins down for 3 on the right while 4 pins down for 2 on the left. Both curl toward the elbows and
+  1 passes to whichever is open.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler at top of key; reads both pindowns and passes to open
-      shooter
+    primary_action: Spotup
+    description: Passes to 3 or 2
   2:
     primary_action: OffScreen
-    description: Cuts off 4's pindown to the left wing/elbow
+    description: Comes off 4's pindown toward the left elbow
   3:
     primary_action: OffScreen
-    description: Cuts off 5's pindown to the right wing/elbow
+    description: Comes off 5's pindown toward the right elbow
   4:
-    primary_action: PRRollMan
-    description: Sets pindown screen for 2
+    primary_action: Spotup
+    description: Pins down for 2
   5:
-    primary_action: PRRollMan
-    description: Sets pindown screen for 3
+    primary_action: Spotup
+    description: Pins down for 3
 shooters:
-- 2
 - 3
+- 2
 frames:
 - frame: 1
-  description: 'Simultaneous pindowns: 4 screens for 2, 5 screens for 3; 1 reads and
-    passes'
+  description: Simultaneous pindowns for 2 & 3.
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 88.0
-    y: 8.0
-  - role: 3
-    x: 88.0
-    y: 42.0
-  - role: 4
-    x: 80.0
-    y: 18.0
-  - role: 5
-    x: 80.0
-    y: 32.0
+  - {role: 1, x: 57.0, y: 26.1}
+  - {role: 2, x: 90.7, y: 3.1}
+  - {role: 3, x: 91.1, y: 47.2}
+  - {role: 4, x: 74.8, y: 11.7}
+  - {role: 5, x: 73.8, y: 36.6}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 15.0
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 35.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 82.4, to_y: 42.7}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 82.6, to_y: 7.3}
+  - {actor_role: 2, type: cut, to_x: 78.3, to_y: 15.9, via: [[84.4, 3.5], [80.5, 5.5], [78.6, 8.8]]}
+  - {actor_role: 3, type: cut, to_x: 77.8, to_y: 34.9, via: [[81.0, 45.1], [78.9, 41.9]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 76.6, to_y: 33.1}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 77.0, to_y: 17.2}
+  ball: 1

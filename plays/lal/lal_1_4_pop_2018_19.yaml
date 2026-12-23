@@ -4,64 +4,41 @@ family: HC
 team: LAL
 season: 2018-19
 source_page: 449
-description: '1-4 high set: 4 sets a ball screen for 1, then pops to the wing while
-  5 dives to the rim.'
+description: 1 drives left off 4's ball screen as 5 clears to the right block, then passes back to 4 popping to
+  the right slot.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler comes off 4's ball screen and attacks
+    description: Drives off 4's screen and passes back
   2:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces the right corner
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces the left corner
   4:
     primary_action: PRRollMan
-    description: Sets ball screen for 1 and pops to the wing for a catch-and-shoot
+    description: Screens for 1, then pops to the slot
   5:
     primary_action: Cut
-    description: Starts at strong-side elbow and dives to the rim
+    description: Clears across to the right block
 shooters:
 - 4
 - 1
-- 5
 frames:
 - frame: 1
-  description: 4 ball screens for 1; 5 dives to the rim; 4 pops to the wing for a
-    pass
+  description: 4 screens for 1 at the top; 4 cuts to the right slot; 5 cuts to the right block; 1 dribbles to the
+    left elbow; 1 passes to 4 at the right slot
   players:
-  - role: 1
-    x: 78.0
-    y: 30.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 5.0
-  - role: 4
-    x: 76.0
-    y: 25.0
-  - role: 5
-    x: 80.0
-    y: 20.0
+  - {role: 1, x: 56.6, y: 32.1}
+  - {role: 2, x: 89.7, y: 48.3}
+  - {role: 3, x: 88.8, y: 1.4}
+  - {role: 4, x: 64.2, y: 12.4}
+  - {role: 5, x: 90.6, y: 14.9}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 76.0
-    to_y: 32.0
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 28.0
-  - actor_role: 4
-    type: cut
-    to_x: 75.0
-    to_y: 40.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 62.0, to_y: 24.8}
+  - {actor_role: 4, type: cut, to_x: 65.7, to_y: 34.0}
+  - {actor_role: 5, type: cut, to_x: 89.3, to_y: 35.6, via: [[92.8, 27.1]]}
+  - {actor_role: 1, type: dribble_to, to_x: 72.5, to_y: 14.4, via: [[60.5, 20.0], [67.2, 15.4]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 67.5, to_y: 33.4, via: [[69.6, 30.6]]}
+  ball: 1

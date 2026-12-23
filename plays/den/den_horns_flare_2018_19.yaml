@@ -4,61 +4,43 @@ family: ATO
 team: DEN
 season: 2018-19
 source_page: 166
-description: 'Horns set: 1 dribbles right while 4 sets a flare screen for 3 cutting
-  to the weak-side wing; 2 cuts to the corner.'
+description: 4 ball screens for 1 going left, then flares off 5's screen to the right wing for 1's skip pass as
+  3 cuts through to the left block.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler at top; dribbles right looking to hit 3 off the flare
+    description: Uses 4's screen and throws back to 4
   2:
     primary_action: Spotup
-    description: Starts on weak-side wing, drops to corner
+    description: Drops to the left wing
   3:
-    primary_action: OffScreen
-    description: Cuts off 4's flare screen to the weak-side wing for catch-and-shoot
+    primary_action: Cut
+    description: Cuts along the baseline to left block
   4:
-    primary_action: PRRollMan
-    description: Sets flare screen at the elbow for 3
+    primary_action: OffScreen
+    description: Screens for 1, flares off 5's screen
   5:
     primary_action: Spotup
-    description: Other elbow Horns big; spaces
+    description: Sets the flare screen for 4
 shooters:
+- 4
 - 3
-- 1
-- 2
 frames:
 - frame: 1
-  description: Horns alignment; 1 dribbles right, 4 flare-screens for 3, 2 drops to
-    corner
+  description: 4 screens for 1 at the top; 5 screens for 4 at the right slot; 4 cuts to the right wing; 3 cuts to
+    the left block; 2 cuts to the left wing; 1 dribbles to the left slot; 1 passes to 4 at the right wing
   players:
-  - role: 1
-    x: 80.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 45.0
-  - role: 3
-    x: 76.0
-    y: 10.0
-  - role: 4
-    x: 76.0
-    y: 28.0
-  - role: 5
-    x: 76.0
-    y: 22.0
+  - {role: 1, x: 59.0, y: 25.4}
+  - {role: 2, x: 87.8, y: 3.4}
+  - {role: 3, x: 87.8, y: 47.7}
+  - {role: 4, x: 71.5, y: 16.9}
+  - {role: 5, x: 71.5, y: 33.9}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 35.0
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 40.0
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 65.0, to_y: 20.0}
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 67.4, to_y: 31.4}
+  - {actor_role: 4, type: cut, to_x: 71.2, to_y: 45.8, via: [[66.3, 33.0]]}
+  - {actor_role: 3, type: cut, to_x: 89.3, to_y: 14.7, via: [[91.2, 30.6]]}
+  - {actor_role: 2, type: cut, to_x: 76.1, to_y: 3.5}
+  - {actor_role: 1, type: dribble_to, to_x: 64.5, to_y: 14.2}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 71.5, to_y: 44.8, via: [[72.6, 28.8], [73.4, 35.6]]}
+  ball: 1

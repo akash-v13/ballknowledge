@@ -22,7 +22,7 @@ description: Run the whiteboard app and check a change in a real browser. Use af
      --enable-logging=stderr --screenshot=/tmp/whiteboard.png http://localhost:8765/ 2>&1 | grep CONSOLE
    ```
    Any `CONSOLE` line with "Uncaught" is a failure.
-4. Look at the screenshot. The play count should read "(1006 of 1006)" and five offense chips should show.
+4. Look at the screenshot. The play count should read "(1039 of 1039)" and five offense chips should show.
 5. Exercise the thing you changed, plus one case that should fail (for example, compute a probability with four players).
 6. For play data or diagram changes, put the drawing next to the same page of the PDF and compare them. Then run `uv run python -m ingestion.audit_plays`.
 7. Stop the server you started.

@@ -4,57 +4,39 @@ family: HC
 team: LAC
 season: 2018-19
 source_page: 381
-description: 1 passes to 5 popping out, then comes off a flare screen from 3 on the
-  weak side wing for a catch-and-shoot.
+description: 1 passes to 5 at the top, then uses 3's flare screen to get back to the left wing, where 5 returns
+  the ball for the shot.
 roles:
   1:
     primary_action: OffScreen
-    description: Passes to 5 then cuts off 3's flare screen to the weak-side wing
-      for a shot
+    description: Uses 3's flare screen back to the wing
   2:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   3:
-    primary_action: PRRollMan
-    description: Sets a flare screen for 1 on the weak-side wing
+    primary_action: Spotup
+    description: Lifts to set the flare screen
   4:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Holds the right wing
   5:
-    primary_action: Handoff
-    description: Pops out to receive pass from 1, looks to swing to 1 off the flare
+    primary_action: Spotup
+    description: Catches at the top and throws to 1
 shooters:
 - 1
-- 3
-- 2
 frames:
 - frame: 1
-  description: 1 passes to 5 popping out; 3 sets a flare screen for 1, who cuts to
-    the weak-side wing
+  description: 3 screens for 1 at the left wing; 1 passes to 5 at the top; 1 cuts to the left wing; 5 passes to
+    1 at the left wing
   players:
-  - role: 1
-    x: 75.0
-    y: 12.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 8.0
-  - role: 4
-    x: 78.0
-    y: 40.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 65.0, y: 5.3}
+  - {role: 2, x: 89.3, y: 48.8}
+  - {role: 3, x: 89.7, y: 1.7}
+  - {role: 4, x: 68.1, y: 43.7}
+  - {role: 5, x: 59.5, y: 25.5}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 3
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 80.0
-    to_y: 8.0
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 73.3, to_y: 9.4, via: [[79.3, 4.6]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 59.7, to_y: 23.7}
+  - {actor_role: 1, type: cut, to_x: 79.2, to_y: 2.5, via: [[70.4, 12.9], [71.9, 6.6]]}
+  - {actor_role: 5, type: pass_to_role, target_role: 1, to_x: 79.4, to_y: 2.9, via: [[73.8, 16.0], [77.3, 10.9]]}
+  ball: 1

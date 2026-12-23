@@ -4,80 +4,53 @@ family: HC
 team: TOR
 season: 2018-19
 source_page: 825
-description: 'Half court set: 1 passes to 5 at the elbow, 5 sets a brush screen for
-  3 cutting to the basket, then 2 cuts off to the strong-side wing.'
+description: 2 cuts past 3, who steps to the left short corner. 1 gets a handoff back from 5, dribbles left and
+  feeds 3 to post up.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiates by passing to 5 at the elbow
+    primary_action: Handoff
+    description: Takes 5's handoff and feeds 3
   2:
-    primary_action: OffScreen
-    description: Cuts from weak-side wing across to strong-side wing for a shot
+    primary_action: Spotup
+    description: Brushes past 3, then clears to right wing
   3:
-    primary_action: Cut
-    description: Cuts off 5's brush screen to the basket
+    primary_action: Postup
+    description: Posts in the left short corner
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Waits in the right corner
   5:
     primary_action: PRRollMan
-    description: Receives pass at elbow, sets brush screen for 3
+    description: Catches up top and hands off to 1
 shooters:
 - 3
-- 2
-- 5
 frames:
 - frame: 1
-  description: 1 passes to 5 at the elbow; 5 sets a brush screen for 3 cutting to
-    the rim; 2 lifts to the wing
+  description: 2 cuts to the left block; 3 cuts to the left short corner; 1 passes to 5 at the top; 1 cuts to the
+    top; 5 hands off to 1 at the top; 1 dribbles to the left wing; 1 passes to 3 at the left short corner
   players:
-  - role: 1
-    x: 70.0
-    y: 30.0
-  - role: 2
-    x: 78.0
-    y: 2.0
-  - role: 3
-    x: 82.0
-    y: 22.0
-  - role: 4
-    x: 78.0
-    y: 48.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 53.6, y: 39.3}
+  - {role: 2, x: 88.3, y: 1.2}
+  - {role: 3, x: 87.0, y: 15.1}
+  - {role: 4, x: 88.4, y: 48.8}
+  - {role: 5, x: 63.3, y: 22.8}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 88.0
-    to_y: 18.0
-  - actor_role: 2
-    type: cut
-    to_x: 80.0
-    to_y: 20.0
+  - {actor_role: 2, type: cut, to_x: 86.6, to_y: 19.6, via: [[85.0, 12.7]]}
+  - {actor_role: 3, type: cut, to_x: 82.0, to_y: 10.2, via: [[86.6, 10.7]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 62.1, to_y: 24.5}
+  - {actor_role: 1, type: cut, to_x: 59.3, to_y: 19.9, via: [[54.4, 27.7]]}
+  - {actor_role: 5, type: handoff_to, target_role: 1, to_x: 60.9, to_y: 21.6}
+  - {actor_role: 1, type: dribble_to, to_x: 65.7, to_y: 10.8}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 81.7, to_y: 10.3}
+  ball: 1
 - frame: 2
-  description: 3 occupies weak-side, 2 catches on the strong-side wing for a shot,
-    5 spaces, 1 fills
+  description: 2 cuts to the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 15.0
-  - role: 2
-    x: 78.0
-    y: 35.0
-  - role: 3
-    x: 78.0
-    y: 10.0
-  - role: 4
-    x: 78.0
-    y: 48.0
-  - role: 5
-    x: 75.0
-    y: 25.0
-  actions: []
+  - {role: 1, x: 72.1, y: 2.9}
+  - {role: 2, x: 85.1, y: 23.3}
+  - {role: 3, x: 85.1, y: 10.4}
+  - {role: 4, x: 88.4, y: 48.8}
+  - {role: 5, x: 62.3, y: 16.4}
+  actions:
+  - {actor_role: 2, type: cut, to_x: 68.1, to_y: 42.7}
+  ball: 3

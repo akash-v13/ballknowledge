@@ -4,49 +4,36 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 10
-description: Entries begin with the ball handler dribbling up to fill the strong side
-  corner OR the ball being passed from the slot to the corner to initiate the offense.
+description: 'Entry: 1 dribbles into the strong-side corner, or the ball is passed from slot to corner, to start
+  the offense.'
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler dribbles to fill strong-side corner
+    primary_action: Spotup
+    description: Dribbles down into the left corner
   2:
     primary_action: Spotup
-    description: Weak-side slot spacer
+    description: Spaces in the right slot
   3:
     primary_action: Spotup
-    description: Strong-side slot / receiver
+    description: Spaces in the left slot
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the right corner
   5:
-    primary_action: Postup
-    description: Inside player at the rim
+    primary_action: Cut
+    description: Holds the dunker spot
 shooters:
 - 1
-- 3
-- 2
 frames:
 - frame: 1
-  description: 1 dribbles down to fill strong-side corner
+  description: These entries begin with the ball handler dribbling up to fill the strong side corner OR the ball
+    being passed from the slot to the corner to initiate the offense.
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 75.0
-    y: 10.0
-  - role: 3
-    x: 75.0
-    y: 40.0
-  - role: 4
-    x: 80.0
-    y: 42.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 60.0, y: 5.8}
+  - {role: 2, x: 62.8, y: 35.1}
+  - {role: 3, x: 63.0, y: 13.5}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 89.9, y: 13.6}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 90.0
-    to_y: 45.0
+  - {actor_role: 1, type: dribble_to, to_x: 83.6, to_y: 2.2}
+  ball: 1

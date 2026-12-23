@@ -4,78 +4,52 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 321
-description: 1 fakes a pass to 2 who sets up the defender, then 2 cuts backdoor off
-  5's down screen for a layup from 1.
+description: 1 passes to 2, cuts to the right short corner and gets it back. 5 then screens for 2, who cuts from
+  the wing to the rim for 1's pass.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler at the wing; delivers the backdoor pass to 2
+    primary_action: Postup
+    description: Posts on the right side and feeds 2's cut
   2:
     primary_action: Cut
-    description: Sets up defender then cuts backdoor off 5's down screen for the layup
+    description: Cuts off 5's screen to the rim
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Holds the left wing
   5:
-    primary_action: PRRollMan
-    description: Sets a down screen near the elbow/lane for 2's backdoor cut
+    primary_action: Cut
+    description: Screens for 2 at the free-throw line
 shooters:
 - 2
 - 1
 frames:
 - frame: 1
-  description: 'Setup: 1 has the ball on the wing, 2 on the strong-side wing, 5 in
-    the lane, 4 weak-side wing, 3 weak-side corner'
+  description: 1 passes to 2 at the right wing; 1 cuts to the right short corner; 2 passes to 1 at the right short
+    corner
   players:
-  - role: 1
-    x: 85.0
-    y: 35.0
-  - role: 2
-    x: 78.0
-    y: 40.0
-  - role: 3
-    x: 80.0
-    y: 2.0
-  - role: 4
-    x: 75.0
-    y: 15.0
-  - role: 5
-    x: 82.0
-    y: 28.0
+  - {role: 1, x: 54.9, y: 35.0}
+  - {role: 2, x: 69.9, y: 47.2}
+  - {role: 3, x: 89.0, y: 1.3}
+  - {role: 4, x: 66.8, y: 6.5}
+  - {role: 5, x: 60.1, y: 23.1}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 68.7, to_y: 46.2}
+  - {actor_role: 1, type: cut, to_x: 83.1, to_y: 36.3, via: [[78.3, 30.9], [86.7, 33.2]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 83.2, to_y: 36.9, via: [[78.3, 44.4]]}
+  ball: 1
 - frame: 2
-  description: 5 sets a down screen; 2 cuts backdoor to the rim; 1 throws the lob/bounce
-    pass for the layup
+  description: 5 screens for 2 at the free-throw line; 2 cuts to the rim; 1 passes to 2 at the rim
   players:
-  - role: 1
-    x: 80.0
-    y: 40.0
-  - role: 2
-    x: 92.0
-    y: 25.0
-  - role: 3
-    x: 80.0
-    y: 2.0
-  - role: 4
-    x: 75.0
-    y: 15.0
-  - role: 5
-    x: 83.0
-    y: 28.0
+  - {role: 1, x: 84.3, y: 35.0}
+  - {role: 2, x: 69.9, y: 47.2}
+  - {role: 3, x: 89.0, y: 1.3}
+  - {role: 4, x: 66.8, y: 6.5}
+  - {role: 5, x: 60.1, y: 23.1}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 71.5, to_y: 26.5}
+  - {actor_role: 2, type: cut, to_x: 86.1, to_y: 22.9, via: [[75.9, 32.6], [75.8, 27.8], [73.4, 23.3]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 85.3, to_y: 23.3}
+  ball: 1

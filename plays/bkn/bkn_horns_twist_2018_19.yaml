@@ -4,89 +4,53 @@ family: ATO
 team: BKN
 season: 2018-19
 source_page: 80
-description: 'Horns ATO: 5 sets a cross-screen for 3 to pop to the wing, then 5 ball-screens
-  for 1; 2 lifts to the wing.'
+description: 3 clears to the right wing as 5 steps up to screen for 1. 5 then twists to screen the other way, and
+  1 dribbles to the top as 5 rolls.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball-handler at top of key; uses 5's ball screen to attack
+    description: Uses 5's screens left then back to top
   2:
     primary_action: Spotup
-    description: Starts in weak-side corner, lifts to wing
+    description: Lifts from the left corner to the wing
   3:
-    primary_action: OffScreen
-    description: Starts at high post/elbow, comes off 5's twist screen out to the
-      strong-side wing
+    primary_action: Spotup
+    description: Clears from the elbow to the right wing
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces the right corner
   5:
     primary_action: PRRollMan
-    description: Sets cross/twist screen for 3, then sets ball screen for 1 and rolls
+    description: Sets twisting ball screens and rolls left
 shooters:
 - 1
-- 3
-- 2
+- 5
 frames:
 - frame: 1
-  description: 'Horns set: 1 has the ball at top of key, 4/5 at the elbows, 2/3 in
-    the corners. 5 screens for 3 who pops out to the wing.'
+  description: 3 cuts to the right wing; 5 cuts to the top; 1 dribbles to the left slot
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 25.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 56.3, y: 25.3}
+  - {role: 2, x: 90.2, y: 1.8}
+  - {role: 3, x: 70.7, y: 18.6}
+  - {role: 4, x: 89.3, y: 48.8}
+  - {role: 5, x: 81.7, y: 15.9}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 12.0
+  - {actor_role: 3, type: cut, to_x: 64.8, to_y: 41.3, via: [[66.0, 20.7], [63.5, 25.4]]}
+  - {actor_role: 5, type: cut, to_x: 68.4, to_y: 21.2, via: [[74.1, 21.0]]}
+  - {actor_role: 1, type: dribble_to, to_x: 67.0, to_y: 15.2, via: [[60.5, 18.3]]}
+  ball: 1
 - frame: 2
-  description: 5 steps up to ball-screen for 1 who dribbles right; 2 lifts from the
-    corner up to the wing.
+  description: 5 screens for 1 at the top; 5 cuts to the left block; 2 cuts to the left wing; 1 dribbles to the
+    top
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 40.0
-  - role: 3
-    x: 78.0
-    y: 12.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 74.0
-    y: 28.0
+  - {role: 1, x: 64.2, y: 13.1}
+  - {role: 2, x: 90.2, y: 1.8}
+  - {role: 3, x: 64.3, y: 39.6}
+  - {role: 4, x: 89.3, y: 48.8}
+  - {role: 5, x: 70.9, y: 25.4}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 70.0
-    to_y: 20.0
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 40.0
-  - actor_role: 5
-    type: cut
-    to_x: 85.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 66.6, to_y: 19.4, via: [[66.7, 22.9]]}
+  - {actor_role: 5, type: cut, to_x: 82.3, to_y: 15.3, via: [[73.1, 15.7]]}
+  - {actor_role: 2, type: cut, to_x: 76.0, to_y: 1.8}
+  - {actor_role: 1, type: dribble_to, to_x: 69.2, to_y: 28.4, via: [[63.7, 24.8]]}
+  ball: 1

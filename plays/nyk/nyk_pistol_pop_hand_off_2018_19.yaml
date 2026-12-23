@@ -4,87 +4,50 @@ family: HC
 team: NYK
 season: 2018-19
 source_page: 548
-description: 'Pistol action: 1 dribbles toward 3 for a handoff, then 3 attacks while
-  5 sets a pin-down/pop screen.'
+description: 3 pops from the left block to the right wing for 1's pass, feeds 5, then cuts to take 5's handoff toward
+  the right corner.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler dribbles up and hands off to 3
+    primary_action: Spotup
+    description: Dribbles left and passes to 3
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces on the left wing
   3:
     primary_action: Handoff
-    description: Receives handoff from 1, then uses 5's screen and attacks/passes
-      to 5 popping
+    description: Passes to 5 and takes the handoff back
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   5:
     primary_action: PRRollMan
-    description: Sets screen for 3 then pops for a shot
+    description: Catches from 3 and hands off
 shooters:
-- 5
 - 3
-- 1
 frames:
 - frame: 1
-  description: 1 dribbles up to 3 at the wing and executes a dribble handoff; 3 takes
-    the ball
+  description: 3 cuts to the right wing; 1 dribbles to the left slot; 1 passes to 3 at the right wing
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 5.0
-  - role: 3
-    x: 72.0
-    y: 35.0
-  - role: 4
-    x: 85.0
-    y: 2.0
-  - role: 5
-    x: 85.0
-    y: 40.0
+  - {role: 1, x: 58.5, y: 28.4}
+  - {role: 2, x: 72.4, y: 3.8}
+  - {role: 3, x: 85.5, y: 15.0}
+  - {role: 4, x: 88.3, y: 1.6}
+  - {role: 5, x: 80.7, y: 43.4}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 72.0
-    to_y: 33.0
-  - actor_role: 1
-    type: handoff_to
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 42.0
+  - {actor_role: 3, type: cut, to_x: 64.3, to_y: 41.6, via: [[63.9, 20.4], [67.5, 31.4], [67.2, 35.9]]}
+  - {actor_role: 1, type: dribble_to, to_x: 68.9, to_y: 15.2, via: [[59.2, 20.6], [60.7, 17.6]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 64.5, to_y: 40.6}
+  ball: 1
 - frame: 2
-  description: 5 sets a screen and pops; 3 passes to 5 for the shot
+  description: 3 passes to 5 at the right wing; 3 cuts to the right corner; 5 hands off to 3 at the right wing
   players:
-  - role: 1
-    x: 72.0
-    y: 33.0
-  - role: 2
-    x: 75.0
-    y: 5.0
-  - role: 3
-    x: 75.0
-    y: 40.0
-  - role: 4
-    x: 85.0
-    y: 2.0
-  - role: 5
-    x: 78.0
-    y: 45.0
+  - {role: 1, x: 63.3, y: 15.6}
+  - {role: 2, x: 72.4, y: 3.8}
+  - {role: 3, x: 65.2, y: 40.2}
+  - {role: 4, x: 88.3, y: 1.6}
+  - {role: 5, x: 79.9, y: 40.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 45.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 3, type: pass_to_role, target_role: 5, to_x: 78.4, to_y: 40.5}
+  - {actor_role: 3, type: cut, to_x: 81.7, to_y: 46.2, via: [[72.7, 45.8]]}
+  - {actor_role: 5, type: handoff_to, target_role: 3, to_x: 79.9, to_y: 43.8}
+  ball: 3

@@ -4,102 +4,65 @@ family: SLOB
 team: MIL
 season: 2018-19
 source_page: 509
-description: 'Sideline OOB: 5 sets a rip screen for 3 cutting to the rim; 1 inbounds
-  to 3, then 3 looks to feed the post (Punch).'
+description: 3 rips to the rim off 4's screen as 4 pops to receive the inbound. 3 then screens for 1 running the
+  baseline and posts for 4's feed.
 roles:
   1:
-    primary_action: Spotup
-    description: Inbounder on the sideline; passes to 3 cutting off the rip screen
+    primary_action: Cut
+    description: Inbounds, then runs the baseline off 3's screen
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the left side
   3:
-    primary_action: Cut
-    description: Cuts off 5's rip screen to the basket; primary scoring option
+    primary_action: Postup
+    description: Rips through, screens for 1, then posts up
   4:
     primary_action: Spotup
-    description: Strong-side perimeter spacer / relocates to wing
+    description: Screens, pops to catch, then feeds 3
   5:
-    primary_action: PRRollMan
-    description: Sets the rip screen for 3, then dives/posts up
+    primary_action: Spotup
+    description: Lifts to the left slot
 shooters:
 - 3
-- 5
-- 4
 frames:
 - frame: 1
-  description: 'Setup: 1 inbounds from sideline; 5 sets rip screen at the elbow for
-    3 cutting to the rim; 4 spaces strong-side wing'
+  description: 4 screens for 3 at the right slot; 3 cuts to the right block; 4 cuts to the right wing; 1 passes
+    to 4 at the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 0.0
-  - role: 2
-    x: 75.0
-    y: 48.0
-  - role: 3
-    x: 80.0
-    y: 35.0
-  - role: 4
-    x: 78.0
-    y: 30.0
-  - role: 5
-    x: 82.0
-    y: 28.0
+  - {role: 1, x: 74.5, y: 52.7}
+  - {role: 2, x: 89.4, y: 1.7}
+  - {role: 3, x: 61.4, y: 33.1}
+  - {role: 4, x: 72.7, y: 34.8}
+  - {role: 5, x: 71.3, y: 17.0}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 68.1, to_y: 33.3}
+  - {actor_role: 3, type: cut, to_x: 84.7, to_y: 35.4, via: [[76.7, 38.1], [81.3, 37.8]]}
+  - {actor_role: 4, type: cut, to_x: 63.4, to_y: 38.9}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 64.0, to_y: 39.7}
+  ball: 1
 - frame: 2
-  description: 3 catches at the rim area; 4 lifts to the wing; 5 seals/posts up
+  description: 3 screens for 1 at the right wing; 1 cuts to the left block; 3 cuts to the right wing; 4 passes to
+    3 at the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 0.0
-  - role: 2
-    x: 75.0
-    y: 48.0
-  - role: 3
-    x: 90.0
-    y: 25.0
-  - role: 4
-    x: 78.0
-    y: 10.0
-  - role: 5
-    x: 86.0
-    y: 28.0
+  - {role: 1, x: 74.5, y: 52.7}
+  - {role: 2, x: 89.4, y: 1.7}
+  - {role: 3, x: 83.4, y: 36.6}
+  - {role: 4, x: 64.4, y: 37.5}
+  - {role: 5, x: 71.3, y: 17.0}
   actions:
-  - actor_role: 4
-    type: cut
-    to_x: 75.0
-    to_y: 10.0
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 80.8, to_y: 39.2}
+  - {actor_role: 1, type: cut, to_x: 91.1, to_y: 16.4, via: [[80.5, 49.1], [85.5, 41.5], [89.4, 30.5]]}
+  - {actor_role: 3, type: cut, to_x: 77.0, to_y: 40.1, via: [[80.5, 41.2]]}
+  - {actor_role: 4, type: pass_to_role, target_role: 3, to_x: 76.9, to_y: 40.7, via: [[73.0, 43.0]]}
+  ball: 4
 - frame: 3
-  description: 'Continuation: 5 dives baseline weak side; 3 spaces wing; 4 in corner'
+  description: 5 cuts to the left slot
   players:
-  - role: 1
-    x: 75.0
-    y: 42.0
-  - role: 2
-    x: 75.0
-    y: 48.0
-  - role: 3
-    x: 78.0
-    y: 10.0
-  - role: 4
-    x: 90.0
-    y: 15.0
-  - role: 5
-    x: 85.0
-    y: 30.0
+  - {role: 1, x: 90.0, y: 1.4}
+  - {role: 2, x: 74.6, y: 2.3}
+  - {role: 3, x: 78.6, y: 40.6}
+  - {role: 4, x: 64.4, y: 37.5}
+  - {role: 5, x: 71.3, y: 17.0}
   actions:
-  - actor_role: 5
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
+  - {actor_role: 5, type: cut, to_x: 64.2, to_y: 12.4}
+  ball: 3

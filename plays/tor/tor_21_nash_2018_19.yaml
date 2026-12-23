@@ -1,0 +1,58 @@
+id: tor_21_nash_2018_19
+name: 21 - Nash
+family: HC
+team: TOR
+season: 2018-19
+source_page: 815
+description: 1 passes to 3 and follows the pass to screen. 1 and 5 then both ball screen for 3, who dribbles to
+  the free-throw line while 5 rolls left and 1 pops out.
+roles:
+  1:
+    primary_action: PRRollMan
+    description: Passes to 3, then ball screens and pops
+  2:
+    primary_action: Spotup
+    description: Waits in the right corner
+  3:
+    primary_action: PRBallHandler
+    description: Dribbles off 1's and 5's screens
+  4:
+    primary_action: Spotup
+    description: Waits on the right wing
+  5:
+    primary_action: PRRollMan
+    description: Ball screens for 3 and rolls left
+shooters:
+- 3
+- 5
+- 1
+frames:
+- frame: 1
+  description: 5 screens for 3 at the left slot; 1 passes to 3 at the left wing; 1 screens for 3 at the left wing
+  players:
+  - {role: 1, x: 53.6, y: 18.9}
+  - {role: 2, x: 89.8, y: 49.0}
+  - {role: 3, x: 70.2, y: 3.8}
+  - {role: 4, x: 68.9, y: 46.3}
+  - {role: 5, x: 59.7, y: 26.9}
+  actions:
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 64.5, to_y: 18.0}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 69.1, to_y: 4.9}
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 68.9, to_y: 10.1, via: [[66.6, 15.2]]}
+  ball: 1
+- frame: 2
+  description: 1 screens for 3 at the left wing; 5 screens for 3 at the left slot; 5 cuts to the left block; 1 cuts
+    to the left wing; 3 dribbles to the free-throw line
+  players:
+  - {role: 1, x: 67.5, y: 10.9}
+  - {role: 2, x: 89.8, y: 49.0}
+  - {role: 3, x: 69.2, y: 2.6}
+  - {role: 4, x: 68.9, y: 46.3}
+  - {role: 5, x: 64.4, y: 18.0}
+  actions:
+  - {actor_role: 1, type: screen_for, target_role: 3, to_x: 68.9, to_y: 7.7}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 66.0, to_y: 13.7}
+  - {actor_role: 5, type: cut, to_x: 82.7, to_y: 17.3, via: [[75.0, 13.2]]}
+  - {actor_role: 1, type: cut, to_x: 74.8, to_y: 4.0}
+  - {actor_role: 3, type: dribble_to, to_x: 75.7, to_y: 24.5, via: [[62.7, 12.8], [63.1, 21.1], [68.0, 24.7]]}
+  ball: 3

@@ -4,94 +4,58 @@ family: SLOB
 team: UTA
 season: 2018-19
 source_page: 901
-description: 'Sideline OOB Spain action: 1 inbounds to 2, 5 sets ball screen for 1
-  with 3 setting back-screen for 5 (Spain PnR), 3 pops.'
+description: After 3 dives off 5's screen, 1 catches the sideline pass. 5 ball screens for 1 and rolls while 3 back-screens
+  for 5 and pops to the top.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Inbounder, receives ball back and attacks off ball screen
+    description: Drives left off 5's screen
   2:
     primary_action: Spotup
-    description: Initial inbound receiver on the wing, spaces to corner
+    description: Inbounds, then drops to the right corner
   3:
-    primary_action: OffScreen
-    description: Sets back-screen for 5 (Spain action), then pops to top
+    primary_action: Spotup
+    description: Cuts to rim, back-screens for 5, pops up
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   5:
     primary_action: PRRollMan
-    description: Sets ball screen for 1, then rolls to rim with 3 back-screening
+    description: Ball screens for 1 and rolls right
 shooters:
 - 1
-- 3
 - 5
+- 3
 frames:
 - frame: 1
-  description: 1 inbounds to 2 on the wing; 5 is at the elbow with 3 below, 4 in weak-side
-    corner
+  description: 5 screens for 3 at the right slot; 3 cuts to the rim; 1 cuts to the right wing; 2 passes to 1 at
+    the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 30.0
-  - role: 2
-    x: 78.0
-    y: 48.0
-  - role: 3
-    x: 82.0
-    y: 35.0
-  - role: 4
-    x: 90.0
-    y: 2.0
-  - role: 5
-    x: 78.0
-    y: 25.0
+  - {role: 1, x: 55.8, y: 28.2}
+  - {role: 2, x: 70.4, y: 52.7}
+  - {role: 3, x: 61.0, y: 32.2}
+  - {role: 4, x: 89.3, y: 1.7}
+  - {role: 5, x: 74.6, y: 33.7}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 3
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 69.8, to_y: 33.7}
+  - {actor_role: 3, type: cut, to_x: 87.1, to_y: 24.2, via: [[68.4, 35.5], [75.7, 35.2], [81.1, 32.2]]}
+  - {actor_role: 1, type: cut, to_x: 56.8, to_y: 41.9}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 56.7, to_y: 42.3}
+  ball: 2
 - frame: 2
-  description: 2 returns ball to 1 who attacks off 5's ball screen; 3 sets back-screen
-    for 5 (Spain) and pops
+  description: 5 screens for 1 at the top; 3 screens for 5 at the free-throw line; 2 cuts to the right corner; 5
+    cuts to the right block; 3 cuts to the top; 1 dribbles to the left elbow
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 48.0
-  - role: 3
-    x: 82.0
-    y: 25.0
-  - role: 4
-    x: 75.0
-    y: 2.0
-  - role: 5
-    x: 76.0
-    y: 28.0
+  - {role: 1, x: 56.6, y: 40.0}
+  - {role: 2, x: 70.4, y: 52.7}
+  - {role: 3, x: 86.1, y: 25.8}
+  - {role: 4, x: 89.3, y: 1.7}
+  - {role: 5, x: 71.7, y: 34.0}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 1
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 80.0
-    to_y: 22.0
-  - actor_role: 3
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 63.9, to_y: 29.3, via: [[68.6, 27.8]]}
+  - {actor_role: 3, type: screen_for, target_role: 5, to_x: 76.7, to_y: 26.5}
+  - {actor_role: 2, type: cut, to_x: 91.1, to_y: 49.1, via: [[80.9, 48.0]]}
+  - {actor_role: 5, type: cut, to_x: 88.2, to_y: 31.0, via: [[68.2, 34.4], [73.6, 36.5], [80.0, 35.8]]}
+  - {actor_role: 3, type: cut, to_x: 65.5, to_y: 25.8}
+  - {actor_role: 1, type: dribble_to, to_x: 74.2, to_y: 21.0, via: [[58.9, 31.6], [63.0, 26.6]]}
+  ball: 1

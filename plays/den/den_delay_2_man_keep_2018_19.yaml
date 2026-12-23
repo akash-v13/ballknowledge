@@ -4,85 +4,53 @@ family: ATO
 team: DEN
 season: 2018-19
 source_page: 149
-description: 'Delay action: 1 passes to 4 at the top, cuts through; 4 dribbles at
-  2 and keeps it, attacking off the dribble while 2 cuts backdoor.'
+description: 1 passes to 4 and runs past. 4 dribbles left into a handoff with 2 lifting from the corner; 2 drives
+  to the elbow, or 4 passes to 2 at the short corner.
 roles:
   1:
-    primary_action: Handoff
-    description: Passes to 4 at the top, then cuts through to weak side
+    primary_action: Spotup
+    description: Passes to 4, clears to right wing
   2:
-    primary_action: Cut
-    description: Wing player; backdoor cuts when 4 dribbles at them on the keep
+    primary_action: Handoff
+    description: Lifts to the wing for 4's handoff
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
-    primary_action: PRBallHandler
-    description: Receives pass at top, dribbles at 2 and keeps the ball, attacking
-      the rim
+    primary_action: PRRollMan
+    description: Dribbles at 2 and hands off
   5:
-    primary_action: Spotup
-    description: Rim presence / spacer near the basket
+    primary_action: Cut
+    description: Waits at the right block
 shooters:
-- 4
 - 2
-- 3
 frames:
 - frame: 1
-  description: 1 passes to 4 at the top of the key and cuts
+  description: 1 passes to 4 at the top; 1 cuts to the top
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 47.0
-  - role: 4
-    x: 72.0
-    y: 30.0
-  - role: 5
-    x: 88.0
-    y: 28.0
+  - {role: 1, x: 62.2, y: 8.8}
+  - {role: 2, x: 88.9, y: 2.6}
+  - {role: 3, x: 89.0, y: 47.1}
+  - {role: 4, x: 62.6, y: 26.6}
+  - {role: 5, x: 87.0, y: 35.3}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 1
-    type: cut
-    to_x: 72.0
-    to_y: 30.0
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 62.7, to_y: 25.0}
+  - {actor_role: 1, type: cut, to_x: 59.5, to_y: 30.7, via: [[58.0, 23.3]]}
+  ball: 1
 - frame: 2
-  description: 4 dribbles at 2 and keeps it; 2 backdoor cuts; 4 attacks toward the
-    basket
+  description: 2 cuts to the left wing; 1 cuts to the right wing; 4 dribbles to the left wing; 4 hands off to 2
+    at the left wing; 2 dribbles to the left elbow; 4 passes to 2 at the left short corner
   players:
-  - role: 1
-    x: 72.0
-    y: 35.0
-  - role: 2
-    x: 80.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 47.0
-  - role: 4
-    x: 72.0
-    y: 25.0
-  - role: 5
-    x: 88.0
-    y: 28.0
+  - {role: 1, x: 58.8, y: 28.8}
+  - {role: 2, x: 88.9, y: 2.6}
+  - {role: 3, x: 89.0, y: 47.1}
+  - {role: 4, x: 62.6, y: 26.6}
+  - {role: 5, x: 87.0, y: 35.3}
   actions:
-  - actor_role: 4
-    type: dribble_to
-    to_x: 78.0
-    to_y: 10.0
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 3.0
-  - actor_role: 4
-    type: dribble_to
-    to_x: 85.0
-    to_y: 40.0
+  - {actor_role: 2, type: cut, to_x: 75.5, to_y: 2.8}
+  - {actor_role: 1, type: cut, to_x: 69.0, to_y: 40.7, via: [[63.3, 36.9]]}
+  - {actor_role: 4, type: dribble_to, to_x: 79.6, to_y: 7.1, via: [[69.0, 15.0]]}
+  - {actor_role: 4, type: handoff_to, target_role: 2, to_x: 77.2, to_y: 5.5}
+  - {actor_role: 2, type: dribble_to, to_x: 72.9, to_y: 18.1, via: [[70.9, 12.2]]}
+  - {actor_role: 4, type: pass_to_role, target_role: 2, to_x: 88.1, to_y: 9.0}
+  ball: 4

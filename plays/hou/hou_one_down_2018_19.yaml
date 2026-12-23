@@ -4,71 +4,48 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 320
-description: 1 cuts to the rim and receives a pass from 2; 2 then relocates to the
-  wing.
+description: 1 passes to 2 on the right wing, cuts down to the right short corner and gets the ball straight back
+  to post up.
 roles:
   1:
-    primary_action: Cut
-    description: Cuts from the strong-side slot to the rim, receives pass for finish
+    primary_action: Postup
+    description: Cuts to the right short corner and posts for the return
   2:
     primary_action: Spotup
-    description: Passes to 1 cutting, then relocates to the wing
+    description: Catches on the wing and feeds 1
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Holds the left wing
   5:
     primary_action: Spotup
-    description: Strong-side mid-post / dunker spacer
+    description: Stays at the top
 shooters:
 - 1
-- 2
 frames:
 - frame: 1
-  description: 1 cuts down the lane to the basket and receives a pass from 2
+  description: 1 passes to 2 at the right wing; 1 cuts to the right short corner; 2 passes to 1 at the right short
+    corner
   players:
-  - role: 1
-    x: 80.0
-    y: 28.0
-  - role: 2
-    x: 82.0
-    y: 45.0
-  - role: 3
-    x: 85.0
-    y: 2.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 82.0
-    y: 22.0
+  - {role: 1, x: 54.9, y: 35.0}
+  - {role: 2, x: 69.9, y: 47.2}
+  - {role: 3, x: 89.0, y: 1.3}
+  - {role: 4, x: 66.8, y: 6.5}
+  - {role: 5, x: 60.1, y: 23.1}
   actions:
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 68.7, to_y: 46.2}
+  - {actor_role: 1, type: cut, to_x: 83.1, to_y: 36.3, via: [[78.3, 30.9], [86.7, 33.2]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 83.2, to_y: 36.9, via: [[78.3, 44.4]]}
+  ball: 1
 - frame: 2
-  description: 'After the action: 1 has finished at the rim, 2 has relocated to the
-    wing'
+  description: The set-up this leads to.
   players:
-  - role: 1
-    x: 92.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 85.0
-    y: 2.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 82.0
-    y: 22.0
+  - {role: 1, x: 84.7, y: 36.1}
+  - {role: 2, x: 69.9, y: 47.2}
+  - {role: 3, x: 89.0, y: 1.3}
+  - {role: 4, x: 66.8, y: 6.5}
+  - {role: 5, x: 60.1, y: 23.1}
   actions: []
+  ball: 1

@@ -4,94 +4,54 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 50
-description: Ball handler swings to trailing big who passes to corner lifting to the
-  wing; 5 follows pass with screen then rolls as 3 attacks middle, while dunker spot
-  player sets a pin-in flare for the weak side corner shooter.
+description: 1 swings to 5, who passes to 3 lifting on the left, then ball screens and rolls. 3 drives middle while
+  4 pin-in screens for 2 in the right corner.
 roles:
   1:
-    primary_action: Handoff
-    description: Initial ball handler; swings to trailing big 5
+    primary_action: Spotup
+    description: Swings the ball, stays in the slot
   2:
     primary_action: Spotup
-    description: Strong-side corner / weak-side flare shooter
+    description: Waits in the corner behind the pin-in
   3:
     primary_action: PRBallHandler
-    description: Corner player who lifts to wing, receives pass, then attacks middle
-      off 5's ball screen
+    description: Lifts, catches and drives off 5's screen
   4:
-    primary_action: Spotup
-    description: Dunker spot player who sets pin-in flare screen for weak-side corner
-      shooter
+    primary_action: Cut
+    description: Sets the pin-in flare from dunker spot
   5:
     primary_action: PRRollMan
-    description: Trailing big; receives swing pass, hits 3 lifting, then sets ball
-      screen and rolls
+    description: Passes, ball screens and rolls
 shooters:
 - 3
-- 2
 - 5
+- 2
 frames:
 - frame: 1
-  description: Ball handler 1 swings to trailing big 5 who passes to 3 lifting from
-    corner to the wing
+  description: The ball handler swings to the trailing big, who passes to the corner player lifting to the wing.
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 40.0
-  - role: 3
-    x: 75.0
-    y: 8.0
-  - role: 4
-    x: 85.0
-    y: 25.0
-  - role: 5
-    x: 70.0
-    y: 18.0
+  - {role: 1, x: 62.9, y: 34.6}
+  - {role: 2, x: 86.2, y: 48.2}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 90.2, y: 36.1}
+  - {role: 5, x: 62.4, y: 13.6}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 5
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 72.0
-    to_y: 10.0
+  - {actor_role: 3, type: cut, to_x: 74.9, to_y: 3.5}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 62.3, to_y: 15.4}
+  - {actor_role: 5, type: pass_to_role, target_role: 3, to_x: 74.6, to_y: 3.7}
+  ball: 1
 - frame: 2
-  description: 5 follows pass with ball screen then rolls down empty side as 3 attacks
-    middle; 4 sets pin-in flare for 2
+  description: 5 follows his pass with a screen, then rolls down the empty side as 3 attacks middle. As this happens,
+    the dunker spot player sets a pin-in flare for the weak side corner shooter.
   players:
-  - role: 1
-    x: 75.0
-    y: 28.0
-  - role: 2
-    x: 78.0
-    y: 42.0
-  - role: 3
-    x: 72.0
-    y: 12.0
-  - role: 4
-    x: 88.0
-    y: 30.0
-  - role: 5
-    x: 72.0
-    y: 18.0
+  - {role: 1, x: 62.9, y: 34.6}
+  - {role: 2, x: 86.2, y: 48.2}
+  - {role: 3, x: 73.6, y: 3.2}
+  - {role: 4, x: 90.2, y: 36.1}
+  - {role: 5, x: 62.4, y: 13.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: dribble_to
-    to_x: 80.0
-    to_y: 25.0
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 15.0
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 73.8, to_y: 9.8}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 86.2, to_y: 37.6, via: [[88.0, 39.9]]}
+  - {actor_role: 5, type: cut, to_x: 86.7, to_y: 20.4, via: [[82.4, 11.2], [84.9, 14.0]]}
+  - {actor_role: 3, type: dribble_to, to_x: 74.1, to_y: 23.9, via: [[68.7, 7.6], [68.8, 11.8]]}
+  ball: 3

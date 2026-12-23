@@ -4,55 +4,36 @@ family: HC
 team: BOS
 season: 2018-19
 source_page: 53
-description: 'Half court stack set: 5 sets a screen for 3 who exits to the wing for
-  a pass from 1.'
+description: 3 exits the stack off 5's screen to the right wing and catches 1's pass.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler at the top, passes to 3 coming off the screen
+    primary_action: Spotup
+    description: Passes to 3 from the top
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the left corner
   3:
     primary_action: OffScreen
-    description: Cuts off 5's screen out to the wing for a catch-and-shoot
+    description: Comes off 5's screen to the right wing
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces the right corner
   5:
-    primary_action: PRRollMan
-    description: Sets the screen for 3 to exit to the wing
+    primary_action: Cut
+    description: Screens for 3 at the free-throw line
 shooters:
 - 3
-- 1
-- 5
 frames:
 - frame: 1
-  description: 5 screens for 3 who exits to the wing; 1 passes to 3
+  description: 5 screens for 3 at the free-throw line; 3 cuts to the right wing; 1 passes to 3 at the right slot
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 45.0
-  - role: 3
-    x: 86.0
-    y: 25.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 85.0
-    y: 25.0
+  - {role: 1, x: 54.9, y: 24.6}
+  - {role: 2, x: 89.0, y: 1.6}
+  - {role: 3, x: 73.5, y: 24.7}
+  - {role: 4, x: 88.9, y: 48.6}
+  - {role: 5, x: 67.8, y: 24.9}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 12.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 70.7, to_y: 24.9}
+  - {actor_role: 3, type: cut, to_x: 66.5, to_y: 39.8, via: [[68.5, 22.8], [65.5, 25.3], [64.8, 29.9]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 64.5, to_y: 37.6}
+  ball: 1

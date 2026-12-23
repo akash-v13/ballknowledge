@@ -4,89 +4,53 @@ family: HC
 team: UTA
 season: 2018-19
 source_page: 893
-description: 'Quad set: 4 and 5 sprint out from the stack to the wings; 2 cuts to
-  the rim; 5 comes back to receive a DHO from 1.'
+description: 3 and 4 leave the elbow line for the corners. 5 steps out to ball screen for 1 and rolls, 2 replaces
+  to the left slot, and 1 drives right.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler at top; dribbles into a handoff with 5
+    primary_action: PRBallHandler
+    description: Drives right off 5's screen
   2:
-    primary_action: Cut
-    description: Starts in the stack, cuts to the rim
+    primary_action: Spotup
+    description: Replaces out to the left slot
   3:
     primary_action: Spotup
-    description: Starts in stack, sprints to weak-side corner
+    description: Clears to the right corner
   4:
     primary_action: Spotup
-    description: Pops out of the stack to the wing
+    description: Cuts out to the left corner
   5:
-    primary_action: Handoff
-    description: Pops out of the stack, then comes back for a DHO with 1
+    primary_action: PRRollMan
+    description: Ball screens for 1, then rolls
 shooters:
+- 1
 - 5
-- 4
-- 3
 frames:
 - frame: 1
-  description: From a stack at the FT line, 4 sprints to the left wing and 5 to the
-    right wing/corner; 2 stays in the paint area
+  description: 5 screens for 1 at the right slot; 3 cuts to the right corner; 4 cuts to the left corner
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 82.0
-    y: 22.0
-  - role: 3
-    x: 82.0
-    y: 27.0
-  - role: 4
-    x: 82.0
-    y: 30.0
-  - role: 5
-    x: 82.0
-    y: 33.0
+  - {role: 1, x: 57.5, y: 25.0}
+  - {role: 2, x: 72.8, y: 22.1}
+  - {role: 3, x: 71.6, y: 26.8}
+  - {role: 4, x: 72.5, y: 14.7}
+  - {role: 5, x: 73.5, y: 33.2}
   actions:
-  - actor_role: 4
-    type: cut
-    to_x: 80.0
-    to_y: 3.0
-  - actor_role: 5
-    type: cut
-    to_x: 80.0
-    to_y: 47.0
-  - actor_role: 2
-    type: cut
-    to_x: 85.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 65.8, to_y: 33.6, via: [[70.9, 37.1]]}
+  - {actor_role: 3, type: cut, to_x: 91.5, to_y: 47.9, via: [[71.2, 34.4], [75.2, 41.1], [80.9, 45.1]]}
+  - {actor_role: 4, type: cut, to_x: 92.2, to_y: 0.6}
+  ball: 1
 - frame: 2
-  description: 2 cuts to the rim; 5 comes back from the wing for a dribble handoff
-    with 1; 4 spaces left corner, 3 spaces right corner
+  description: 5 screens for 1 at the right slot; 2 cuts to the left slot; 5 cuts to the rim; 1 dribbles to the
+    right block
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 88.0
-    y: 25.0
-  - role: 3
-    x: 92.0
-    y: 47.0
-  - role: 4
-    x: 92.0
-    y: 3.0
-  - role: 5
-    x: 76.0
-    y: 30.0
+  - {role: 1, x: 57.5, y: 25.0}
+  - {role: 2, x: 72.8, y: 22.1}
+  - {role: 3, x: 89.6, y: 47.6}
+  - {role: 4, x: 90.7, y: 1.6}
+  - {role: 5, x: 69.9, y: 34.6}
   actions:
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 28.0
-  - actor_role: 1
-    type: handoff_to
-    target_role: 5
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 64.9, to_y: 31.4}
+  - {actor_role: 2, type: cut, to_x: 62.6, to_y: 16.0, via: [[70.1, 17.0]]}
+  - {actor_role: 5, type: cut, to_x: 85.8, to_y: 23.4, via: [[74.0, 25.6]]}
+  - {actor_role: 1, type: dribble_to, to_x: 83.8, to_y: 36.0, via: [[63.7, 34.8], [69.0, 37.3], [77.0, 37.6]]}
+  ball: 1

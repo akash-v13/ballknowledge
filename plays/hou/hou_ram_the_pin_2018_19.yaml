@@ -4,55 +4,39 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 341
-description: 'Ram action: 2 sets a pin-down screen for 3 popping to the wing; 1 passes
-  to 3 to initiate.'
+description: 2 screens for 5, who then pins down for 3 on the left side. 3 comes off the screen to the left wing
+  and catches 1's pass for the shot.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball-handler at the top; passes to 3 on the wing
+    primary_action: Spotup
+    description: Passes to 3 from the top
   2:
-    primary_action: PRRollMan
-    description: Sets pin-down screen for 3 from the strong-side block
+    primary_action: Cut
+    description: Screens for 5 in the paint
   3:
     primary_action: OffScreen
-    description: Pops off 2's pin-down screen to the wing to receive the pass
+    description: Comes off 5's pin-down to the wing
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: Spotup
-    description: Strong-side high spacer/elbow
+    description: Uses 2's screen, then pins down for 3
 shooters:
 - 3
-- 1
-- 4
 frames:
 - frame: 1
-  description: 2 sets a pin-down screen for 3 who pops to the wing; 1 passes to 3
+  description: 2 screens for 5 at the paint; 5 screens for 3 at the left wing; 3 cuts to the left wing; 1 passes
+    to 3 at the left wing
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 86.0
-    y: 22.0
-  - role: 3
-    x: 82.0
-    y: 12.0
-  - role: 4
-    x: 90.0
-    y: 47.0
-  - role: 5
-    x: 82.0
-    y: 28.0
+  - {role: 1, x: 53.4, y: 24.9}
+  - {role: 2, x: 73.7, y: 17.9}
+  - {role: 3, x: 81.0, y: 2.2}
+  - {role: 4, x: 88.8, y: 48.8}
+  - {role: 5, x: 85.8, y: 15.3}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 15.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 79.8, to_y: 18.6}
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 76.1, to_y: 8.0, via: [[75.7, 13.3], [69.5, 14.0]]}
+  - {actor_role: 3, type: cut, to_x: 69.2, to_y: 9.4, via: [[71.6, 4.5]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 68.6, to_y: 9.8}
+  ball: 1

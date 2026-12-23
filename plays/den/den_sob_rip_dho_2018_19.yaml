@@ -4,80 +4,56 @@ family: SLOB
 team: DEN
 season: 2018-19
 source_page: 201
-description: 'Sideline OOB: 1 sets a rip screen for 2 cutting to the wing; 5 then
-  performs a dribble handoff with 2 (or 1 curling) to attack.'
+description: 2 inbounds to 5 and cuts to the rim off 1's back screen. 1 then comes up into 5's handoff on the left
+  wing and drives to the elbow.
 roles:
   1:
-    primary_action: OffScreen
-    description: Sets rip screen for 2, then curls off and receives DHO from 5
+    primary_action: Handoff
+    description: Screens for 2, takes 5's handoff, drives
   2:
-    primary_action: Spotup
-    description: Inbounder; cuts off 1's rip screen to the wing after inbounding
+    primary_action: Cut
+    description: Inbounds, rip cuts to the rim
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces on the right wing
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces at the right slot
   5:
-    primary_action: Handoff
-    description: Initiates with the ball, dribbles into a handoff with 1
+    primary_action: PRRollMan
+    description: Catches inbound, dribbles over, hands off
 shooters:
 - 1
 - 2
-- 5
 frames:
 - frame: 1
-  description: 2 inbounds; 1 sets rip screen for 2 cutting to the wing; 5 is in the
-    lane
+  description: 1 screens for 2 at the left short corner; 5 cuts to the left slot; 2 passes to 5 at the left slot;
+    2 cuts to the rim
   players:
-  - role: 1
-    x: 86.0
-    y: 28.0
-  - role: 2
-    x: 80.0
-    y: 2.0
-  - role: 3
-    x: 80.0
-    y: 48.0
-  - role: 4
-    x: 86.0
-    y: 42.0
-  - role: 5
-    x: 86.0
-    y: 22.0
+  - {role: 1, x: 86.3, y: 14.6}
+  - {role: 2, x: 74.5, y: -2.8}
+  - {role: 3, x: 78.2, y: 47.5}
+  - {role: 4, x: 64.6, y: 37.4}
+  - {role: 5, x: 72.5, y: 16.1}
   actions:
-  - actor_role: 1
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 10.0
+  - {actor_role: 1, type: screen_for, target_role: 2, to_x: 81.6, to_y: 8.2, via: [[86.0, 11.4]]}
+  - {actor_role: 5, type: cut, to_x: 64.7, to_y: 15.4}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 64.2, to_y: 13.9}
+  - {actor_role: 2, type: cut, to_x: 86.9, to_y: 22.3, via: [[81.5, 3.8], [86.9, 9.7], [88.7, 14.8]]}
+  ball: 2
 - frame: 2
-  description: 5 dribbles up and executes a DHO with 1 curling off; 2 has spotted
-    up at the wing
+  description: 1 cuts to the left wing; 2 cuts to the right corner; 5 dribbles to the left wing; 5 hands off to
+    1 at the left wing; 1 dribbles to the left elbow
   players:
-  - role: 1
-    x: 78.0
-    y: 22.0
-  - role: 2
-    x: 82.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 48.0
-  - role: 4
-    x: 86.0
-    y: 42.0
-  - role: 5
-    x: 76.0
-    y: 25.0
+  - {role: 1, x: 81.5, y: 8.0}
+  - {role: 2, x: 87.2, y: 22.1}
+  - {role: 3, x: 78.2, y: 47.5}
+  - {role: 4, x: 64.6, y: 37.4}
+  - {role: 5, x: 64.5, y: 14.2}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 76.0
-    to_y: 25.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 1
+  - {actor_role: 1, type: cut, to_x: 72.0, to_y: 7.5, via: [[77.1, 5.4]]}
+  - {actor_role: 2, type: cut, to_x: 86.5, to_y: 47.2}
+  - {actor_role: 5, type: dribble_to, to_x: 76.2, to_y: 11.2}
+  - {actor_role: 5, type: handoff_to, target_role: 1, to_x: 74.8, to_y: 9.0}
+  - {actor_role: 1, type: dribble_to, to_x: 74.4, to_y: 20.7, via: [[69.7, 13.3]]}
+  ball: 5

@@ -4,87 +4,54 @@ family: HC
 team: LAC
 season: 2018-19
 source_page: 400
-description: 'Elbow get action with Spain pick-and-roll: 2 passes to 1 and cuts to
-  the rim; 5 sets a ball screen for 1 with 2 setting a back-screen for 5 (Spain action).'
+description: '2 passes to 1 and cuts to the rim. 5 then ball screens for 1 and rolls while 2 back-screens for 5
+  and pops to the top: Spain pick-and-roll.'
 roles:
   1:
     primary_action: PRBallHandler
-    description: Receives pass at the elbow and attacks off the ball screen
+    description: Drives right off 5's screen
   2:
-    primary_action: Cut
-    description: Initiates by passing to 1, then cuts to the rim and back-screens
-      for 5
+    primary_action: Spotup
+    description: Cuts, back-screens for 5, then pops
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets ball screen for 1 then rolls to the rim
+    description: Ball screens for 1 and rolls
 shooters:
 - 1
 - 5
 - 2
 frames:
 - frame: 1
-  description: 2 passes to 1 at the elbow and cuts hard to the basket
+  description: 2 passes to 1 at the left slot; 2 cuts to the rim
   players:
-  - role: 1
-    x: 75.0
-    y: 22.0
-  - role: 2
-    x: 70.0
-    y: 25.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 80.0
-    y: 28.0
-  - role: 4
-    x: 92.0
-    y: 45.0
+  - {role: 1, x: 70.3, y: 15.8}
+  - {role: 2, x: 56.8, y: 26.1}
+  - {role: 3, x: 88.5, y: 1.9}
+  - {role: 4, x: 89.1, y: 48.6}
+  - {role: 5, x: 71.0, y: 33.8}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 1
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 69.0, to_y: 16.9}
+  - {actor_role: 2, type: cut, to_x: 84.9, to_y: 24.8, via: [[72.0, 22.1]]}
+  ball: 2
 - frame: 2
-  description: 5 sets ball screen for 1; 2 back-screens for 5 (Spain); 1 dribbles
-    off the screen
+  description: 5 screens for 1 at the top; 2 screens for 5 at the free-throw line; 5 cuts to the rim; 2 cuts to
+    the top; 1 dribbles to the right wing
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 88.0
-    y: 25.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 30.0
-  - role: 4
-    x: 92.0
-    y: 45.0
+  - {role: 1, x: 69.0, y: 15.5}
+  - {role: 2, x: 83.2, y: 24.1}
+  - {role: 3, x: 88.5, y: 1.9}
+  - {role: 4, x: 89.1, y: 48.6}
+  - {role: 5, x: 71.0, y: 33.8}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 30.0
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 68.5, to_y: 22.9}
+  - {actor_role: 2, type: screen_for, target_role: 5, to_x: 74.7, to_y: 23.0}
+  - {actor_role: 5, type: cut, to_x: 88.8, to_y: 21.9, via: [[76.8, 20.3]]}
+  - {actor_role: 2, type: cut, to_x: 64.0, to_y: 20.9}
+  - {actor_role: 1, type: dribble_to, to_x: 71.8, to_y: 37.3, via: [[66.1, 30.9], [69.8, 36.7]]}
+  ball: 1

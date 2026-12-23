@@ -4,92 +4,56 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 332
-description: 2 comes off staggered double screens from 3 and 5; 1 then dribbles into
-  a ball screen from 5 with 2 chasing for a DHO option.
+description: 2 comes off staggered screens to the top, then 2 and 5 both ball screen for 1. 1 drives left, 5 rolls
+  to the right block and 2 pops to the right wing.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler at top; uses 5's ball screen and looks for 2 on chase
-      action
+    description: Drives left off the screens from 2 and 5
   2:
-    primary_action: OffScreen
-    description: Comes off staggered screens from 3 and 5 to the strong-side wing
-  3:
     primary_action: PRRollMan
-    description: Sets first stagger screen for 2, then pops to weak-side wing
+    description: Ball screens for 1, then pops right
+  3:
+    primary_action: Spotup
+    description: Clears to the left corner
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets second stagger screen for 2, then sets ball screen for 1 and
-      rolls
+    description: Ball screens for 1 and rolls to the rim
 shooters:
-- 2
 - 1
 - 5
+- 2
 frames:
 - frame: 1
-  description: 2 chases off staggered screens from 3 and 5 to the strong-side area
+  description: 3 screens for 2 at the left corner; 5 screens for 2 at the left elbow; 2 cuts to the top
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 88.0
-    y: 47.0
-  - role: 3
-    x: 80.0
-    y: 35.0
-  - role: 4
-    x: 88.0
-    y: 3.0
-  - role: 5
-    x: 83.0
-    y: 32.0
+  - {role: 1, x: 56.1, y: 28.2}
+  - {role: 2, x: 90.0, y: 1.7}
+  - {role: 3, x: 77.1, y: 10.0}
+  - {role: 4, x: 90.1, y: 48.6}
+  - {role: 5, x: 69.0, y: 17.1}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 85.0
-    to_y: 25.0
+  - {actor_role: 3, type: screen_for, target_role: 2, to_x: 82.4, to_y: 7.0}
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 73.4, to_y: 13.5}
+  - {actor_role: 2, type: cut, to_x: 65.2, to_y: 20.5, via: [[85.4, 1.6], [76.7, 6.9]]}
+  ball: 1
 - frame: 2
-  description: 1 dribbles off 5's ball screen; 5 rolls; 3 pops to weak-side wing;
-    2 chases to strong-side wing
+  description: 2 screens for 1 at the top; 5 screens for 1 at the left slot; 3 cuts to the left corner; 2 cuts to
+    the right wing; 5 cuts to the right block; 1 dribbles to the left block
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 40.0
-  - role: 3
-    x: 75.0
-    y: 5.0
-  - role: 4
-    x: 88.0
-    y: 3.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 56.1, y: 28.2}
+  - {role: 2, x: 66.0, y: 18.9}
+  - {role: 3, x: 82.3, y: 7.0}
+  - {role: 4, x: 90.1, y: 48.6}
+  - {role: 5, x: 73.3, y: 13.5}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 82.0
-    to_y: 30.0
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 3
-    type: cut
-    to_x: 75.0
-    to_y: 5.0
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 61.9, to_y: 24.7}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 68.1, to_y: 17.9}
+  - {actor_role: 3, type: cut, to_x: 89.5, to_y: 1.9}
+  - {actor_role: 2, type: cut, to_x: 68.8, to_y: 45.9}
+  - {actor_role: 5, type: cut, to_x: 84.8, to_y: 27.3}
+  - {actor_role: 1, type: dribble_to, to_x: 86.3, to_y: 16.3, via: [[60.3, 19.8], [71.0, 12.9], [81.3, 12.2]]}
+  ball: 1

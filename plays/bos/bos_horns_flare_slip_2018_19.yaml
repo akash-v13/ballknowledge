@@ -4,60 +4,38 @@ family: HC
 team: BOS
 season: 2018-19
 source_page: 68
-description: 'Horns set: 1 passes to 5 at the elbow; 3 sets a flare screen for 2 to
-  the wing, then slips to the rim.'
+description: 1 passes to 5 and moves to the left wing as 3 fakes a screen and slips to the right block for 5's pass.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiates from top of key, passes to 5 at elbow
+    primary_action: Spotup
+    description: Passes to 5 and moves to the wing
   2:
-    primary_action: OffScreen
-    description: Flares off 3's screen to the wing for catch-and-shoot
+    primary_action: Spotup
+    description: Spaces the left corner
   3:
-    primary_action: PRRollMan
-    description: Sets flare screen for 2, then slips to the rim
+    primary_action: Cut
+    description: Slips to the right block for the pass
   4:
     primary_action: Spotup
-    description: Strong-side elbow / spacer
+    description: Spaces the right corner
   5:
-    primary_action: Handoff
-    description: Pops to elbow to receive pass from 1
+    primary_action: Cut
+    description: Catches at the elbow and feeds 3
 shooters:
-- 2
 - 3
-- 5
 frames:
 - frame: 1
-  description: 1 passes to 5 at elbow; 3 sets a flare screen for 2 then slips to the
-    basket
+  description: 3 cuts to the right block; 1 passes to 5 at the right elbow; 1 cuts to the left wing; 5 passes to
+    3 at the right block
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 78.0
-    y: 3.0
-  - role: 3
-    x: 82.0
-    y: 22.0
-  - role: 4
-    x: 78.0
-    y: 47.0
-  - role: 5
-    x: 80.0
-    y: 30.0
+  - {role: 1, x: 59.2, y: 25.4}
+  - {role: 2, x: 90.1, y: 2.1}
+  - {role: 3, x: 72.6, y: 16.9}
+  - {role: 4, x: 90.0, y: 48.2}
+  - {role: 5, x: 72.4, y: 33.9}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 3
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 8.0
-  - actor_role: 3
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 3, type: cut, to_x: 82.9, to_y: 31.9, via: [[67.7, 17.6], [67.2, 20.7]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 70.6, to_y: 33.4}
+  - {actor_role: 1, type: cut, to_x: 73.7, to_y: 5.0, via: [[65.4, 13.1]]}
+  - {actor_role: 5, type: pass_to_role, target_role: 3, to_x: 82.9, to_y: 32.5, via: [[78.2, 35.7]]}
+  ball: 1

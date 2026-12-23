@@ -4,83 +4,52 @@ family: HC
 team: MIA
 season: 2018-19
 source_page: 487
-description: 'Horns set: 1 dribbles to wing and passes to 3 in the corner; 3 attacks
-  baseline 1-on-1 as 2, 4, 5 clear out.'
+description: 1 dribbles left off 2's screen and passes to 3 in the corner. With 5 lifting out of the way, 3 drives
+  the baseline one on one to the rim.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiator at top, dribbles to wing and passes to 3 in corner
+    primary_action: PRBallHandler
+    description: Dribbles off 2's screen and feeds 3
   2:
-    primary_action: Spotup
-    description: Elbow player who clears to weak-side wing
+    primary_action: PRRollMan
+    description: Screens for 1, then pops right
   3:
     primary_action: Isolation
-    description: Receives pass in corner and attacks baseline 1-on-1
+    description: Catches in the corner and drives baseline
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces the right corner
   5:
     primary_action: Spotup
-    description: Elbow player who clears to weak side
+    description: Lifts to the right slot
 shooters:
 - 3
-- 1
-- 2
 frames:
 - frame: 1
-  description: 1 dribbles left and passes to 3 in the corner; 2 lifts to the wing
+  description: 2 screens for 1 at the top; 2 cuts to the right wing; 3 cuts to the left corner; 1 dribbles to the
+    left wing; 1 passes to 3 at the left corner
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 22.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 92.0
-    y: 45.0
-  - role: 5
-    x: 80.0
-    y: 28.0
+  - {role: 1, x: 57.2, y: 24.7}
+  - {role: 2, x: 71.3, y: 16.2}
+  - {role: 3, x: 90.0, y: 1.6}
+  - {role: 4, x: 90.2, y: 49.1}
+  - {role: 5, x: 70.7, y: 34.1}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 12.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 10.0
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 63.2, to_y: 22.1}
+  - {actor_role: 2, type: cut, to_x: 74.7, to_y: 46.1, via: [[65.4, 36.4], [68.4, 41.2]]}
+  - {actor_role: 3, type: cut, to_x: 82.5, to_y: 1.8}
+  - {actor_role: 1, type: dribble_to, to_x: 66.4, to_y: 9.7}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 82.4, to_y: 2.4}
+  ball: 1
 - frame: 2
-  description: 3 attacks baseline 1-on-1; 5 clears to weak side, 2 spaces to wing
+  description: 5 cuts to the right slot; 3 dribbles to the rim
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 40.0
-  - role: 3
-    x: 90.0
-    y: 5.0
-  - role: 4
-    x: 92.0
-    y: 45.0
-  - role: 5
-    x: 80.0
-    y: 35.0
+  - {role: 1, x: 65.5, y: 11.0}
+  - {role: 2, x: 74.7, y: 47.0}
+  - {role: 3, x: 84.1, y: 1.7}
+  - {role: 4, x: 90.2, y: 49.1}
+  - {role: 5, x: 70.7, y: 34.1}
   actions:
-  - actor_role: 3
-    type: dribble_to
-    to_x: 85.0
-    to_y: 20.0
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 40.0
+  - {actor_role: 5, type: cut, to_x: 63.3, to_y: 36.6}
+  - {actor_role: 3, type: dribble_to, to_x: 86.2, to_y: 24.0, via: [[81.0, 13.9]]}
+  ball: 3

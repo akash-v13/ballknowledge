@@ -4,81 +4,53 @@ family: ATO
 team: BKN
 season: 2018-19
 source_page: 81
-description: 'After timeout: 3 curls off 5''s down screen to the wing for a catch;
-  on the second action 5 curls off 3''s screen to the rim.'
+description: 3 curls off screens from 5 and 4 to the left block as 4 pops to the wing and catches. 3 then exits
+  off 5's screen to the left corner for 4's pass.
 roles:
   1:
     primary_action: Spotup
-    description: Ball-handler at top, passes to 3 curling off the screen
+    description: Passes to 4 on the left wing
   2:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces the right corner
   3:
     primary_action: OffScreen
-    description: Curls off 5's down screen to the wing, then sets a screen for 5
+    description: Curls inside, then exits to the corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Screens, pops to the wing and feeds 3
   5:
-    primary_action: OffScreen
-    description: Sets down screen for 3, then curls off 3's screen to the rim
+    primary_action: Cut
+    description: Screens for 3 twice
 shooters:
 - 3
-- 5
-- 1
 frames:
 - frame: 1
-  description: 3 curls off 5's down screen toward the wing; 1 passes to 3
+  description: 5 screens for 3 at the left corner; 4 screens for 3 at the left wing; 3 cuts to the left block; 4
+    cuts to the left wing; 1 passes to 4 at the left wing
   players:
-  - role: 1
-    x: 70.0
-    y: 30.0
-  - role: 2
-    x: 92.0
-    y: 5.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 80.0
-    y: 35.0
-  - role: 5
-    x: 85.0
-    y: 40.0
+  - {role: 1, x: 53.7, y: 33.3}
+  - {role: 2, x: 90.2, y: 48.8}
+  - {role: 3, x: 89.5, y: 2.0}
+  - {role: 4, x: 72.1, y: 14.2}
+  - {role: 5, x: 78.5, y: 9.8}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 80.0
-    to_y: 35.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 83.1, to_y: 6.5}
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 73.7, to_y: 12.6}
+  - {actor_role: 3, type: cut, to_x: 83.5, to_y: 24.1, via: [[81.3, 4.1], [77.1, 9.0], [77.5, 14.7]]}
+  - {actor_role: 4, type: cut, to_x: 68.1, to_y: 6.8}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 67.6, to_y: 7.7}
+  ball: 1
 - frame: 2
-  description: 3 then sets a screen for 5 who curls to the rim
+  description: 5 screens for 3 at the left short corner; 3 cuts to the left corner; 4 passes to 3 at the left corner
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 92.0
-    y: 5.0
-  - role: 3
-    x: 80.0
-    y: 35.0
-  - role: 4
-    x: 78.0
-    y: 25.0
-  - role: 5
-    x: 88.0
-    y: 42.0
+  - {role: 1, x: 53.7, y: 33.3}
+  - {role: 2, x: 90.2, y: 48.8}
+  - {role: 3, x: 82.3, y: 22.8}
+  - {role: 4, x: 65.2, y: 9.2}
+  - {role: 5, x: 83.0, y: 6.4}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 83.8, to_y: 13.3}
+  - {actor_role: 3, type: cut, to_x: 82.4, to_y: 1.4, via: [[85.5, 12.4]]}
+  - {actor_role: 4, type: pass_to_role, target_role: 3, to_x: 81.5, to_y: 1.8}
+  ball: 4

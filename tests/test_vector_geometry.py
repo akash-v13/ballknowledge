@@ -60,6 +60,21 @@ def test_who_gives_and_who_is_screened(page, frame, expected):
 
 
 @needs_nba
+def test_a_pass_drawn_beside_a_defender_is_still_the_attackers():
+    """Page 47: 1 stops next to x4 and kicks out. The pass used to vanish with x4's arrows."""
+    (d,) = [d for d in read(NBA, 47) if d.title == "Indy - Quick"]
+    assert [(m.actor, m.target) for m in d.marks if m.kind == "pass"] == [(1, 4)]
+
+
+@needs_nba
+def test_a_defenders_second_arrow_goes_to_the_attacker_beside_them():
+    """Page 391: x1 and 4 stand together, and each of them has one arrow."""
+    d = [d for d in read(NBA, 391) if d.title == "Double Drag - Punch vs Switch"][-1]
+    assert [m.actor for m in d.marks if m.kind == "cut"] == [4]
+    assert [(m.actor, m.target) for m in d.marks if m.kind == "pass"] == [(1, 4)]
+
+
+@needs_nba
 def test_defender_arrows_are_not_credited_to_the_offense():
     first = read(NBA, 433)[0]            # x1 and x5 both have arrows here
     assert len(first.defenders) == 2

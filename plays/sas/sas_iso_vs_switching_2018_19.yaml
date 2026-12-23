@@ -4,100 +4,61 @@ family: HC
 team: SAS
 season: 2018-19
 source_page: 791
-description: 'Half-court ISO vs switching defenses: 1 dribbles off 2''s screen, 2
-  switches onto 1, then 1 passes to 2 who attacks the smaller defender (x1) in iso.'
+description: 2 ball screens for 1 to force a switch. 1 passes back to 2, who attacks the switched defender one on
+  one toward the left block.
 roles:
   1:
-    primary_action: Isolation
-    description: Ball-handler; uses 2's screen, draws the switch, then passes back
-      to 2
+    primary_action: PRBallHandler
+    description: Dribbles off 2's screen and passes back
   2:
     primary_action: Isolation
-    description: Sets screen for 1, accepts switch onto smaller defender (x1), then
-      attacks 1v1
+    description: Screens, catches up top and attacks the switch
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Waits on the right wing
   4:
     primary_action: Spotup
-    description: Weak-side wing/corner spacer
+    description: Cuts baseline to the right corner
   5:
-    primary_action: Spotup
-    description: High-post spacer near the elbow/FT line
+    primary_action: Cut
+    description: Clears across to the right block
 shooters:
 - 2
-- 1
 frames:
 - frame: 1
-  description: 1 dribbles off 2's on-ball screen at the top; 4 lifts wing, 5 stays
-    high, 3 spaces strong-side corner
+  description: 2 screens for 1 at the top; 4 cuts to the right corner; 5 cuts to the right short corner; 1 dribbles
+    to the right wing
   players:
-  - role: 1
-    x: 72.0
-    y: 22.0
-  - role: 2
-    x: 72.0
-    y: 30.0
-  - role: 3
-    x: 88.0
-    y: 45.0
-  - role: 4
-    x: 75.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 25.0
+  - {role: 1, x: 61.2, y: 21.3}
+  - {role: 2, x: 63.2, y: 36.7}
+  - {role: 3, x: 76.2, y: 48.1}
+  - {role: 4, x: 82.7, y: 1.6}
+  - {role: 5, x: 85.8, y: 15.0}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 78.0
-    to_y: 28.0
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 61.7, to_y: 29.0}
+  - {actor_role: 4, type: cut, to_x: 90.7, to_y: 46.5, via: [[88.1, 11.3], [91.5, 23.1], [92.4, 33.2]]}
+  - {actor_role: 5, type: cut, to_x: 86.9, to_y: 36.9}
+  - {actor_role: 1, type: dribble_to, to_x: 62.7, to_y: 41.5, via: [[58.0, 35.4], [60.8, 40.6]]}
+  ball: 1
 - frame: 2
-  description: After the switch, 1 passes back to 2 who has the smaller defender (x1)
-    on him at the wing
+  description: 1 passes to 2 at the top
   players:
-  - role: 1
-    x: 72.0
-    y: 40.0
-  - role: 2
-    x: 75.0
-    y: 28.0
-  - role: 3
-    x: 88.0
-    y: 45.0
-  - role: 4
-    x: 70.0
-    y: 5.0
-  - role: 5
-    x: 80.0
-    y: 28.0
+  - {role: 1, x: 61.2, y: 40.3}
+  - {role: 2, x: 68.6, y: 20.1}
+  - {role: 3, x: 76.2, y: 48.1}
+  - {role: 4, x: 91.0, y: 44.7}
+  - {role: 5, x: 86.7, y: 35.1}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 67.2, to_y: 20.8, via: [[61.8, 25.6]]}
+  ball: 1
 - frame: 3
-  description: 2 attacks x1 1v1 from the wing/elbow with the rest of the team spaced
+  description: 2 dribbles to the left block
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 75.0
-    y: 28.0
-  - role: 3
-    x: 85.0
-    y: 45.0
-  - role: 4
-    x: 68.0
-    y: 5.0
-  - role: 5
-    x: 82.0
-    y: 25.0
+  - {role: 1, x: 65.6, y: 41.3}
+  - {role: 2, x: 68.6, y: 20.1}
+  - {role: 3, x: 75.6, y: 47.6}
+  - {role: 4, x: 89.0, y: 48.5}
+  - {role: 5, x: 86.7, y: 35.1}
   actions:
-  - actor_role: 2
-    type: dribble_to
-    to_x: 85.0
-    to_y: 25.0
+  - {actor_role: 2, type: dribble_to, to_x: 82.7, to_y: 16.8, via: [[75.9, 14.1]]}
+  ball: 2

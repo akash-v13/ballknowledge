@@ -1,0 +1,53 @@
+id: den_delay_2_man_p185_2018_19
+name: Delay - 2 Man
+family: HC
+team: DEN
+season: 2018-19
+source_page: 185
+description: 1 passes to 5 at the top and runs into a handoff back from 5. 1 drives to the right elbow as 5 dives
+  to the paint.
+roles:
+  1:
+    primary_action: Handoff
+    description: Takes 5's handoff and drives right
+  2:
+    primary_action: Spotup
+    description: Spaces in the left corner
+  3:
+    primary_action: Spotup
+    description: Spaces in the right corner
+  4:
+    primary_action: Spotup
+    description: Spaces on the right wing
+  5:
+    primary_action: PRRollMan
+    description: Hands off to 1 and dives
+shooters:
+- 1
+- 5
+frames:
+- frame: 1
+  description: 1 passes to 5 at the top; 1 cuts to the right slot
+  players:
+  - {role: 1, x: 55.2, y: 6.6}
+  - {role: 2, x: 89.1, y: 2.2}
+  - {role: 3, x: 89.9, y: 48.5}
+  - {role: 4, x: 73.1, y: 47.2}
+  - {role: 5, x: 62.4, y: 26.7}
+  actions:
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 61.3, to_y: 24.6}
+  - {actor_role: 1, type: cut, to_x: 59.9, to_y: 32.1, via: [[56.0, 25.3]]}
+  ball: 1
+- frame: 2
+  description: 5 hands off to 1 at the top; 5 cuts to the paint; 1 dribbles to the right elbow
+  players:
+  - {role: 1, x: 54.8, y: 25.7}
+  - {role: 2, x: 89.1, y: 2.2}
+  - {role: 3, x: 89.9, y: 48.5}
+  - {role: 4, x: 73.1, y: 47.2}
+  - {role: 5, x: 62.4, y: 26.7}
+  actions:
+  - {actor_role: 5, type: handoff_to, target_role: 1, to_x: 57.9, to_y: 26.5}
+  - {actor_role: 5, type: cut, to_x: 80.9, to_y: 17.6, via: [[68.2, 18.2]]}
+  - {actor_role: 1, type: dribble_to, to_x: 73.5, to_y: 31.3, via: [[64.3, 32.4]]}
+  ball: 5

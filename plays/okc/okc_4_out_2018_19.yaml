@@ -4,66 +4,40 @@ family: BOB
 team: OKC
 season: 2018-19
 source_page: 565
-description: Looking to get 2 coming off a double screen, typically in late clock
-  situations. After 2 dives to the rim, 4 uses a screen from 5 to get a shot.
+description: 2 dives to the rim as 3 V-cuts out, then 4 comes off 5's screen to the left corner for 1's inbound
+  pass and a shot.
 roles:
   1:
     primary_action: Spotup
-    description: Inbounder on baseline; pops out to perimeter after inbound
+    description: Inbounds to 4 in the left corner
   2:
-    primary_action: OffScreen
-    description: Comes off double screen from 4 and 5, then dives to the rim
+    primary_action: Cut
+    description: Dives from the top to the rim
   3:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: V-cuts out to the right slot
   4:
     primary_action: OffScreen
-    description: First screener for 2, then uses screen from 5 to get a shot
+    description: Uses 5's screen to the left corner
   5:
-    primary_action: PRRollMan
-    description: Second screener for 2, then screens for 4
+    primary_action: Cut
+    description: Screens for 4 at the left elbow
 shooters:
-- 2
 - 4
-- 3
 frames:
 - frame: 1
-  description: 2 comes off double screen from 4 and 5 and dives to the rim; 4 then
-    uses 5's screen to pop for a shot; 1 inbounds to 4
+  description: Normally looking to get 2 coming off a double screen, typically in late clock situations. After 2
+    dives to the rim, 4 uses a screen from 5 to get a shot.
   players:
-  - role: 1
-    x: 94.0
-    y: 18.0
-  - role: 2
-    x: 86.0
-    y: 20.0
-  - role: 3
-    x: 78.0
-    y: 40.0
-  - role: 4
-    x: 85.0
-    y: 24.0
-  - role: 5
-    x: 85.0
-    y: 20.0
+  - {role: 1, x: 96.4, y: 13.4}
+  - {role: 2, x: 65.0, y: 12.9}
+  - {role: 3, x: 73.3, y: 35.4}
+  - {role: 4, x: 71.9, y: 21.4}
+  - {role: 5, x: 77.0, y: 15.6}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 78.0
-    to_y: 15.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 5, type: screen_for, target_role: 4, to_x: 75.6, to_y: 18.9}
+  - {actor_role: 2, type: cut, to_x: 86.9, to_y: 22.9, via: [[79.5, 13.9], [83.3, 16.7]]}
+  - {actor_role: 4, type: cut, to_x: 84.8, to_y: 4.0, via: [[77.0, 11.0]]}
+  - {actor_role: 3, type: cut, to_x: 64.2, to_y: 33.5, via: [[72.7, 27.9]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 86.1, to_y: 4.8}
+  ball: 1

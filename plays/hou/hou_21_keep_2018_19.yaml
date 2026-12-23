@@ -4,63 +4,40 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 297
-description: 'Early offense: 1 passes to 2 and cuts to the corner; 5 follows into
-  a ballscreen for 2.'
+description: 1 passes to 2 and cuts to the left corner. 5 follows into a ball screen; 2 drives off it toward the
+  free-throw line while 5 rolls.
 roles:
   1:
-    primary_action: Cut
-    description: Passes to 2 and cuts to the strong-side corner
+    primary_action: Spotup
+    description: Passes to 2 and cuts to the corner
   2:
     primary_action: PRBallHandler
-    description: Receives pass and attacks off 5's ballscreen
+    description: Drives off 5's screen to the middle
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Stays in the right corner
   4:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces on the right wing
   5:
     primary_action: PRRollMan
-    description: Follows into ballscreen for 2 and rolls to the rim
+    description: Screens for 2, then rolls to the block
 shooters:
 - 2
 - 5
-- 1
 frames:
 - frame: 1
-  description: 1 passes to 2, cuts to corner; 5 sets ballscreen for 2
+  description: 1 passes to 2 and cuts to the corner. 5 follows into ballscreen for 2.
   players:
-  - role: 1
-    x: 70.0
-    y: 30.0
-  - role: 2
-    x: 73.0
-    y: 18.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 80.0
-    y: 38.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 56.5, y: 11.4}
+  - {role: 2, x: 72.0, y: 4.7}
+  - {role: 3, x: 90.7, y: 49.2}
+  - {role: 4, x: 69.3, y: 42.3}
+  - {role: 5, x: 62.7, y: 24.8}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 8.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: dribble_to
-    to_x: 78.0
-    to_y: 25.0
-  - actor_role: 5
-    type: cut
-    to_x: 86.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 70.3, to_y: 12.1}
+  - {actor_role: 5, type: cut, to_x: 86.4, to_y: 17.6, via: [[79.2, 12.4]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 70.1, to_y: 5.9}
+  - {actor_role: 1, type: cut, to_x: 91.8, to_y: 2.3, via: [[64.0, 5.5], [72.1, 2.5]]}
+  - {actor_role: 2, type: dribble_to, to_x: 74.3, to_y: 23.4, via: [[66.8, 15.6], [69.5, 20.4]]}
+  ball: 1

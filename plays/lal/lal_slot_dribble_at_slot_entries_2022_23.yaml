@@ -4,49 +4,35 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 9
-description: These entries begin with the ball handler dribbling up to fill one slot
-  area and dribbling toward the opposite slot.
+description: 'Entry: 1 dribbles up into one slot and keeps dribbling toward the opposite slot to start the offense.'
 roles:
   1:
-    primary_action: Handoff
-    description: Dribbles up into slot, then dribbles toward opposite slot to initiate
-      entry
+    primary_action: Spotup
+    description: Dribbles from left side toward right slot
   2:
-    primary_action: Handoff
-    description: Slot player; receives dribble action
+    primary_action: Spotup
+    description: Waits in the right slot
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces in the right corner
   5:
-    primary_action: PRRollMan
-    description: Big in the lane, available for screen action
+    primary_action: Cut
+    description: Holds the dunker spot
 shooters:
 - 1
-- 2
 frames:
 - frame: 1
-  description: 1 dribbles up to fill slot, then dribbles toward opposite slot at 2
+  description: These entries begin with the ball handler dribbling up to fill one slot area and dribbling towards
+    the opposite slot
   players:
-  - role: 1
-    x: 70.0
-    y: 10.0
-  - role: 2
-    x: 75.0
-    y: 35.0
-  - role: 3
-    x: 80.0
-    y: 5.0
-  - role: 4
-    x: 80.0
-    y: 45.0
-  - role: 5
-    x: 85.0
-    y: 22.0
+  - {role: 1, x: 56.0, y: 11.6}
+  - {role: 2, x: 62.8, y: 35.1}
+  - {role: 3, x: 86.7, y: 1.8}
+  - {role: 4, x: 86.7, y: 48.6}
+  - {role: 5, x: 89.9, y: 13.6}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 30.0
+  - {actor_role: 1, type: dribble_to, to_x: 66.4, to_y: 32.3}
+  ball: 1

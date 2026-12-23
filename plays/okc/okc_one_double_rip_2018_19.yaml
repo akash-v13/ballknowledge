@@ -4,126 +4,68 @@ family: SLOB
 team: OKC
 season: 2018-19
 source_page: 688
-description: 'SLOB: 1 & 2 cut up off double cross screens from 4 & 5; 3 inbounds to
-  1, flips back to 3 who reverses to 2; 1 cuts off double cross screen and posts up.'
+description: 1 and 2 come up off 4 and 5. After a handoff to 3 and reversal to 2, 1 cuts off 4 and 5's cross screens
+  to post on the left.
 roles:
   1:
     primary_action: Postup
-    description: Cuts up off double cross screen, receives inbound, then re-cuts off
-      double cross screen for post-up/iso
+    description: Cuts off the double cross screen and posts
   2:
-    primary_action: OffScreen
-    description: Cuts up off double cross screen, ends up receiving the reversal
+    primary_action: Spotup
+    description: Takes the reversal and feeds 1
   3:
     primary_action: Spotup
-    description: Inbounder; receives flip-back and reverses to 2
+    description: Inbounds, takes the handoff and reverses
   4:
-    primary_action: PRRollMan
-    description: Sets cross screen along with 5 for cutters
+    primary_action: Cut
+    description: Screens for 2, then cross screens for 1
   5:
-    primary_action: PRRollMan
-    description: Sets cross screen along with 4 for cutters
+    primary_action: Cut
+    description: Screens for 1, then cross screens again
 shooters:
 - 1
-- 2
-- 3
 frames:
 - frame: 1
-  description: 1 & 2 both cut up off double cross screens from 4 & 5. 3 inbounds to
-    1.
+  description: 1 & 2 both cut up. 3 passes to 1.
   players:
-  - role: 1
-    x: 88.0
-    y: 32.0
-  - role: 2
-    x: 88.0
-    y: 18.0
-  - role: 4
-    x: 84.0
-    y: 15.0
-  - role: 5
-    x: 84.0
-    y: 30.0
-  - role: 3
-    x: 80.0
-    y: 45.0
+  - {role: 1, x: 87.5, y: 35.6}
+  - {role: 2, x: 86.3, y: 15.2}
+  - {role: 3, x: 67.9, y: 53.4}
+  - {role: 4, x: 72.8, y: 16.9}
+  - {role: 5, x: 73.5, y: 35.9}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 35.0
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 15.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 80.1, to_y: 16.0}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 79.3, to_y: 35.6}
+  - {actor_role: 1, type: cut, to_x: 64.8, to_y: 37.3, via: [[75.6, 38.7]]}
+  - {actor_role: 2, type: cut, to_x: 64.6, to_y: 15.3, via: [[75.8, 18.7]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 1, to_x: 64.3, to_y: 39.0}
+  ball: 3
 - frame: 2
-  description: 1 flips back to 3 who reverses to 2. 1 cuts off double cross screen
-    from 4 & 5. 2 passes to 1.
+  description: 1 flips back to 3 who reverses to 2. 1 cuts off double cross screen from 4 & 5. 2 passes to 1.
   players:
-  - role: 1
-    x: 75.0
-    y: 30.0
-  - role: 3
-    x: 78.0
-    y: 42.0
-  - role: 2
-    x: 75.0
-    y: 10.0
-  - role: 4
-    x: 85.0
-    y: 20.0
-  - role: 5
-    x: 85.0
-    y: 30.0
+  - {role: 1, x: 63.5, y: 33.5}
+  - {role: 2, x: 65.3, y: 16.0}
+  - {role: 3, x: 68.9, y: 49.1}
+  - {role: 4, x: 80.0, y: 16.0}
+  - {role: 5, x: 79.2, y: 35.6}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 3
-    type: dribble_to
-    to_x: 75.0
-    to_y: 40.0
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 88.0
-    to_y: 20.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 1
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 84.8, to_y: 39.4, via: [[86.1, 35.2]]}
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 85.3, to_y: 25.1, via: [[86.5, 19.3]]}
+  - {actor_role: 3, type: cut, to_x: 64.1, to_y: 43.9, via: [[75.1, 45.9]]}
+  - {actor_role: 1, type: dribble_to, to_x: 69.2, to_y: 40.8}
+  - {actor_role: 1, type: handoff_to, target_role: 3, to_x: 66.9, to_y: 42.0}
+  - {actor_role: 1, type: cut, to_x: 86.2, to_y: 12.0, via: [[79.1, 42.9], [86.2, 38.2], [88.4, 29.2]]}
+  - {actor_role: 3, type: dribble_to, to_x: 59.3, to_y: 35.7}
+  - {actor_role: 3, type: pass_to_role, target_role: 2, to_x: 64.7, to_y: 18.3}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 84.8, to_y: 11.2}
+  ball: 1
 - frame: 3
-  description: Post Up / ISO for 1 on the block.
+  description: Post Up/ISO for 1.
   players:
-  - role: 1
-    x: 85.0
-    y: 15.0
-  - role: 5
-    x: 78.0
-    y: 28.0
-  - role: 4
-    x: 75.0
-    y: 45.0
-  - role: 3
-    x: 82.0
-    y: 42.0
-  - role: 2
-    x: 90.0
-    y: 20.0
+  - {role: 1, x: 86.7, y: 9.1}
+  - {role: 2, x: 63.3, y: 17.3}
+  - {role: 3, x: 67.3, y: 38.2}
+  - {role: 4, x: 89.2, y: 48.0}
+  - {role: 5, x: 88.5, y: 35.9}
   actions: []
+  ball: 1

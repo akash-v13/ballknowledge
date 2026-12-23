@@ -4,107 +4,66 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 22
-description: 1 dribbles off a ball screen from 2 who dives to the rim; 5 dribbles
-  at and pitches to the corner player; if 2 catches on the dive, the opposite elbow
-  player dives to the rim.
+description: 1 uses 2's ball screen as 2 dives, then swings to 5 in the slot. 5 dribbles at 3 and hands off; 3 shoots
+  or drives off the catch.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Initiates with dribble off ball screen from 2
+    description: Dribbles off 2's screen, swings to 5
   2:
     primary_action: PRRollMan
-    description: Sets ball screen for 1 then dives to the rim
+    description: Ball screens for 1 and dives
   3:
-    primary_action: Spotup
-    description: Strong-side corner; receives pitch from 5 to shoot or drive
+    primary_action: Handoff
+    description: Takes 5's pitch, shoots or drives
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer; dives to rim if 2 catches
+    description: Spaces in the left corner
   5:
-    primary_action: Handoff
-    description: Elbow player dribbles at and pitches to the corner
+    primary_action: PRRollMan
+    description: Lifts, dribbles at 3 and hands off
 shooters:
 - 3
-- 1
 - 2
 frames:
 - frame: 1
-  description: 1 dribbles off a ball screen from 2, who dives to the rim
+  description: 1 dribbles off a ball screen from 2, who dives to the rim. Against a switch or show & recover, 2
+    may be open for a shot at the rim.
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 22.0
-  - role: 3
-    x: 90.0
-    y: 45.0
-  - role: 4
-    x: 90.0
-    y: 5.0
-  - role: 5
-    x: 75.0
-    y: 28.0
+  - {role: 1, x: 62.3, y: 25.6}
+  - {role: 2, x: 75.5, y: 18.1}
+  - {role: 3, x: 87.8, y: 48.6}
+  - {role: 4, x: 87.8, y: 1.4}
+  - {role: 5, x: 75.4, y: 33.2}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 15.0
-  - actor_role: 2
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 67.2, to_y: 22.1, via: [[68.7, 18.4]]}
+  - {actor_role: 2, type: cut, to_x: 83.9, to_y: 23.9}
+  - {actor_role: 5, type: cut, to_x: 63.2, to_y: 32.2}
+  - {actor_role: 1, type: dribble_to, to_x: 67.4, to_y: 9.7}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 63.4, to_y: 31.4}
+  ball: 1
 - frame: 2
-  description: 5 dribbles at and pitches to the corner player (3)
+  description: 5 dribbles at and pitches to the corner player, who looks to shoot or drive off the catch. If there's
+    no immediate attack available, this can flip into a ball screen or reset to motion offense.
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 15.0
-  - role: 3
-    x: 88.0
-    y: 45.0
-  - role: 4
-    x: 90.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 35.0
+  - {role: 1, x: 66.7, y: 11.2}
+  - {role: 2, x: 89.6, y: 14.0}
+  - {role: 3, x: 87.8, y: 48.6}
+  - {role: 4, x: 87.8, y: 1.4}
+  - {role: 5, x: 64.4, y: 32.8}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 82.0
-    to_y: 40.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 3
+  - {actor_role: 3, type: cut, to_x: 72.7, to_y: 44.7, via: [[88.1, 45.0], [83.0, 45.9]]}
+  - {actor_role: 5, type: dribble_to, to_x: 81.7, to_y: 42.2, via: [[70.3, 38.3]]}
+  - {actor_role: 5, type: handoff_to, target_role: 3, to_x: 79.0, to_y: 43.9}
+  ball: 5
 - frame: 3
-  description: If 2 catches on the dive, the opposite elbow player (5) dives to the
-    rim
+  description: If 2 catches on the dive, the opposite elbow player dives to the rim
   players:
-  - role: 1
-    x: 75.0
-    y: 15.0
-  - role: 2
-    x: 85.0
-    y: 25.0
-  - role: 3
-    x: 88.0
-    y: 45.0
-  - role: 4
-    x: 90.0
-    y: 5.0
-  - role: 5
-    x: 88.0
-    y: 28.0
+  - {role: 1, x: 69.2, y: 6.8}
+  - {role: 2, x: 84.2, y: 18.1}
+  - {role: 3, x: 87.8, y: 48.6}
+  - {role: 4, x: 87.8, y: 1.4}
+  - {role: 5, x: 75.4, y: 33.2}
   actions:
-  - actor_role: 5
-    type: cut
-    to_x: 90.0
-    to_y: 25.0
+  - {actor_role: 5, type: cut, to_x: 87.5, to_y: 27.8}
+  ball: 2

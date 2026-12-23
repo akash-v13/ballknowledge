@@ -4,89 +4,56 @@ family: HC
 team: PHI
 season: 2018-19
 source_page: 720
-description: 5 sets a zipper screen for 3 cutting up to the wing; 1 passes to 3, then
-  3 chases the ball with a dribble handoff action while 1 cuts through.
+description: 3 zippers up off 5's screen for 1's pass, and 5 follows into a ball screen. 3 dribbles left off it
+  and passes to 5 at the free-throw line.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler on the wing, passes to 3 then cuts through to the opposite
-      wing
+    primary_action: Spotup
+    description: Passes to 3, then clears to left corner
   2:
     primary_action: Spotup
-    description: Strong-side wing spacer
+    description: Spaces on the right wing
   3:
-    primary_action: OffScreen
-    description: Cuts up off 5's zipper screen to the wing, receives pass, then dribble
-      handoff
+    primary_action: PRBallHandler
+    description: Zippers up, then dribbles off 5's screen
   4:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets zipper screen for 3, then executes dribble handoff chase action
+    description: Screens down, chases into a ball screen, pops
 shooters:
 - 3
-- 1
-- 2
+- 5
 frames:
 - frame: 1
-  description: 5 sets a zipper screen for 3 who cuts up from the block to the wing;
-    1 has the ball on the opposite wing
+  description: 5 screens for 3 at the left short corner; 3 cuts to the left slot; 1 dribbles to the left wing; 1
+    passes to 3 at the left slot
   players:
-  - role: 1
-    x: 85.0
-    y: 8.0
-  - role: 2
-    x: 75.0
-    y: 42.0
-  - role: 3
-    x: 92.0
-    y: 2.0
-  - role: 4
-    x: 75.0
-    y: 3.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 60.9, y: 4.6}
+  - {role: 2, x: 70.4, y: 46.0}
+  - {role: 3, x: 89.5, y: 0.9}
+  - {role: 4, x: 89.2, y: 48.9}
+  - {role: 5, x: 81.0, y: 14.0}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 10.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 86.7, to_y: 13.8}
+  - {actor_role: 3, type: cut, to_x: 67.3, to_y: 15.8, via: [[89.5, 12.1], [86.3, 16.2]]}
+  - {actor_role: 1, type: dribble_to, to_x: 72.6, to_y: 3.1}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 67.7, to_y: 14.9}
+  ball: 1
 - frame: 2
-  description: 3 receives, 5 comes up for a dribble handoff with 3 while 1 chases
-    through to the opposite side
+  description: 5 screens for 3 at the left elbow; 1 cuts to the left corner; 5 cuts to the free-throw line; 3 dribbles
+    to the left wing; 3 passes to 5 at the free-throw line
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 42.0
-  - role: 3
-    x: 78.0
-    y: 10.0
-  - role: 4
-    x: 75.0
-    y: 3.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 70.8, y: 3.2}
+  - {role: 2, x: 70.4, y: 46.0}
+  - {role: 3, x: 63.2, y: 17.9}
+  - {role: 4, x: 89.2, y: 48.9}
+  - {role: 5, x: 86.6, y: 13.8}
   actions:
-  - actor_role: 3
-    type: handoff_to
-    target_role: 5
-  - actor_role: 5
-    type: dribble_to
-    to_x: 80.0
-    to_y: 18.0
-  - actor_role: 1
-    type: cut
-    to_x: 60.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 71.5, to_y: 17.0}
+  - {actor_role: 1, type: cut, to_x: 91.3, to_y: 1.9}
+  - {actor_role: 5, type: cut, to_x: 71.7, to_y: 26.4}
+  - {actor_role: 3, type: dribble_to, to_x: 80.3, to_y: 11.6, via: [[73.1, 11.6]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 5, to_x: 72.6, to_y: 25.9, via: [[77.7, 21.4]]}
+  ball: 3

@@ -4,88 +4,55 @@ family: BOB
 team: UTA
 season: 2018-19
 source_page: 867
-description: 'Baseline OOB elevator screen: 3 cuts off a double-screen from 4 and
-  5 (the elevator doors close behind) for a layup or pop to the perimeter.'
+description: 2 first runs off 4's screen to the left block while 3 pops out for the inbound. Then 4 and 5 close
+  elevator doors as 2 sprints to the top for 3's pass.
 roles:
   1:
     primary_action: Spotup
-    description: Inbounder; passes to 3 cutting through the elevator screen
+    description: Inbounds and moves to the left corner
   2:
     primary_action: OffScreen
-    description: Initial cutter through the lane in frame 1; relocates after
+    description: Sprints through 4 and 5's elevator doors to the top
   3:
-    primary_action: OffScreen
-    description: Primary cutter through the elevator screen set by 4 and 5
+    primary_action: Spotup
+    description: Pops to the wing and passes to 2
   4:
-    primary_action: PRRollMan
-    description: Left elevator-door screener at the elbow
+    primary_action: Cut
+    description: Screens for 2 and closes the elevator
   5:
-    primary_action: PRRollMan
-    description: Right elevator-door screener at the elbow
+    primary_action: Cut
+    description: Closes the elevator for 2
 shooters:
-- 3
 - 2
 frames:
 - frame: 1
-  description: 'Setup: 1 inbounds; 2 cuts off 4''s screen toward the ball; 4, 3, 5
-    stacked across the lane'
+  description: 4 screens for 2 at the left elbow; 2 cuts to the left block; 3 cuts to the left wing; 1 passes to
+    3 at the left wing
   players:
-  - role: 1
-    x: 94.0
-    y: 20.0
-  - role: 2
-    x: 86.0
-    y: 22.0
-  - role: 3
-    x: 86.0
-    y: 27.0
-  - role: 4
-    x: 86.0
-    y: 17.0
-  - role: 5
-    x: 86.0
-    y: 35.0
+  - {role: 1, x: 95.7, y: 13.1}
+  - {role: 2, x: 72.1, y: 20.3}
+  - {role: 3, x: 72.1, y: 27.7}
+  - {role: 4, x: 73.6, y: 13.6}
+  - {role: 5, x: 72.7, y: 35.6}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 10.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 74.0, to_y: 17.0}
+  - {actor_role: 2, type: cut, to_x: 88.7, to_y: 18.5, via: [[72.6, 11.1], [76.1, 9.0], [82.1, 11.9]]}
+  - {actor_role: 3, type: cut, to_x: 77.9, to_y: 0.1, via: [[70.0, 10.8], [72.1, 5.4]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 78.9, to_y: 0.8}
+  ball: 1
 - frame: 2
-  description: 'Elevator action: 4 and 5 set a double-screen at the elbows; 3 sprints
-    up the lane between them and the doors close; 1 inbounds to 3 cutting to the rim'
+  description: 4 screens for 2 at the free-throw line; 5 screens for 2 at the free-throw line; 2 cuts to the top;
+    1 cuts to the left corner; 3 passes to 2 at the top
   players:
-  - role: 1
-    x: 94.0
-    y: 30.0
-  - role: 2
-    x: 86.0
-    y: 40.0
-  - role: 3
-    x: 80.0
-    y: 25.0
-  - role: 4
-    x: 78.0
-    y: 22.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 95.7, y: 13.1}
+  - {role: 2, x: 87.2, y: 14.9}
+  - {role: 3, x: 73.8, y: 3.1}
+  - {role: 4, x: 72.7, y: 16.7}
+  - {role: 5, x: 72.7, y: 35.6}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 86.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 72.9, to_y: 23.0, via: [[70.5, 21.6]]}
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 72.7, to_y: 27.0, via: [[69.9, 29.1]]}
+  - {actor_role: 2, type: cut, to_x: 63.2, to_y: 24.1, via: [[84.9, 20.9], [80.8, 23.5]]}
+  - {actor_role: 1, type: cut, to_x: 88.8, to_y: 1.8}
+  - {actor_role: 3, type: pass_to_role, target_role: 2, to_x: 63.6, to_y: 23.2}
+  ball: 3

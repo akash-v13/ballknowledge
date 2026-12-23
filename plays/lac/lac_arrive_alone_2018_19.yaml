@@ -4,48 +4,36 @@ family: HC
 team: LAC
 season: 2018-19
 source_page: 379
-description: 5 sprints from the elbow toward 1 at the top of the key for a ball screen
-  as x5's defender drops; corners and wings spaced.
+description: 5 sprints from the left block to set a high ball screen for 1 while 5's defender stays behind in the
+  lane, giving 1 a screen with no help.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler at the top of the key, attacks off 5's ball screen
+    description: Uses 5's sprint screen at the top
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Holds the left wing
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sprints from the elbow up to set a ball screen for 1, then rolls
+    description: Sprints up to screen for 1
 shooters:
 - 1
 - 5
-- 2
 frames:
 - frame: 1
-  description: 5 sprints from the elbow up toward 1 to set a ball screen as x5 drops
+  description: 5 screens for 1 at the top
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 3.0
-  - role: 3
-    x: 92.0
-    y: 3.0
-  - role: 4
-    x: 92.0
-    y: 47.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 57.9, y: 31.4}
+  - {role: 2, x: 67.5, y: 4.3}
+  - {role: 3, x: 88.3, y: 1.4}
+  - {role: 4, x: 88.9, y: 48.6}
+  - {role: 5, x: 87.4, y: 14.8}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 65.1, to_y: 27.6, via: [[87.1, 21.6], [74.2, 23.4]]}
+  ball: 1

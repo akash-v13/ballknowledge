@@ -4,53 +4,39 @@ family: ATO
 team: DEN
 season: 2018-19
 source_page: 153
-description: 'ATO Delay action: 1 passes to 5 popping out, 2 cuts up off a flare/back
-  action toward the wing for a shot.'
+description: 1 passes to 5 at the top and uses 2's flare screen on the left wing. 2 then slips to the rim.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiator with the ball at the wing; passes to 5 at the top
-  2:
     primary_action: OffScreen
-    description: Cuts from the strong-side block up to the wing off the flare action
+    description: Enters to 5, flares off 2's screen
+  2:
+    primary_action: Cut
+    description: Screens for 1, then cuts to the rim
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces in the right corner
   4:
     primary_action: Spotup
-    description: Weak-side spacer at the elbow/wing
+    description: Spaces on the right wing
   5:
-    primary_action: PRRollMan
-    description: Pops to the top of the key to receive the pass and swing/feed 2
+    primary_action: Spotup
+    description: Catches at the top and reads 2 and 1
 shooters:
 - 2
 - 1
-- 5
 frames:
 - frame: 1
-  description: 1 has the ball on the strong-side wing; 2 cuts up from the block to
-    the wing; 1 passes to 5 popping to the top of the key.
+  description: 2 screens for 1 at the left wing; 2 cuts to the rim; 1 passes to 5 at the top; 1 cuts to the left
+    wing
   players:
-  - role: 1
-    x: 75.0
-    y: 10.0
-  - role: 2
-    x: 85.0
-    y: 18.0
-  - role: 3
-    x: 75.0
-    y: 40.0
-  - role: 4
-    x: 78.0
-    y: 30.0
-  - role: 5
-    x: 80.0
-    y: 22.0
+  - {role: 1, x: 65.9, y: 4.8}
+  - {role: 2, x: 87.5, y: 2.7}
+  - {role: 3, x: 87.8, y: 47.1}
+  - {role: 4, x: 65.8, y: 39.5}
+  - {role: 5, x: 62.5, y: 24.6}
   actions:
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 12.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 75.6, to_y: 8.7, via: [[79.9, 3.7]]}
+  - {actor_role: 2, type: cut, to_x: 88.2, to_y: 22.0}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 62.8, to_y: 23.1}
+  - {actor_role: 1, type: cut, to_x: 77.0, to_y: 3.7, via: [[71.1, 14.5], [73.3, 7.6]]}
+  ball: 1

@@ -4,87 +4,51 @@ family: HC
 team: HOU
 season: 2018-19
 source_page: 302
-description: 1 dribbles up to pass to 2 cutting up; then 1 sets a flare screen for
-  2 who pops to the wing as 5 receives the swing pass.
+description: 1 enters to 2 and cuts to the right corner, then screens for 2, who passes to 5 and flares to the corner.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Brings ball up, passes to 2, then sets flare screen for 2
+    primary_action: Spotup
+    description: Enters to 2, then screens for 2
   2:
     primary_action: OffScreen
-    description: Cuts up to receive pass, then comes off 1's flare screen popping
-      to wing
+    description: Swings to 5 and flares to the corner
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Stays in the left corner
   4:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Stays on the left wing
   5:
-    primary_action: PRRollMan
-    description: High post, receives swing pass to initiate flare action
+    primary_action: Spotup
+    description: Catches the swing at the top
 shooters:
 - 2
-- 1
-- 5
 frames:
 - frame: 1
-  description: 1 dribbles up the right side and passes to 2 cutting up to the wing
+  description: 2 cuts to the right wing; 1 dribbles to the right wing; 1 passes to 2 at the right wing; 1 cuts to
+    the right corner
   players:
-  - role: 1
-    x: 70.0
-    y: 40.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 48.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 80.0
-    y: 20.0
+  - {role: 1, x: 53.6, y: 37.2}
+  - {role: 2, x: 88.2, y: 48.3}
+  - {role: 3, x: 89.0, y: 1.7}
+  - {role: 4, x: 69.2, y: 6.1}
+  - {role: 5, x: 60.9, y: 25.4}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 42.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 78.0
-    to_y: 45.0
+  - {actor_role: 2, type: cut, to_x: 75.3, to_y: 42.7, via: [[83.2, 43.8]]}
+  - {actor_role: 1, type: dribble_to, to_x: 64.9, to_y: 42.7}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 75.0, to_y: 43.0}
+  - {actor_role: 1, type: cut, to_x: 82.1, to_y: 47.5, via: [[72.7, 47.6]]}
+  ball: 1
 - frame: 2
-  description: 2 passes to 5 at the elbow, then comes off 1's flare screen popping
-    to the wing
+  description: 1 screens for 2 at the right corner; 2 passes to 5 at the top; 2 cuts to the right corner
   players:
-  - role: 1
-    x: 75.0
-    y: 40.0
-  - role: 2
-    x: 78.0
-    y: 45.0
-  - role: 3
-    x: 92.0
-    y: 48.0
-  - role: 4
-    x: 75.0
-    y: 10.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 89.1, y: 48.1}
+  - {role: 2, x: 73.2, y: 43.0}
+  - {role: 3, x: 89.0, y: 1.7}
+  - {role: 4, x: 69.2, y: 6.1}
+  - {role: 5, x: 60.9, y: 25.4}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 1
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 42.0
+  - {actor_role: 1, type: screen_for, target_role: 2, to_x: 81.9, to_y: 43.8, via: [[85.3, 47.6]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 62.1, to_y: 26.7}
+  - {actor_role: 2, type: cut, to_x: 84.0, to_y: 48.9, via: [[78.3, 39.8], [79.8, 45.5]]}
+  ball: 2

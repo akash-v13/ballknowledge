@@ -4,57 +4,38 @@ family: HC
 team: LAC
 season: 2018-19
 source_page: 377
-description: 1 dribbles off 5's ball screen and drives to the rim while 4 cuts to
-  the weak-side corner.
+description: While 4 screens for 5 coming up to the top, 1 skips the action and drives straight down the right side
+  of the lane to the rim.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Ball handler attacks off 5's ball screen and drives to the rim
+    primary_action: Isolation
+    description: Attacks early down the right side
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: Cut
-    description: Cuts from the elbow/lane area down to the weak-side corner
+    description: Screens for 5 near the elbow
   5:
-    primary_action: PRRollMan
-    description: Sets ball screen for 1 at the elbow
+    primary_action: OffScreen
+    description: Comes up off 4's screen as a decoy
 shooters:
 - 1
-- 4
-- 2
 frames:
 - frame: 1
-  description: 5 sets a ball screen for 1; 1 dribbles to the rim; 4 cuts to the weak-side
-    corner
+  description: 4 screens for 5 at the left elbow; 5 cuts to the top; 1 dribbles to the rim
   players:
-  - role: 1
-    x: 68.0
-    y: 28.0
-  - role: 2
-    x: 92.0
-    y: 5.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 80.0
-    y: 22.0
-  - role: 5
-    x: 78.0
-    y: 18.0
+  - {role: 1, x: 52.9, y: 35.5}
+  - {role: 2, x: 91.6, y: 1.7}
+  - {role: 3, x: 91.0, y: 48.5}
+  - {role: 4, x: 67.0, y: 23.6}
+  - {role: 5, x: 75.5, y: 16.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 92.0
-    to_y: 25.0
-  - actor_role: 4
-    type: cut
-    to_x: 90.0
-    to_y: 8.0
+  - {actor_role: 4, type: screen_for, target_role: 5, to_x: 72.0, to_y: 19.3}
+  - {actor_role: 5, type: cut, to_x: 63.0, to_y: 24.9, via: [[68.2, 18.0]]}
+  - {actor_role: 1, type: dribble_to, to_x: 87.4, to_y: 28.6, via: [[58.4, 29.0], [64.1, 34.3], [68.3, 35.4], [
+        76.9, 34.2]]}
+  ball: 1

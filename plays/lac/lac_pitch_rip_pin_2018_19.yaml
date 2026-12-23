@@ -4,124 +4,73 @@ family: HC
 team: LAC
 season: 2018-19
 source_page: 428
-description: 1 dribbles at 2 for a pitch/handoff; 4 sets a back/rip pin screen for
-  2 cutting to the wing; then 4 reverses ball to 5 coming off a pin-down from 3.
+description: After handoffs from 1 to 2 to 4, 2 cuts to the rim off 5's back screen. Then 5 screens down for 3,
+  who comes to the right slot for 4's pass.
 roles:
   1:
-    primary_action: Handoff
-    description: Initiates with dribble pitch to 2, then becomes ball-handler attacking
-      off the action
+    primary_action: Spotup
+    description: Hands off to 2, then spaces the left side
   2:
-    primary_action: Handoff
-    description: Receives pitch from 1 on the wing, uses pin screen
+    primary_action: Cut
+    description: Rips to the rim off 5's back screen
   3:
-    primary_action: PRRollMan
-    description: Sets pin-down screen for 5 in the second action
-  4:
-    primary_action: PRBallHandler
-    description: Receives pitch, dribbles into action, then passes to 5 coming off
-      pin-down
-  5:
     primary_action: OffScreen
-    description: Comes off 3's pin-down screen to receive pass for shot
+    description: Comes off 5's pin-down to the right slot
+  4:
+    primary_action: PRRollMan
+    description: Takes 2's handoff and passes to 3
+  5:
+    primary_action: Cut
+    description: Back screens for 2, then pins down for 3
 shooters:
-- 5
-- 4
+- 3
 - 2
 frames:
 - frame: 1
-  description: 1 dribbles toward 2 on the wing for a pitch; 4 in strong-side corner,
-    5 at high post, 3 in weak-side corner
+  description: 1 dribbles to the left wing; 1 hands off to 2 at the left wing; 2 dribbles to the top; 2 hands off
+    to 4 at the top
   players:
-  - role: 1
-    x: 78.0
-    y: 30.0
-  - role: 2
-    x: 75.0
-    y: 8.0
-  - role: 3
-    x: 75.0
-    y: 45.0
-  - role: 4
-    x: 92.0
-    y: 15.0
-  - role: 5
-    x: 80.0
-    y: 25.0
+  - {role: 1, x: 56.0, y: 12.0}
+  - {role: 2, x: 74.4, y: 2.3}
+  - {role: 3, x: 88.9, y: 48.5}
+  - {role: 4, x: 56.9, y: 26.9}
+  - {role: 5, x: 86.9, y: 35.6}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 76.0
-    to_y: 12.0
-  - actor_role: 1
-    type: handoff_to
-    target_role: 2
+  - {actor_role: 1, type: dribble_to, to_x: 75.2, to_y: 6.3}
+  - {actor_role: 1, type: handoff_to, target_role: 2, to_x: 72.6, to_y: 5.1}
+  - {actor_role: 2, type: dribble_to, to_x: 59.9, to_y: 25.2, via: [[68.3, 3.8], [65.2, 8.6]]}
+  - {actor_role: 2, type: handoff_to, target_role: 4, to_x: 58.0, to_y: 25.6}
+  ball: 1
 - frame: 2
-  description: 2 cuts off 4's rip/pin screen to the wing; 1 dribbles into the lane
-    and kicks to 4
+  description: 5 screens for 2 at the right elbow; 2 cuts to the rim; 4 dribbles to the left wing; 4 hands off to
+    1 at the left wing; 1 cuts to the left corner; 4 dribbles to the left slot
   players:
-  - role: 1
-    x: 78.0
-    y: 22.0
-  - role: 2
-    x: 75.0
-    y: 10.0
-  - role: 3
-    x: 75.0
-    y: 45.0
-  - role: 4
-    x: 85.0
-    y: 25.0
-  - role: 5
-    x: 78.0
-    y: 30.0
+  - {role: 1, x: 72.5, y: 4.3}
+  - {role: 2, x: 58.1, y: 32.8}
+  - {role: 3, x: 88.9, y: 48.5}
+  - {role: 4, x: 64.0, y: 21.7}
+  - {role: 5, x: 86.9, y: 35.6}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 85.0
-    to_y: 22.0
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 5.0
-  - actor_role: 5
-    type: cut
-    to_x: 75.0
-    to_y: 35.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 70.1, to_y: 34.3}
+  - {actor_role: 2, type: cut, to_x: 87.0, to_y: 29.1, via: [[64.6, 36.5], [72.3, 36.7], [78.7, 34.8]]}
+  - {actor_role: 4, type: dribble_to, to_x: 73.2, to_y: 8.1}
+  - {actor_role: 4, type: handoff_to, target_role: 1, to_x: 71.0, to_y: 7.4}
+  - {actor_role: 1, type: cut, to_x: 85.8, to_y: 2.6}
+  - {actor_role: 4, type: dribble_to, to_x: 61.0, to_y: 12.2}
+  ball: 4
 - frame: 3
-  description: 4 has the ball at the elbow and passes to 5 coming off 3's pin-down;
-    1 clears to weak-side corner
+  description: 5 screens for 3 at the right short corner; 3 cuts to the right slot; 2 cuts to the left corner; 1
+    cuts to the left wing; 4 passes to 3 at the right slot
   players:
-  - role: 1
-    x: 92.0
-    y: 45.0
-  - role: 2
-    x: 75.0
-    y: 8.0
-  - role: 3
-    x: 80.0
-    y: 42.0
-  - role: 4
-    x: 80.0
-    y: 20.0
-  - role: 5
-    x: 78.0
-    y: 35.0
+  - {role: 1, x: 83.5, y: 1.4}
+  - {role: 2, x: 87.1, y: 32.7}
+  - {role: 3, x: 88.9, y: 48.5}
+  - {role: 4, x: 62.4, y: 11.2}
+  - {role: 5, x: 70.9, y: 33.9}
   actions:
-  - actor_role: 3
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 35.0
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 81.6, to_y: 41.5}
+  - {actor_role: 3, type: cut, to_x: 69.4, to_y: 35.5, via: [[88.3, 43.2], [78.6, 42.2]]}
+  - {actor_role: 2, type: cut, to_x: 87.0, to_y: 0.6, via: [[91.8, 17.6], [90.8, 10.4]]}
+  - {actor_role: 1, type: cut, to_x: 71.3, to_y: 1.9}
+  - {actor_role: 4, type: pass_to_role, target_role: 3, to_x: 69.0, to_y: 35.2}
+  ball: 4

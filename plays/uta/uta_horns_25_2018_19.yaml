@@ -4,59 +4,42 @@ family: HC
 team: UTA
 season: 2018-19
 source_page: 887
-description: 'Horns set: 5 sets a ball screen for 1; 2 cuts off a screen from 5 to
-  the rim while 1 attacks off the dribble.'
+description: 2 and 5 set consecutive ball screens for 1. 1 dribbles left while 5 rolls to the rim and 2 pops to
+  the top.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball-handler at the top, uses 5's ball screen and attacks
+    description: Dribbles left off screens from 2 and 5
   2:
-    primary_action: OffScreen
-    description: Cuts from elbow off 5's screen to the rim
+    primary_action: PRRollMan
+    description: Ball screens for 1 and pops to the top
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: PRRollMan
-    description: Sets screen at the elbow for 2's cut, then ball screen for 1, rolls
+    description: Ball screens for 1 and rolls to the rim
 shooters:
 - 1
-- 2
 - 5
+- 2
 frames:
 - frame: 1
-  description: 5 screens for 2 cutting to rim, then sets ball screen for 1 who attacks
+  description: 2 screens for 1 at the top; 5 screens for 1 at the left slot; 5 cuts to the left block; 2 cuts to
+    the top; 1 dribbles to the left short corner
   players:
-  - role: 1
-    x: 80.0
-    y: 25.0
-  - role: 2
-    x: 75.0
-    y: 22.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 92.0
-    y: 45.0
-  - role: 5
-    x: 75.0
-    y: 28.0
+  - {role: 1, x: 57.0, y: 25.2}
+  - {role: 2, x: 72.7, y: 34.1}
+  - {role: 3, x: 88.8, y: 1.4}
+  - {role: 4, x: 88.9, y: 48.9}
+  - {role: 5, x: 72.0, y: 17.4}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 22.0
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 62.8, to_y: 21.2, via: [[67.3, 17.1]]}
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 64.4, to_y: 16.8, via: [[67.8, 14.7]]}
+  - {actor_role: 5, type: cut, to_x: 83.8, to_y: 24.9, via: [[72.6, 22.4]]}
+  - {actor_role: 2, type: cut, to_x: 64.2, to_y: 28.5}
+  - {actor_role: 1, type: dribble_to, to_x: 81.4, to_y: 13.8, via: [[61.3, 16.2], [65.7, 12.8], [73.2, 11.8]]}
+  ball: 1

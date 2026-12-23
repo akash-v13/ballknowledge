@@ -4,87 +4,55 @@ family: HC
 team: IND
 season: 2018-19
 source_page: 371
-description: 'Wide pin-down: 5 sets a pin screen for 2 to cut to the corner; ball
-  reverses and 5 sets a ball screen for 2 attacking middle as 4 lifts.'
+description: 2 comes off 5's wide pin-down to the left slot and catches. 5 then ball screens for 2, who drives left
+  to the block while 5 rolls to the rim.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Initiates with the ball at the top, passes to 2 coming off the pin
+    primary_action: Spotup
+    description: Passes to 2, then slides left
   2:
-    primary_action: OffScreen
-    description: Cuts off 5's wide pin to the corner, then attacks off a ball screen
-      from 5
+    primary_action: PRBallHandler
+    description: Uses the pin-down, then 5's ball screen
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
-    primary_action: Spotup
-    description: Strong-side spacer; lifts/cuts on the second action
+    primary_action: Cut
+    description: Lifts from the short corner to the elbow
   5:
     primary_action: PRRollMan
-    description: Sets a wide pin-down for 2, then flows into a ball screen for 2
+    description: Pins down, ball screens and rolls
 shooters:
 - 2
 - 5
-- 1
 frames:
 - frame: 1
-  description: 5 sets a wide pin-down screen for 2; 1 enters the ball to 2 coming
-    off the screen
+  description: 5 screens for 2 at the left short corner; 2 cuts to the left slot; 1 passes to 2 at the left slot
   players:
-  - role: 1
-    x: 78.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 47.0
-  - role: 4
-    x: 82.0
-    y: 30.0
-  - role: 5
-    x: 82.0
-    y: 18.0
+  - {role: 1, x: 56.6, y: 24.5}
+  - {role: 2, x: 90.1, y: 1.4}
+  - {role: 3, x: 90.0, y: 48.4}
+  - {role: 4, x: 88.8, y: 36.1}
+  - {role: 5, x: 74.2, y: 14.7}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 86.0
-    to_y: 12.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 83.0, to_y: 8.5}
+  - {actor_role: 2, type: cut, to_x: 69.8, to_y: 14.1, via: [[79.0, 6.1]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 68.9, to_y: 15.1}
+  ball: 1
 - frame: 2
-  description: 5 comes up to ball-screen for 2 attacking middle; 4 cuts down to clear
+  description: 5 screens for 2 at the left wing; 5 cuts to the rim; 1 cuts to the left slot; 4 cuts to the right
+    elbow; 2 dribbles to the left block
   players:
-  - role: 1
-    x: 75.0
-    y: 20.0
-  - role: 2
-    x: 82.0
-    y: 18.0
-  - role: 3
-    x: 80.0
-    y: 47.0
-  - role: 4
-    x: 85.0
-    y: 30.0
-  - role: 5
-    x: 78.0
-    y: 25.0
+  - {role: 1, x: 56.6, y: 24.5}
+  - {role: 2, x: 70.9, y: 12.8}
+  - {role: 3, x: 90.0, y: 48.4}
+  - {role: 4, x: 88.8, y: 36.1}
+  - {role: 5, x: 84.2, y: 9.0}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: dribble_to
-    to_x: 75.0
-    to_y: 25.0
-  - actor_role: 4
-    type: cut
-    to_x: 90.0
-    to_y: 30.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 77.6, to_y: 10.0}
+  - {actor_role: 5, type: cut, to_x: 85.6, to_y: 26.3, via: [[81.4, 21.4]]}
+  - {actor_role: 1, type: cut, to_x: 65.3, to_y: 16.7}
+  - {actor_role: 4, type: cut, to_x: 73.4, to_y: 36.0}
+  - {actor_role: 2, type: dribble_to, to_x: 88.6, to_y: 15.0, via: [[79.5, 7.6], [85.5, 7.6], [88.4, 13.1], [88.9,
+        12.2]]}
+  ball: 2

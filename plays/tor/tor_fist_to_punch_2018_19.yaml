@@ -4,85 +4,53 @@ family: HC
 team: TOR
 season: 2018-19
 source_page: 832
-description: 1 dribbles at 3 to initiate; 3 cuts to the rim off the dribble entry
-  while 2 lifts; 1 then makes a skip pass and 2 attacks 1v1 against a closeout.
+description: 1 uses 3's screen and swings to 2 on the right wing while 4 clears baseline. 3 ducks to the right block
+  and 2 feeds them for a post-up.
 roles:
   1:
-    primary_action: Handoff
-    description: Ball-handler; dribbles at 3 then skip-passes to 2 for an attack
+    primary_action: PRBallHandler
+    description: Dribbles left off 3's screen, then passes to 2
   2:
-    primary_action: Isolation
-    description: Lifts from corner to wing; receives skip pass and attacks 1v1
-  3:
-    primary_action: Cut
-    description: Cuts hard to the basket off 1's dribble entry
-  4:
     primary_action: Spotup
-    description: Strong-side elbow / high spacer
+    description: Lifts to right wing and feeds 3 inside
+  3:
+    primary_action: Postup
+    description: Screens for 1, then posts on the right block
+  4:
+    primary_action: Cut
+    description: Clears across the baseline to the left short corner
   5:
     primary_action: Spotup
-    description: Weak-side block / corner spacer
+    description: Spaces in the left corner
 shooters:
-- 2
 - 3
-- 1
 frames:
 - frame: 1
-  description: 1 dribbles toward 3 at the wing; 3 cuts backdoor to the rim; 2 lifts
-    from the corner; 1 skips to 2 who attacks the closeout
+  description: 3 screens for 1 at the top; 4 cuts to the left short corner; 3 cuts to the right block; 2 cuts to
+    the right wing; 1 dribbles to the left slot; 1 passes to 2 at the right wing
   players:
-  - role: 1
-    x: 72.0
-    y: 28.0
-  - role: 2
-    x: 90.0
-    y: 45.0
-  - role: 3
-    x: 78.0
-    y: 10.0
-  - role: 4
-    x: 78.0
-    y: 30.0
-  - role: 5
-    x: 80.0
-    y: 3.0
+  - {role: 1, x: 58.4, y: 35.1}
+  - {role: 2, x: 87.7, y: 48.7}
+  - {role: 3, x: 87.9, y: 14.9}
+  - {role: 4, x: 87.9, y: 35.8}
+  - {role: 5, x: 87.9, y: 1.5}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 76.0
-    to_y: 15.0
-  - actor_role: 3
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 45.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 3, type: screen_for, target_role: 1, to_x: 63.1, to_y: 27.1, via: [[78.3, 15.0], [70.3, 17.6],
+      [65.8, 21.3]]}
+  - {actor_role: 4, type: cut, to_x: 89.1, to_y: 12.0, via: [[92.8, 23.7], [92.4, 18.8]]}
+  - {actor_role: 3, type: cut, to_x: 84.2, to_y: 35.1, via: [[72.9, 33.5]]}
+  - {actor_role: 2, type: cut, to_x: 70.6, to_y: 46.4}
+  - {actor_role: 1, type: dribble_to, to_x: 67.1, to_y: 16.8, via: [[60.8, 22.6]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 70.3, to_y: 46.2}
+  ball: 1
 - frame: 2
-  description: 2 catches on the wing and attacks 1v1 against x1's closeout; 3 spaces,
-    4 and 5 stay weak side
+  description: 2 passes to 3 at the right short corner
   players:
-  - role: 1
-    x: 75.0
-    y: 30.0
-  - role: 2
-    x: 75.0
-    y: 42.0
-  - role: 3
-    x: 78.0
-    y: 35.0
-  - role: 4
-    x: 80.0
-    y: 25.0
-  - role: 5
-    x: 80.0
-    y: 3.0
+  - {role: 1, x: 62.7, y: 15.9}
+  - {role: 2, x: 72.3, y: 46.6}
+  - {role: 3, x: 82.4, y: 35.2}
+  - {role: 4, x: 90.0, y: 13.5}
+  - {role: 5, x: 87.9, y: 1.5}
   actions:
-  - actor_role: 2
-    type: dribble_to
-    to_x: 70.0
-    to_y: 35.0
+  - {actor_role: 2, type: pass_to_role, target_role: 3, to_x: 82.5, to_y: 36.5, via: [[81.0, 44.4]]}
+  ball: 2

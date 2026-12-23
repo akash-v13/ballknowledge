@@ -4,83 +4,50 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 644
-description: 'Ram action: 2 sets a down screen for 5, then 5 sprints up to set a ball
-  screen for 1.'
+description: 5 down screens for 2, who comes up to set a ball screen for 1. 1 drives left off it while 2 pops to
+  the right slot.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Ball handler at top of key, attacks off 5's ball screen
+    description: Drives left off 2's ball screen
   2:
     primary_action: PRRollMan
-    description: Sets a down screen (ram screen) for 5 to free 5 to set the ball screen
+    description: Comes off 5's screen, ball screens 1, pops
   3:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the left corner
   5:
-    primary_action: PRRollMan
-    description: Receives the ram screen from 2, then sets a ball screen for 1 and
-      rolls
+    primary_action: Cut
+    description: Screens down for 2, then stays low left
 shooters:
 - 1
-- 5
 - 2
 frames:
 - frame: 1
-  description: 2 sets a down screen for 5 inside the lane (Ram action)
+  description: 5 screens for 2 at the left block; 2 screens for 1 at the top
   players:
-  - role: 1
-    x: 70.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 25.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 86.0
-    y: 25.0
+  - {role: 1, x: 57.6, y: 28.7}
+  - {role: 2, x: 88.6, y: 15.6}
+  - {role: 3, x: 87.8, y: 48.8}
+  - {role: 4, x: 88.2, y: 0.9}
+  - {role: 5, x: 72.6, y: 17.6}
   actions:
-  - actor_role: 2
-    type: screen_for
-    target_role: 5
-  - actor_role: 5
-    type: cut
-    to_x: 78.0
-    to_y: 28.0
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 81.0, to_y: 16.3}
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 67.3, to_y: 19.9, via: [[77.5, 14.3]]}
+  ball: 1
 - frame: 2
-  description: 5 sprints up to set a ball screen for 1; 1 attacks off the screen
+  description: 2 screens for 1 at the top; 2 cuts to the right slot; 1 dribbles to the left elbow
   players:
-  - role: 1
-    x: 72.0
-    y: 28.0
-  - role: 2
-    x: 78.0
-    y: 25.0
-  - role: 3
-    x: 92.0
-    y: 45.0
-  - role: 4
-    x: 92.0
-    y: 5.0
-  - role: 5
-    x: 78.0
-    y: 28.0
+  - {role: 1, x: 57.6, y: 28.7}
+  - {role: 2, x: 67.3, y: 19.4}
+  - {role: 3, x: 87.8, y: 48.8}
+  - {role: 4, x: 88.3, y: 2.1}
+  - {role: 5, x: 87.4, y: 13.5}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 35.0
-  - actor_role: 5
-    type: cut
-    to_x: 85.0
-    to_y: 25.0
+  - {actor_role: 2, type: screen_for, target_role: 1, to_x: 63.5, to_y: 25.5}
+  - {actor_role: 2, type: cut, to_x: 63.1, to_y: 33.0, via: [[66.5, 29.6]]}
+  - {actor_role: 1, type: dribble_to, to_x: 75.3, to_y: 14.6, via: [[63.5, 17.9], [67.3, 15.7]]}
+  ball: 1

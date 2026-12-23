@@ -4,97 +4,59 @@ family: ATO
 team: UTA
 season: 2018-19
 source_page: 861
-description: 'After Time Out: 5 sets a zipper screen for 2 cutting up to receive the
-  pass; ball is reversed via 4 to 3 with a hammer screen action for 2 in the weak-side
-  corner.'
+description: 2 zippers up off 5's screen for 1's pass. 2 then drives to the right baseline while 4 sets a hammer
+  screen for 1, who drops to the left corner for the pass.
 roles:
   1:
-    primary_action: Spotup
-    description: Initiator with the ball; passes to 2 off the zipper, then relocates
-  2:
     primary_action: OffScreen
-    description: Cuts up off 5's zipper screen to receive the pass, then runs to weak-side
-      corner off 5's hammer screen
+    description: Enters to 2, then uses hammer screen to corner
+  2:
+    primary_action: Isolation
+    description: Catches off zipper, drives baseline and passes to 1
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer; receives the skip pass for the hammer
-      3
+    description: Lifts from the right corner to the slot
   4:
-    primary_action: Handoff
-    description: High post relay; receives pass and swings ball to 3 with the skip
+    primary_action: Cut
+    description: Cuts to left block, then sets hammer screen
   5:
-    primary_action: PRRollMan
-    description: Sets the zipper screen for 2, then sets the hammer screen in the
-      corner for 2
+    primary_action: Spotup
+    description: Screens for 2, then lifts to the top
 shooters:
+- 1
 - 2
-- 3
-- 4
 frames:
 - frame: 1
-  description: 'Setup: 1 has ball on the wing; 5 sets zipper screen for 2 who cuts
-    up to the elbow; 4 is at the basket area; 3 spaces strong-side corner'
+  description: 5 screens for 2 at the left block; 2 cuts to the left slot; 4 cuts to the left block; 1 dribbles
+    to the left wing; 1 passes to 2 at the left slot
   players:
-  - role: 1
-    x: 80.0
-    y: 3.0
-  - role: 2
-    x: 80.0
-    y: 22.0
-  - role: 3
-    x: 88.0
-    y: 47.0
-  - role: 4
-    x: 78.0
-    y: 28.0
-  - role: 5
-    x: 82.0
-    y: 22.0
+  - {role: 1, x: 59.8, y: 5.6}
+  - {role: 2, x: 87.6, y: 10.2}
+  - {role: 3, x: 89.6, y: 48.5}
+  - {role: 4, x: 75.5, y: 34.8}
+  - {role: 5, x: 73.7, y: 14.2}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 75.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 2
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 81.6, to_y: 14.5}
+  - {actor_role: 2, type: cut, to_x: 68.3, to_y: 15.6, via: [[85.4, 14.8], [81.2, 17.0]]}
+  - {actor_role: 4, type: cut, to_x: 88.4, to_y: 19.1}
+  - {actor_role: 1, type: dribble_to, to_x: 72.0, to_y: 3.5}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 67.8, to_y: 15.1}
+  ball: 1
 - frame: 2
-  description: 'Ball reversal: 2 dribbles, passes to 4 who skips to 3 in the corner;
-    5 sets a hammer screen for 2 cutting baseline to weak-side corner'
+  description: 4 screens for 1 at the left corner; 1 cuts to the left corner; 3 cuts to the right slot; 5 cuts to
+    the top; 2 dribbles to the right block; 2 passes to 1 at the left corner
   players:
-  - role: 1
-    x: 78.0
-    y: 10.0
-  - role: 2
-    x: 88.0
-    y: 15.0
-  - role: 3
-    x: 88.0
-    y: 47.0
-  - role: 4
-    x: 75.0
-    y: 25.0
-  - role: 5
-    x: 85.0
-    y: 33.0
+  - {role: 1, x: 68.5, y: 3.8}
+  - {role: 2, x: 61.8, y: 19.7}
+  - {role: 3, x: 89.6, y: 48.5}
+  - {role: 4, x: 87.2, y: 20.4}
+  - {role: 5, x: 80.0, y: 14.2}
   actions:
-  - actor_role: 2
-    type: dribble_to
-    to_x: 82.0
-    to_y: 18.0
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 4
-  - actor_role: 4
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 45.0
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 80.1, to_y: 5.8, via: [[88.7, 11.7], [87.7, 7.2], [
+        84.2, 5.2]]}
+  - {actor_role: 1, type: cut, to_x: 90.8, to_y: 2.2, via: [[73.7, 8.8], [79.7, 3.6]]}
+  - {actor_role: 3, type: cut, to_x: 62.6, to_y: 37.9, via: [[73.5, 46.8], [68.2, 44.0]]}
+  - {actor_role: 5, type: cut, to_x: 67.1, to_y: 29.6, via: [[73.9, 16.2], [70.6, 19.3]]}
+  - {actor_role: 2, type: dribble_to, to_x: 89.8, to_y: 30.9, via: [[69.3, 39.6], [79.0, 37.8]]}
+  - {actor_role: 2, type: pass_to_role, target_role: 1, to_x: 91.5, to_y: 3.7}
+  ball: 2

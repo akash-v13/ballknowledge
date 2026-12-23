@@ -1,77 +1,53 @@
 id: uta_cob_late_clock_2018_19
 name: COB Late Clock
-family: HC
+family: SLOB
 team: UTA
 season: 2018-19
 source_page: 881
-description: 'Corner out of bounds late clock: 5 sets a screen for 1 to cut to the
-  rim, then 2 inbounds to 5 popping out.'
+description: 5 screens for 1 cutting to the rim. 2 then inbounds to 5 on the left wing and runs straight off them
+  for the handoff.
 roles:
   1:
     primary_action: Cut
-    description: Cuts off 5's screen to the rim looking for a layup
+    description: Uses 5's screen to cut to the rim
   2:
-    primary_action: Spotup
-    description: Inbounder from the corner; passes to 5 after the screen
+    primary_action: Handoff
+    description: Inbounds to 5 and takes the handoff back
   3:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Spaces on the right wing
   4:
     primary_action: Spotup
-    description: Top of key spacer
+    description: Spaces at the top
   5:
     primary_action: PRRollMan
-    description: Sets screen for 1 cutting to rim, then pops to receive inbound pass
+    description: Screens for 1, catches and hands off to 2
 shooters:
+- 2
 - 1
-- 5
-- 3
 frames:
 - frame: 1
-  description: 5 screens for 1 who cuts to the rim
+  description: 5 screens for 1 at the left wing; 1 cuts to the rim
   players:
-  - role: 1
-    x: 86.0
-    y: 15.0
-  - role: 2
-    x: 94.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 45.0
-  - role: 4
-    x: 70.0
-    y: 25.0
-  - role: 5
-    x: 84.0
-    y: 20.0
+  - {role: 1, x: 69.9, y: 4.0}
+  - {role: 2, x: 89.4, y: -2.7}
+  - {role: 3, x: 73.0, y: 48.4}
+  - {role: 4, x: 61.5, y: 30.5}
+  - {role: 5, x: 81.0, y: 14.6}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 76.1, to_y: 9.5}
+  - {actor_role: 1, type: cut, to_x: 86.0, to_y: 21.5, via: [[75.5, 15.6]]}
+  ball: 2
 - frame: 2
-  description: 5 pops to the elbow and receives inbound pass from 2
+  description: 2 passes to 5 at the left wing; 2 cuts to the left wing; 5 hands off to 2 at the left wing
   players:
-  - role: 1
-    x: 92.0
-    y: 25.0
-  - role: 2
-    x: 94.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 45.0
-  - role: 4
-    x: 70.0
-    y: 25.0
-  - role: 5
-    x: 80.0
-    y: 20.0
+  - {role: 1, x: 84.3, y: 20.8}
+  - {role: 2, x: 89.4, y: -2.7}
+  - {role: 3, x: 73.0, y: 48.4}
+  - {role: 4, x: 61.5, y: 30.5}
+  - {role: 5, x: 76.0, y: 9.5}
   actions:
-  - actor_role: 2
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 2, type: pass_to_role, target_role: 5, to_x: 77.3, to_y: 8.4}
+  - {actor_role: 2, type: cut, to_x: 72.9, to_y: 5.8, via: [[77.6, 0.8]]}
+  - {actor_role: 5, type: handoff_to, target_role: 2, to_x: 75.2, to_y: 7.7}
+  ball: 2

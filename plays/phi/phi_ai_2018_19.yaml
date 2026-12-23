@@ -4,91 +4,55 @@ family: HC
 team: PHI
 season: 2018-19
 source_page: 698
-description: 'Half court set: 4 and 5 set staggered/double screens; 2 curls baseline
-  to the opposite corner while 3 pops to the wing for a pass from 1. Second action:
-  1 dribbles at 2, 2 cuts off 5 to the rim.'
+description: 2 runs an Iverson cut over 4 and 5 to the right wing for 1's pass as 3 clears to the left. 5 dives
+  left and 2 attacks toward the baseline.
 roles:
   1:
-    primary_action: PRBallHandler
-    description: Point guard, initiator; passes to 3 then dribbles at 2
+    primary_action: Spotup
+    description: Enters to 2, then stays up top
   2:
-    primary_action: OffScreen
-    description: Curls baseline off double screens from 4 and 5 to the strong-side
-      wing/corner; later cuts off 5 to the rim
+    primary_action: Isolation
+    description: Catches off the Iverson cut and drives baseline
   3:
     primary_action: Spotup
-    description: Pops to the wing/slot to receive the pass
+    description: Clears along the baseline to left corner
   4:
-    primary_action: PRRollMan
-    description: Sets first screen for 2
+    primary_action: Spotup
+    description: Screens at the elbow, then spaces left
   5:
-    primary_action: PRRollMan
-    description: Sets second screen for 2; later screens again for 2's basket cut
+    primary_action: Cut
+    description: Screens for 2, then dives to left block
 shooters:
 - 2
-- 3
-- 1
+- 5
 frames:
 - frame: 1
-  description: 2 runs baseline off double screens from 4 and 5 to the opposite wing;
-    3 lifts; 1 passes to 3
+  description: 5 screens for 2 at the free-throw line; 4 screens for 2 at the left elbow; 2 cuts to the right wing;
+    3 cuts to the left corner; 1 passes to 2 at the right wing
   players:
-  - role: 1
-    x: 75.0
-    y: 25.0
-  - role: 2
-    x: 86.0
-    y: 42.0
-  - role: 3
-    x: 92.0
-    y: 5.0
-  - role: 4
-    x: 88.0
-    y: 28.0
-  - role: 5
-    x: 88.0
-    y: 22.0
+  - {role: 1, x: 55.4, y: 26.1}
+  - {role: 2, x: 73.6, y: 3.9}
+  - {role: 3, x: 89.8, y: 48.0}
+  - {role: 4, x: 71.8, y: 17.6}
+  - {role: 5, x: 71.0, y: 31.8}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 2
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 88.0
-    to_y: 5.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 2, to_x: 71.3, to_y: 25.1}
+  - {actor_role: 4, type: screen_for, target_role: 2, to_x: 72.1, to_y: 13.0}
+  - {actor_role: 2, type: cut, to_x: 72.5, to_y: 45.6, via: [[74.5, 7.8], [71.8, 8.8], [69.8, 13.1], [68.4, 23.7],
+      [69.4, 36.2]]}
+  - {actor_role: 3, type: cut, to_x: 85.4, to_y: 1.1, via: [[91.1, 22.6], [89.5, 12.7]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 2, to_x: 70.5, to_y: 43.5}
+  ball: 1
 - frame: 2
-  description: 1 dribbles toward 2's side; 2 cuts off 5's screen to the rim
+  description: 5 cuts to the left block; 1 cuts to the top; 2 dribbles to the right short corner
   players:
-  - role: 1
-    x: 80.0
-    y: 25.0
-  - role: 2
-    x: 86.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 45.0
-  - role: 4
-    x: 78.0
-    y: 10.0
-  - role: 5
-    x: 88.0
-    y: 25.0
+  - {role: 1, x: 55.4, y: 26.1}
+  - {role: 2, x: 72.2, y: 46.2}
+  - {role: 3, x: 87.1, y: 1.1}
+  - {role: 4, x: 69.0, y: 4.8}
+  - {role: 5, x: 71.2, y: 25.0}
   actions:
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 40.0
-  - actor_role: 5
-    type: screen_for
-    target_role: 2
-  - actor_role: 2
-    type: cut
-    to_x: 92.0
-    to_y: 25.0
+  - {actor_role: 5, type: cut, to_x: 87.9, to_y: 15.2, via: [[73.2, 19.9], [77.4, 16.7], [83.9, 14.4]]}
+  - {actor_role: 1, type: cut, to_x: 62.3, to_y: 22.2}
+  - {actor_role: 2, type: dribble_to, to_x: 85.1, to_y: 38.6}
+  ball: 2

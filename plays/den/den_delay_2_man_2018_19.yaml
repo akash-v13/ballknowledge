@@ -1,85 +1,56 @@
 id: den_delay_2_man_2018_19
 name: Delay - 2 Man
-family: HC
+family: ATO
 team: DEN
 season: 2018-19
-source_page: 185
-description: 'Delay action: 1 passes to 5 at the elbow then cuts to receive a dribble
-  handoff from 5, attacking off the screen.'
+source_page: 148
+description: 1 passes to 4 and takes a handoff back toward the right slot. 4 then ball screens for 1, who drives
+  to the left elbow as 4 rolls.
 roles:
   1:
-    primary_action: Handoff
-    description: Passes to 5, then receives DHO and attacks
+    primary_action: PRBallHandler
+    description: Takes handoff, then drives off 4's screen
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   4:
-    primary_action: Spotup
-    description: Strong-side wing spacer
+    primary_action: PRRollMan
+    description: Hands off, ball screens and rolls
   5:
-    primary_action: Handoff
-    description: Receives pass at elbow, dribbles into handoff with 1
+    primary_action: Cut
+    description: Waits at the right block
 shooters:
 - 1
-- 5
 - 4
 frames:
 - frame: 1
-  description: 1 passes to 5 at the elbow and cuts toward 5
+  description: 1 passes to 4 at the top; 1 cuts to the top; 4 hands off to 1 at the top; 1 dribbles to the right
+    slot
   players:
-  - role: 1
-    x: 70.0
-    y: 15.0
-  - role: 2
-    x: 92.0
-    y: 3.0
-  - role: 3
-    x: 92.0
-    y: 47.0
-  - role: 4
-    x: 80.0
-    y: 42.0
-  - role: 5
-    x: 75.0
-    y: 22.0
+  - {role: 1, x: 62.2, y: 8.8}
+  - {role: 2, x: 88.9, y: 2.6}
+  - {role: 3, x: 89.0, y: 47.1}
+  - {role: 4, x: 62.6, y: 26.6}
+  - {role: 5, x: 87.0, y: 35.3}
   actions:
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 5
-  - actor_role: 1
-    type: cut
-    to_x: 75.0
-    to_y: 25.0
+  - {actor_role: 1, type: pass_to_role, target_role: 4, to_x: 62.7, to_y: 25.0}
+  - {actor_role: 1, type: cut, to_x: 59.5, to_y: 30.7, via: [[58.0, 23.3]]}
+  - {actor_role: 4, type: handoff_to, target_role: 1, to_x: 61.1, to_y: 28.8}
+  - {actor_role: 1, type: dribble_to, to_x: 65.9, to_y: 38.0}
+  ball: 1
 - frame: 2
-  description: 5 dribbles into a handoff with 1, who attacks toward the rim
+  description: 4 screens for 1 at the top; 4 cuts to the right elbow; 1 dribbles to the left elbow
   players:
-  - role: 1
-    x: 76.0
-    y: 25.0
-  - role: 2
-    x: 92.0
-    y: 3.0
-  - role: 3
-    x: 92.0
-    y: 47.0
-  - role: 4
-    x: 80.0
-    y: 42.0
-  - role: 5
-    x: 75.0
-    y: 25.0
+  - {role: 1, x: 61.7, y: 36.4}
+  - {role: 2, x: 88.9, y: 2.6}
+  - {role: 3, x: 89.0, y: 47.1}
+  - {role: 4, x: 63.9, y: 25.8}
+  - {role: 5, x: 87.0, y: 35.3}
   actions:
-  - actor_role: 5
-    type: dribble_to
-    to_x: 76.0
-    to_y: 25.0
-  - actor_role: 5
-    type: handoff_to
-    target_role: 1
-  - actor_role: 1
-    type: cut
-    to_x: 85.0
-    to_y: 25.0
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 63.7, to_y: 29.6}
+  - {actor_role: 4, type: cut, to_x: 73.9, to_y: 36.4}
+  - {actor_role: 1, type: dribble_to, to_x: 71.4, to_y: 16.9, via: [[62.8, 25.1]]}
+  ball: 1

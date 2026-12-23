@@ -2,13 +2,25 @@
 
 Newest first. Each entry says what we chose, why, and what would change our mind.
 
+## 2026-12-22: The play library is generated, never edited
+
+`build_library.py` writes every file in `plays/` from three sources: the PDF, Claude's meaning, and a short list of corrections. Hand edits are lost at the next build, on purpose. A fix has to be a rule or a listed exception with a reason, so we always know why a file says what it says, and improving the parser improves all 1,039 plays at once.
+
+Claude Code agents wrote the meaning instead of the API. The owner asked for this, and it cost no API money. Ten Sonnet agents each read about 100 plays, because a pilot against Opus showed the same doubts raised and close agreement on roles. The price is that a rerun is a manual step and not a script.
+
+*Would change if:* we add books often. Then the meaning step should become a script that calls the API.
+
+## 2026-12-22: Named plays are drawn as a half court, with the basket at the top
+
+This is how the books draw them, so a play on screen can be held against its page. Curves, wavy dribbles, screen bars and handoff marks also follow the book. The lineup suggestions still use the older full-court board.
+
 ## 2026-12-22: Read geometry from the PDF, use Claude for meaning
 
 The playbooks are vector files, so positions and arrows can be read exactly, for free, in about a second. Claude is still needed for things that are not drawn (main shooter, action type, description) and for playbooks that are only pictures. Asking a model for numbers we can read directly costs money and adds mistakes. Measurements are in [play-geometry.md](play-geometry.md).
 
 *Would change if:* a playbook we care about is a scan. Then Opus 5.6 reads it, and we check a sample by eye.
 
-## 2026-12-22: Do not repair the old play files by hand
+## 2026-12-22: Do not repair the old play files by hand (done: they were replaced the same day)
 
 Only 8% of them have every action right, and their descriptions were written from the same misreadings. Fixing them one at a time would take longer than rebuilding and would hide which files can be trusted. One exception: a player at position (1111, 1111) was corrected because it was plainly corrupt, and loading now rejects positions off the court.
 
@@ -36,7 +48,7 @@ Source: [Rethinking Claude Code best practices](https://claude.dev/blog/rethinki
 | One script that runs every check, also used by CI | Yes, `scripts/check.sh` |
 | A `verify` skill that runs the real app | Yes. The page had crashed on load for months while all 222 tests passed |
 | Block commands that can't be undone | Yes, in `.claude/settings.json` |
-| Tests that define "done" before the work starts | For the library rebuild. The audit is that test |
+| Tests that define "done" before the work starts | For the library rebuild. The audit was that test. Once the parser also wrote the files, the audit stopped being independent, so a blind reading decided it instead |
 | A hook that stops Claude finishing while checks fail | Not yet. The post runs it only in cloud sessions, which we don't use |
 | CODEOWNERS, approval policies, parallel cloud threads | No. They solve problems teams have |
 

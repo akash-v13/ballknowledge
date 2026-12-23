@@ -4,85 +4,52 @@ family: HC
 team: LAL
 season: 2022-23
 source_page: 28
-description: 1 dribbles off ball screen from 5 and 4. The 2nd screener then sets a
-  down screen for the first, who is passed to for a shot/attack.
+description: 1 dribbles off drag screens from 5 and 4. 4 then down screens for 5, who comes back to the top for
+  1's pass to shoot or attack.
 roles:
   1:
     primary_action: PRBallHandler
-    description: Dribbles off the double drag screen from 5 and 4
+    description: Dribbles off the double drag, passes to 5
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   3:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   4:
     primary_action: PRRollMan
-    description: First screener in the double drag; receives down screen from 5 and
-      pops for a shot/attack
+    description: Screens for 1, then down screens for 5
   5:
-    primary_action: PRRollMan
-    description: Second screener; sets down screen for 4 after the ball screen
+    primary_action: OffScreen
+    description: Screens, then uses 4's screen to top
 shooters:
-- 4
+- 5
 - 1
 frames:
 - frame: 1
-  description: 1 dribbles off staggered ball screens from 5 and 4 at the top of the
-    key
+  description: 1 dribbles off ball screen from 5 and 4.
   players:
-  - role: 1
-    x: 70.0
-    y: 18.0
-  - role: 2
-    x: 80.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 47.0
-  - role: 4
-    x: 78.0
-    y: 28.0
-  - role: 5
-    x: 75.0
-    y: 22.0
+  - {role: 1, x: 53.3, y: 7.9}
+  - {role: 2, x: 87.1, y: 1.7}
+  - {role: 3, x: 86.9, y: 48.4}
+  - {role: 4, x: 66.8, y: 32.4}
+  - {role: 5, x: 61.2, y: 19.5}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 1
-  - actor_role: 4
-    type: screen_for
-    target_role: 1
-  - actor_role: 1
-    type: dribble_to
-    to_x: 75.0
-    to_y: 35.0
+  - {actor_role: 5, type: screen_for, target_role: 1, to_x: 60.9, to_y: 17.2}
+  - {actor_role: 4, type: screen_for, target_role: 1, to_x: 62.3, to_y: 25.3}
+  - {actor_role: 1, type: dribble_to, to_x: 63.3, to_y: 39.7, via: [[61.8, 12.1], [59.4, 14.2], [58.2, 20.1], [
+        59.6, 30.1]]}
+  ball: 1
 - frame: 2
-  description: 5 sets a down screen for 4, who pops up to receive the pass for a shot/attack
+  description: The 2nd screener then sets a down screen for the first, who is passed to for a shot/attack.
   players:
-  - role: 1
-    x: 75.0
-    y: 35.0
-  - role: 2
-    x: 80.0
-    y: 3.0
-  - role: 3
-    x: 80.0
-    y: 47.0
-  - role: 4
-    x: 78.0
-    y: 28.0
-  - role: 5
-    x: 82.0
-    y: 25.0
+  - {role: 1, x: 64.1, y: 37.9}
+  - {role: 2, x: 87.1, y: 1.7}
+  - {role: 3, x: 86.9, y: 48.4}
+  - {role: 4, x: 63.9, y: 28.9}
+  - {role: 5, x: 62.9, y: 19.7}
   actions:
-  - actor_role: 5
-    type: screen_for
-    target_role: 4
-  - actor_role: 4
-    type: cut
-    to_x: 76.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 4
+  - {actor_role: 4, type: screen_for, target_role: 5, to_x: 70.9, to_y: 24.2}
+  - {actor_role: 5, type: cut, to_x: 62.9, to_y: 26.6}
+  - {actor_role: 1, type: pass_to_role, target_role: 5, to_x: 62.9, to_y: 27.2}
+  ball: 1

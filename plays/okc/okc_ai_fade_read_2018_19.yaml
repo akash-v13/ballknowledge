@@ -4,59 +4,40 @@ family: HC
 team: OKC
 season: 2018-19
 source_page: 597
-description: 3 Iverson cuts off 4 & 5 looking to catch and shoot. 3 (Durant) fades
-  the cut and looks to shoot when his defender goes under the screen.
+description: 3 starts the Iverson cut off 5 and 4, then fades back to the right wing when the defender goes under,
+  taking 1's pass. 2 clears right.
 roles:
   1:
     primary_action: Spotup
-    description: Ball-handler at the top, passes to 3 coming off the Iverson screens
+    description: Passes to 3 on the fade
   2:
     primary_action: Spotup
-    description: Weak-side wing spacer
+    description: Clears to the right corner
   3:
     primary_action: OffScreen
-    description: Iverson cuts off 4 & 5 across the elbows; reads defender and fades
-      for catch-and-shoot
+    description: Fades off the screens to right wing
   4:
-    primary_action: PRRollMan
-    description: Sets Iverson screen at the elbow for 3
+    primary_action: Cut
+    description: Screens for 3 near the elbow
   5:
-    primary_action: PRRollMan
-    description: Sets second Iverson screen at the elbow for 3
+    primary_action: Cut
+    description: Screens for 3 at the right elbow
 shooters:
 - 3
-- 2
 frames:
 - frame: 1
-  description: 3 Iverson cuts off the double screen from 4 and 5; fades when defender
-    goes under; 1 passes to 3
+  description: 3 Iverson cuts off 4 & 5 looking to catch and shoot. 3 (Durant) fades the cut and looks to shoot
+    when his defender goes under the screen.
   players:
-  - role: 1
-    x: 72.0
-    y: 25.0
-  - role: 2
-    x: 80.0
-    y: 45.0
-  - role: 3
-    x: 80.0
-    y: 8.0
-  - role: 4
-    x: 78.0
-    y: 30.0
-  - role: 5
-    x: 78.0
-    y: 22.0
+  - {role: 1, x: 60.0, y: 23.8}
+  - {role: 2, x: 89.2, y: 12.8}
+  - {role: 3, x: 81.3, y: 44.4}
+  - {role: 4, x: 72.5, y: 23.1}
+  - {role: 5, x: 73.9, y: 33.4}
   actions:
-  - actor_role: 4
-    type: screen_for
-    target_role: 3
-  - actor_role: 5
-    type: screen_for
-    target_role: 3
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 40.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
+  - {actor_role: 5, type: screen_for, target_role: 3, to_x: 75.0, to_y: 36.4}
+  - {actor_role: 4, type: screen_for, target_role: 3, to_x: 73.3, to_y: 29.6}
+  - {actor_role: 2, type: cut, to_x: 88.9, to_y: 48.3, via: [[92.4, 29.0]]}
+  - {actor_role: 3, type: cut, to_x: 67.2, to_y: 41.5, via: [[74.1, 40.3], [71.3, 35.6]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 66.0, to_y: 40.5}
+  ball: 1

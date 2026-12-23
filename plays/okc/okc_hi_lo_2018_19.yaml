@@ -4,61 +4,38 @@ family: BOB
 team: OKC
 season: 2018-19
 source_page: 569
-description: 3 cuts to the sweet spot (FT line area), 5 ducks his man in. 1 passes
-  to 3 who hits 5 sealing his man.
+description: 3 cuts from the left block to the top for 1's inbound while 5 ducks in and seals on the right. 3 feeds
+  5 high-low.
 roles:
   1:
     primary_action: Spotup
-    description: Inbounder on the baseline; passes to 3 at the FT line
+    description: Inbounds over the top to 3
   2:
     primary_action: Spotup
-    description: Weak-side corner spacer
+    description: Spaces in the left corner
   3:
-    primary_action: OffScreen
-    description: Cuts to the sweet spot at the FT line, receives the inbound, hits
-      5 on the duck-in
+    primary_action: Spotup
+    description: Catches up top and feeds 5
   4:
     primary_action: Spotup
-    description: Strong-side corner spacer
+    description: Spaces in the right corner
   5:
     primary_action: Postup
-    description: Ducks his man in, seals for the high-low feed from 3
+    description: Ducks in, seals and catches
 shooters:
 - 5
-- 3
-- 2
 frames:
 - frame: 1
-  description: 3 cuts to the FT-line sweet spot; 5 ducks in to seal; 1 inbounds to
-    3, who feeds 5 on the duck-in
+  description: 3 cuts to the sweet spot, 5 ducks his man in. 1 passes to 3 who hits 5 sealing his man.
   players:
-  - role: 1
-    x: 94.0
-    y: 25.0
-  - role: 2
-    x: 90.0
-    y: 5.0
-  - role: 3
-    x: 82.0
-    y: 20.0
-  - role: 4
-    x: 90.0
-    y: 45.0
-  - role: 5
-    x: 86.0
-    y: 28.0
+  - {role: 1, x: 97.0, y: 35.3}
+  - {role: 2, x: 88.8, y: 3.5}
+  - {role: 3, x: 87.3, y: 14.8}
+  - {role: 4, x: 88.6, y: 47.1}
+  - {role: 5, x: 87.1, y: 35.3}
   actions:
-  - actor_role: 3
-    type: cut
-    to_x: 78.0
-    to_y: 25.0
-  - actor_role: 5
-    type: cut
-    to_x: 88.0
-    to_y: 25.0
-  - actor_role: 1
-    type: pass_to_role
-    target_role: 3
-  - actor_role: 3
-    type: pass_to_role
-    target_role: 5
+  - {actor_role: 3, type: cut, to_x: 69.6, to_y: 25.0}
+  - {actor_role: 5, type: cut, to_x: 83.0, to_y: 26.8, via: [[88.5, 27.5]]}
+  - {actor_role: 1, type: pass_to_role, target_role: 3, to_x: 69.2, to_y: 27.1, via: [[89.5, 37.5], [82.8, 36.5]]}
+  - {actor_role: 3, type: pass_to_role, target_role: 5, to_x: 81.0, to_y: 26.4}
+  ball: 1
