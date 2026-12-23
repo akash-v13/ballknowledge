@@ -7,7 +7,6 @@ synthetic data so no real nba_api calls are needed.
 Test groups:
   TestFeatureAssembly   — FeatureStore: player/lineup vectors, training data
   TestLineupModel       — LineupModel: train, predict, save/load, feature importance
-  TestPlayRecommender   — PlayRecommender: synergy mode, role assignment, whiteboard
   TestEdgeCases         — Unknown players, empty tables, malformed keys
 """
 
@@ -30,7 +29,6 @@ from db.database import (
 )
 from ml.features import FeatureStore, PLAYER_FEATURE_COLS, SYNERGY_PLAY_TYPES, AGGS
 from ml.lineup_model import LineupModel
-from ml.play_recommender import PlayRecommender, PLAY_TYPE_META
 
 
 # ===========================================================================
@@ -350,168 +348,6 @@ class TestLineupModel(unittest.TestCase):
 
 
 # ===========================================================================
-# Play recommender tests
-# ===========================================================================
-
-class TestPlayRecommender(unittest.TestCase):
-
-    def setUp(self):
-        self.db_path, self.conn = make_test_db()
-        seed_full_dataset(self.conn)
-        self.rec = PlayRecommender(season=SEASON, db_path=self.db_path)
-
-    def tearDown(self):
-        self.conn.close()
-        self.db_path.unlink(missing_ok=True)
-
-    def test_recommend_returns_list(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=3)
-        self.assertIsInstance(recs, list)
-        self.assertEqual(len(recs), 3)
-
-    def test_recommend_rank_ordering(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=5)
-        ranks = [r.rank for r in recs]
-        self.assertEqual(ranks, [1, 2, 3, 4, 5])
-
-    def test_recommend_ppp_descending(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=5)
-        ppps = [r.predicted_ppp for r in recs]
-        self.assertEqual(ppps, sorted(ppps, reverse=True))
-
-    def test_recommend_has_required_fields(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=1)
-        rec = recs[0]
-        self.assertIsNotNone(rec.play_type)
-        self.assertIsNotNone(rec.display_name)
-        self.assertIsNotNone(rec.diagram_key)
-        self.assertIsNotNone(rec.explanation)
-        self.assertGreater(len(rec.player_roles), 0)
-
-    def test_recommend_method_is_synergy(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=3, method="synergy")
-        self.assertTrue(all(r.method == "synergy" for r in recs))
-
-    def test_recommend_wrong_lineup_size_raises(self):
-        with self.assertRaises(ValueError):
-            self.rec.recommend([201565, 202710], top_n=3)
-
-    def test_player_roles_assigned(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=1)
-        roles = {r.role for r in recs[0].player_roles}
-        self.assertIn("primary", roles)
-
-    def test_player_roles_count(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=1)
-        self.assertEqual(len(recs[0].player_roles), 5)
-
-    def test_player_roles_have_actions(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=1)
-        for pr in recs[0].player_roles:
-            self.assertIsInstance(pr.action, str)
-            self.assertGreater(len(pr.action), 0)
-
-    def test_whiteboard_has_required_keys(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=1)
-        wb = recs[0].whiteboard_instructions
-        for key in ["play_type", "diagram_key", "players", "ball_start"]:
-            self.assertIn(key, wb, f"Missing whiteboard key: {key}")
-
-    def test_whiteboard_players_count(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=1)
-        wb = recs[0].whiteboard_instructions
-        self.assertEqual(len(wb["players"]), 5)
-
-    def test_whiteboard_players_never_share_a_spot(self):
-        """Play types with no secondary player have four spacers to place."""
-        for rec in self.rec.recommend(LINEUP_A, top_n=11):
-            spots = [(p["court_x"], p["court_y"]) for p in rec.whiteboard_instructions["players"]]
-            self.assertEqual(len(set(spots)), 5, rec.play_type)
-
-    def test_whiteboard_players_have_court_coords(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=1)
-        for player in recs[0].whiteboard_instructions["players"]:
-            self.assertIn("court_x", player)
-            self.assertIn("court_y", player)
-            self.assertGreater(player["court_x"], 0)
-            self.assertGreater(player["court_y"], 0)
-
-    def test_whiteboard_coords_in_court_bounds(self):
-        """Court is 94 × 50 feet — all positions should be inside."""
-        recs = self.rec.recommend(LINEUP_A, top_n=5)
-        for rec in recs:
-            for player in rec.whiteboard_instructions.get("players", []):
-                self.assertGreaterEqual(player["court_x"], 0)
-                self.assertLessEqual(player["court_x"], 94)
-                self.assertGreaterEqual(player["court_y"], 0)
-                self.assertLessEqual(player["court_y"], 50)
-
-    def test_explanation_is_non_empty_string(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=3)
-        for rec in recs:
-            self.assertIsInstance(rec.explanation, str)
-            self.assertGreater(len(rec.explanation), 0)
-
-    def test_explanation_mentions_player(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=1)
-        # Top recommendation explanation should name the primary player
-        primary = next(p for p in recs[0].player_roles if p.role == "primary")
-        last_name = primary.name.split()[-1]
-        self.assertIn(last_name, recs[0].explanation)
-
-    def test_recommendation_to_dict_serialisable(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=1)
-        d = self.rec.recommendation_to_dict(recs[0])
-        # Must be JSON-serialisable
-        json_str = json.dumps(d)
-        self.assertGreater(len(json_str), 0)
-
-    def test_different_lineups_get_different_recommendations(self):
-        recs_a = self.rec.recommend(LINEUP_A, top_n=1)
-        recs_b = self.rec.recommend(LINEUP_B, top_n=1)
-        # Different lineups should not always produce identical top PPP
-        # (with synthetic random data this holds with very high probability)
-        ppps_a = recs_a[0].predicted_ppp
-        ppps_b = recs_b[0].predicted_ppp
-        # Not strictly required to differ but primary players should differ
-        primary_a = next(p.name for p in recs_a[0].player_roles if p.role == "primary")
-        primary_b = next(p.name for p in recs_b[0].player_roles if p.role == "primary")
-        # At least one attribute should differ
-        self.assertTrue(
-            ppps_a != ppps_b or primary_a != primary_b,
-            "Two completely different lineups produced identical recommendations",
-        )
-
-    def test_fallback_to_synergy_when_model_not_trained(self):
-        """Requesting model mode without training falls back to synergy."""
-        recs = self.rec.recommend(LINEUP_A, top_n=3, method="model")
-        self.assertTrue(all(r.method == "synergy" for r in recs))
-
-    def test_top_n_respected(self):
-        for n in [1, 3, 5, 10]:
-            recs = self.rec.recommend(LINEUP_A, top_n=n)
-            self.assertLessEqual(len(recs), n)
-
-    def test_play_type_in_known_set(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=10)
-        known = set(PLAY_TYPE_META.keys())
-        for rec in recs:
-            self.assertIn(rec.play_type, known)
-
-    def test_diagram_key_is_string(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=3)
-        for rec in recs:
-            self.assertIsInstance(rec.diagram_key, str)
-            self.assertGreater(len(rec.diagram_key), 0)
-
-    def test_confidence_in_range(self):
-        recs = self.rec.recommend(LINEUP_A, top_n=10)
-        for rec in recs:
-            self.assertGreaterEqual(rec.confidence, 0.0)
-            self.assertLessEqual(rec.confidence, 1.0)
-
-
-# ===========================================================================
 # Edge case tests
 # ===========================================================================
 
@@ -576,23 +412,6 @@ class TestEdgeCases(unittest.TestCase):
         vec = fs.lineup_features(lineup_with_unknown)
         self.assertEqual(vec.shape, (fs.feature_dim,))
         self.assertFalse(np.isnan(vec).any())
-
-    def test_play_recommender_lineup_size_validation(self):
-        seed_full_dataset(self.conn)
-        rec = PlayRecommender(season=SEASON, db_path=self.db_path)
-        with self.assertRaises(ValueError):
-            rec.recommend([201565])   # too few
-
-    def test_play_recommender_all_unknown_players(self):
-        """Recommender with all unknown players should return zeros-based recs."""
-        seed_full_dataset(self.conn)
-        rec = PlayRecommender(season=SEASON, db_path=self.db_path)
-        unknown_lineup = [9000001, 9000002, 9000003, 9000004, 9000005]
-        recs = rec.recommend(unknown_lineup, top_n=3)
-        # Should return recommendations (based on zero vectors), not crash
-        self.assertEqual(len(recs), 3)
-        for r in recs:
-            self.assertEqual(len(r.player_roles), 5)
 
 
 # ===========================================================================

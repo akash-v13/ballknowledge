@@ -2,6 +2,26 @@
 
 Newest first. Each entry says what we chose, why, and what would change our mind.
 
+## 2026-12-23: The app compares two fives and rates every play
+
+The owner asked for it: pick a team and players on each side, then see how likely a play is to score and which plays suit the matchup. It replaces the suggestions by play type, which ignored the defense and showed 0.000 when there was no data. That code (`ml/play_recommender.py`, `POST /plays/recommend`) was deleted because nothing used it any more.
+
+"Success" is scoring at least one point, because that is what the public data measures. The page can also rank by expected points, which favours threes.
+
+## 2026-12-23: Defenders count for little, because the data says so
+
+The old estimate could move a play by 30% on one defender's shooting percentage allowed. Tested on the next season, defenders' numbers taken at face value overstate their effect about twofold. The constants now in `ml/play_probability.py` make a predicted effect about the size of the real one.
+
+*Would change if:* better defensive data appears, such as tracking of who contested each shot.
+
+## 2026-12-23: Playmakers are found by passes, not position or finishes
+
+The first version gave each role to whoever had finished the most possessions at it. That put Stephen Curry on the ball and never Draymond Green. The owner pointed out that Green often runs the offence while Curry moves without the ball. Tracking data agrees: Green sets up 13.6 shots per 36 minutes to Curry's 9.6. So passes that lead to a shot decide who can start a play and how much of it he finishes. The page also lets you choose who starts with the ball.
+
+## 2026-12-23: "No data" instead of a default number
+
+Missing stats used to become 1.000 or 0.000 points per possession, which looked like results. The API now returns `null` and the page says "No data" and why.
+
 ## 2026-12-22: The play library is generated, never edited
 
 `build_library.py` writes every file in `plays/` from three sources: the PDF, Claude's meaning, and a short list of corrections. Hand edits are lost at the next build, on purpose. A fix has to be a rule or a listed exception with a reason, so we always know why a file says what it says, and improving the parser improves all 1,039 plays at once.

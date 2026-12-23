@@ -7,7 +7,8 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from api.deps import get_db
-from api.schemas import Team, Player, RosterEntry, SynergyRow
+from api.schemas import Team, Player, RosterEntry, SynergyRow, TeamRoster
+from ml.rosters import team_rosters
 
 logger = logging.getLogger(__name__)
 
@@ -16,15 +17,24 @@ router = APIRouter()
 
 @router.get("/seasons", response_model=list[str])
 def list_seasons(conn: sqlite3.Connection = Depends(get_db)):
-    """Seasons that have play-type stats, newest first.
+    """Seasons ready to use, newest first: ones with rosters and play-type stats.
 
-    The page starts on the first one. A fixed default goes stale every year,
-    and a season with no data shows 0.0 PPP instead of an error.
+    The page starts on the first one, because a fixed default goes stale every year.
     """
     rows = conn.execute(
-        "SELECT DISTINCT season FROM synergy_play_types ORDER BY season DESC"
+        """SELECT DISTINCT season FROM team_play_types
+           WHERE season IN (SELECT season FROM rosters) ORDER BY season DESC"""
     ).fetchall()
     return [r["season"] for r in rows]
+
+
+@router.get("/rosters", response_model=list[TeamRoster])
+def rosters(
+    season: str = Query(..., description="e.g. 2026-27"),
+    conn: sqlite3.Connection = Depends(get_db),
+):
+    """Every team with its players and its most-used five, for picking a matchup."""
+    return team_rosters(conn, season)
 
 
 @router.get("/teams", response_model=list[Team])

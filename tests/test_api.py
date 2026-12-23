@@ -16,12 +16,11 @@ sys.path.insert(0, str(ROOT))
 
 import db.database as dbm
 import ml.features as fm
-import ml.play_recommender as pm
 import api.deps as deps_mod
 from db.database import (
     init_db, get_connection,
     upsert_team, upsert_player, upsert_game, upsert_synergy_row, upsert_player_season_stat,
-    replace_possession_events, replace_shot_charts, replace_player_matchups,
+    upsert_team_play_type, replace_possession_events, replace_shot_charts, replace_player_matchups,
 )
 from ingestion.utils import make_lineup_key
 
@@ -113,7 +112,7 @@ def seed(conn):
         "matchup_fg3m": 1, "matchup_fg3a": 3,
         "matchup_ftm": 1, "matchup_fta": 2, "shooting_fouls": 1,
     }])
-    # Synergy + season stats so the recommender returns non-zero PPP for HOME
+    # Synergy + season stats
     play_types = ["PRBallHandler", "PRRollMan", "Isolation", "Transition",
                   "Postup", "Spotup", "Handoff", "Cut", "OffScreen", "OffRebound"]
     for i, pid in enumerate(HOME_FIVE + AWAY_FIVE):
@@ -156,15 +155,13 @@ class ApiTestBase(unittest.TestCase):
         cls._patches = [
             patch.object(dbm,      "get_connection", patched),
             patch.object(fm,       "get_connection", patched),
-            patch.object(pm,       "get_connection", patched),
             patch.object(deps_mod, "get_connection", patched),
         ]
         for p in cls._patches:
             p.start()
 
-        # Reset cached recommenders/feature stores so they pick up the patched conn.
+        # Reset cached feature stores so they pick up the patched conn.
         deps_mod._feature_stores.clear()
-        deps_mod._recommenders.clear()
         deps_mod._lineup_model = None
 
         cls.client = TestClient(app)
@@ -200,20 +197,20 @@ class TestSimultaneousRequests(ApiTestBase):
 
 
 class TestReference(ApiTestBase):
-    def test_seasons_newest_first(self):
-        """The page starts on the first one."""
-        self.assertEqual(self.client.get("/seasons").json(), [SEASON])
-        row = {
-            "player_id": 1001, "team_id": HOME, "season": "2025-26",
-            "play_type": "Cut", "type_grouping": "offensive", "poss_pg": 5.0,
-            "ppp": 1.0, "efg_pct": 0.5, "fg_pct": 0.5, "tov_pct": 0.1, "percentile": 50.0,
-        }
-        upsert_synergy_row(self.conn, row)
+    def test_seasons_need_rosters_and_play_type_stats(self):
+        """The page starts on the first one, so a half-loaded season must not be listed."""
+        self.assertEqual(self.client.get("/seasons").json(), [])
+        for season in (SEASON, "2025-26", "2026-27"):
+            upsert_team_play_type(self.conn, {"team_id": HOME, "season": season, "play_type": "Cut",
+                                              "poss": 100, "ppp": 1.3, "score_pct": 0.65})
+        for season in (SEASON, "2025-26"):
+            self.conn.execute("INSERT INTO rosters (player_id, team_id, season) VALUES (1001, ?, ?)", (HOME, season))
         self.conn.commit()
         try:
             self.assertEqual(self.client.get("/seasons").json(), ["2025-26", SEASON])
         finally:
-            self.conn.execute("DELETE FROM synergy_play_types WHERE season = '2025-26'")
+            self.conn.execute("DELETE FROM team_play_types")
+            self.conn.execute("DELETE FROM rosters")
             self.conn.commit()
 
     def test_list_teams(self):
@@ -364,30 +361,6 @@ class TestPrediction(ApiTestBase):
         # Only 4 players — should fail validation.
         r = self.client.post("/lineup/predict", json={
             "player_ids": HOME_FIVE[:4], "season": SEASON,
-        })
-        self.assertEqual(r.status_code, 422)
-
-
-class TestRecommend(ApiTestBase):
-    def test_synergy_recommend(self):
-        r = self.client.post("/plays/recommend", json={
-            "offense_ids": HOME_FIVE, "top_n": 3,
-            "method": "synergy", "season": SEASON,
-        })
-        self.assertEqual(r.status_code, 200)
-        body = r.json()
-        self.assertEqual(body["method"], "synergy")
-        self.assertEqual(len(body["recommendations"]), 3)
-        first = body["recommendations"][0]
-        self.assertEqual(first["rank"], 1)
-        self.assertEqual(len(first["player_roles"]), 5)
-        wb = first["whiteboard_instructions"]
-        self.assertEqual(len(wb["players"]), 5)
-        self.assertIn("ball_start", wb)
-
-    def test_recommend_validation_error(self):
-        r = self.client.post("/plays/recommend", json={
-            "offense_ids": HOME_FIVE[:3], "season": SEASON,
         })
         self.assertEqual(r.status_code, 422)
 

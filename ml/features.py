@@ -1,5 +1,5 @@
 """
-ml/features.py — Feature assembly for lineup efficiency and play recommendation.
+ml/features.py — Feature assembly for lineup efficiency.
 
 Responsibilities:
   - Build per-player feature vectors from synergy + season stats + pass tracking
