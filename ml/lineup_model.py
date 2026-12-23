@@ -234,8 +234,7 @@ class LineupModel:
         Uses the offense-only model with defense features as context adjustments
         via separate predictions (offense_rating - defense_rating as proxy).
 
-        For the full matchup model, use PlayRecommender which is trained on
-        possession_events with both lineup keys.
+        To compare plays for one five against another, use ml/play_probability.py.
         """
         self._require_fitted()
         off_rating = self.predict_lineup(offense_ids)

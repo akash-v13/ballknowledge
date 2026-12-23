@@ -10,7 +10,6 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 from db.database import get_connection
 from ml.features import FeatureStore
 from ml.lineup_model import LineupModel, MODEL_FILE
-from ml.play_recommender import PlayRecommender
 
 logger = logging.getLogger(__name__)
 
@@ -32,19 +31,12 @@ def get_db() -> Iterator:
 
 _feature_stores: dict[str, FeatureStore] = {}
 _lineup_model:   Optional[LineupModel]   = None
-_recommenders:   dict[str, PlayRecommender] = {}
 
 
 def get_feature_store(season: str) -> FeatureStore:
     if season not in _feature_stores:
         _feature_stores[season] = FeatureStore(season=season)
     return _feature_stores[season]
-
-
-def get_recommender(season: str) -> PlayRecommender:
-    if season not in _recommenders:
-        _recommenders[season] = PlayRecommender(season=season)
-    return _recommenders[season]
 
 
 def get_lineup_model() -> Optional[LineupModel]:

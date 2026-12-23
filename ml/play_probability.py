@@ -1,346 +1,345 @@
 """
-ml/play_probability.py — Probability estimator for named plays.
+How likely is a play to score, with these five players against those five?
 
-Given a Play (with per-role primary actions in the Synergy taxonomy) and a
-5-player offense (and optionally a defense), estimate the play's expected
-points-per-possession by combining multiple data sources per role:
+The chance starts from an average half-court possession and moves up or down with
+two things: how well each player does the job the play gives them, and how well the
+player guarding them stops that job.
 
-  Tier A (synergy):     synergy_play_types.ppp for the assigned action.
-  Tier B (shot_zone):   shot_charts-derived PPP from the actual shot zones
-                        a given action lives in (e.g. Spotup → above-the-break
-                        3, corner 3, mid-range). Preferred when the sample
-                        size is healthy; shrinks back toward Tier A otherwise.
-  Tier 2 (defense adj): player_matchups multiplier on top of the Tier-A/B
-                        baseline when defense_ids are passed.
+Why not start from the player's own scoring rate? Because the rates are not
+comparable between jobs. A cut scores 65% of the time, but only cuts that got the
+ball are counted. Ranked on raw rates, every team would be told to run cuts. So a
+player is compared with the league at the same job, and only the difference counts.
 
-Each row carries the source so the API + UI can show *which* data fed the
-rating, and a sample size flag for transparency.
+A play lists its options in order. Nobody publishes how often each option ends up
+with the ball, so there is one plain assumption: an average player takes half of the
+possessions as the first option, the second takes half of what is left, and so on.
+Someone who passes more than most takes fewer and leaves more to the others. The rest
+is the five's ordinary offence.
+
+Players are matched to roles by what they do, not by position. Play-type numbers only
+count who finished a possession, so they miss a playmaker like Draymond Green, who
+runs the offence and passes to the shooter. Passes that led to a shot show him.
+
+The numbers below were chosen by predicting a season from the ones before it.
+`python -m ml.check_estimates` repeats that test. docs/data-and-models.md explains
+the results and what the estimate still ignores.
 """
 
 import json
-import logging
-import pathlib
+import math
 import sqlite3
-import sys
-from dataclasses import dataclass
+from collections import defaultdict
+from dataclasses import dataclass, field
+from itertools import permutations
 from typing import Optional
 
-sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+LAST_SEASON_WEIGHT = 0.5    # a possession last season counts half of one this season
+ATTACKER_PRIOR = 150        # average possessions mixed in, so a hot week is not a skill
+DEFENDER_PRIOR = 800        # far more, because defenders' numbers repeat far less
+TEAM_DEFENCE_SHARE = 0.5    # half of a team's edge on defence shows up in later games
+FIRST_OPTION_SHARE = 0.5    # an assumption, not a measurement (see above)
+REGULAR = 50                # possessions that show a player really does a job
+PLAYMAKER = 9.0             # passes to a shot per 36 minutes. Half of the league's regular
+                            # pick-and-roll handlers make this many, and so do Green and Sabonis
+CLOSE = 0.02                # too close to call: about half a percentage point
 
-from db.database import get_connection
+HALF_COURT = ("PRBallHandler", "PRRollMan", "Isolation", "Postup", "Spotup", "Handoff", "Cut", "OffScreen")
 
-logger = logging.getLogger(__name__)
-
-
-# Shooter / support weights for the play-level PPP aggregation.
-SHOOTER_WEIGHT  = 1.0
-SUPPORT_WEIGHT  = 0.4
-
-# Fallback when a player has no Synergy or shot-zone data for the action.
-LEAGUE_DEFAULT_PPP = 1.00
-
-# Shot-zone Tier B settings: minimum shots needed before we trust the zone-
-# based PPP fully; below this we shrink toward the synergy baseline.
-SHOT_ZONE_TRUST_FLOOR = 30
-SHOT_ZONE_FULL_TRUST  = 100   # at this sample size we use shot-zone unshrunk
+# Which lineup spot plays each role. Guards and wings can trade roles 1-3 and bigs
+# can trade 4-5. The first entry keeps everyone in their own spot.
+OWN_SPOTS = (0, 1, 2, 3, 4)
+ASSIGNMENTS = [(*wings, *bigs) for wings in permutations((0, 1, 2)) for bigs in permutations((3, 4))]
 
 
-# Action → set of shot_zone_basic values to aggregate when computing Tier B
-# expected PPP. Actions whose shot location varies wildly (PRBallHandler,
-# Isolation, Transition, Handoff) deliberately don't have a zone mapping —
-# the shot-zone signal is too noisy to override Synergy for them.
-ACTION_TO_SHOT_ZONES: dict[str, tuple[str, ...]] = {
-    "Spotup":     ("Above the Break 3", "Left Corner 3", "Right Corner 3", "Mid-Range"),
-    "OffScreen":  ("Mid-Range", "Above the Break 3"),
-    "Cut":        ("Restricted Area", "In The Paint (Non-RA)"),
-    "OffRebound": ("Restricted Area", "In The Paint (Non-RA)"),
-    "Postup":     ("Restricted Area", "In The Paint (Non-RA)", "Mid-Range"),
-}
+def with_big_on_the_ball(big: int, role: int) -> list[tuple[int, ...]]:
+    """Assignments where a big plays `role` (1-3). The others close up behind him: the
+    two smallest take the other outside roles and the next two play inside."""
+    a, b, c, d = (s for s in OWN_SPOTS if s != big)
+    out = []
+    for outside in permutations((a, b)):
+        for inside in permutations((c, d)):
+            spots = [*outside]
+            spots.insert(role - 1, big)
+            out.append((*spots, *inside))
+    return out
 
 
-# ---------------------------------------------------------------------------
-# Result types
-# ---------------------------------------------------------------------------
-
-@dataclass
-class RoleBreakdownRow:
-    role:                 int
-    player_id:            int
-    player_name:          str
-    primary_action:       str
-    ppp:                  float
-    is_shooter:           bool
-    weight:               float
-    ppp_source:           str           = "synergy"   # synergy / shot_zone / blended / default
-    sample_size:          Optional[int] = None        # shots considered for shot_zone / blended
-    defender_id:          Optional[int] = None
-    defender_name:        Optional[str] = None
-    defender_adjustment:  Optional[float] = None   # multiplicative factor applied (or None)
+class NoStats(Exception):
+    """The season has no play-type stats, so nothing can be estimated."""
 
 
 @dataclass
-class PlayProbabilityResult:
-    play_id:           str
-    play_name:         str
-    season:            str
-    predicted_ppp:     float          # weighted aggregation across roles
-    shooters_avg_ppp:  float          # average across shooter roles only
-    lineup_avg_ppp:    float          # average across all 5 roles
-    role_breakdown:    list[RoleBreakdownRow]
-    notes:             list[str]      # warnings / data-quality flags
+class Skill:
+    """One player doing one job, against the player guarding them."""
+    score:         float    # chance the player scores doing this, against an average defender
+    points:        float
+    league_score:  float
+    possessions:   int      # how many this rests on, both seasons, unweighted
+    score_lift:    float    # better than the league at this job, defender included (log-odds)
+    points_lift:   float    # the same for points (log-ratio)
+    defender_edge: Optional[float]    # change in the chance caused by the defender. None: no defence picked
 
 
-# ---------------------------------------------------------------------------
-# Estimator
-# ---------------------------------------------------------------------------
+@dataclass
+class Option:
+    role:        int
+    spot:        int        # 0-4, the place in the lineup of whoever plays the role
+    action:      str
+    share:       float
+    skill:       Optional[Skill]    # None: this player has no stats for the job
 
-class PlayProbabilityEstimator:
-    """
-    Stateless wrapper over the DB. Build it once per request — caching is
-    cheap because the queries hit indexed columns.
-    """
 
-    def __init__(
-        self,
-        season: str,
-        db_path: Optional[pathlib.Path] = None,
-    ):
-        self.season = season
-        self.db_path = db_path
+@dataclass
+class Estimate:
+    success:    Optional[float]     # chance of at least one point. None: not enough data
+    points:     Optional[float]
+    options:    list[Option]
+    assignment: tuple[int, ...]     # assignment[role - 1] is the spot that plays it
 
-    # -----------------------------------------------------------------------
-    # Public API
-    # -----------------------------------------------------------------------
 
-    def estimate(
-        self,
-        play: dict,
-        offense_ids: list[int],
-        defense_ids: Optional[list[int]] = None,
-    ) -> PlayProbabilityResult:
-        """
-        Args:
-            play:        the play dict as returned by `load_play_from_db()` —
-                         contains id, name, role_actions, shooters
-            offense_ids: 5 player IDs in role order (offense_ids[0] = role 1)
-            defense_ids: optional 5 defender IDs, same role order
+@dataclass
+class Group:
+    """Plays the estimate cannot tell apart: same players, same jobs, same order."""
+    estimate: Estimate
+    plays:    list[dict] = field(default_factory=list)
 
-        Returns:
-            PlayProbabilityResult with role-by-role breakdown.
-        """
-        if len(offense_ids) != 5:
-            raise ValueError(f"offense_ids must have 5 entries, got {len(offense_ids)}")
-        if defense_ids is not None and len(defense_ids) != 5:
-            raise ValueError(f"defense_ids must have 5 entries, got {len(defense_ids)}")
 
-        role_actions = play["role_actions"]
-        shooters = set(play["shooters"])
-        notes: list[str] = []
+def _logit(p: float) -> float:
+    return math.log(p / (1 - p))
 
-        conn = get_connection(self.db_path) if self.db_path else get_connection()
-        try:
-            rows: list[RoleBreakdownRow] = []
-            for role in (1, 2, 3, 4, 5):
-                player_id = offense_ids[role - 1]
-                action = role_actions[str(role)]["primary_action"]
 
-                ppp, ppp_source, sample_size = self._resolve_action_ppp(
-                    conn, player_id, action,
-                )
-                if ppp_source == "default":
-                    notes.append(
-                        f"role {role}: no PPP data for player {player_id} "
-                        f"in '{action}' for {self.season} — using league default {LEAGUE_DEFAULT_PPP}"
-                    )
+def _chance(log_odds: float) -> float:
+    return 1 / (1 + math.exp(-log_odds))
 
-                # Tier 2 defensive adjustment.
-                defender_id = None
-                defender_name = None
-                adjustment = None
-                if defense_ids is not None:
-                    defender_id = defense_ids[role - 1]
-                    adjustment = self._lookup_defender_adjustment(
-                        conn, defender_id=defender_id, offender_id=player_id,
-                    )
-                    if adjustment is not None:
-                        ppp *= adjustment
-                    defender_name = self._lookup_player_name(conn, defender_id)
 
-                player_name = self._lookup_player_name(conn, player_id)
-                is_shooter = role in shooters
-                weight = SHOOTER_WEIGHT if is_shooter else SUPPORT_WEIGHT
-                rows.append(RoleBreakdownRow(
-                    role=role, player_id=player_id, player_name=player_name,
-                    primary_action=action, ppp=round(ppp, 3),
-                    is_shooter=is_shooter, weight=weight,
-                    ppp_source=ppp_source,
-                    sample_size=sample_size,
-                    defender_id=defender_id,
-                    defender_name=defender_name,
-                    defender_adjustment=(round(adjustment, 3) if adjustment is not None else None),
-                ))
+def previous_season(season: str) -> str:
+    start = int(season[:4]) - 1
+    return f"{start}-{(start + 1) % 100:02d}"
 
-        finally:
-            conn.close()
 
-        # Aggregations
-        total_w = sum(r.weight for r in rows)
-        weighted_ppp = sum(r.ppp * r.weight for r in rows) / total_w if total_w else 0.0
-        shooter_rows = [r for r in rows if r.is_shooter]
-        shooters_avg = (
-            sum(r.ppp for r in shooter_rows) / len(shooter_rows)
-            if shooter_rows else 0.0
-        )
-        lineup_avg = sum(r.ppp for r in rows) / len(rows) if rows else 0.0
+class Matchup:
+    """Five attackers against five defenders. Spot 1 guards spot 1, and so on, and a
+    defender stays with their player when the attackers trade roles."""
 
-        return PlayProbabilityResult(
-            play_id=play["play_id"],
-            play_name=play["name"],
-            season=self.season,
-            predicted_ppp=round(weighted_ppp, 3),
-            shooters_avg_ppp=round(shooters_avg, 3),
-            lineup_avg_ppp=round(lineup_avg, 3),
-            role_breakdown=rows,
-            notes=notes,
-        )
+    def __init__(self, conn: sqlite3.Connection, season: str, offense_ids: list[int],
+                 defense_ids: Optional[list[int]] = None):
+        if len(offense_ids) != 5 or (defense_ids is not None and len(defense_ids) != 5):
+            raise ValueError("each side needs exactly five players")
+        self.season, self.offense_ids, self.defense_ids = season, offense_ids, defense_ids
+        self._load(conn)
+        self._load_passing(conn)
+        self._skills: dict[tuple[int, str], Optional[Skill]] = {}
+        self.usual_score, self.usual_points = self._ordinary_offence()
 
-    # -----------------------------------------------------------------------
-    # Lookups
-    # -----------------------------------------------------------------------
+    # -- data -------------------------------------------------------------------
 
-    def _resolve_action_ppp(
-        self, conn: sqlite3.Connection, player_id: int, action: str,
-    ) -> tuple[float, str, Optional[int]]:
-        """
-        Tier-resolution waterfall for a single (player, action).
-        Returns (ppp, source, sample_size) where source ∈
-        {'shot_zone', 'blended', 'synergy', 'default'} so the breakdown can
-        show users *which* data fed the rating.
+    def _load(self, conn: sqlite3.Connection) -> None:
+        seasons = (self.season, previous_season(self.season))
+        weight = {seasons[0]: 1.0, seasons[1]: LAST_SEASON_WEIGHT}
 
-        - If the action has a shot-zone mapping AND the player has ≥
-          SHOT_ZONE_TRUST_FLOOR shots in those zones, use shot_charts-derived
-          PPP, optionally shrunk toward Synergy when the sample is between
-          floor and full-trust thresholds.
-        - Otherwise return Synergy PPP straight, or league default if missing.
-        """
-        synergy_ppp, synergy_found = self._lookup_synergy_ppp(conn, player_id, action)
+        # [possessions, scores, points] added up
+        league = defaultdict(lambda: [0.0, 0.0, 0.0])
+        teams = defaultdict(lambda: [0.0, 0.0, 0.0])
+        for r in conn.execute("SELECT * FROM team_play_types WHERE season IN (?, ?)", seasons):
+            row = (r["poss"], r["poss"] * r["score_pct"], r["poss"] * r["ppp"])
+            for i, value in enumerate(row):
+                teams[r["team_id"], r["play_type"]][i] += weight[r["season"]] * value
+                if r["season"] == self.season:
+                    league[r["play_type"]][i] += value
+        if not any(league[a][0] for a in HALF_COURT):
+            raise NoStats(f"No play-type stats for {self.season}.")
+        self.league = {a: (made / poss, pts / poss) for a, (poss, made, pts) in league.items() if poss}
+        self._teams = {k: (made / poss, pts / poss) for k, (poss, made, pts) in teams.items() if poss}
+        poss, made, pts = (sum(league[a][i] for a in HALF_COURT) for i in range(3))
+        self.average_success, self.average_points = made / poss, pts / poss
 
-        if action in ACTION_TO_SHOT_ZONES:
-            zone_ppp, n = self._lookup_shot_zone_ppp(conn, player_id, action)
-            if zone_ppp is not None and n >= SHOT_ZONE_TRUST_FLOOR:
-                if n >= SHOT_ZONE_FULL_TRUST or not synergy_found:
-                    return zone_ppp, "shot_zone", n
-                # Shrink toward synergy: weight = (n - floor) / (full - floor)
-                w = (n - SHOT_ZONE_TRUST_FLOOR) / (SHOT_ZONE_FULL_TRUST - SHOT_ZONE_TRUST_FLOOR)
-                blended = w * zone_ppp + (1 - w) * synergy_ppp
-                return blended, "blended", n
+        ids = [*self.offense_ids, *(self.defense_ids or [])]
+        marks = ",".join("?" * len(ids))
+        self._players = defaultdict(lambda: [0.0, 0.0, 0.0, 0])      # as above, plus the plain count
+        for r in conn.execute(
+            f"""SELECT player_id, season, play_type, type_grouping, poss, ppp, score_pct
+                FROM synergy_play_types
+                WHERE player_id IN ({marks}) AND season IN (?, ?) AND poss > 0 AND score_pct IS NOT NULL""",
+            (*ids, *seasons),
+        ):
+            total, w = self._players[r["type_grouping"], r["player_id"], r["play_type"]], weight[r["season"]]
+            for i, value in enumerate((r["poss"], r["poss"] * r["score_pct"], r["poss"] * r["ppp"])):
+                total[i] += w * value
+            total[3] += r["poss"]
+        self._team_of = dict(conn.execute(
+            f"SELECT player_id, team_id FROM rosters WHERE season = ? AND player_id IN ({marks})",
+            (self.season, *ids)).fetchall())
 
-        if synergy_found:
-            return synergy_ppp, "synergy", None
-        return LEAGUE_DEFAULT_PPP, "default", None
+    def _load_passing(self, conn: sqlite3.Connection) -> None:
+        """For each attacker: how much more (or less) than average he finishes what he
+        starts, and how often he sets up a shot. Average where the data is missing."""
+        seasons = (self.season, previous_season(self.season))
+        rows = conn.execute(
+            """SELECT s.player_id, s.season, s.minutes, s.potential_ast AS passes, COALESCE(o.own, 0) AS own
+               FROM (SELECT player_id, season, SUM(minutes) AS minutes, SUM(potential_ast) AS potential_ast
+                     FROM player_season_stats WHERE season IN (?, ?) AND potential_ast IS NOT NULL
+                     GROUP BY player_id, season) s
+               LEFT JOIN (SELECT player_id, season, SUM(poss) AS own FROM synergy_play_types
+                          WHERE type_grouping = 'offensive' AND season IN (?, ?)
+                          GROUP BY player_id, season) o
+                 ON o.player_id = s.player_id AND o.season = s.season""",
+            (*seasons, *seasons)).fetchall()
+        league = [sum(r[k] for r in rows) for k in ("minutes", "passes", "own")]
+        self.finishing, self.playmaking = [1.0] * 5, [0.0] * 5
+        if not all(league):
+            return
+        average_finish, average_rate = league[2] / (league[1] + league[2]), league[1] / league[0]
+        for spot, player in enumerate(self.offense_ids):
+            minutes = passes = own = 0.0
+            for r in rows:
+                if r["player_id"] == player:
+                    w = 1.0 if r["season"] == self.season else LAST_SEASON_WEIGHT
+                    minutes, passes, own = minutes + w * r["minutes"], passes + w * r["passes"], own + w * r["own"]
+            # A little average mixed in, so a player with one good night is not a playmaker.
+            finish = (own + 100 * average_finish) / (own + passes + 100)
+            self.finishing[spot] = finish / average_finish
+            self.playmaking[spot] = 36 * (passes + 200 * average_rate) / (minutes + 200)
 
-    def _lookup_synergy_ppp(
-        self, conn: sqlite3.Connection, player_id: int, action: str,
-    ) -> tuple[float, bool]:
-        """Return (ppp, found). Falls back to league default when missing."""
-        row = conn.execute(
-            """
-            SELECT ppp FROM synergy_play_types
-            WHERE player_id = ? AND season = ?
-              AND play_type = ? AND type_grouping = 'offensive'
-            """,
-            (player_id, self.season, action),
-        ).fetchone()
-        if row and row["ppp"] is not None:
-            return float(row["ppp"]), True
-        return LEAGUE_DEFAULT_PPP, False
+    # -- one player, one job ------------------------------------------------------
 
-    def _lookup_shot_zone_ppp(
-        self, conn: sqlite3.Connection, player_id: int, action: str,
-    ) -> tuple[Optional[float], int]:
-        """
-        Return (expected_ppp, n_shots) computed from this player's shots in
-        the zones associated with `action`. Expected PPP = total points /
-        total shots (counting 2pt makes as 2, 3pt makes as 3, misses as 0).
-        Returns (None, 0) when shot_charts has no data for the season — that's
-        the bulk archive coverage gap (only 2023-24, 2024-25, 2025-26 currently).
-        """
-        zones = ACTION_TO_SHOT_ZONES.get(action)
-        if not zones:
-            return None, 0
+    def skill(self, spot: int, action: str) -> Optional[Skill]:
+        """None when the player has no recorded possessions doing this."""
+        if (spot, action) not in self._skills:
+            self._skills[spot, action] = self._skill(spot, action)
+        return self._skills[spot, action]
 
-        placeholders = ",".join("?" * len(zones))
-        row = conn.execute(
-            f"""
-            SELECT
-                SUM(CASE WHEN sc.made_flag = 1 AND sc.shot_type LIKE '3%%' THEN 3
-                         WHEN sc.made_flag = 1                              THEN 2
-                         ELSE 0 END)  AS pts,
-                COUNT(*)              AS shots
-            FROM shot_charts sc
-            JOIN games g ON g.game_id = sc.game_id
-            WHERE sc.player_id = ?
-              AND g.season = ?
-              AND sc.shot_zone_basic IN ({placeholders})
-            """,
-            (player_id, self.season, *zones),
-        ).fetchone()
-        if not row or not row["shots"]:
-            return None, 0
-        n = int(row["shots"])
-        return float(row["pts"]) / n, n
-
-    def _lookup_defender_adjustment(
-        self, conn: sqlite3.Connection, defender_id: int, offender_id: int,
-    ) -> Optional[float]:
-        """
-        Return a multiplicative PPP adjustment in [0.7, 1.3] based on the
-        defender's overall FG% allowed across all their matchups in
-        `self.season`'s games. Returns None when the data is too sparse.
-
-        Heuristic: a defender who has held offenders to fg% 5pp below
-        league average gets ~0.85x; equally a 5pp-above defender gets ~1.15x.
-        """
-        row = conn.execute(
-            """
-            SELECT
-                SUM(matchup_fgm)        AS fgm,
-                SUM(matchup_fga)        AS fga,
-                SUM(partial_possessions) AS poss
-            FROM player_matchups pm
-            JOIN games g ON g.game_id = pm.game_id
-            WHERE pm.defender_id = ? AND g.season = ?
-            """,
-            (defender_id, self.season),
-        ).fetchone()
-        if not row or not row["fga"] or row["fga"] < 50:
+    def _skill(self, spot: int, action: str) -> Optional[Skill]:
+        key = ("offensive", self.offense_ids[spot], action)
+        if key not in self._players or action not in self.league:
             return None
+        poss, made, pts, count = self._players[key]
+        avg_score, avg_points = self.league[action]
+        score = (made + ATTACKER_PRIOR * avg_score) / (poss + ATTACKER_PRIOR)
+        points = (pts + ATTACKER_PRIOR * avg_points) / (poss + ATTACKER_PRIOR)
 
-        defender_fg_pct = float(row["fgm"]) / float(row["fga"])
-        # 0.45 is roughly league-average shooter FG% — anything lower than
-        # this is good defense, higher is bad defense.
-        league_baseline = 0.45
-        delta = defender_fg_pct - league_baseline
+        d_score = d_points = 0.0
+        edge = None
+        if self.defense_ids is not None:
+            allowed, allowed_points = self._allowed(self.defense_ids[spot], action)
+            d_score = _logit(allowed) - _logit(avg_score)
+            d_points = math.log(allowed_points / avg_points)
+            edge = _chance(_logit(score) + d_score) - score
+        return Skill(
+            score=score, points=points, league_score=avg_score, possessions=count,
+            score_lift=_logit(score) - _logit(avg_score) + d_score,
+            points_lift=math.log(points / avg_points) + d_points,
+            defender_edge=edge,
+        )
 
-        # Each percentage-point of defensive impact moves the multiplier by
-        # ~3% from neutral. Clamp aggressively so a single noisy data point
-        # can't push a prediction into nonsense territory.
-        adjustment = 1.0 + (delta * 3.0)
-        return max(0.7, min(1.3, adjustment))
+    def _allowed(self, defender_id: int, action: str) -> tuple[float, float]:
+        """What this defender gives up. Mostly their team's record, since players' own
+        numbers barely repeat. Cuts and putbacks are only recorded for teams."""
+        average = self.league[action]
+        team = self._teams.get((self._team_of.get(defender_id), action), average)
+        expected = [a + TEAM_DEFENCE_SHARE * (t - a) for a, t in zip(average, team)]
+        key = ("defensive", defender_id, action)
+        poss, made, pts, _ = self._players[key] if key in self._players else (0.0, 0.0, 0.0, 0)
+        return tuple((got + DEFENDER_PRIOR * e) / (poss + DEFENDER_PRIOR) for got, e in zip((made, pts), expected))
 
-    def _lookup_player_name(
-        self, conn: sqlite3.Connection, player_id: int,
-    ) -> str:
-        row = conn.execute(
-            "SELECT first_name || ' ' || last_name AS full_name FROM players "
-            "WHERE player_id = ?",
-            (player_id,),
-        ).fetchone()
-        return row["full_name"] if row else f"Player {player_id}"
+    def _ordinary_offence(self) -> tuple[float, float]:
+        """The five's average edge over everything they do, for when a play breaks down."""
+        total = score = points = 0.0
+        for spot, player in enumerate(self.offense_ids):
+            for action in HALF_COURT:
+                if (s := self.skill(spot, action)) is not None:
+                    poss = self._players["offensive", player, action][0]
+                    total, score, points = total + poss, score + poss * s.score_lift, points + poss * s.points_lift
+        return (score / total, points / total) if total else (0.0, 0.0)
+
+    # -- plays --------------------------------------------------------------------
+
+    def rate(self, play: dict, by: str = "success", swap: bool = True, starter: Optional[int] = None) -> Estimate:
+        """Rate one play, giving each role to whoever suits it best. `by` is what "best"
+        means: "success" or "points". `swap=False` keeps everyone in their spot.
+        `starter` is the spot of the player who must start with the ball."""
+        tried = [self._try(play, a) for a in self._assignments(play, swap, starter)]
+
+        # First someone who really does each job, then as much data as possible. A player
+        # with 25 pick and rolls is rated near the league average, and that alone must not
+        # put him ahead of a real ball handler.
+        def fit(t):
+            estimate, *_ = t
+            known = [o for o in estimate.options if o.skill]
+            return estimate.success is not None, sum(map(self._does, known)), len(known)
+        most = max(map(fit, tried))
+        tried = [t for t in tried if fit(t) == most]
+
+        # Then the better number. When it is too close to call, the ball starts with the
+        # better passer, as in real life.
+        column = 1 if by == "success" else 2
+        top = max(t[column] for t in tried)
+        tried = [t for t in tried if t[column] >= top - CLOSE]
+        start = play.get("ball")
+        if start:
+            return max(tried, key=lambda t: (self.playmaking[t[0].assignment[start - 1]], t[column]))[0]
+        return max(tried, key=lambda t: t[column])[0]
+
+    def _assignments(self, play: dict, swap: bool, starter: Optional[int]) -> list[tuple[int, ...]]:
+        if not swap:
+            return [OWN_SPOTS]
+        start = play.get("ball")
+        on_ball = {start, *(int(r) for r, a in play["role_actions"].items() if a["primary_action"] == "PRBallHandler")}
+        out = list(ASSIGNMENTS)
+        for big in (3, 4):
+            if self.playmaking[big] >= PLAYMAKER or big == starter:
+                for role in sorted(on_ball & {1, 2, 3}):
+                    out += with_big_on_the_ball(big, role)
+        if starter is None or not start:
+            return out
+        # Someone small can be asked to start a play that begins with a big.
+        chosen = [a for a in out if a[start - 1] == starter]
+        return chosen or [a for a in permutations(OWN_SPOTS) if a[start - 1] == starter]
+
+    def _does(self, option: Option) -> bool:
+        """Is this a job he really does? Running a pick and roll also counts when he
+        mostly passes out of it, which play-type numbers do not record."""
+        return option.skill.possessions >= REGULAR or (
+            option.action == "PRBallHandler" and self.playmaking[option.spot] >= PLAYMAKER)
+
+    def _try(self, play: dict, assignment: tuple[int, ...]) -> tuple[Estimate, float, float]:
+        options, left = [], 1.0
+        for role in play["shooters"]:
+            action, spot = play["role_actions"][str(role)]["primary_action"], assignment[role - 1]
+            share = left * FIRST_OPTION_SHARE * self.finishing[spot]
+            left -= share
+            options.append(Option(role, spot, action, share, self.skill(spot, action)))
+
+        known = [o for o in options if o.skill]
+        rest = 1 - sum(o.share for o in known)
+        log_odds = _logit(self.average_success) + rest * self.usual_score + sum(
+            o.share * o.skill.score_lift for o in known)
+        log_points = math.log(self.average_points) + rest * self.usual_points + sum(
+            o.share * o.skill.points_lift for o in known)
+        has_first = options[0].skill is not None        # without it there is no play to rate
+        return Estimate(
+            success=_chance(log_odds) if has_first else None,
+            points=math.exp(log_points) if has_first else None,
+            options=options, assignment=assignment,
+        ), log_odds, log_points
+
+    def rank(self, plays: list[dict], by: str = "success", swap: bool = True,
+             starter: Optional[int] = None) -> tuple[list[Group], list[Group]]:
+        """All plays, best first, then those with too little data to rate."""
+        groups: dict[tuple, Group] = {}
+        for play in plays:
+            estimate = self.rate(play, by, swap, starter)
+            if estimate.success is None:       # which player came closest says nothing here
+                key = (None, estimate.options[0].action, estimate.options[0].role > 3)
+            else:
+                key = tuple((o.spot, o.action) for o in estimate.options)
+            groups.setdefault(key, Group(estimate)).plays.append(play)
+        rated = [g for g in groups.values() if g.estimate.success is not None]
+        rated.sort(key=lambda g: getattr(g.estimate, by), reverse=True)
+        return rated, [g for g in groups.values() if g.estimate.success is None]
 
 
 # ---------------------------------------------------------------------------
-# Helpers
+# The play library
 # ---------------------------------------------------------------------------
 
 def load_play_from_db(conn: sqlite3.Connection, play_id: str) -> Optional[dict]:
@@ -356,10 +355,21 @@ def load_play_from_db(conn: sqlite3.Connection, play_id: str) -> Optional[dict]:
     if row is None:
         return None
     out = dict(row)
-    out["role_actions"] = json.loads(out["role_actions"])
-    out["shooters"]     = json.loads(out["shooters"])
-    out["frames"]       = json.loads(out["frames"])
+    for column in ("role_actions", "shooters", "frames"):
+        out[column] = json.loads(out[column])
+    out["ball"] = out["frames"][0].get("ball") if out["frames"] else None
     return out
+
+
+def load_plays_to_rank(conn: sqlite3.Connection) -> list[dict]:
+    """Every play, without its drawing."""
+    rows = conn.execute(
+        "SELECT play_id, name, family, team, season, source_page, role_actions, shooters, "
+        "       json_extract(frames, '$[0].ball') AS ball "     # the role that starts with it
+        "FROM plays ORDER BY team, name, play_id"
+    ).fetchall()
+    return [{**dict(r), "role_actions": json.loads(r["role_actions"]), "shooters": json.loads(r["shooters"])}
+            for r in rows]
 
 
 def list_plays(

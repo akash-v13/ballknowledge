@@ -1,7 +1,7 @@
 """api/schemas.py — Pydantic request/response models for every endpoint."""
 
-from typing import Optional
-from pydantic import BaseModel, Field
+from typing import Literal, Optional
+from pydantic import BaseModel, Field, model_validator
 
 
 # ---------------------------------------------------------------------------
@@ -30,6 +30,21 @@ class RosterEntry(BaseModel):
     full_name:     str
     position:      Optional[str] = None
     jersey_number: Optional[str] = None
+
+
+class RosterPlayer(BaseModel):
+    player_id: int
+    full_name: str
+    position:  Optional[str] = None
+    has_stats: bool      # False: no play-type results this season or last
+
+
+class TeamRoster(BaseModel):
+    team_id:      int
+    abbreviation: str
+    full_name:    str
+    players:      list[RosterPlayer]
+    five:         Optional[list[int]] = None    # its most-used five, in spots 1 to 5
 
 
 class SynergyRow(BaseModel):
@@ -140,64 +155,6 @@ class MatchupPredictResponse(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Recommend
-# ---------------------------------------------------------------------------
-
-class PlayerRoleOut(BaseModel):
-    player_id: int
-    name:      str
-    position:  Optional[str] = None
-    role:      str
-    ppp:       float
-    action:    str
-
-
-class WhiteboardPlayer(BaseModel):
-    player_id: int
-    name:      str
-    position:  Optional[str] = None
-    role:      str
-    court_x:   float
-    court_y:   float
-    action:    str
-    ppp:       float
-
-
-class WhiteboardInstructions(BaseModel):
-    play_type:   str
-    diagram_key: str
-    players:     list[WhiteboardPlayer]
-    ball_start:  dict
-
-
-class PlayRecommendation(BaseModel):
-    rank:                    int
-    play_type:               str
-    display_name:            str
-    predicted_ppp:           float
-    confidence:              float
-    method:                  str
-    diagram_key:             str
-    explanation:             str
-    player_roles:            list[PlayerRoleOut]
-    whiteboard_instructions: WhiteboardInstructions
-
-
-class RecommendRequest(BaseModel):
-    offense_ids: list[int] = Field(..., min_length=5, max_length=5)
-    defense_ids: Optional[list[int]] = None
-    top_n:       int = 3
-    method:      str = "synergy"
-    season:      str = "2023-24"
-
-
-class RecommendResponse(BaseModel):
-    season:          str
-    method:          str
-    recommendations: list[PlayRecommendation]
-
-
-# ---------------------------------------------------------------------------
 # Named plays (playbook)
 # ---------------------------------------------------------------------------
 
@@ -230,33 +187,78 @@ class PlayDetail(PlaySummary):
     frames:       list[PlayFrame]
 
 
-class PlayProbabilityRequest(BaseModel):
+# ---------------------------------------------------------------------------
+# Matchups: five attackers against five defenders
+# ---------------------------------------------------------------------------
+
+class MatchupRequest(BaseModel):
+    """Players are in lineup order, 1 to 5. Defender 1 guards attacker 1, and so on."""
+    season:      str
     offense_ids: list[int] = Field(..., min_length=5, max_length=5)
-    defense_ids: Optional[list[int]] = Field(None, min_length=5, max_length=5)
-    season:      str = "2024-25"
+    defense_ids: Optional[list[int]] = Field(None, min_length=5, max_length=5)   # None: an average defence
+    by:          Literal["success", "points"] = "success"
+    swap:        bool = True    # match players to roles by what they do. False: spot 1 plays role 1, and so on
+    starter_id:  Optional[int] = None    # the attacker who starts with the ball. None: whoever suits the play
+
+    @model_validator(mode="after")
+    def everyone_once(self):
+        ids = [*self.offense_ids, *(self.defense_ids or [])]
+        if len(set(ids)) != len(ids):
+            raise ValueError("the same player is picked twice")
+        if self.starter_id is not None and self.starter_id not in self.offense_ids:
+            raise ValueError("whoever starts with the ball must be on offense")
+        return self
 
 
-class PlayBreakdownRow(BaseModel):
-    role:                int
-    player_id:           int
-    player_name:         str
-    primary_action:      str
-    ppp:                 float
-    is_shooter:          bool
-    weight:              float
-    ppp_source:          str             = "synergy"   # synergy / shot_zone / blended / default
-    sample_size:         Optional[int]   = None
-    defender_id:         Optional[int]   = None
-    defender_name:       Optional[str]   = None
-    defender_adjustment: Optional[float] = None
+class PlayOption(BaseModel):
+    """One way the play can end. Everything after `share` is None when there is no data."""
+    role:          int
+    action:        str
+    player_id:     int
+    player_name:   str
+    defender_id:   Optional[int]   = None
+    defender_name: Optional[str]   = None
+    share:         float                     # how often the ball is assumed to end up here
+    score:         Optional[float] = None    # chance this player scores doing this, average defender
+    league_score:  Optional[float] = None
+    points:        Optional[float] = None
+    possessions:   Optional[int]   = None    # what `score` rests on, this season and last
+    defender_edge: Optional[float] = None    # change in `score` caused by the defender
 
 
-class PlayProbabilityResponse(BaseModel):
-    play_id:           str
-    play_name:         str
-    season:            str
-    predicted_ppp:     float
-    shooters_avg_ppp:  float
-    lineup_avg_ppp:    float
-    role_breakdown:    list[PlayBreakdownRow]
-    notes:             list[str]
+class PlayEstimate(BaseModel):
+    """`success` and `points` are None when the first option's player has no data."""
+    success: Optional[float]
+    points:  Optional[float]
+    options: list[PlayOption]
+
+
+class PlayProbabilityResponse(PlayEstimate):
+    play_id:         str
+    season:          str
+    average_success: float           # an average half-court possession, to compare with
+    average_points:  float
+    roles:           dict[int, int]  # role to player_id
+
+
+class RankedPlay(BaseModel):
+    play_id: str
+    name:    str
+    team:    Optional[str] = None
+    family:  Optional[str] = None
+    season:  Optional[str] = None
+    page:    Optional[int] = None
+
+
+class PlayGroup(PlayEstimate):
+    """Plays with the same players doing the same jobs in the same order. The
+    estimate cannot tell them apart, so they are ranked as one."""
+    plays: list[RankedPlay]
+
+
+class RankResponse(BaseModel):
+    season:          str
+    average_success: float
+    average_points:  float
+    groups:          list[PlayGroup]    # best first
+    not_rated:       list[PlayGroup]    # nobody suitable has stats for the first option

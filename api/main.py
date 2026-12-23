@@ -17,9 +17,12 @@ Endpoints overview:
     GET  /players/{player_id}/matchups?role=defender|offender&top_n=
     GET  /games/{game_id}/possessions?period=
     GET  /games/{game_id}/shots?player_id=
+    GET  /rosters?season=      (every team, its players and its usual five)
+    GET  /plays, /plays/{play_id}
+    POST /plays/rank           (every play for five attackers against five defenders)
+    POST /plays/{play_id}/probability
     POST /lineup/predict
     POST /matchup/predict
-    POST /plays/recommend
 """
 
 import logging
@@ -32,7 +35,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from api.deps import load_lineup_model_if_present
-from api.routers import reference, data, prediction, recommend, plays
+from db.database import init_db
+from api.routers import reference, data, prediction, plays
 
 FRONTEND_DIR = pathlib.Path(__file__).parent.parent / "frontend"
 
@@ -46,6 +50,7 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     logger.info("Starting NBA analytics API …")
+    init_db()      # adds what a new clone or an older database is missing, and changes nothing else
     load_lineup_model_if_present()
     yield
     logger.info("Shutting down.")
@@ -53,7 +58,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(
     title="NBA Analytics Platform",
-    description="Lineup efficiency, play recommendations, and per-game data.",
+    description="Which plays suit five players against another five, plus lineup and game data.",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -97,5 +102,4 @@ if FRONTEND_DIR.exists():
 app.include_router(reference.router,  tags=["reference"])
 app.include_router(data.router,       tags=["data"])
 app.include_router(prediction.router, tags=["prediction"])
-app.include_router(recommend.router,  tags=["recommend"])
 app.include_router(plays.router,      tags=["plays"])

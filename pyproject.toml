@@ -1,7 +1,7 @@
 [project]
 name = "ballknowledge"
 version = "0.2.0"
-description = "NBA play library, exact play-diagram geometry, and lineup / play recommendations"
+description = "Ranks NBA plays by their chance to score for five attackers against five defenders"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

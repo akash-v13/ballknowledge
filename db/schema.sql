@@ -200,8 +200,22 @@ CREATE TABLE IF NOT EXISTS synergy_play_types (
     efg_pct       REAL,
     fg_pct        REAL,
     tov_pct       REAL,
-    percentile    REAL,               -- league rank 0-100
+    percentile    REAL,               -- league rank 0-1. NULL when a player's teams were combined
+    poss          INTEGER,            -- possessions over the season: how far to trust the rest
+    score_pct     REAL,               -- share of possessions with at least one point
     UNIQUE (player_id, season, play_type, type_grouping)
+);
+
+-- What each team allows on defence, by play type. Adding up all 30 teams gives
+-- the league average.
+CREATE TABLE IF NOT EXISTS team_play_types (
+    team_id   INTEGER NOT NULL REFERENCES teams(team_id),
+    season    TEXT    NOT NULL,
+    play_type TEXT    NOT NULL,
+    poss      INTEGER NOT NULL,
+    ppp       REAL    NOT NULL,
+    score_pct REAL    NOT NULL,
+    PRIMARY KEY (team_id, season, play_type)
 );
 
 CREATE INDEX IF NOT EXISTS idx_syn_player     ON synergy_play_types(player_id);
@@ -238,6 +252,8 @@ CREATE TABLE IF NOT EXISTS player_season_stats (
     ts_pct     REAL,
     usg_pct    REAL,               -- usage rate — key ML feature
     def_rating REAL,
+    minutes       REAL,            -- season total
+    potential_ast INTEGER,         -- passes that led to a shot, made or missed, season total
     UNIQUE (player_id, team_id, season)
 );
 
