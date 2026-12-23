@@ -3,7 +3,8 @@ ingestion/ingest_analytics.py — Ingest L4 analytics data.
 
 Endpoints:
     LeagueDashLineups   → lineup_stats
-    SynergyPlayTypes    → synergy_play_types (all offensive play types)
+    SynergyPlayTypes    → synergy_play_types (players, offence and defence)
+                          team_play_types (what each team allows)
     PlayerDashPtPass    → pass_tracking (per player, per season)
 
 Run:
@@ -17,11 +18,13 @@ import logging
 import pathlib
 import sys
 
+import pandas as pd
+
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 
 from db.database import (
     get_connection, init_db,
-    upsert_lineup_stat, upsert_synergy_row, upsert_pass_row,
+    upsert_lineup_stat, upsert_synergy_row, upsert_team_play_type, upsert_pass_row,
     upsert_player_season_stat, upsert_player,
 )
 from ingestion.utils import Checkpoint, make_lineup_key, rate_limited_call
@@ -120,84 +123,104 @@ def ingest_lineup_stats(conn, season: str, min_minutes: float = 0) -> int:
 # Synergy play types
 # ---------------------------------------------------------------------------
 
-def ingest_synergy(conn, season: str) -> int:
-    """
-    Fetch all offensive Synergy play types for all players.
-    Iterates all play types defined in SYNERGY_PLAY_TYPES.
-    Returns total rows upserted.
-    """
+def _fetch_synergy(season: str, play_type: str, who: str, side: str) -> pd.DataFrame:
+    """One Synergy table. `who` is "P" (players) or "T" (teams)."""
     from nba_api.stats.endpoints import synergyplaytypes
 
-    total = 0
+    return rate_limited_call(
+        synergyplaytypes.SynergyPlayTypes,
+        season=season,
+        play_type_nullable=play_type,
+        player_or_team_abbreviation=who,
+        season_type_all_star="Regular Season",
+        type_grouping_nullable=side,
+        per_mode_simple="Totals",      # real counts, so 6 possessions never look like 600
+    ).get_data_frames()[0]
+
+
+def combine_teams(df: pd.DataFrame) -> list[dict]:
+    """One row per player. A traded player has one row per team, so add them up.
+
+    Percentages are weighted by possessions (or by shots, for shooting). A rank
+    cannot be combined, so it is left empty for those players.
+    """
+    rows = []
+    for player_id, g in df[df["POSS"] > 0].groupby("PLAYER_ID", sort=False):
+        poss, shots = g["POSS"].sum(), g["FGA"].sum()
+
+        def rate(col: str, by: str, total: float) -> float | None:
+            return round(float((g[col] * g[by]).sum() / total), 4) if total else None
+
+        rows.append({
+            "player_id":  int(player_id),
+            "name":       str(g["PLAYER_NAME"].iloc[0]).strip(),
+            "team_id":    int(g.loc[g["POSS"].idxmax(), "TEAM_ID"]),
+            "poss":       int(poss),
+            "poss_pg":    round(float(poss / g["GP"].sum()), 1) if g["GP"].sum() else None,
+            "ppp":        round(float(g["PTS"].sum() / poss), 3),
+            "score_pct":  rate("SCORE_POSS_PCT", "POSS", poss),
+            "tov_pct":    rate("TOV_POSS_PCT", "POSS", poss),
+            "fg_pct":     rate("FG_PCT", "FGA", shots),
+            "efg_pct":    rate("EFG_PCT", "FGA", shots),
+            "percentile": float(g["PERCENTILE"].iloc[0]) if len(g) == 1 else None,
+        })
+    return rows
+
+
+def ingest_synergy(conn, season: str) -> int:
+    """
+    Play-type results for a season: every player on offence, every player on
+    defence, and every team on defence. About 30 requests.
+    Returns the number of player rows written.
+    """
+    total, failed = 0, []
     for play_type in SYNERGY_PLAY_TYPES:
-        logger.info("Synergy play_type=%s season=%s …", play_type, season)
-        try:
-            endpoint = rate_limited_call(
-                synergyplaytypes.SynergyPlayTypes,
-                season=season,
-                play_type_nullable=play_type,
-                player_or_team_abbreviation="P",
-                season_type_all_star="Regular Season",
-                type_grouping_nullable="offensive",
-                per_mode_simple="PerGame",
-            )
-        except Exception as exc:
-            logger.error("Synergy fetch failed play_type=%s: %s", play_type, exc)
-            continue
+        for who, side in (("P", "offensive"), ("P", "defensive"), ("T", "defensive")):
+            try:
+                df = _fetch_synergy(season, play_type, who, side)
+            except Exception as exc:
+                logger.error("Synergy fetch failed: %s %s %s: %s", play_type, who, side, exc)
+                failed.append(f"{play_type}/{who}/{side}")
+                continue
 
-        df = endpoint.get_data_frames()[0]
-        if df.empty:
-            logger.warning("No synergy data for play_type=%s", play_type)
-            continue
+            if who == "T":
+                for _, row in df[df["POSS"] > 0].iterrows():
+                    upsert_team_play_type(conn, {
+                        "team_id": int(row["TEAM_ID"]), "season": season, "play_type": play_type,
+                        "poss": int(row["POSS"]), "ppp": float(row["PPP"]),
+                        "score_pct": float(row["SCORE_POSS_PCT"]),
+                    })
+                continue
 
-        for _, row in df.iterrows():
-            def _f(col, default=None):
-                val = row.get(col, default)
-                try:
-                    return float(val) if val is not None else default
-                except (ValueError, TypeError):
-                    return default
-
-            player_id = int(row["PLAYER_ID"])
-
-            # Historical Synergy data sometimes references G-League / two-way
-            # players that aren't in CommonAllPlayers' response. Stub them to
-            # satisfy the FK; ingest_reference can upgrade names later.
-            exists = conn.execute(
-                "SELECT 1 FROM players WHERE player_id = ?", (player_id,),
-            ).fetchone()
-            if not exists:
-                player_name = str(row.get("PLAYER_NAME", "")).strip()
-                first, _, last = (player_name or f"Player {player_id}").partition(" ")
-                upsert_player(conn, {
-                    "player_id": player_id,
-                    "first_name": first or "Unknown",
-                    "last_name":  last or str(player_id),
-                    "is_active":  0, "height_in": None, "weight_lb": None,
-                    "position":   None,
+            for row in combine_teams(df):
+                _ensure_player(conn, row["player_id"], row.pop("name"))
+                upsert_synergy_row(conn, {
+                    **row, "season": season, "play_type": play_type, "type_grouping": side,
                 })
-
-            record = {
-                "player_id":    player_id,
-                "team_id":      int(row["TEAM_ID"]),
-                "season":       season,
-                "play_type":    play_type,
-                "type_grouping": "offensive",
-                "poss_pg":      _f("POSS"),
-                "ppp":          _f("PPP"),
-                "efg_pct":      _f("EFG_PCT"),
-                "fg_pct":       _f("FG_PCT"),
-                "tov_pct":      _f("TOV_PCT"),
-                "percentile":   _f("PERCENTILE"),
-            }
-            upsert_synergy_row(conn, record)
-            total += 1
-
+                total += 1
+            logger.info("  %-14s %s: %d players", play_type, side, df["PLAYER_ID"].nunique() if len(df) else 0)
         conn.commit()
-        logger.info("  %d rows for %s", len(df), play_type)
 
-    logger.info("Synergy ingestion complete — %d total rows", total)
+    if failed:
+        logger.error("Synergy is incomplete. Run this again to fill in: %s", ", ".join(failed))
+    logger.info("Synergy ingestion complete — %d player rows", total)
     return total
+
+
+def _ensure_player(conn, player_id: int, name: str) -> None:
+    """Add a stub for a player missing from CommonAllPlayers (often two-way
+    players), because the stats tables must point at a real player.
+    ingest_reference can fill in the rest later."""
+    if conn.execute("SELECT 1 FROM players WHERE player_id = ?", (player_id,)).fetchone():
+        return
+    first, _, last = (name or f"Player {player_id}").partition(" ")
+    upsert_player(conn, {
+        "player_id": player_id,
+        "first_name": first or "Unknown",
+        "last_name":  last or str(player_id),
+        "is_active":  0, "height_in": None, "weight_lb": None,
+        "position":   None,
+    })
 
 
 # ---------------------------------------------------------------------------
@@ -292,10 +315,12 @@ def ingest_pass_tracking(
 
 def ingest_player_season_stats(conn, season: str) -> int:
     """
-    Fetch per-player season averages via LeagueDashPlayerStats.
+    Fetch per-player season averages via LeagueDashPlayerStats, plus passes that led
+    to a shot. Those show who runs an offence: a playmaker who passes rarely finishes
+    a possession himself, so play-type numbers alone miss him.
     Returns rows upserted.
     """
-    from nba_api.stats.endpoints import leaguedashplayerstats
+    from nba_api.stats.endpoints import leaguedashplayerstats, leaguedashptstats
 
     logger.info("Fetching player season stats season=%s …", season)
 
@@ -312,6 +337,20 @@ def ingest_player_season_stats(conn, season: str) -> int:
     adv_df  = _fetch("Advanced")
     merged  = base_df.merge(adv_df, on="PLAYER_ID", suffixes=("", "_adv"))
 
+    passing: dict[int, tuple[float, int]] = {}
+    try:
+        df = rate_limited_call(
+            leaguedashptstats.LeagueDashPtStats,
+            season=season,
+            pt_measure_type="Passing",
+            player_or_team="Player",
+            per_mode_simple="Totals",
+            season_type_all_star="Regular Season",
+        ).get_data_frames()[0]
+        passing = {int(r.PLAYER_ID): (float(r.MIN), int(r.POTENTIAL_AST)) for r in df.itertuples()}
+    except Exception as exc:
+        logger.error("Passing stats failed, so playmakers will not be recognised. Run this again: %s", exc)
+
     count = 0
     for _, row in merged.iterrows():
         def _f(col, default=None):
@@ -322,19 +361,7 @@ def ingest_player_season_stats(conn, season: str) -> int:
                 return default
 
         player_id = int(row["PLAYER_ID"])
-        exists = conn.execute(
-            "SELECT 1 FROM players WHERE player_id = ?", (player_id,),
-        ).fetchone()
-        if not exists:
-            name = str(row.get("PLAYER_NAME", "")).strip()
-            first, _, last = (name or f"Player {player_id}").partition(" ")
-            upsert_player(conn, {
-                "player_id": player_id,
-                "first_name": first or "Unknown",
-                "last_name":  last or str(player_id),
-                "is_active":  0, "height_in": None, "weight_lb": None,
-                "position":   None,
-            })
+        _ensure_player(conn, player_id, str(row.get("PLAYER_NAME", "")).strip())
 
         record = {
             "player_id": player_id,
@@ -349,6 +376,8 @@ def ingest_player_season_stats(conn, season: str) -> int:
             "ts_pct":    _f("TS_PCT"),
             "usg_pct":   _f("USG_PCT"),
             "def_rating": _f("DEF_RATING"),
+            "minutes":       passing.get(player_id, (None, None))[0],
+            "potential_ast": passing.get(player_id, (None, None))[1],
         }
         upsert_player_season_stat(conn, record)
         count += 1

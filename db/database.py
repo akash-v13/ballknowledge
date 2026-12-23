@@ -67,6 +67,18 @@ def _apply_column_migrations(conn: sqlite3.Connection) -> None:
     if "video_url" not in pe_cols:
         conn.execute("ALTER TABLE possession_events ADD COLUMN video_url TEXT")
 
+    syn_cols = {row["name"] for row in conn.execute("PRAGMA table_info(synergy_play_types)")}
+    if "poss" not in syn_cols:
+        conn.execute("ALTER TABLE synergy_play_types ADD COLUMN poss INTEGER")
+    if "score_pct" not in syn_cols:
+        conn.execute("ALTER TABLE synergy_play_types ADD COLUMN score_pct REAL")
+
+    pss_cols = {row["name"] for row in conn.execute("PRAGMA table_info(player_season_stats)")}
+    if "minutes" not in pss_cols:
+        conn.execute("ALTER TABLE player_season_stats ADD COLUMN minutes REAL")
+    if "potential_ast" not in pss_cols:
+        conn.execute("ALTER TABLE player_season_stats ADD COLUMN potential_ast INTEGER")
+
 
 # ---------------------------------------------------------------------------
 # NBA team seed data
@@ -245,17 +257,30 @@ def upsert_synergy_row(conn: sqlite3.Connection, row: dict) -> None:
         """
         INSERT INTO synergy_play_types
             (player_id, team_id, season, play_type, type_grouping,
-             poss_pg, ppp, efg_pct, fg_pct, tov_pct, percentile)
+             poss_pg, ppp, efg_pct, fg_pct, tov_pct, percentile, poss, score_pct)
         VALUES
             (:player_id, :team_id, :season, :play_type, :type_grouping,
-             :poss_pg, :ppp, :efg_pct, :fg_pct, :tov_pct, :percentile)
+             :poss_pg, :ppp, :efg_pct, :fg_pct, :tov_pct, :percentile, :poss, :score_pct)
         ON CONFLICT(player_id, season, play_type, type_grouping) DO UPDATE SET
+            team_id    = excluded.team_id,
+            poss       = excluded.poss,
+            score_pct  = excluded.score_pct,
             poss_pg    = excluded.poss_pg,
             ppp        = excluded.ppp,
             efg_pct    = excluded.efg_pct,
             fg_pct     = excluded.fg_pct,
             tov_pct    = excluded.tov_pct,
             percentile = excluded.percentile
+        """,
+        {"poss": None, "score_pct": None, **row},
+    )
+
+
+def upsert_team_play_type(conn: sqlite3.Connection, row: dict) -> None:
+    conn.execute(
+        """
+        INSERT OR REPLACE INTO team_play_types (team_id, season, play_type, poss, ppp, score_pct)
+        VALUES (:team_id, :season, :play_type, :poss, :ppp, :score_pct)
         """,
         row,
     )
@@ -284,10 +309,10 @@ def upsert_player_season_stat(conn: sqlite3.Connection, row: dict) -> None:
         """
         INSERT INTO player_season_stats
             (player_id, team_id, season, gp, pts_pg, reb_pg, ast_pg,
-             fg_pct, fg3_pct, ts_pct, usg_pct, def_rating)
+             fg_pct, fg3_pct, ts_pct, usg_pct, def_rating, minutes, potential_ast)
         VALUES
             (:player_id, :team_id, :season, :gp, :pts_pg, :reb_pg, :ast_pg,
-             :fg_pct, :fg3_pct, :ts_pct, :usg_pct, :def_rating)
+             :fg_pct, :fg3_pct, :ts_pct, :usg_pct, :def_rating, :minutes, :potential_ast)
         ON CONFLICT(player_id, team_id, season) DO UPDATE SET
             gp         = excluded.gp,
             pts_pg     = excluded.pts_pg,
@@ -297,9 +322,11 @@ def upsert_player_season_stat(conn: sqlite3.Connection, row: dict) -> None:
             fg3_pct    = excluded.fg3_pct,
             ts_pct     = excluded.ts_pct,
             usg_pct    = excluded.usg_pct,
-            def_rating = excluded.def_rating
+            def_rating = excluded.def_rating,
+            minutes       = COALESCE(excluded.minutes, minutes),
+            potential_ast = COALESCE(excluded.potential_ast, potential_ast)
         """,
-        row,
+        {"minutes": None, "potential_ast": None, **row},
     )
 
 
